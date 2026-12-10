@@ -88,57 +88,57 @@ Partial Class frmLembarObservasi
         Me.LayoutControlItem11 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.EmptySpaceItem1 = New DevExpress.XtraLayout.EmptySpaceItem()
         Me.GridColumn6 = New DevExpress.XtraGrid.Columns.GridColumn()
-        CType(Me.layoutControl, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.layoutControl.SuspendLayout()
-        CType(Me.deTANGGALLAHIR.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.deTANGGALLAHIR.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.barManager, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.progressBarSave, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.progressSave, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtJENISKELAMIN.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtNAMAPASIEN.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtKARTUBPJS.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtKDCUSTOMER.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtTUJUAN.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grdKDDOCTOR.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GridView1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtKDPENDAFTARAN.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.deDATE.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.deDATE.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.tabControl, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.tabControl.SuspendLayout()
-        Me.tab1.SuspendLayout()
-        CType(Me.grdDetail, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.mnuStrip.SuspendLayout()
-        CType(Me.bindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grvDetail, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RepositoryItemDateEdit1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RepositoryItemDateEdit1.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grdUNIT, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RepositoryItemGridLookUpEdit1View, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtREMARKS, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.tab2.SuspendLayout()
-        CType(Me.LayoutControl1, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.LayoutControl1.SuspendLayout()
-        CType(Me.txtMEMO.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.s, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem7, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtKDLEMBAROBSERVASI.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlGroup1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.lKDADJUSTMENT, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem5, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.lDATE, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem2, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem4, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem6, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem8, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem9, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem10, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem11, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.EmptySpaceItem1, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.SuspendLayout()
+        CType(Me.layoutControl,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.layoutControl.SuspendLayout
+        CType(Me.deTANGGALLAHIR.Properties.CalendarTimeProperties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.deTANGGALLAHIR.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.barManager,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.progressBarSave,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.progressSave,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.txtJENISKELAMIN.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.txtNAMAPASIEN.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.txtKARTUBPJS.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.txtKDCUSTOMER.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.txtTUJUAN.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grdKDDOCTOR.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GridView1,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.txtKDPENDAFTARAN.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.deDATE.Properties.CalendarTimeProperties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.deDATE.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.tabControl,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.tabControl.SuspendLayout
+        Me.tab1.SuspendLayout
+        CType(Me.grdDetail,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.mnuStrip.SuspendLayout
+        CType(Me.bindingSource,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grvDetail,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.RepositoryItemDateEdit1,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.RepositoryItemDateEdit1.CalendarTimeProperties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grdUNIT,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.RepositoryItemGridLookUpEdit1View,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.txtREMARKS,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.tab2.SuspendLayout
+        CType(Me.LayoutControl1,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.LayoutControl1.SuspendLayout
+        CType(Me.txtMEMO.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.s,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem7,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.txtKDLEMBAROBSERVASI.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlGroup1,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.lKDADJUSTMENT,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem5,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.lDATE,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem1,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem2,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem3,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem4,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem6,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem8,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem9,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem10,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem11,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.EmptySpaceItem1,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.SuspendLayout
         '
         'layoutControl
         '
@@ -156,18 +156,19 @@ Partial Class frmLembarObservasi
         Me.layoutControl.Controls.Add(Me.txtKDLEMBAROBSERVASI)
         Me.layoutControl.Dock = System.Windows.Forms.DockStyle.Fill
         Me.layoutControl.Location = New System.Drawing.Point(0, 0)
+        Me.layoutControl.Margin = New System.Windows.Forms.Padding(4)
         Me.layoutControl.Name = "layoutControl"
         Me.layoutControl.OptionsCustomizationForm.DesignTimeCustomizationFormPositionAndSize = New System.Drawing.Rectangle(652, 156, 250, 350)
         Me.layoutControl.Root = Me.LayoutControlGroup1
-        Me.layoutControl.Size = New System.Drawing.Size(790, 549)
+        Me.layoutControl.Size = New System.Drawing.Size(1185, 799)
         Me.layoutControl.TabIndex = 0
         Me.layoutControl.Text = "LayoutControl1"
         '
         'btnAmbilAkhir
         '
-        Me.btnAmbilAkhir.Location = New System.Drawing.Point(12, 132)
+        Me.btnAmbilAkhir.Location = New System.Drawing.Point(18, 178)
         Me.btnAmbilAkhir.Name = "btnAmbilAkhir"
-        Me.btnAmbilAkhir.Size = New System.Drawing.Size(361, 22)
+        Me.btnAmbilAkhir.Size = New System.Drawing.Size(542, 32)
         Me.btnAmbilAkhir.StyleController = Me.layoutControl
         Me.btnAmbilAkhir.TabIndex = 24
         Me.btnAmbilAkhir.Text = "Ambil Data Lembar Observasi Terakhir"
@@ -175,22 +176,22 @@ Partial Class frmLembarObservasi
         'deTANGGALLAHIR
         '
         Me.deTANGGALLAHIR.EditValue = Nothing
-        Me.deTANGGALLAHIR.EnterMoveNextControl = True
-        Me.deTANGGALLAHIR.Location = New System.Drawing.Point(482, 108)
+        Me.deTANGGALLAHIR.EnterMoveNextControl = true
+        Me.deTANGGALLAHIR.Location = New System.Drawing.Point(671, 146)
         Me.deTANGGALLAHIR.MenuManager = Me.barManager
         Me.deTANGGALLAHIR.Name = "deTANGGALLAHIR"
         Me.deTANGGALLAHIR.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.deTANGGALLAHIR.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.deTANGGALLAHIR.Properties.Mask.EditMask = "dd/MM/yyyy"
-        Me.deTANGGALLAHIR.Properties.Mask.UseMaskAsDisplayFormat = True
-        Me.deTANGGALLAHIR.Properties.ReadOnly = True
-        Me.deTANGGALLAHIR.Size = New System.Drawing.Size(296, 20)
+        Me.deTANGGALLAHIR.Properties.Mask.UseMaskAsDisplayFormat = true
+        Me.deTANGGALLAHIR.Properties.ReadOnly = true
+        Me.deTANGGALLAHIR.Size = New System.Drawing.Size(496, 26)
         Me.deTANGGALLAHIR.StyleController = Me.layoutControl
         Me.deTANGGALLAHIR.TabIndex = 21
         '
         'barManager
         '
-        Me.barManager.AllowQuickCustomization = False
+        Me.barManager.AllowQuickCustomization = false
         Me.barManager.Bars.AddRange(New DevExpress.XtraBars.Bar() {Me.barTop})
         Me.barManager.DockControls.Add(Me.barDockControlTop)
         Me.barManager.DockControls.Add(Me.barDockControlBottom)
@@ -209,9 +210,9 @@ Partial Class frmLembarObservasi
         Me.barTop.DockRow = 0
         Me.barTop.DockStyle = DevExpress.XtraBars.BarDockStyle.Bottom
         Me.barTop.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.btnSaveNew), New DevExpress.XtraBars.LinkPersistInfo(Me.btnSaveClose), New DevExpress.XtraBars.LinkPersistInfo(Me.btnClose)})
-        Me.barTop.OptionsBar.DrawDragBorder = False
-        Me.barTop.OptionsBar.MultiLine = True
-        Me.barTop.OptionsBar.UseWholeRow = True
+        Me.barTop.OptionsBar.DrawDragBorder = false
+        Me.barTop.OptionsBar.MultiLine = true
+        Me.barTop.OptionsBar.UseWholeRow = true
         Me.barTop.Text = "Main menu"
         '
         'btnSaveNew
@@ -234,115 +235,119 @@ Partial Class frmLembarObservasi
         '
         'barDockControlTop
         '
-        Me.barDockControlTop.CausesValidation = False
+        Me.barDockControlTop.CausesValidation = false
         Me.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top
         Me.barDockControlTop.Location = New System.Drawing.Point(0, 0)
-        Me.barDockControlTop.Size = New System.Drawing.Size(790, 0)
+        Me.barDockControlTop.Margin = New System.Windows.Forms.Padding(4)
+        Me.barDockControlTop.Size = New System.Drawing.Size(1185, 0)
         '
         'barDockControlBottom
         '
-        Me.barDockControlBottom.CausesValidation = False
+        Me.barDockControlBottom.CausesValidation = false
         Me.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom
-        Me.barDockControlBottom.Location = New System.Drawing.Point(0, 549)
-        Me.barDockControlBottom.Size = New System.Drawing.Size(790, 22)
+        Me.barDockControlBottom.Location = New System.Drawing.Point(0, 799)
+        Me.barDockControlBottom.Margin = New System.Windows.Forms.Padding(4)
+        Me.barDockControlBottom.Size = New System.Drawing.Size(1185, 36)
         '
         'barDockControlLeft
         '
-        Me.barDockControlLeft.CausesValidation = False
+        Me.barDockControlLeft.CausesValidation = false
         Me.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left
         Me.barDockControlLeft.Location = New System.Drawing.Point(0, 0)
-        Me.barDockControlLeft.Size = New System.Drawing.Size(0, 549)
+        Me.barDockControlLeft.Margin = New System.Windows.Forms.Padding(4)
+        Me.barDockControlLeft.Size = New System.Drawing.Size(0, 799)
         '
         'barDockControlRight
         '
-        Me.barDockControlRight.CausesValidation = False
+        Me.barDockControlRight.CausesValidation = false
         Me.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right
-        Me.barDockControlRight.Location = New System.Drawing.Point(790, 0)
-        Me.barDockControlRight.Size = New System.Drawing.Size(0, 549)
+        Me.barDockControlRight.Location = New System.Drawing.Point(1185, 0)
+        Me.barDockControlRight.Margin = New System.Windows.Forms.Padding(4)
+        Me.barDockControlRight.Size = New System.Drawing.Size(0, 799)
         '
         'progressBarSave
         '
         Me.progressBarSave.Name = "progressBarSave"
-        Me.progressBarSave.Stopped = True
+        Me.progressBarSave.Stopped = true
         '
         'progressSave
         '
         Me.progressSave.Name = "progressSave"
-        Me.progressSave.Paused = True
+        Me.progressSave.Paused = true
         '
         'txtJENISKELAMIN
         '
         Me.txtJENISKELAMIN.EditValue = ""
-        Me.txtJENISKELAMIN.EnterMoveNextControl = True
-        Me.txtJENISKELAMIN.Location = New System.Drawing.Point(482, 84)
+        Me.txtJENISKELAMIN.EnterMoveNextControl = true
+        Me.txtJENISKELAMIN.Location = New System.Drawing.Point(671, 114)
         Me.txtJENISKELAMIN.Name = "txtJENISKELAMIN"
-        Me.txtJENISKELAMIN.Properties.ReadOnly = True
-        Me.txtJENISKELAMIN.Size = New System.Drawing.Size(296, 20)
+        Me.txtJENISKELAMIN.Properties.ReadOnly = true
+        Me.txtJENISKELAMIN.Size = New System.Drawing.Size(496, 26)
         Me.txtJENISKELAMIN.StyleController = Me.layoutControl
         Me.txtJENISKELAMIN.TabIndex = 11
-        Me.txtJENISKELAMIN.TabStop = False
+        Me.txtJENISKELAMIN.TabStop = false
         '
         'txtNAMAPASIEN
         '
         Me.txtNAMAPASIEN.EditValue = ""
-        Me.txtNAMAPASIEN.EnterMoveNextControl = True
-        Me.txtNAMAPASIEN.Location = New System.Drawing.Point(482, 60)
+        Me.txtNAMAPASIEN.EnterMoveNextControl = true
+        Me.txtNAMAPASIEN.Location = New System.Drawing.Point(671, 82)
         Me.txtNAMAPASIEN.Name = "txtNAMAPASIEN"
-        Me.txtNAMAPASIEN.Properties.ReadOnly = True
-        Me.txtNAMAPASIEN.Size = New System.Drawing.Size(296, 20)
+        Me.txtNAMAPASIEN.Properties.ReadOnly = true
+        Me.txtNAMAPASIEN.Size = New System.Drawing.Size(496, 26)
         Me.txtNAMAPASIEN.StyleController = Me.layoutControl
         Me.txtNAMAPASIEN.TabIndex = 11
-        Me.txtNAMAPASIEN.TabStop = False
+        Me.txtNAMAPASIEN.TabStop = false
         '
         'txtKARTUBPJS
         '
         Me.txtKARTUBPJS.EditValue = ""
-        Me.txtKARTUBPJS.EnterMoveNextControl = True
-        Me.txtKARTUBPJS.Location = New System.Drawing.Point(482, 36)
+        Me.txtKARTUBPJS.EnterMoveNextControl = true
+        Me.txtKARTUBPJS.Location = New System.Drawing.Point(671, 50)
         Me.txtKARTUBPJS.Name = "txtKARTUBPJS"
-        Me.txtKARTUBPJS.Properties.ReadOnly = True
-        Me.txtKARTUBPJS.Size = New System.Drawing.Size(296, 20)
+        Me.txtKARTUBPJS.Properties.ReadOnly = true
+        Me.txtKARTUBPJS.Size = New System.Drawing.Size(496, 26)
         Me.txtKARTUBPJS.StyleController = Me.layoutControl
         Me.txtKARTUBPJS.TabIndex = 11
-        Me.txtKARTUBPJS.TabStop = False
+        Me.txtKARTUBPJS.TabStop = false
         '
         'txtKDCUSTOMER
         '
         Me.txtKDCUSTOMER.EditValue = ""
-        Me.txtKDCUSTOMER.EnterMoveNextControl = True
-        Me.txtKDCUSTOMER.Location = New System.Drawing.Point(482, 12)
+        Me.txtKDCUSTOMER.EnterMoveNextControl = true
+        Me.txtKDCUSTOMER.Location = New System.Drawing.Point(671, 18)
         Me.txtKDCUSTOMER.Name = "txtKDCUSTOMER"
-        Me.txtKDCUSTOMER.Properties.ReadOnly = True
-        Me.txtKDCUSTOMER.Size = New System.Drawing.Size(296, 20)
+        Me.txtKDCUSTOMER.Properties.ReadOnly = true
+        Me.txtKDCUSTOMER.Size = New System.Drawing.Size(496, 26)
         Me.txtKDCUSTOMER.StyleController = Me.layoutControl
         Me.txtKDCUSTOMER.TabIndex = 11
-        Me.txtKDCUSTOMER.TabStop = False
+        Me.txtKDCUSTOMER.TabStop = false
         '
         'txtTUJUAN
         '
         Me.txtTUJUAN.EditValue = ""
-        Me.txtTUJUAN.EnterMoveNextControl = True
-        Me.txtTUJUAN.Location = New System.Drawing.Point(117, 108)
+        Me.txtTUJUAN.EnterMoveNextControl = true
+        Me.txtTUJUAN.Location = New System.Drawing.Point(123, 146)
         Me.txtTUJUAN.Name = "txtTUJUAN"
-        Me.txtTUJUAN.Properties.ReadOnly = True
-        Me.txtTUJUAN.Size = New System.Drawing.Size(256, 20)
+        Me.txtTUJUAN.Properties.ReadOnly = true
+        Me.txtTUJUAN.Size = New System.Drawing.Size(437, 26)
         Me.txtTUJUAN.StyleController = Me.layoutControl
         Me.txtTUJUAN.TabIndex = 11
-        Me.txtTUJUAN.TabStop = False
+        Me.txtTUJUAN.TabStop = false
         '
         'grdKDDOCTOR
         '
         Me.grdKDDOCTOR.EditValue = ""
-        Me.grdKDDOCTOR.EnterMoveNextControl = True
-        Me.grdKDDOCTOR.Location = New System.Drawing.Point(117, 84)
+        Me.grdKDDOCTOR.EnterMoveNextControl = true
+        Me.grdKDDOCTOR.Location = New System.Drawing.Point(123, 114)
         Me.grdKDDOCTOR.MenuManager = Me.barManager
         Me.grdKDDOCTOR.Name = "grdKDDOCTOR"
         Me.grdKDDOCTOR.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDDOCTOR.Properties.NullText = ""
         Me.grdKDDOCTOR.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
-        Me.grdKDDOCTOR.Properties.ReadOnly = True
+        Me.grdKDDOCTOR.Properties.ReadOnly = true
         Me.grdKDDOCTOR.Properties.View = Me.GridView1
-        Me.grdKDDOCTOR.Size = New System.Drawing.Size(256, 20)
+        Me.grdKDDOCTOR.Size = New System.Drawing.Size(437, 26)
         Me.grdKDDOCTOR.StyleController = Me.layoutControl
         Me.grdKDDOCTOR.TabIndex = 23
         '
@@ -351,51 +356,51 @@ Partial Class frmLembarObservasi
         Me.GridView1.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn5})
         Me.GridView1.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView1.Name = "GridView1"
-        Me.GridView1.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView1.OptionsView.ShowAutoFilterRow = True
-        Me.GridView1.OptionsView.ShowGroupPanel = False
+        Me.GridView1.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView1.OptionsView.ShowAutoFilterRow = true
+        Me.GridView1.OptionsView.ShowGroupPanel = false
         '
         'GridColumn5
         '
         Me.GridColumn5.Caption = "Name Display"
         Me.GridColumn5.FieldName = "NAME_DISPLAY"
         Me.GridColumn5.Name = "GridColumn5"
-        Me.GridColumn5.Visible = True
+        Me.GridColumn5.Visible = true
         Me.GridColumn5.VisibleIndex = 0
         '
         'txtKDPENDAFTARAN
         '
         Me.txtKDPENDAFTARAN.EditValue = ""
-        Me.txtKDPENDAFTARAN.EnterMoveNextControl = True
-        Me.txtKDPENDAFTARAN.Location = New System.Drawing.Point(117, 60)
+        Me.txtKDPENDAFTARAN.EnterMoveNextControl = true
+        Me.txtKDPENDAFTARAN.Location = New System.Drawing.Point(123, 82)
         Me.txtKDPENDAFTARAN.Name = "txtKDPENDAFTARAN"
-        Me.txtKDPENDAFTARAN.Properties.ReadOnly = True
-        Me.txtKDPENDAFTARAN.Size = New System.Drawing.Size(256, 20)
+        Me.txtKDPENDAFTARAN.Properties.ReadOnly = true
+        Me.txtKDPENDAFTARAN.Size = New System.Drawing.Size(437, 26)
         Me.txtKDPENDAFTARAN.StyleController = Me.layoutControl
         Me.txtKDPENDAFTARAN.TabIndex = 10
-        Me.txtKDPENDAFTARAN.TabStop = False
+        Me.txtKDPENDAFTARAN.TabStop = false
         '
         'deDATE
         '
         Me.deDATE.EditValue = Nothing
-        Me.deDATE.EnterMoveNextControl = True
-        Me.deDATE.Location = New System.Drawing.Point(117, 36)
+        Me.deDATE.EnterMoveNextControl = true
+        Me.deDATE.Location = New System.Drawing.Point(123, 50)
         Me.deDATE.MenuManager = Me.barManager
         Me.deDATE.Name = "deDATE"
         Me.deDATE.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.deDATE.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.deDATE.Properties.Mask.EditMask = "dd/MM/yyyy"
-        Me.deDATE.Properties.Mask.UseMaskAsDisplayFormat = True
-        Me.deDATE.Size = New System.Drawing.Size(256, 20)
+        Me.deDATE.Properties.Mask.UseMaskAsDisplayFormat = true
+        Me.deDATE.Size = New System.Drawing.Size(437, 26)
         Me.deDATE.StyleController = Me.layoutControl
         Me.deDATE.TabIndex = 20
         '
         'tabControl
         '
-        Me.tabControl.Location = New System.Drawing.Point(12, 158)
+        Me.tabControl.Location = New System.Drawing.Point(18, 216)
         Me.tabControl.Name = "tabControl"
         Me.tabControl.SelectedTabPage = Me.tab1
-        Me.tabControl.Size = New System.Drawing.Size(766, 379)
+        Me.tabControl.Size = New System.Drawing.Size(1149, 565)
         Me.tabControl.TabIndex = 18
         Me.tabControl.TabPages.AddRange(New DevExpress.XtraTab.XtraTabPage() {Me.tab1, Me.tab2})
         '
@@ -403,7 +408,7 @@ Partial Class frmLembarObservasi
         '
         Me.tab1.Controls.Add(Me.grdDetail)
         Me.tab1.Name = "tab1"
-        Me.tab1.Size = New System.Drawing.Size(760, 351)
+        Me.tab1.Size = New System.Drawing.Size(1139, 523)
         Me.tab1.Text = "Detail Information"
         '
         'grdDetail
@@ -416,20 +421,21 @@ Partial Class frmLembarObservasi
         Me.grdDetail.MenuManager = Me.barManager
         Me.grdDetail.Name = "grdDetail"
         Me.grdDetail.RepositoryItems.AddRange(New DevExpress.XtraEditors.Repository.RepositoryItem() {Me.txtREMARKS, Me.RepositoryItemDateEdit1, Me.grdUNIT})
-        Me.grdDetail.Size = New System.Drawing.Size(760, 351)
+        Me.grdDetail.Size = New System.Drawing.Size(1139, 523)
         Me.grdDetail.TabIndex = 18
         Me.grdDetail.ViewCollection.AddRange(New DevExpress.XtraGrid.Views.Base.BaseView() {Me.grvDetail})
         '
         'mnuStrip
         '
+        Me.mnuStrip.ImageScalingSize = New System.Drawing.Size(24, 24)
         Me.mnuStrip.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.DeleteToolStripMenuItem})
         Me.mnuStrip.Name = "mnuStrip"
-        Me.mnuStrip.Size = New System.Drawing.Size(108, 26)
+        Me.mnuStrip.Size = New System.Drawing.Size(135, 34)
         '
         'DeleteToolStripMenuItem
         '
         Me.DeleteToolStripMenuItem.Name = "DeleteToolStripMenuItem"
-        Me.DeleteToolStripMenuItem.Size = New System.Drawing.Size(107, 22)
+        Me.DeleteToolStripMenuItem.Size = New System.Drawing.Size(134, 30)
         Me.DeleteToolStripMenuItem.Text = "Delete"
         '
         'bindingSource
@@ -441,24 +447,24 @@ Partial Class frmLembarObservasi
         Me.grvDetail.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.colDATE, Me.colTEKANANDARAH, Me.colNADI, Me.colRESPIRASI, Me.colSUHU, Me.colSATURASI, Me.colINPUT, Me.colOUTPUT, Me.colTINDAKAN, Me.colNAMAPERAWAT, Me.colDESCRIPTION})
         Me.grvDetail.GridControl = Me.grdDetail
         Me.grvDetail.Name = "grvDetail"
-        Me.grvDetail.OptionsCustomization.AllowColumnMoving = False
-        Me.grvDetail.OptionsCustomization.AllowFilter = False
-        Me.grvDetail.OptionsCustomization.AllowGroup = False
-        Me.grvDetail.OptionsCustomization.AllowQuickHideColumns = False
-        Me.grvDetail.OptionsCustomization.AllowSort = False
-        Me.grvDetail.OptionsDetail.EnableMasterViewMode = False
-        Me.grvDetail.OptionsFind.AllowFindPanel = False
-        Me.grvDetail.OptionsLayout.StoreAllOptions = True
-        Me.grvDetail.OptionsLayout.StoreAppearance = True
-        Me.grvDetail.OptionsMenu.EnableColumnMenu = False
-        Me.grvDetail.OptionsNavigation.AutoFocusNewRow = True
-        Me.grvDetail.OptionsNavigation.EnterMoveNextColumn = True
-        Me.grvDetail.OptionsView.EnableAppearanceEvenRow = True
-        Me.grvDetail.OptionsView.EnableAppearanceOddRow = True
+        Me.grvDetail.OptionsCustomization.AllowColumnMoving = false
+        Me.grvDetail.OptionsCustomization.AllowFilter = false
+        Me.grvDetail.OptionsCustomization.AllowGroup = false
+        Me.grvDetail.OptionsCustomization.AllowQuickHideColumns = false
+        Me.grvDetail.OptionsCustomization.AllowSort = false
+        Me.grvDetail.OptionsDetail.EnableMasterViewMode = false
+        Me.grvDetail.OptionsFind.AllowFindPanel = false
+        Me.grvDetail.OptionsLayout.StoreAllOptions = true
+        Me.grvDetail.OptionsLayout.StoreAppearance = true
+        Me.grvDetail.OptionsMenu.EnableColumnMenu = false
+        Me.grvDetail.OptionsNavigation.AutoFocusNewRow = true
+        Me.grvDetail.OptionsNavigation.EnterMoveNextColumn = true
+        Me.grvDetail.OptionsView.EnableAppearanceEvenRow = true
+        Me.grvDetail.OptionsView.EnableAppearanceOddRow = true
         Me.grvDetail.OptionsView.NewItemRowPosition = DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.Bottom
         Me.grvDetail.OptionsView.ShowFilterPanelMode = DevExpress.XtraGrid.Views.Base.ShowFilterPanelMode.Never
-        Me.grvDetail.OptionsView.ShowFooter = True
-        Me.grvDetail.OptionsView.ShowGroupPanel = False
+        Me.grvDetail.OptionsView.ShowFooter = true
+        Me.grvDetail.OptionsView.ShowGroupPanel = false
         '
         'colDATE
         '
@@ -468,12 +474,12 @@ Partial Class frmLembarObservasi
         Me.colDATE.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime
         Me.colDATE.FieldName = "DATE"
         Me.colDATE.Name = "colDATE"
-        Me.colDATE.Visible = True
+        Me.colDATE.Visible = true
         Me.colDATE.VisibleIndex = 0
         '
         'RepositoryItemDateEdit1
         '
-        Me.RepositoryItemDateEdit1.AutoHeight = False
+        Me.RepositoryItemDateEdit1.AutoHeight = false
         Me.RepositoryItemDateEdit1.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.RepositoryItemDateEdit1.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.RepositoryItemDateEdit1.DisplayFormat.FormatString = "dd-MM-yyyy HH:mm"
@@ -488,7 +494,7 @@ Partial Class frmLembarObservasi
         Me.colTEKANANDARAH.Caption = "Tekanan Darah"
         Me.colTEKANANDARAH.FieldName = "TEKANANDARAH"
         Me.colTEKANANDARAH.Name = "colTEKANANDARAH"
-        Me.colTEKANANDARAH.Visible = True
+        Me.colTEKANANDARAH.Visible = true
         Me.colTEKANANDARAH.VisibleIndex = 1
         '
         'colNADI
@@ -496,7 +502,7 @@ Partial Class frmLembarObservasi
         Me.colNADI.Caption = "Nadi"
         Me.colNADI.FieldName = "NADI"
         Me.colNADI.Name = "colNADI"
-        Me.colNADI.Visible = True
+        Me.colNADI.Visible = true
         Me.colNADI.VisibleIndex = 2
         '
         'colRESPIRASI
@@ -504,7 +510,7 @@ Partial Class frmLembarObservasi
         Me.colRESPIRASI.Caption = "Respirasi"
         Me.colRESPIRASI.FieldName = "RESPIRASI"
         Me.colRESPIRASI.Name = "colRESPIRASI"
-        Me.colRESPIRASI.Visible = True
+        Me.colRESPIRASI.Visible = true
         Me.colRESPIRASI.VisibleIndex = 3
         '
         'colSUHU
@@ -512,7 +518,7 @@ Partial Class frmLembarObservasi
         Me.colSUHU.Caption = "Suhu"
         Me.colSUHU.FieldName = "SUHU"
         Me.colSUHU.Name = "colSUHU"
-        Me.colSUHU.Visible = True
+        Me.colSUHU.Visible = true
         Me.colSUHU.VisibleIndex = 4
         '
         'colSATURASI
@@ -520,7 +526,7 @@ Partial Class frmLembarObservasi
         Me.colSATURASI.Caption = "Saturasi"
         Me.colSATURASI.FieldName = "SATURASI"
         Me.colSATURASI.Name = "colSATURASI"
-        Me.colSATURASI.Visible = True
+        Me.colSATURASI.Visible = true
         Me.colSATURASI.VisibleIndex = 5
         '
         'colINPUT
@@ -528,7 +534,7 @@ Partial Class frmLembarObservasi
         Me.colINPUT.Caption = "Input"
         Me.colINPUT.FieldName = "INPUT"
         Me.colINPUT.Name = "colINPUT"
-        Me.colINPUT.Visible = True
+        Me.colINPUT.Visible = true
         Me.colINPUT.VisibleIndex = 6
         '
         'colOUTPUT
@@ -536,7 +542,7 @@ Partial Class frmLembarObservasi
         Me.colOUTPUT.Caption = "Output"
         Me.colOUTPUT.FieldName = "OUTPUT"
         Me.colOUTPUT.Name = "colOUTPUT"
-        Me.colOUTPUT.Visible = True
+        Me.colOUTPUT.Visible = true
         Me.colOUTPUT.VisibleIndex = 7
         '
         'colTINDAKAN
@@ -544,7 +550,7 @@ Partial Class frmLembarObservasi
         Me.colTINDAKAN.Caption = "Tindakan"
         Me.colTINDAKAN.FieldName = "TINDAKAN"
         Me.colTINDAKAN.Name = "colTINDAKAN"
-        Me.colTINDAKAN.Visible = True
+        Me.colTINDAKAN.Visible = true
         Me.colTINDAKAN.VisibleIndex = 8
         '
         'colNAMAPERAWAT
@@ -553,12 +559,12 @@ Partial Class frmLembarObservasi
         Me.colNAMAPERAWAT.ColumnEdit = Me.grdUNIT
         Me.colNAMAPERAWAT.FieldName = "NAMAPERAWAT"
         Me.colNAMAPERAWAT.Name = "colNAMAPERAWAT"
-        Me.colNAMAPERAWAT.Visible = True
+        Me.colNAMAPERAWAT.Visible = true
         Me.colNAMAPERAWAT.VisibleIndex = 9
         '
         'grdUNIT
         '
-        Me.grdUNIT.AutoHeight = False
+        Me.grdUNIT.AutoHeight = false
         Me.grdUNIT.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdUNIT.Name = "grdUNIT"
         Me.grdUNIT.NullText = ""
@@ -569,15 +575,15 @@ Partial Class frmLembarObservasi
         Me.RepositoryItemGridLookUpEdit1View.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn1})
         Me.RepositoryItemGridLookUpEdit1View.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.RepositoryItemGridLookUpEdit1View.Name = "RepositoryItemGridLookUpEdit1View"
-        Me.RepositoryItemGridLookUpEdit1View.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.RepositoryItemGridLookUpEdit1View.OptionsView.ShowGroupPanel = False
+        Me.RepositoryItemGridLookUpEdit1View.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.RepositoryItemGridLookUpEdit1View.OptionsView.ShowGroupPanel = false
         '
         'GridColumn1
         '
         Me.GridColumn1.Caption = "Nama"
         Me.GridColumn1.FieldName = "KDUSER"
         Me.GridColumn1.Name = "GridColumn1"
-        Me.GridColumn1.Visible = True
+        Me.GridColumn1.Visible = true
         Me.GridColumn1.VisibleIndex = 0
         '
         'colDESCRIPTION
@@ -585,12 +591,12 @@ Partial Class frmLembarObservasi
         Me.colDESCRIPTION.Caption = "Keterangan"
         Me.colDESCRIPTION.FieldName = "DESCRIPTION"
         Me.colDESCRIPTION.Name = "colDESCRIPTION"
-        Me.colDESCRIPTION.Visible = True
+        Me.colDESCRIPTION.Visible = true
         Me.colDESCRIPTION.VisibleIndex = 10
         '
         'txtREMARKS
         '
-        Me.txtREMARKS.AutoHeight = False
+        Me.txtREMARKS.AutoHeight = false
         Me.txtREMARKS.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.txtREMARKS.Name = "txtREMARKS"
         '
@@ -598,7 +604,7 @@ Partial Class frmLembarObservasi
         '
         Me.tab2.Controls.Add(Me.LayoutControl1)
         Me.tab2.Name = "tab2"
-        Me.tab2.Size = New System.Drawing.Size(760, 351)
+        Me.tab2.Size = New System.Drawing.Size(1139, 523)
         Me.tab2.Text = "Memo Information"
         '
         'LayoutControl1
@@ -608,17 +614,17 @@ Partial Class frmLembarObservasi
         Me.LayoutControl1.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControl1.Name = "LayoutControl1"
         Me.LayoutControl1.Root = Me.s
-        Me.LayoutControl1.Size = New System.Drawing.Size(760, 351)
+        Me.LayoutControl1.Size = New System.Drawing.Size(1139, 523)
         Me.LayoutControl1.TabIndex = 0
         Me.LayoutControl1.Text = "LayoutControl1"
         '
         'txtMEMO
         '
-        Me.txtMEMO.EnterMoveNextControl = True
-        Me.txtMEMO.Location = New System.Drawing.Point(12, 12)
+        Me.txtMEMO.EnterMoveNextControl = true
+        Me.txtMEMO.Location = New System.Drawing.Point(18, 18)
         Me.txtMEMO.MenuManager = Me.barManager
         Me.txtMEMO.Name = "txtMEMO"
-        Me.txtMEMO.Size = New System.Drawing.Size(736, 327)
+        Me.txtMEMO.Size = New System.Drawing.Size(1103, 487)
         Me.txtMEMO.StyleController = Me.LayoutControl1
         Me.txtMEMO.TabIndex = 4
         '
@@ -626,12 +632,12 @@ Partial Class frmLembarObservasi
         '
         Me.s.CustomizationFormText = "s"
         Me.s.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
-        Me.s.GroupBordersVisible = False
+        Me.s.GroupBordersVisible = false
         Me.s.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem7})
         Me.s.Location = New System.Drawing.Point(0, 0)
         Me.s.Name = "s"
-        Me.s.Size = New System.Drawing.Size(760, 351)
-        Me.s.TextVisible = False
+        Me.s.Size = New System.Drawing.Size(1139, 523)
+        Me.s.TextVisible = false
         '
         'LayoutControlItem7
         '
@@ -639,42 +645,42 @@ Partial Class frmLembarObservasi
         Me.LayoutControlItem7.CustomizationFormText = "LayoutControlItem7"
         Me.LayoutControlItem7.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlItem7.Name = "LayoutControlItem7"
-        Me.LayoutControlItem7.Size = New System.Drawing.Size(740, 331)
+        Me.LayoutControlItem7.Size = New System.Drawing.Size(1109, 493)
         Me.LayoutControlItem7.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem7.TextVisible = False
+        Me.LayoutControlItem7.TextVisible = false
         '
         'txtKDLEMBAROBSERVASI
         '
         Me.txtKDLEMBAROBSERVASI.EditValue = ""
-        Me.txtKDLEMBAROBSERVASI.EnterMoveNextControl = True
-        Me.txtKDLEMBAROBSERVASI.Location = New System.Drawing.Point(117, 12)
+        Me.txtKDLEMBAROBSERVASI.EnterMoveNextControl = true
+        Me.txtKDLEMBAROBSERVASI.Location = New System.Drawing.Point(123, 18)
         Me.txtKDLEMBAROBSERVASI.Name = "txtKDLEMBAROBSERVASI"
-        Me.txtKDLEMBAROBSERVASI.Properties.ReadOnly = True
-        Me.txtKDLEMBAROBSERVASI.Size = New System.Drawing.Size(256, 20)
+        Me.txtKDLEMBAROBSERVASI.Properties.ReadOnly = true
+        Me.txtKDLEMBAROBSERVASI.Size = New System.Drawing.Size(437, 26)
         Me.txtKDLEMBAROBSERVASI.StyleController = Me.layoutControl
         Me.txtKDLEMBAROBSERVASI.TabIndex = 9
-        Me.txtKDLEMBAROBSERVASI.TabStop = False
+        Me.txtKDLEMBAROBSERVASI.TabStop = false
         '
         'LayoutControlGroup1
         '
         Me.LayoutControlGroup1.CustomizationFormText = "LayoutControlGroup1"
         Me.LayoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
-        Me.LayoutControlGroup1.GroupBordersVisible = False
+        Me.LayoutControlGroup1.GroupBordersVisible = false
         Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.lKDADJUSTMENT, Me.LayoutControlItem5, Me.lDATE, Me.LayoutControlItem1, Me.LayoutControlItem2, Me.LayoutControlItem3, Me.LayoutControlItem4, Me.LayoutControlItem6, Me.LayoutControlItem8, Me.LayoutControlItem9, Me.LayoutControlItem10, Me.LayoutControlItem11, Me.EmptySpaceItem1})
         Me.LayoutControlGroup1.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup1.Name = "Root"
-        Me.LayoutControlGroup1.Size = New System.Drawing.Size(790, 549)
-        Me.LayoutControlGroup1.TextVisible = False
+        Me.LayoutControlGroup1.Size = New System.Drawing.Size(1185, 799)
+        Me.LayoutControlGroup1.TextVisible = false
         '
         'lKDADJUSTMENT
         '
-        Me.lKDADJUSTMENT.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lKDADJUSTMENT.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKDADJUSTMENT.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDADJUSTMENT.Control = Me.txtKDLEMBAROBSERVASI
         Me.lKDADJUSTMENT.CustomizationFormText = "Display Name * :"
         Me.lKDADJUSTMENT.Location = New System.Drawing.Point(0, 0)
         Me.lKDADJUSTMENT.Name = "lKDADJUSTMENT"
-        Me.lKDADJUSTMENT.Size = New System.Drawing.Size(365, 24)
+        Me.lKDADJUSTMENT.Size = New System.Drawing.Size(548, 32)
         Me.lKDADJUSTMENT.Text = "Number * :"
         Me.lKDADJUSTMENT.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lKDADJUSTMENT.TextSize = New System.Drawing.Size(100, 20)
@@ -684,21 +690,21 @@ Partial Class frmLembarObservasi
         '
         Me.LayoutControlItem5.Control = Me.tabControl
         Me.LayoutControlItem5.CustomizationFormText = "LayoutControlItem5"
-        Me.LayoutControlItem5.Location = New System.Drawing.Point(0, 146)
+        Me.LayoutControlItem5.Location = New System.Drawing.Point(0, 198)
         Me.LayoutControlItem5.Name = "LayoutControlItem5"
-        Me.LayoutControlItem5.Size = New System.Drawing.Size(770, 383)
+        Me.LayoutControlItem5.Size = New System.Drawing.Size(1155, 571)
         Me.LayoutControlItem5.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem5.TextVisible = False
+        Me.LayoutControlItem5.TextVisible = false
         '
         'lDATE
         '
-        Me.lDATE.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lDATE.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lDATE.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lDATE.Control = Me.deDATE
         Me.lDATE.CustomizationFormText = "Tanggal :"
-        Me.lDATE.Location = New System.Drawing.Point(0, 24)
+        Me.lDATE.Location = New System.Drawing.Point(0, 32)
         Me.lDATE.Name = "lDATE"
-        Me.lDATE.Size = New System.Drawing.Size(365, 24)
+        Me.lDATE.Size = New System.Drawing.Size(548, 32)
         Me.lDATE.Text = "Tanggal :"
         Me.lDATE.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lDATE.TextSize = New System.Drawing.Size(100, 20)
@@ -706,12 +712,12 @@ Partial Class frmLembarObservasi
         '
         'LayoutControlItem1
         '
-        Me.LayoutControlItem1.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem1.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem1.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem1.Control = Me.txtKDPENDAFTARAN
-        Me.LayoutControlItem1.Location = New System.Drawing.Point(0, 48)
+        Me.LayoutControlItem1.Location = New System.Drawing.Point(0, 64)
         Me.LayoutControlItem1.Name = "LayoutControlItem1"
-        Me.LayoutControlItem1.Size = New System.Drawing.Size(365, 24)
+        Me.LayoutControlItem1.Size = New System.Drawing.Size(548, 32)
         Me.LayoutControlItem1.Text = "Register :"
         Me.LayoutControlItem1.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem1.TextSize = New System.Drawing.Size(100, 20)
@@ -719,12 +725,12 @@ Partial Class frmLembarObservasi
         '
         'LayoutControlItem2
         '
-        Me.LayoutControlItem2.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem2.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem2.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem2.Control = Me.grdKDDOCTOR
-        Me.LayoutControlItem2.Location = New System.Drawing.Point(0, 72)
+        Me.LayoutControlItem2.Location = New System.Drawing.Point(0, 96)
         Me.LayoutControlItem2.Name = "LayoutControlItem2"
-        Me.LayoutControlItem2.Size = New System.Drawing.Size(365, 24)
+        Me.LayoutControlItem2.Size = New System.Drawing.Size(548, 32)
         Me.LayoutControlItem2.Text = "DPJP :"
         Me.LayoutControlItem2.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem2.TextSize = New System.Drawing.Size(100, 20)
@@ -732,12 +738,12 @@ Partial Class frmLembarObservasi
         '
         'LayoutControlItem3
         '
-        Me.LayoutControlItem3.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem3.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem3.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem3.Control = Me.txtTUJUAN
-        Me.LayoutControlItem3.Location = New System.Drawing.Point(0, 96)
+        Me.LayoutControlItem3.Location = New System.Drawing.Point(0, 128)
         Me.LayoutControlItem3.Name = "LayoutControlItem3"
-        Me.LayoutControlItem3.Size = New System.Drawing.Size(365, 24)
+        Me.LayoutControlItem3.Size = New System.Drawing.Size(548, 32)
         Me.LayoutControlItem3.Text = "Ruangan :"
         Me.LayoutControlItem3.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem3.TextSize = New System.Drawing.Size(100, 20)
@@ -745,12 +751,12 @@ Partial Class frmLembarObservasi
         '
         'LayoutControlItem4
         '
-        Me.LayoutControlItem4.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem4.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem4.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem4.Control = Me.txtKDCUSTOMER
-        Me.LayoutControlItem4.Location = New System.Drawing.Point(365, 0)
+        Me.LayoutControlItem4.Location = New System.Drawing.Point(548, 0)
         Me.LayoutControlItem4.Name = "LayoutControlItem4"
-        Me.LayoutControlItem4.Size = New System.Drawing.Size(405, 24)
+        Me.LayoutControlItem4.Size = New System.Drawing.Size(607, 32)
         Me.LayoutControlItem4.Text = "No Rekam Medis :"
         Me.LayoutControlItem4.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem4.TextSize = New System.Drawing.Size(100, 20)
@@ -758,12 +764,12 @@ Partial Class frmLembarObservasi
         '
         'LayoutControlItem6
         '
-        Me.LayoutControlItem6.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem6.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem6.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem6.Control = Me.txtKARTUBPJS
-        Me.LayoutControlItem6.Location = New System.Drawing.Point(365, 24)
+        Me.LayoutControlItem6.Location = New System.Drawing.Point(548, 32)
         Me.LayoutControlItem6.Name = "LayoutControlItem6"
-        Me.LayoutControlItem6.Size = New System.Drawing.Size(405, 24)
+        Me.LayoutControlItem6.Size = New System.Drawing.Size(607, 32)
         Me.LayoutControlItem6.Text = "No Kartu BPJS :"
         Me.LayoutControlItem6.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem6.TextSize = New System.Drawing.Size(100, 20)
@@ -771,12 +777,12 @@ Partial Class frmLembarObservasi
         '
         'LayoutControlItem8
         '
-        Me.LayoutControlItem8.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem8.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem8.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem8.Control = Me.txtNAMAPASIEN
-        Me.LayoutControlItem8.Location = New System.Drawing.Point(365, 48)
+        Me.LayoutControlItem8.Location = New System.Drawing.Point(548, 64)
         Me.LayoutControlItem8.Name = "LayoutControlItem8"
-        Me.LayoutControlItem8.Size = New System.Drawing.Size(405, 24)
+        Me.LayoutControlItem8.Size = New System.Drawing.Size(607, 32)
         Me.LayoutControlItem8.Text = "Nama Pasien :"
         Me.LayoutControlItem8.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem8.TextSize = New System.Drawing.Size(100, 20)
@@ -784,12 +790,12 @@ Partial Class frmLembarObservasi
         '
         'LayoutControlItem9
         '
-        Me.LayoutControlItem9.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem9.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem9.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem9.Control = Me.txtJENISKELAMIN
-        Me.LayoutControlItem9.Location = New System.Drawing.Point(365, 72)
+        Me.LayoutControlItem9.Location = New System.Drawing.Point(548, 96)
         Me.LayoutControlItem9.Name = "LayoutControlItem9"
-        Me.LayoutControlItem9.Size = New System.Drawing.Size(405, 24)
+        Me.LayoutControlItem9.Size = New System.Drawing.Size(607, 32)
         Me.LayoutControlItem9.Text = "Jenis Kelamin :"
         Me.LayoutControlItem9.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem9.TextSize = New System.Drawing.Size(100, 20)
@@ -797,12 +803,12 @@ Partial Class frmLembarObservasi
         '
         'LayoutControlItem10
         '
-        Me.LayoutControlItem10.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem10.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem10.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem10.Control = Me.deTANGGALLAHIR
-        Me.LayoutControlItem10.Location = New System.Drawing.Point(365, 96)
+        Me.LayoutControlItem10.Location = New System.Drawing.Point(548, 128)
         Me.LayoutControlItem10.Name = "LayoutControlItem10"
-        Me.LayoutControlItem10.Size = New System.Drawing.Size(405, 24)
+        Me.LayoutControlItem10.Size = New System.Drawing.Size(607, 32)
         Me.LayoutControlItem10.Text = "Tanggal Lahir :"
         Me.LayoutControlItem10.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem10.TextSize = New System.Drawing.Size(100, 20)
@@ -811,18 +817,18 @@ Partial Class frmLembarObservasi
         'LayoutControlItem11
         '
         Me.LayoutControlItem11.Control = Me.btnAmbilAkhir
-        Me.LayoutControlItem11.Location = New System.Drawing.Point(0, 120)
+        Me.LayoutControlItem11.Location = New System.Drawing.Point(0, 160)
         Me.LayoutControlItem11.Name = "LayoutControlItem11"
-        Me.LayoutControlItem11.Size = New System.Drawing.Size(365, 26)
+        Me.LayoutControlItem11.Size = New System.Drawing.Size(548, 38)
         Me.LayoutControlItem11.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem11.TextVisible = False
+        Me.LayoutControlItem11.TextVisible = false
         '
         'EmptySpaceItem1
         '
-        Me.EmptySpaceItem1.AllowHotTrack = False
-        Me.EmptySpaceItem1.Location = New System.Drawing.Point(365, 120)
+        Me.EmptySpaceItem1.AllowHotTrack = false
+        Me.EmptySpaceItem1.Location = New System.Drawing.Point(548, 160)
         Me.EmptySpaceItem1.Name = "EmptySpaceItem1"
-        Me.EmptySpaceItem1.Size = New System.Drawing.Size(405, 26)
+        Me.EmptySpaceItem1.Size = New System.Drawing.Size(607, 38)
         Me.EmptySpaceItem1.TextSize = New System.Drawing.Size(0, 0)
         '
         'GridColumn6
@@ -830,80 +836,81 @@ Partial Class frmLembarObservasi
         Me.GridColumn6.Caption = "Number"
         Me.GridColumn6.FieldName = "KDSO"
         Me.GridColumn6.Name = "GridColumn6"
-        Me.GridColumn6.Visible = True
+        Me.GridColumn6.Visible = true
         Me.GridColumn6.VisibleIndex = 0
         '
         'frmLembarObservasi
         '
-        Me.Appearance.BackColor = System.Drawing.Color.FromArgb(CType(CType(235, Byte), Integer), CType(CType(236, Byte), Integer), CType(CType(239, Byte), Integer))
-        Me.Appearance.Options.UseBackColor = True
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.Appearance.BackColor = System.Drawing.Color.FromArgb(CType(CType(235,Byte),Integer), CType(CType(236,Byte),Integer), CType(CType(239,Byte),Integer))
+        Me.Appearance.Options.UseBackColor = true
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9!, 19!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(790, 571)
+        Me.ClientSize = New System.Drawing.Size(1185, 835)
         Me.Controls.Add(Me.layoutControl)
         Me.Controls.Add(Me.barDockControlLeft)
         Me.Controls.Add(Me.barDockControlRight)
         Me.Controls.Add(Me.barDockControlBottom)
         Me.Controls.Add(Me.barDockControlTop)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D
-        Me.KeyPreview = True
+        Me.KeyPreview = true
+        Me.Margin = New System.Windows.Forms.Padding(4)
         Me.Name = "frmLembarObservasi"
-        Me.ShowIcon = False
+        Me.ShowIcon = false
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        CType(Me.layoutControl, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.layoutControl.ResumeLayout(False)
-        CType(Me.deTANGGALLAHIR.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.deTANGGALLAHIR.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.barManager, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.progressBarSave, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.progressSave, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtJENISKELAMIN.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtNAMAPASIEN.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtKARTUBPJS.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtKDCUSTOMER.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtTUJUAN.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.grdKDDOCTOR.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.GridView1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtKDPENDAFTARAN.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.deDATE.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.deDATE.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.tabControl, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.tabControl.ResumeLayout(False)
-        Me.tab1.ResumeLayout(False)
-        CType(Me.grdDetail, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.mnuStrip.ResumeLayout(False)
-        CType(Me.bindingSource, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.grvDetail, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RepositoryItemDateEdit1.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RepositoryItemDateEdit1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.grdUNIT, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RepositoryItemGridLookUpEdit1View, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtREMARKS, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.tab2.ResumeLayout(False)
-        CType(Me.LayoutControl1, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.LayoutControl1.ResumeLayout(False)
-        CType(Me.txtMEMO.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.s, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem7, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtKDLEMBAROBSERVASI.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlGroup1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.lKDADJUSTMENT, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem5, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.lDATE, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem2, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem4, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem6, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem8, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem9, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem10, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem11, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.EmptySpaceItem1, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.ResumeLayout(False)
-        Me.PerformLayout()
+        CType(Me.layoutControl,System.ComponentModel.ISupportInitialize).EndInit
+        Me.layoutControl.ResumeLayout(false)
+        CType(Me.deTANGGALLAHIR.Properties.CalendarTimeProperties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.deTANGGALLAHIR.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.barManager,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.progressBarSave,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.progressSave,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.txtJENISKELAMIN.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.txtNAMAPASIEN.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.txtKARTUBPJS.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.txtKDCUSTOMER.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.txtTUJUAN.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.grdKDDOCTOR.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.GridView1,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.txtKDPENDAFTARAN.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.deDATE.Properties.CalendarTimeProperties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.deDATE.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.tabControl,System.ComponentModel.ISupportInitialize).EndInit
+        Me.tabControl.ResumeLayout(false)
+        Me.tab1.ResumeLayout(false)
+        CType(Me.grdDetail,System.ComponentModel.ISupportInitialize).EndInit
+        Me.mnuStrip.ResumeLayout(false)
+        CType(Me.bindingSource,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.grvDetail,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.RepositoryItemDateEdit1.CalendarTimeProperties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.RepositoryItemDateEdit1,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.grdUNIT,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.RepositoryItemGridLookUpEdit1View,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.txtREMARKS,System.ComponentModel.ISupportInitialize).EndInit
+        Me.tab2.ResumeLayout(false)
+        CType(Me.LayoutControl1,System.ComponentModel.ISupportInitialize).EndInit
+        Me.LayoutControl1.ResumeLayout(false)
+        CType(Me.txtMEMO.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.s,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem7,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.txtKDLEMBAROBSERVASI.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlGroup1,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.lKDADJUSTMENT,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem5,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.lDATE,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem1,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem2,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem3,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem4,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem6,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem8,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem9,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem10,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem11,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.EmptySpaceItem1,System.ComponentModel.ISupportInitialize).EndInit
+        Me.ResumeLayout(false)
+        Me.PerformLayout
 
-    End Sub
+End Sub
     Friend WithEvents layoutControl As DevExpress.XtraLayout.LayoutControl
     Friend WithEvents LayoutControlGroup1 As DevExpress.XtraLayout.LayoutControlGroup
     Friend WithEvents lKDADJUSTMENT As DevExpress.XtraLayout.LayoutControlItem

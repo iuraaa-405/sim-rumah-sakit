@@ -34,6 +34,7 @@ Partial Class frmGrouperPDF
         Me.DeleteToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.bindingSource = New System.Windows.Forms.BindingSource(Me.components)
         Me.grvDetail = New DevExpress.XtraGrid.Views.Grid.GridView()
+        Me.colDATEUPDATED = New DevExpress.XtraGrid.Columns.GridColumn()
         Me.colKDPDF = New DevExpress.XtraGrid.Columns.GridColumn()
         Me.grdKDPDF = New DevExpress.XtraEditors.Repository.RepositoryItemGridLookUpEdit()
         Me.grvKDPDF = New DevExpress.XtraGrid.Views.Grid.GridView()
@@ -66,32 +67,31 @@ Partial Class frmGrouperPDF
         Me.LayoutControlItem5 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.LayoutControlItem3 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.GridColumn6 = New DevExpress.XtraGrid.Columns.GridColumn()
-        Me.colDATEUPDATED = New DevExpress.XtraGrid.Columns.GridColumn()
-        CType(Me.layoutControl, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.layoutControl.SuspendLayout()
-        CType(Me.LayoutControl5, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlGroup5, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.EmptySpaceItem1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.tabControl, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.tabControl.SuspendLayout()
-        Me.tab1.SuspendLayout()
-        CType(Me.grdDetail, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.mnuStrip.SuspendLayout()
-        CType(Me.bindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grvDetail, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grdKDPDF, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grvKDPDF, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.btnBrowsePdf, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.btnUpload, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.barManager, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.progressBarSave, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.progressSave, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtkodegrouper.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlGroup1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.lKDADJUSTMENT, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem5, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.SuspendLayout()
+        CType(Me.layoutControl,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.layoutControl.SuspendLayout
+        CType(Me.LayoutControl5,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlGroup5,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.EmptySpaceItem1,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.tabControl,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.tabControl.SuspendLayout
+        Me.tab1.SuspendLayout
+        CType(Me.grdDetail,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.mnuStrip.SuspendLayout
+        CType(Me.bindingSource,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grvDetail,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grdKDPDF,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grvKDPDF,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.btnBrowsePdf,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.btnUpload,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.barManager,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.progressBarSave,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.progressSave,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.txtkodegrouper.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlGroup1,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.lKDADJUSTMENT,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem5,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem3,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.SuspendLayout
         '
         'layoutControl
         '
@@ -100,7 +100,7 @@ Partial Class frmGrouperPDF
         Me.layoutControl.Controls.Add(Me.txtkodegrouper)
         Me.layoutControl.Dock = System.Windows.Forms.DockStyle.Fill
         Me.layoutControl.Location = New System.Drawing.Point(0, 0)
-        Me.layoutControl.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.layoutControl.Margin = New System.Windows.Forms.Padding(4)
         Me.layoutControl.Name = "layoutControl"
         Me.layoutControl.OptionsCustomizationForm.DesignTimeCustomizationFormPositionAndSize = New System.Drawing.Rectangle(652, 156, 250, 350)
         Me.layoutControl.Root = Me.LayoutControlGroup1
@@ -121,16 +121,16 @@ Partial Class frmGrouperPDF
         '
         Me.LayoutControlGroup5.CustomizationFormText = "LayoutControlGroup5"
         Me.LayoutControlGroup5.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
-        Me.LayoutControlGroup5.GroupBordersVisible = False
+        Me.LayoutControlGroup5.GroupBordersVisible = false
         Me.LayoutControlGroup5.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.EmptySpaceItem1})
         Me.LayoutControlGroup5.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup5.Name = "LayoutControlGroup5"
         Me.LayoutControlGroup5.Size = New System.Drawing.Size(423, 40)
-        Me.LayoutControlGroup5.TextVisible = False
+        Me.LayoutControlGroup5.TextVisible = false
         '
         'EmptySpaceItem1
         '
-        Me.EmptySpaceItem1.AllowHotTrack = False
+        Me.EmptySpaceItem1.AllowHotTrack = false
         Me.EmptySpaceItem1.CustomizationFormText = "EmptySpaceItem1"
         Me.EmptySpaceItem1.Location = New System.Drawing.Point(0, 0)
         Me.EmptySpaceItem1.Name = "EmptySpaceItem1"
@@ -189,24 +189,35 @@ Partial Class frmGrouperPDF
         Me.grvDetail.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.colDATEUPDATED, Me.colKDPDF, Me.colREMARKS, Me.colALAMAT_AWAL, Me.colALAMAT_UPLOAD, Me.colTYPEFILE, Me.colSIZE, Me.colAksi, Me.colISCHEKED, Me.colDATECREATED, Me.colPACS})
         Me.grvDetail.GridControl = Me.grdDetail
         Me.grvDetail.Name = "grvDetail"
-        Me.grvDetail.OptionsCustomization.AllowColumnMoving = False
-        Me.grvDetail.OptionsCustomization.AllowFilter = False
-        Me.grvDetail.OptionsCustomization.AllowGroup = False
-        Me.grvDetail.OptionsCustomization.AllowQuickHideColumns = False
-        Me.grvDetail.OptionsCustomization.AllowSort = False
-        Me.grvDetail.OptionsDetail.EnableMasterViewMode = False
-        Me.grvDetail.OptionsFind.AllowFindPanel = False
-        Me.grvDetail.OptionsLayout.StoreAllOptions = True
-        Me.grvDetail.OptionsLayout.StoreAppearance = True
-        Me.grvDetail.OptionsMenu.EnableColumnMenu = False
-        Me.grvDetail.OptionsNavigation.AutoFocusNewRow = True
-        Me.grvDetail.OptionsNavigation.EnterMoveNextColumn = True
-        Me.grvDetail.OptionsView.EnableAppearanceEvenRow = True
-        Me.grvDetail.OptionsView.EnableAppearanceOddRow = True
+        Me.grvDetail.OptionsCustomization.AllowColumnMoving = false
+        Me.grvDetail.OptionsCustomization.AllowFilter = false
+        Me.grvDetail.OptionsCustomization.AllowGroup = false
+        Me.grvDetail.OptionsCustomization.AllowQuickHideColumns = false
+        Me.grvDetail.OptionsCustomization.AllowSort = false
+        Me.grvDetail.OptionsDetail.EnableMasterViewMode = false
+        Me.grvDetail.OptionsFind.AllowFindPanel = false
+        Me.grvDetail.OptionsLayout.StoreAllOptions = true
+        Me.grvDetail.OptionsLayout.StoreAppearance = true
+        Me.grvDetail.OptionsMenu.EnableColumnMenu = false
+        Me.grvDetail.OptionsNavigation.AutoFocusNewRow = true
+        Me.grvDetail.OptionsNavigation.EnterMoveNextColumn = true
+        Me.grvDetail.OptionsView.EnableAppearanceEvenRow = true
+        Me.grvDetail.OptionsView.EnableAppearanceOddRow = true
         Me.grvDetail.OptionsView.NewItemRowPosition = DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.Bottom
         Me.grvDetail.OptionsView.ShowFilterPanelMode = DevExpress.XtraGrid.Views.Base.ShowFilterPanelMode.Never
-        Me.grvDetail.OptionsView.ShowFooter = True
-        Me.grvDetail.OptionsView.ShowGroupPanel = False
+        Me.grvDetail.OptionsView.ShowFooter = true
+        Me.grvDetail.OptionsView.ShowGroupPanel = false
+        '
+        'colDATEUPDATED
+        '
+        Me.colDATEUPDATED.Caption = "Tanggal"
+        Me.colDATEUPDATED.DisplayFormat.FormatString = "dd-MM-yyyy HH:mm"
+        Me.colDATEUPDATED.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime
+        Me.colDATEUPDATED.FieldName = "DATEUPDATED"
+        Me.colDATEUPDATED.Name = "colDATEUPDATED"
+        Me.colDATEUPDATED.Visible = true
+        Me.colDATEUPDATED.VisibleIndex = 0
+        Me.colDATEUPDATED.Width = 152
         '
         'colKDPDF
         '
@@ -214,13 +225,13 @@ Partial Class frmGrouperPDF
         Me.colKDPDF.ColumnEdit = Me.grdKDPDF
         Me.colKDPDF.FieldName = "KDPDF"
         Me.colKDPDF.Name = "colKDPDF"
-        Me.colKDPDF.Visible = True
+        Me.colKDPDF.Visible = true
         Me.colKDPDF.VisibleIndex = 1
         Me.colKDPDF.Width = 250
         '
         'grdKDPDF
         '
-        Me.grdKDPDF.AutoHeight = False
+        Me.grdKDPDF.AutoHeight = false
         Me.grdKDPDF.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDPDF.Name = "grdKDPDF"
         Me.grdKDPDF.NullText = ""
@@ -231,15 +242,15 @@ Partial Class frmGrouperPDF
         Me.grvKDPDF.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn1})
         Me.grvKDPDF.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvKDPDF.Name = "grvKDPDF"
-        Me.grvKDPDF.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvKDPDF.OptionsView.ShowGroupPanel = False
+        Me.grvKDPDF.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvKDPDF.OptionsView.ShowGroupPanel = false
         '
         'GridColumn1
         '
         Me.GridColumn1.Caption = "Nama PDF"
         Me.GridColumn1.FieldName = "MEMO"
         Me.GridColumn1.Name = "GridColumn1"
-        Me.GridColumn1.Visible = True
+        Me.GridColumn1.Visible = true
         Me.GridColumn1.VisibleIndex = 0
         '
         'colREMARKS
@@ -247,7 +258,7 @@ Partial Class frmGrouperPDF
         Me.colREMARKS.Caption = "Catatan"
         Me.colREMARKS.FieldName = "REMARKS"
         Me.colREMARKS.Name = "colREMARKS"
-        Me.colREMARKS.Visible = True
+        Me.colREMARKS.Visible = true
         Me.colREMARKS.VisibleIndex = 2
         Me.colREMARKS.Width = 156
         '
@@ -256,11 +267,11 @@ Partial Class frmGrouperPDF
         Me.colALAMAT_AWAL.Caption = "Alamat Awal"
         Me.colALAMAT_AWAL.FieldName = "ALAMAT_AWAL"
         Me.colALAMAT_AWAL.Name = "colALAMAT_AWAL"
-        Me.colALAMAT_AWAL.OptionsColumn.AllowEdit = False
-        Me.colALAMAT_AWAL.OptionsColumn.AllowFocus = False
-        Me.colALAMAT_AWAL.OptionsColumn.ReadOnly = True
-        Me.colALAMAT_AWAL.OptionsColumn.TabStop = False
-        Me.colALAMAT_AWAL.Visible = True
+        Me.colALAMAT_AWAL.OptionsColumn.AllowEdit = false
+        Me.colALAMAT_AWAL.OptionsColumn.AllowFocus = false
+        Me.colALAMAT_AWAL.OptionsColumn.ReadOnly = true
+        Me.colALAMAT_AWAL.OptionsColumn.TabStop = false
+        Me.colALAMAT_AWAL.Visible = true
         Me.colALAMAT_AWAL.VisibleIndex = 3
         Me.colALAMAT_AWAL.Width = 193
         '
@@ -269,11 +280,11 @@ Partial Class frmGrouperPDF
         Me.colALAMAT_UPLOAD.Caption = "Alamat Upload"
         Me.colALAMAT_UPLOAD.FieldName = "ALAMAT_UPLOAD"
         Me.colALAMAT_UPLOAD.Name = "colALAMAT_UPLOAD"
-        Me.colALAMAT_UPLOAD.OptionsColumn.AllowEdit = False
-        Me.colALAMAT_UPLOAD.OptionsColumn.AllowFocus = False
-        Me.colALAMAT_UPLOAD.OptionsColumn.ReadOnly = True
-        Me.colALAMAT_UPLOAD.OptionsColumn.TabStop = False
-        Me.colALAMAT_UPLOAD.Visible = True
+        Me.colALAMAT_UPLOAD.OptionsColumn.AllowEdit = false
+        Me.colALAMAT_UPLOAD.OptionsColumn.AllowFocus = false
+        Me.colALAMAT_UPLOAD.OptionsColumn.ReadOnly = true
+        Me.colALAMAT_UPLOAD.OptionsColumn.TabStop = false
+        Me.colALAMAT_UPLOAD.Visible = true
         Me.colALAMAT_UPLOAD.VisibleIndex = 4
         Me.colALAMAT_UPLOAD.Width = 173
         '
@@ -282,11 +293,11 @@ Partial Class frmGrouperPDF
         Me.colTYPEFILE.Caption = "Type"
         Me.colTYPEFILE.FieldName = "TYPEFILE"
         Me.colTYPEFILE.Name = "colTYPEFILE"
-        Me.colTYPEFILE.OptionsColumn.AllowEdit = False
-        Me.colTYPEFILE.OptionsColumn.AllowFocus = False
-        Me.colTYPEFILE.OptionsColumn.ReadOnly = True
-        Me.colTYPEFILE.OptionsColumn.TabStop = False
-        Me.colTYPEFILE.Visible = True
+        Me.colTYPEFILE.OptionsColumn.AllowEdit = false
+        Me.colTYPEFILE.OptionsColumn.AllowFocus = false
+        Me.colTYPEFILE.OptionsColumn.ReadOnly = true
+        Me.colTYPEFILE.OptionsColumn.TabStop = false
+        Me.colTYPEFILE.Visible = true
         Me.colTYPEFILE.VisibleIndex = 5
         Me.colTYPEFILE.Width = 84
         '
@@ -295,11 +306,11 @@ Partial Class frmGrouperPDF
         Me.colSIZE.Caption = "Ukuran"
         Me.colSIZE.FieldName = "SIZE"
         Me.colSIZE.Name = "colSIZE"
-        Me.colSIZE.OptionsColumn.AllowEdit = False
-        Me.colSIZE.OptionsColumn.AllowFocus = False
-        Me.colSIZE.OptionsColumn.ReadOnly = True
-        Me.colSIZE.OptionsColumn.TabStop = False
-        Me.colSIZE.Visible = True
+        Me.colSIZE.OptionsColumn.AllowEdit = false
+        Me.colSIZE.OptionsColumn.AllowFocus = false
+        Me.colSIZE.OptionsColumn.ReadOnly = true
+        Me.colSIZE.OptionsColumn.TabStop = false
+        Me.colSIZE.Visible = true
         Me.colSIZE.VisibleIndex = 6
         Me.colSIZE.Width = 59
         '
@@ -308,14 +319,14 @@ Partial Class frmGrouperPDF
         Me.colAksi.Caption = "Aksi"
         Me.colAksi.ColumnEdit = Me.btnBrowsePdf
         Me.colAksi.Name = "colAksi"
-        Me.colAksi.Visible = True
+        Me.colAksi.Visible = true
         Me.colAksi.VisibleIndex = 7
         Me.colAksi.Width = 49
         '
         'btnBrowsePdf
         '
-        Me.btnBrowsePdf.AutoHeight = False
-        Me.btnBrowsePdf.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", -1, True, True, False, DevExpress.XtraEditors.ImageLocation.MiddleCenter, CType(resources.GetObject("btnBrowsePdf.Buttons"), System.Drawing.Image), New DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), SerializableAppearanceObject1, "", Nothing, Nothing, True)})
+        Me.btnBrowsePdf.AutoHeight = false
+        Me.btnBrowsePdf.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", -1, true, true, false, DevExpress.XtraEditors.ImageLocation.MiddleCenter, CType(resources.GetObject("btnBrowsePdf.Buttons"),System.Drawing.Image), New DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), SerializableAppearanceObject1, "", Nothing, Nothing, true)})
         Me.btnBrowsePdf.Name = "btnBrowsePdf"
         Me.btnBrowsePdf.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor
         '
@@ -339,14 +350,14 @@ Partial Class frmGrouperPDF
         '
         'btnUpload
         '
-        Me.btnUpload.AutoHeight = False
-        Me.btnUpload.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", -1, True, True, False, DevExpress.XtraEditors.ImageLocation.MiddleCenter, CType(resources.GetObject("btnUpload.Buttons"), System.Drawing.Image), New DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), SerializableAppearanceObject2, "", Nothing, Nothing, True)})
+        Me.btnUpload.AutoHeight = false
+        Me.btnUpload.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", -1, true, true, false, DevExpress.XtraEditors.ImageLocation.MiddleCenter, CType(resources.GetObject("btnUpload.Buttons"),System.Drawing.Image), New DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), SerializableAppearanceObject2, "", Nothing, Nothing, true)})
         Me.btnUpload.Name = "btnUpload"
         Me.btnUpload.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor
         '
         'barManager
         '
-        Me.barManager.AllowQuickCustomization = False
+        Me.barManager.AllowQuickCustomization = false
         Me.barManager.Bars.AddRange(New DevExpress.XtraBars.Bar() {Me.barTop})
         Me.barManager.DockControls.Add(Me.barDockControlTop)
         Me.barManager.DockControls.Add(Me.barDockControlBottom)
@@ -364,10 +375,10 @@ Partial Class frmGrouperPDF
         Me.barTop.DockCol = 0
         Me.barTop.DockRow = 0
         Me.barTop.DockStyle = DevExpress.XtraBars.BarDockStyle.Bottom
-        Me.barTop.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.btnSaveNew, False), New DevExpress.XtraBars.LinkPersistInfo(Me.btnSaveClose), New DevExpress.XtraBars.LinkPersistInfo(Me.btnClose)})
-        Me.barTop.OptionsBar.DrawDragBorder = False
-        Me.barTop.OptionsBar.MultiLine = True
-        Me.barTop.OptionsBar.UseWholeRow = True
+        Me.barTop.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.btnSaveNew, false), New DevExpress.XtraBars.LinkPersistInfo(Me.btnSaveClose), New DevExpress.XtraBars.LinkPersistInfo(Me.btnClose)})
+        Me.barTop.OptionsBar.DrawDragBorder = false
+        Me.barTop.OptionsBar.MultiLine = true
+        Me.barTop.OptionsBar.UseWholeRow = true
         Me.barTop.Text = "Main menu"
         '
         'btnSaveNew
@@ -390,72 +401,72 @@ Partial Class frmGrouperPDF
         '
         'barDockControlTop
         '
-        Me.barDockControlTop.CausesValidation = False
+        Me.barDockControlTop.CausesValidation = false
         Me.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top
         Me.barDockControlTop.Location = New System.Drawing.Point(0, 0)
-        Me.barDockControlTop.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.barDockControlTop.Margin = New System.Windows.Forms.Padding(4)
         Me.barDockControlTop.Size = New System.Drawing.Size(1185, 0)
         '
         'barDockControlBottom
         '
-        Me.barDockControlBottom.CausesValidation = False
+        Me.barDockControlBottom.CausesValidation = false
         Me.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom
         Me.barDockControlBottom.Location = New System.Drawing.Point(0, 799)
-        Me.barDockControlBottom.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.barDockControlBottom.Margin = New System.Windows.Forms.Padding(4)
         Me.barDockControlBottom.Size = New System.Drawing.Size(1185, 36)
         '
         'barDockControlLeft
         '
-        Me.barDockControlLeft.CausesValidation = False
+        Me.barDockControlLeft.CausesValidation = false
         Me.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left
         Me.barDockControlLeft.Location = New System.Drawing.Point(0, 0)
-        Me.barDockControlLeft.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.barDockControlLeft.Margin = New System.Windows.Forms.Padding(4)
         Me.barDockControlLeft.Size = New System.Drawing.Size(0, 799)
         '
         'barDockControlRight
         '
-        Me.barDockControlRight.CausesValidation = False
+        Me.barDockControlRight.CausesValidation = false
         Me.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right
         Me.barDockControlRight.Location = New System.Drawing.Point(1185, 0)
-        Me.barDockControlRight.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.barDockControlRight.Margin = New System.Windows.Forms.Padding(4)
         Me.barDockControlRight.Size = New System.Drawing.Size(0, 799)
         '
         'progressBarSave
         '
         Me.progressBarSave.Name = "progressBarSave"
-        Me.progressBarSave.Stopped = True
+        Me.progressBarSave.Stopped = true
         '
         'progressSave
         '
         Me.progressSave.Name = "progressSave"
-        Me.progressSave.Paused = True
+        Me.progressSave.Paused = true
         '
         'txtkodegrouper
         '
         Me.txtkodegrouper.EditValue = ""
-        Me.txtkodegrouper.EnterMoveNextControl = True
+        Me.txtkodegrouper.EnterMoveNextControl = true
         Me.txtkodegrouper.Location = New System.Drawing.Point(123, 18)
         Me.txtkodegrouper.Name = "txtkodegrouper"
-        Me.txtkodegrouper.Properties.ReadOnly = True
+        Me.txtkodegrouper.Properties.ReadOnly = true
         Me.txtkodegrouper.Size = New System.Drawing.Size(615, 26)
         Me.txtkodegrouper.StyleController = Me.layoutControl
         Me.txtkodegrouper.TabIndex = 9
-        Me.txtkodegrouper.TabStop = False
+        Me.txtkodegrouper.TabStop = false
         '
         'LayoutControlGroup1
         '
         Me.LayoutControlGroup1.CustomizationFormText = "LayoutControlGroup1"
         Me.LayoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
-        Me.LayoutControlGroup1.GroupBordersVisible = False
+        Me.LayoutControlGroup1.GroupBordersVisible = false
         Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.lKDADJUSTMENT, Me.LayoutControlItem5, Me.LayoutControlItem3})
         Me.LayoutControlGroup1.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup1.Name = "Root"
         Me.LayoutControlGroup1.Size = New System.Drawing.Size(1185, 799)
-        Me.LayoutControlGroup1.TextVisible = False
+        Me.LayoutControlGroup1.TextVisible = false
         '
         'lKDADJUSTMENT
         '
-        Me.lKDADJUSTMENT.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lKDADJUSTMENT.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKDADJUSTMENT.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDADJUSTMENT.Control = Me.txtkodegrouper
         Me.lKDADJUSTMENT.CustomizationFormText = "Display Name * :"
@@ -475,7 +486,7 @@ Partial Class frmGrouperPDF
         Me.LayoutControlItem5.Name = "LayoutControlItem5"
         Me.LayoutControlItem5.Size = New System.Drawing.Size(1155, 723)
         Me.LayoutControlItem5.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem5.TextVisible = False
+        Me.LayoutControlItem5.TextVisible = false
         '
         'LayoutControlItem3
         '
@@ -485,32 +496,21 @@ Partial Class frmGrouperPDF
         Me.LayoutControlItem3.Name = "LayoutControlItem3"
         Me.LayoutControlItem3.Size = New System.Drawing.Size(429, 46)
         Me.LayoutControlItem3.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem3.TextVisible = False
+        Me.LayoutControlItem3.TextVisible = false
         '
         'GridColumn6
         '
         Me.GridColumn6.Caption = "Number"
         Me.GridColumn6.FieldName = "KDSO"
         Me.GridColumn6.Name = "GridColumn6"
-        Me.GridColumn6.Visible = True
+        Me.GridColumn6.Visible = true
         Me.GridColumn6.VisibleIndex = 0
-        '
-        'colDATEUPDATED
-        '
-        Me.colDATEUPDATED.Caption = "Tanggal"
-        Me.colDATEUPDATED.DisplayFormat.FormatString = "dd-MM-yyyy HH:mm"
-        Me.colDATEUPDATED.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime
-        Me.colDATEUPDATED.FieldName = "DATEUPDATED"
-        Me.colDATEUPDATED.Name = "colDATEUPDATED"
-        Me.colDATEUPDATED.Visible = True
-        Me.colDATEUPDATED.VisibleIndex = 0
-        Me.colDATEUPDATED.Width = 152
         '
         'frmGrouperPDF
         '
-        Me.Appearance.BackColor = System.Drawing.Color.FromArgb(CType(CType(235, Byte), Integer), CType(CType(236, Byte), Integer), CType(CType(239, Byte), Integer))
-        Me.Appearance.Options.UseBackColor = True
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 19.0!)
+        Me.Appearance.BackColor = System.Drawing.Color.FromArgb(CType(CType(235,Byte),Integer), CType(CType(236,Byte),Integer), CType(CType(239,Byte),Integer))
+        Me.Appearance.Options.UseBackColor = true
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9!, 19!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1185, 835)
         Me.Controls.Add(Me.layoutControl)
@@ -519,39 +519,39 @@ Partial Class frmGrouperPDF
         Me.Controls.Add(Me.barDockControlBottom)
         Me.Controls.Add(Me.barDockControlTop)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D
-        Me.KeyPreview = True
-        Me.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.KeyPreview = true
+        Me.Margin = New System.Windows.Forms.Padding(4)
         Me.Name = "frmGrouperPDF"
-        Me.ShowIcon = False
+        Me.ShowIcon = false
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        CType(Me.layoutControl, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.layoutControl.ResumeLayout(False)
-        CType(Me.LayoutControl5, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlGroup5, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.EmptySpaceItem1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.tabControl, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.tabControl.ResumeLayout(False)
-        Me.tab1.ResumeLayout(False)
-        CType(Me.grdDetail, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.mnuStrip.ResumeLayout(False)
-        CType(Me.bindingSource, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.grvDetail, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.grdKDPDF, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.grvKDPDF, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.btnBrowsePdf, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.btnUpload, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.barManager, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.progressBarSave, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.progressSave, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtkodegrouper.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlGroup1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.lKDADJUSTMENT, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem5, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.ResumeLayout(False)
-        Me.PerformLayout()
+        CType(Me.layoutControl,System.ComponentModel.ISupportInitialize).EndInit
+        Me.layoutControl.ResumeLayout(false)
+        CType(Me.LayoutControl5,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlGroup5,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.EmptySpaceItem1,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.tabControl,System.ComponentModel.ISupportInitialize).EndInit
+        Me.tabControl.ResumeLayout(false)
+        Me.tab1.ResumeLayout(false)
+        CType(Me.grdDetail,System.ComponentModel.ISupportInitialize).EndInit
+        Me.mnuStrip.ResumeLayout(false)
+        CType(Me.bindingSource,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.grvDetail,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.grdKDPDF,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.grvKDPDF,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.btnBrowsePdf,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.btnUpload,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.barManager,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.progressBarSave,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.progressSave,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.txtkodegrouper.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlGroup1,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.lKDADJUSTMENT,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem5,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem3,System.ComponentModel.ISupportInitialize).EndInit
+        Me.ResumeLayout(false)
+        Me.PerformLayout
 
-    End Sub
+End Sub
     Friend WithEvents layoutControl As DevExpress.XtraLayout.LayoutControl
     Friend WithEvents LayoutControlGroup1 As DevExpress.XtraLayout.LayoutControlGroup
     Friend WithEvents lKDADJUSTMENT As DevExpress.XtraLayout.LayoutControlItem

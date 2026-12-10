@@ -1,6 +1,7 @@
 Imports DataAccess
 Imports UI.WIN.MAIN.My.Resources
 Imports DevExpress.LookAndFeel
+Imports System.Data.SqlClient
 
 Public Class frmLogin
     Private ID As String = String.Empty
@@ -73,6 +74,8 @@ Public Class frmLogin
 
                         End Try
 
+                        fn_Login = True
+
                         sCompany = ds.SET_COMPANY.COMPANY
                         sAddress = ds.SET_COMPANY.ADDRESS
                         sPhone = ds.SET_COMPANY.PHONE
@@ -85,8 +88,6 @@ Public Class frmLogin
                         sKDCOMPANY = ds.KDCOMPANY
                         sKDSERVER_NEW = ds.KDSERVER_NEW
                         sKDDATABASE_NEW = ds.KDDATABASE_NEW
-
-                        fn_Login = True
 
                         'Dim oSetKoneksi As New Brigging.clsSetKoneksi
                         'Dim dsKoneksi = oSetKoneksi.GetDataAktiveByNameDisplay("VCLAIM2")
@@ -116,6 +117,8 @@ Public Class frmLogin
                             sVclaim_SecreatKey = dsVclaim.SECREATKEY
                             sVclaim_UserKey = dsVclaim.REMARKS
                             sPPKPELAYANAN = dsVclaim.PPKPELAYANAN
+
+                            fn_LoadScreatkey(sVclaim_ConsId)
                         End If
 
                         Dim dsAntrol = oUser.GetDataKoneksiBPJS("ANTREAN")
@@ -283,6 +286,13 @@ Public Class frmLogin
                             sJudulLab4 = dsJudulLaboratorium.ALAMATWEB
                         End If
 
+                        If sVclaim_SecreatKey <> "" Then
+                            fn_Login = True
+                        Else
+                            MsgBox("Screatekey kosong tidak dapat login", MsgBoxStyle.Exclamation, Me.Text)
+                            fn_Login = False
+                        End If
+
                         Exit Function
                     Else
                         sGagalLogin += 1
@@ -305,6 +315,8 @@ Public Class frmLogin
                         End If
                     End If
                 End With
+
+
             Else
                 sGagalLogin += 1
 
@@ -336,6 +348,50 @@ Public Class frmLogin
             Return returnImage
         End Using
     End Function
+    Private Sub fn_LoadScreatkey(ByVal ConsId As String)
+        Try
+            Dim oConn As New SqlConnection
+            Dim oComm As New SqlCommand
+            Dim da As SqlDataAdapter
+            Dim ds As New DataSet
+            Dim SQL As String
+
+            Dim sConn As String = "Data Source=103.188.174.13;Initial Catalog=DATABASERS;Persist Security Info=True;User ID=sa;Password=dust1r@"
+
+            oConn = New SqlConnection(sConn)
+            If oConn.State = ConnectionState.Closed Then
+                oConn.Open()
+            End If
+
+            SQL = "SELECT "
+            SQL &= "* "
+            SQL &= "FROM SET_KONEKSI A "
+            SQL &= "WHERE A.CONSID = '" & ConsId & "' "
+            SQL &= "AND A.ISACTIVE = 1 "
+
+            oComm.Connection = oConn
+            oComm.CommandText = SQL
+            oComm.CommandTimeout = 120
+            oComm.CommandType = CommandType.Text
+
+            da = New SqlDataAdapter(oComm)
+            da.Fill(ds, "SET_KONEKSI")
+
+            If oConn.State = ConnectionState.Open Then
+                oConn.Close()
+            End If
+
+            sVclaim_SecreatKey = ""
+
+            For iLoop As Integer = 0 To ds.Tables("SET_KONEKSI").Rows.Count - 1
+                With ds.Tables("SET_KONEKSI")
+                    sVclaim_SecreatKey = .Rows(iLoop)("SECREATKEY")
+                End With
+            Next
+        Catch oErr As Exception
+            MsgBox("Load Screat Key" & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+        End Try
+    End Sub
 #End Region
 
 #Region "Command Button"

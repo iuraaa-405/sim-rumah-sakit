@@ -963,10 +963,10 @@ Public Class frmIncbgList
 
                 If sCekInvoice = True Then
                     If dsPendaftaran.CATEGORY = 1 Then
-                        SQL &= " INNER JOIN F_CASHIN_D G "
-                        SQL &= " ON A.KDSOTRANSAKSI = G.NOINVOICE "
+                        SQL &= " INNER JOIN F_CASHIN_D GG "
+                        SQL &= " ON A.KDSOTRANSAKSI = GG.NOINVOICE "
                         SQL &= " INNER JOIN F_CASHIN_H H "
-                        SQL &= " ON G.KDCASHIN = H.KDCASHIN "
+                        SQL &= " ON GG.KDCASHIN = H.KDCASHIN "
                     End If
                 End If
 

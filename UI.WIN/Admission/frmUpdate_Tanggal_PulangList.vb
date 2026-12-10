@@ -113,6 +113,15 @@ Public Class frmUpdate_Tanggal_PulangList
                 oConn.Open()
             End If
 
+             'Atas Permintaan Sendiri
+            'Atas Persetujuan Dokter
+            'Dirujuk
+            'Lain-lain
+            'Meninggal
+            '-
+            'Meninggal < 48 Jam
+            'Meninggal > 48 Jam
+
             SQL = "SELECT "
             SQL &= "A.KDUPDATE_TANGGAL_PULANG "
             SQL &= ",JENISDAFTAR = E.MEMO "
@@ -120,7 +129,11 @@ Public Class frmUpdate_Tanggal_PulangList
             SQL &= ",B.KDCUSTOMER "
             SQL &= ",C.NAME_DISPLAY "
             SQL &= ",A.DATE "
-            SQL &= ",B.NOMORSEP "
+            SQL &= ",A.NOMORSEP "
+            SQL &= ",CARAPULANG = CASE A.CARAPULANG WHEN '0' THEN 'Atas Permintaan Sendiri' WHEN '1' THEN 'Atas Persetujuan Dokter' WHEN '2' THEN 'Dirujuk' WHEN '3' THEN 'Lain-lain' WHEN '4' THEN 'Meninggal' WHEN '5' THEN '-' WHEN '6' THEN 'Meninggal < 48 Jam' ELSE 'Meninggal > 48 Jam' END "
+            SQL &= ",A.NOSURATMENINGGAL "
+            SQL &= ",A.NOLPMANUAL "
+            SQL &= ",TANGGALMENINGGAL = CASE A.CARAPULANG WHEN 4 THEN FORMAT(A.TANGGALMENINGGAL, 'dd-MM-yyyy') WHEN 6 THEN FORMAT(A.TANGGALMENINGGAL, 'dd-MM-yyyy') WHEN 7 THEN FORMAT(A.TANGGALMENINGGAL, 'dd-MM-yyyy') ELSE '-' END "
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
             SQL &= "T_UPDATE_TANGGAL_PULANG A "
@@ -274,6 +287,7 @@ Public Class frmUpdate_Tanggal_PulangList
         If grv.GetFocusedRowCellValue("KDUPDATE_TANGGAL_PULANG") Is Nothing Then
             Exit Sub
         End If
+
         If MsgBox(Statement.DeleteQuestion, MsgBoxStyle.Exclamation + MsgBoxStyle.YesNo, Me.Text) = MsgBoxResult.No Then Exit Sub
         If fn_DeleteData(grv.GetFocusedRowCellValue("KDUPDATE_TANGGAL_PULANG")) = False Then
             MsgBox(Statement.DeleteFail, MsgBoxStyle.Exclamation, Me.Text)

@@ -30,7 +30,7 @@ Public Class frmMain
     Private Sub fn_LoadLogin()
         frmLogin.ShowDialog()
 
-        statusKDUSER.Caption = Caption.User & " : " & sUserID & " Versi " & 109
+        statusKDUSER.Caption = Caption.User & " : " & sUserID & " Versi " & 111
         statusDATE.Caption = Caption.Tanggal & " : " & Now.ToString("dd/MM/yyyy")
 
         fn_LoadNameModuel()
@@ -2894,6 +2894,17 @@ Public Class frmMain
         frmSalesOrderTanpaResepList.MdiParent = Me
         frmSalesOrderTanpaResepList.fnVisiblePembayaran(True)
         frmSalesOrderTanpaResepList.Show()
+    End Sub
+    Private Sub BarButtonItem59_ItemClick(sender As Object, e As DevExpress.XtraBars.ItemClickEventArgs) Handles BarButtonItem59.ItemClick
+        For Each iLoop In Me.MdiChildren
+            If iLoop.Name = frmSetCounterList.Name Then
+                iLoop.Activate()
+                Exit Sub
+            End If
+        Next
+
+        frmSetCounterList.MdiParent = Me
+        frmSetCounterList.Show()
     End Sub
 #End Region
 End Class

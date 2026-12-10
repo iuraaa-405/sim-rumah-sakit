@@ -130,19 +130,20 @@ Partial Class frmUpdate_Tanggal_Pulang
         Me.layoutControl.Controls.Add(Me.deDATE)
         Me.layoutControl.Dock = System.Windows.Forms.DockStyle.Fill
         Me.layoutControl.Location = New System.Drawing.Point(0, 0)
+        Me.layoutControl.Margin = New System.Windows.Forms.Padding(4)
         Me.layoutControl.Name = "layoutControl"
         Me.layoutControl.OptionsCustomizationForm.DesignTimeCustomizationFormPositionAndSize = New System.Drawing.Rectangle(1258, 174, 250, 350)
         Me.layoutControl.Root = Me.LayoutControlGroup1
-        Me.layoutControl.Size = New System.Drawing.Size(692, 265)
+        Me.layoutControl.Size = New System.Drawing.Size(1038, 383)
         Me.layoutControl.TabIndex = 0
         Me.layoutControl.Text = "LayoutControl1"
         '
         'txtNOLPMANUAL
         '
-        Me.txtNOLPMANUAL.Location = New System.Drawing.Point(137, 204)
+        Me.txtNOLPMANUAL.Location = New System.Drawing.Point(143, 274)
         Me.txtNOLPMANUAL.MenuManager = Me.barManager
         Me.txtNOLPMANUAL.Name = "txtNOLPMANUAL"
-        Me.txtNOLPMANUAL.Size = New System.Drawing.Size(266, 20)
+        Me.txtNOLPMANUAL.Size = New System.Drawing.Size(461, 26)
         Me.txtNOLPMANUAL.StyleController = Me.layoutControl
         Me.txtNOLPMANUAL.TabIndex = 55
         '
@@ -201,28 +202,32 @@ Partial Class frmUpdate_Tanggal_Pulang
         Me.barDockControlTop.CausesValidation = false
         Me.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top
         Me.barDockControlTop.Location = New System.Drawing.Point(0, 0)
-        Me.barDockControlTop.Size = New System.Drawing.Size(692, 0)
+        Me.barDockControlTop.Margin = New System.Windows.Forms.Padding(4)
+        Me.barDockControlTop.Size = New System.Drawing.Size(1038, 0)
         '
         'barDockControlBottom
         '
         Me.barDockControlBottom.CausesValidation = false
         Me.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom
-        Me.barDockControlBottom.Location = New System.Drawing.Point(0, 265)
-        Me.barDockControlBottom.Size = New System.Drawing.Size(692, 22)
+        Me.barDockControlBottom.Location = New System.Drawing.Point(0, 383)
+        Me.barDockControlBottom.Margin = New System.Windows.Forms.Padding(4)
+        Me.barDockControlBottom.Size = New System.Drawing.Size(1038, 36)
         '
         'barDockControlLeft
         '
         Me.barDockControlLeft.CausesValidation = false
         Me.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left
         Me.barDockControlLeft.Location = New System.Drawing.Point(0, 0)
-        Me.barDockControlLeft.Size = New System.Drawing.Size(0, 265)
+        Me.barDockControlLeft.Margin = New System.Windows.Forms.Padding(4)
+        Me.barDockControlLeft.Size = New System.Drawing.Size(0, 383)
         '
         'barDockControlRight
         '
         Me.barDockControlRight.CausesValidation = false
         Me.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right
-        Me.barDockControlRight.Location = New System.Drawing.Point(692, 0)
-        Me.barDockControlRight.Size = New System.Drawing.Size(0, 265)
+        Me.barDockControlRight.Location = New System.Drawing.Point(1038, 0)
+        Me.barDockControlRight.Margin = New System.Windows.Forms.Padding(4)
+        Me.barDockControlRight.Size = New System.Drawing.Size(0, 383)
         '
         'progressBarSave
         '
@@ -238,29 +243,29 @@ Partial Class frmUpdate_Tanggal_Pulang
         '
         Me.deDATEMENINGGAL.EditValue = Nothing
         Me.deDATEMENINGGAL.EnterMoveNextControl = true
-        Me.deDATEMENINGGAL.Location = New System.Drawing.Point(137, 180)
+        Me.deDATEMENINGGAL.Location = New System.Drawing.Point(143, 242)
         Me.deDATEMENINGGAL.MenuManager = Me.barManager
         Me.deDATEMENINGGAL.Name = "deDATEMENINGGAL"
         Me.deDATEMENINGGAL.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.deDATEMENINGGAL.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.deDATEMENINGGAL.Properties.Mask.EditMask = "dd/MM/yyyy HH:mm:ss"
         Me.deDATEMENINGGAL.Properties.Mask.UseMaskAsDisplayFormat = true
-        Me.deDATEMENINGGAL.Size = New System.Drawing.Size(266, 20)
+        Me.deDATEMENINGGAL.Size = New System.Drawing.Size(461, 26)
         Me.deDATEMENINGGAL.StyleController = Me.layoutControl
         Me.deDATEMENINGGAL.TabIndex = 23
         '
         'txtNOSURATMENINGGAL
         '
-        Me.txtNOSURATMENINGGAL.Location = New System.Drawing.Point(137, 156)
+        Me.txtNOSURATMENINGGAL.Location = New System.Drawing.Point(143, 210)
         Me.txtNOSURATMENINGGAL.MenuManager = Me.barManager
         Me.txtNOSURATMENINGGAL.Name = "txtNOSURATMENINGGAL"
-        Me.txtNOSURATMENINGGAL.Size = New System.Drawing.Size(266, 20)
+        Me.txtNOSURATMENINGGAL.Size = New System.Drawing.Size(461, 26)
         Me.txtNOSURATMENINGGAL.StyleController = Me.layoutControl
         Me.txtNOSURATMENINGGAL.TabIndex = 54
         '
         'grdKDDOCTOR_H
         '
-        Me.grdKDDOCTOR_H.Location = New System.Drawing.Point(512, 60)
+        Me.grdKDDOCTOR_H.Location = New System.Drawing.Point(715, 82)
         Me.grdKDDOCTOR_H.MenuManager = Me.barManager
         Me.grdKDDOCTOR_H.Name = "grdKDDOCTOR_H"
         Me.grdKDDOCTOR_H.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -268,7 +273,7 @@ Partial Class frmUpdate_Tanggal_Pulang
         Me.grdKDDOCTOR_H.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdKDDOCTOR_H.Properties.ReadOnly = true
         Me.grdKDDOCTOR_H.Properties.View = Me.GridView6
-        Me.grdKDDOCTOR_H.Size = New System.Drawing.Size(168, 20)
+        Me.grdKDDOCTOR_H.Size = New System.Drawing.Size(305, 26)
         Me.grdKDDOCTOR_H.StyleController = Me.layoutControl
         Me.grdKDDOCTOR_H.TabIndex = 51
         '
@@ -292,19 +297,19 @@ Partial Class frmUpdate_Tanggal_Pulang
         'cboCARAPULANG
         '
         Me.cboCARAPULANG.EditValue = "Atas Permintaan Sendiri"
-        Me.cboCARAPULANG.Location = New System.Drawing.Point(137, 132)
+        Me.cboCARAPULANG.Location = New System.Drawing.Point(143, 178)
         Me.cboCARAPULANG.MenuManager = Me.barManager
         Me.cboCARAPULANG.Name = "cboCARAPULANG"
         Me.cboCARAPULANG.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.cboCARAPULANG.Properties.Items.AddRange(New Object() {"Atas Permintaan Sendiri", "Atas Persetujuan Dokter", "Dirujuk", "Lain-lain", "Meninggal", "-", "Meninggal < 48 Jam", "Meninggal > 48 Jam"})
         Me.cboCARAPULANG.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor
-        Me.cboCARAPULANG.Size = New System.Drawing.Size(266, 20)
+        Me.cboCARAPULANG.Size = New System.Drawing.Size(461, 26)
         Me.cboCARAPULANG.StyleController = Me.layoutControl
         Me.cboCARAPULANG.TabIndex = 49
         '
         'grdKDDEPARTMENT_H
         '
-        Me.grdKDDEPARTMENT_H.Location = New System.Drawing.Point(512, 36)
+        Me.grdKDDEPARTMENT_H.Location = New System.Drawing.Point(715, 50)
         Me.grdKDDEPARTMENT_H.MenuManager = Me.barManager
         Me.grdKDDEPARTMENT_H.Name = "grdKDDEPARTMENT_H"
         Me.grdKDDEPARTMENT_H.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -312,7 +317,7 @@ Partial Class frmUpdate_Tanggal_Pulang
         Me.grdKDDEPARTMENT_H.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdKDDEPARTMENT_H.Properties.ReadOnly = true
         Me.grdKDDEPARTMENT_H.Properties.View = Me.SearchLookUpEdit1View
-        Me.grdKDDEPARTMENT_H.Size = New System.Drawing.Size(168, 20)
+        Me.grdKDDEPARTMENT_H.Size = New System.Drawing.Size(305, 26)
         Me.grdKDDEPARTMENT_H.StyleController = Me.layoutControl
         Me.grdKDDEPARTMENT_H.TabIndex = 52
         '
@@ -335,11 +340,11 @@ Partial Class frmUpdate_Tanggal_Pulang
         '
         'txtNAMAPASIEN
         '
-        Me.txtNAMAPASIEN.Location = New System.Drawing.Point(512, 12)
+        Me.txtNAMAPASIEN.Location = New System.Drawing.Point(715, 18)
         Me.txtNAMAPASIEN.MenuManager = Me.barManager
         Me.txtNAMAPASIEN.Name = "txtNAMAPASIEN"
         Me.txtNAMAPASIEN.Properties.ReadOnly = true
-        Me.txtNAMAPASIEN.Size = New System.Drawing.Size(168, 20)
+        Me.txtNAMAPASIEN.Size = New System.Drawing.Size(305, 26)
         Me.txtNAMAPASIEN.StyleController = Me.layoutControl
         Me.txtNAMAPASIEN.TabIndex = 53
         '
@@ -347,14 +352,14 @@ Partial Class frmUpdate_Tanggal_Pulang
         '
         Me.grdKDPENDAFTARAN.EditValue = ""
         Me.grdKDPENDAFTARAN.EnterMoveNextControl = true
-        Me.grdKDPENDAFTARAN.Location = New System.Drawing.Point(137, 60)
+        Me.grdKDPENDAFTARAN.Location = New System.Drawing.Point(143, 82)
         Me.grdKDPENDAFTARAN.MenuManager = Me.barManager
         Me.grdKDPENDAFTARAN.Name = "grdKDPENDAFTARAN"
         Me.grdKDPENDAFTARAN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDPENDAFTARAN.Properties.NullText = ""
         Me.grdKDPENDAFTARAN.Properties.PopupFormMinSize = New System.Drawing.Size(810, 300)
         Me.grdKDPENDAFTARAN.Properties.View = Me.GridView1
-        Me.grdKDPENDAFTARAN.Size = New System.Drawing.Size(266, 20)
+        Me.grdKDPENDAFTARAN.Size = New System.Drawing.Size(461, 26)
         Me.grdKDPENDAFTARAN.StyleController = Me.layoutControl
         Me.grdKDPENDAFTARAN.TabIndex = 25
         '
@@ -428,41 +433,41 @@ Partial Class frmUpdate_Tanggal_Pulang
         'cboCARI
         '
         Me.cboCARI.EditValue = "REKAM MEDIS"
-        Me.cboCARI.Location = New System.Drawing.Point(137, 36)
+        Me.cboCARI.Location = New System.Drawing.Point(143, 50)
         Me.cboCARI.MenuManager = Me.barManager
         Me.cboCARI.Name = "cboCARI"
         Me.cboCARI.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.cboCARI.Properties.Items.AddRange(New Object() {"REKAM MEDIS", "NAMA PASIEN", "NO KARTU BPJS", "KDPENDAFTARAN"})
         Me.cboCARI.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor
-        Me.cboCARI.Size = New System.Drawing.Size(152, 20)
+        Me.cboCARI.Size = New System.Drawing.Size(290, 26)
         Me.cboCARI.StyleController = Me.layoutControl
         Me.cboCARI.TabIndex = 48
         '
         'txtCARI
         '
-        Me.txtCARI.Location = New System.Drawing.Point(293, 36)
+        Me.txtCARI.Location = New System.Drawing.Point(439, 50)
         Me.txtCARI.MenuManager = Me.barManager
         Me.txtCARI.Name = "txtCARI"
-        Me.txtCARI.Size = New System.Drawing.Size(110, 20)
+        Me.txtCARI.Size = New System.Drawing.Size(165, 26)
         Me.txtCARI.StyleController = Me.layoutControl
         Me.txtCARI.TabIndex = 47
         '
         'txtCODE
         '
-        Me.txtCODE.Location = New System.Drawing.Point(137, 12)
+        Me.txtCODE.Location = New System.Drawing.Point(143, 18)
         Me.txtCODE.MenuManager = Me.barManager
         Me.txtCODE.Name = "txtCODE"
         Me.txtCODE.Properties.ReadOnly = true
-        Me.txtCODE.Size = New System.Drawing.Size(266, 20)
+        Me.txtCODE.Size = New System.Drawing.Size(461, 26)
         Me.txtCODE.StyleController = Me.layoutControl
         Me.txtCODE.TabIndex = 47
         '
         'txtNOMORSEP
         '
-        Me.txtNOMORSEP.Location = New System.Drawing.Point(137, 84)
+        Me.txtNOMORSEP.Location = New System.Drawing.Point(143, 114)
         Me.txtNOMORSEP.MenuManager = Me.barManager
         Me.txtNOMORSEP.Name = "txtNOMORSEP"
-        Me.txtNOMORSEP.Size = New System.Drawing.Size(266, 20)
+        Me.txtNOMORSEP.Size = New System.Drawing.Size(461, 26)
         Me.txtNOMORSEP.StyleController = Me.layoutControl
         Me.txtNOMORSEP.TabIndex = 45
         '
@@ -470,14 +475,14 @@ Partial Class frmUpdate_Tanggal_Pulang
         '
         Me.deDATE.EditValue = Nothing
         Me.deDATE.EnterMoveNextControl = true
-        Me.deDATE.Location = New System.Drawing.Point(137, 108)
+        Me.deDATE.Location = New System.Drawing.Point(143, 146)
         Me.deDATE.MenuManager = Me.barManager
         Me.deDATE.Name = "deDATE"
         Me.deDATE.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.deDATE.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.deDATE.Properties.Mask.EditMask = "dd/MM/yyyy HH:mm:ss"
         Me.deDATE.Properties.Mask.UseMaskAsDisplayFormat = true
-        Me.deDATE.Size = New System.Drawing.Size(266, 20)
+        Me.deDATE.Size = New System.Drawing.Size(461, 26)
         Me.deDATE.StyleController = Me.layoutControl
         Me.deDATE.TabIndex = 22
         '
@@ -489,7 +494,7 @@ Partial Class frmUpdate_Tanggal_Pulang
         Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.lDATE, Me.lKDUPDATE_TANGGAL_PULANG, Me.lNOMORSEP, Me.LayoutControlItem1, Me.lCARI, Me.lKDPENDAFTARAN, Me.lCARAPULANG, Me.lNAMAPASIEN, Me.lKDDEPARTMENT, Me.lKDDOCTOR, Me.EmptySpaceItem1, Me.lNoSuratMeninggal, Me.lTanggalMeninggal, Me.LayoutControlItem4})
         Me.LayoutControlGroup1.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup1.Name = "Root"
-        Me.LayoutControlGroup1.Size = New System.Drawing.Size(692, 265)
+        Me.LayoutControlGroup1.Size = New System.Drawing.Size(1038, 383)
         Me.LayoutControlGroup1.TextVisible = false
         '
         'lDATE
@@ -497,9 +502,9 @@ Partial Class frmUpdate_Tanggal_Pulang
         Me.lDATE.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lDATE.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lDATE.Control = Me.deDATE
-        Me.lDATE.Location = New System.Drawing.Point(0, 96)
+        Me.lDATE.Location = New System.Drawing.Point(0, 128)
         Me.lDATE.Name = "lDATE"
-        Me.lDATE.Size = New System.Drawing.Size(395, 24)
+        Me.lDATE.Size = New System.Drawing.Size(592, 32)
         Me.lDATE.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lDATE.TextSize = New System.Drawing.Size(120, 20)
         Me.lDATE.TextToControlDistance = 5
@@ -511,7 +516,7 @@ Partial Class frmUpdate_Tanggal_Pulang
         Me.lKDUPDATE_TANGGAL_PULANG.Control = Me.txtCODE
         Me.lKDUPDATE_TANGGAL_PULANG.Location = New System.Drawing.Point(0, 0)
         Me.lKDUPDATE_TANGGAL_PULANG.Name = "lKDUPDATE_TANGGAL_PULANG"
-        Me.lKDUPDATE_TANGGAL_PULANG.Size = New System.Drawing.Size(395, 24)
+        Me.lKDUPDATE_TANGGAL_PULANG.Size = New System.Drawing.Size(592, 32)
         Me.lKDUPDATE_TANGGAL_PULANG.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lKDUPDATE_TANGGAL_PULANG.TextSize = New System.Drawing.Size(120, 20)
         Me.lKDUPDATE_TANGGAL_PULANG.TextToControlDistance = 5
@@ -521,9 +526,9 @@ Partial Class frmUpdate_Tanggal_Pulang
         Me.lNOMORSEP.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lNOMORSEP.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lNOMORSEP.Control = Me.txtNOMORSEP
-        Me.lNOMORSEP.Location = New System.Drawing.Point(0, 72)
+        Me.lNOMORSEP.Location = New System.Drawing.Point(0, 96)
         Me.lNOMORSEP.Name = "lNOMORSEP"
-        Me.lNOMORSEP.Size = New System.Drawing.Size(395, 24)
+        Me.lNOMORSEP.Size = New System.Drawing.Size(592, 32)
         Me.lNOMORSEP.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lNOMORSEP.TextSize = New System.Drawing.Size(120, 20)
         Me.lNOMORSEP.TextToControlDistance = 5
@@ -531,9 +536,9 @@ Partial Class frmUpdate_Tanggal_Pulang
         'LayoutControlItem1
         '
         Me.LayoutControlItem1.Control = Me.txtCARI
-        Me.LayoutControlItem1.Location = New System.Drawing.Point(281, 24)
+        Me.LayoutControlItem1.Location = New System.Drawing.Point(421, 32)
         Me.LayoutControlItem1.Name = "LayoutControlItem1"
-        Me.LayoutControlItem1.Size = New System.Drawing.Size(114, 24)
+        Me.LayoutControlItem1.Size = New System.Drawing.Size(171, 32)
         Me.LayoutControlItem1.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem1.TextVisible = false
         '
@@ -542,9 +547,9 @@ Partial Class frmUpdate_Tanggal_Pulang
         Me.lCARI.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lCARI.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lCARI.Control = Me.cboCARI
-        Me.lCARI.Location = New System.Drawing.Point(0, 24)
+        Me.lCARI.Location = New System.Drawing.Point(0, 32)
         Me.lCARI.Name = "lCARI"
-        Me.lCARI.Size = New System.Drawing.Size(281, 24)
+        Me.lCARI.Size = New System.Drawing.Size(421, 32)
         Me.lCARI.Text = "Cari :"
         Me.lCARI.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lCARI.TextSize = New System.Drawing.Size(120, 20)
@@ -555,9 +560,9 @@ Partial Class frmUpdate_Tanggal_Pulang
         Me.lKDPENDAFTARAN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKDPENDAFTARAN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDPENDAFTARAN.Control = Me.grdKDPENDAFTARAN
-        Me.lKDPENDAFTARAN.Location = New System.Drawing.Point(0, 48)
+        Me.lKDPENDAFTARAN.Location = New System.Drawing.Point(0, 64)
         Me.lKDPENDAFTARAN.Name = "lKDPENDAFTARAN"
-        Me.lKDPENDAFTARAN.Size = New System.Drawing.Size(395, 24)
+        Me.lKDPENDAFTARAN.Size = New System.Drawing.Size(592, 32)
         Me.lKDPENDAFTARAN.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lKDPENDAFTARAN.TextSize = New System.Drawing.Size(120, 20)
         Me.lKDPENDAFTARAN.TextToControlDistance = 5
@@ -567,9 +572,9 @@ Partial Class frmUpdate_Tanggal_Pulang
         Me.lCARAPULANG.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lCARAPULANG.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lCARAPULANG.Control = Me.cboCARAPULANG
-        Me.lCARAPULANG.Location = New System.Drawing.Point(0, 120)
+        Me.lCARAPULANG.Location = New System.Drawing.Point(0, 160)
         Me.lCARAPULANG.Name = "lCARAPULANG"
-        Me.lCARAPULANG.Size = New System.Drawing.Size(395, 24)
+        Me.lCARAPULANG.Size = New System.Drawing.Size(592, 32)
         Me.lCARAPULANG.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lCARAPULANG.TextSize = New System.Drawing.Size(120, 20)
         Me.lCARAPULANG.TextToControlDistance = 5
@@ -579,9 +584,9 @@ Partial Class frmUpdate_Tanggal_Pulang
         Me.lNAMAPASIEN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lNAMAPASIEN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lNAMAPASIEN.Control = Me.txtNAMAPASIEN
-        Me.lNAMAPASIEN.Location = New System.Drawing.Point(395, 0)
+        Me.lNAMAPASIEN.Location = New System.Drawing.Point(592, 0)
         Me.lNAMAPASIEN.Name = "lNAMAPASIEN"
-        Me.lNAMAPASIEN.Size = New System.Drawing.Size(277, 24)
+        Me.lNAMAPASIEN.Size = New System.Drawing.Size(416, 32)
         Me.lNAMAPASIEN.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lNAMAPASIEN.TextSize = New System.Drawing.Size(100, 20)
         Me.lNAMAPASIEN.TextToControlDistance = 5
@@ -591,9 +596,9 @@ Partial Class frmUpdate_Tanggal_Pulang
         Me.lKDDEPARTMENT.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKDDEPARTMENT.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDDEPARTMENT.Control = Me.grdKDDEPARTMENT_H
-        Me.lKDDEPARTMENT.Location = New System.Drawing.Point(395, 24)
+        Me.lKDDEPARTMENT.Location = New System.Drawing.Point(592, 32)
         Me.lKDDEPARTMENT.Name = "lKDDEPARTMENT"
-        Me.lKDDEPARTMENT.Size = New System.Drawing.Size(277, 24)
+        Me.lKDDEPARTMENT.Size = New System.Drawing.Size(416, 32)
         Me.lKDDEPARTMENT.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lKDDEPARTMENT.TextSize = New System.Drawing.Size(100, 20)
         Me.lKDDEPARTMENT.TextToControlDistance = 5
@@ -603,9 +608,9 @@ Partial Class frmUpdate_Tanggal_Pulang
         Me.lKDDOCTOR.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKDDOCTOR.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDDOCTOR.Control = Me.grdKDDOCTOR_H
-        Me.lKDDOCTOR.Location = New System.Drawing.Point(395, 48)
+        Me.lKDDOCTOR.Location = New System.Drawing.Point(592, 64)
         Me.lKDDOCTOR.Name = "lKDDOCTOR"
-        Me.lKDDOCTOR.Size = New System.Drawing.Size(277, 24)
+        Me.lKDDOCTOR.Size = New System.Drawing.Size(416, 32)
         Me.lKDDOCTOR.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lKDDOCTOR.TextSize = New System.Drawing.Size(100, 20)
         Me.lKDDOCTOR.TextToControlDistance = 5
@@ -613,19 +618,19 @@ Partial Class frmUpdate_Tanggal_Pulang
         'EmptySpaceItem1
         '
         Me.EmptySpaceItem1.AllowHotTrack = false
-        Me.EmptySpaceItem1.Location = New System.Drawing.Point(395, 72)
+        Me.EmptySpaceItem1.Location = New System.Drawing.Point(592, 96)
         Me.EmptySpaceItem1.Name = "EmptySpaceItem1"
-        Me.EmptySpaceItem1.Size = New System.Drawing.Size(277, 173)
+        Me.EmptySpaceItem1.Size = New System.Drawing.Size(416, 257)
         Me.EmptySpaceItem1.TextSize = New System.Drawing.Size(0, 0)
         '
         'lNoSuratMeninggal
         '
-        Me.lNoSuratMeninggal.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lNoSuratMeninggal.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lNoSuratMeninggal.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lNoSuratMeninggal.Control = Me.txtNOSURATMENINGGAL
-        Me.lNoSuratMeninggal.Location = New System.Drawing.Point(0, 144)
+        Me.lNoSuratMeninggal.Location = New System.Drawing.Point(0, 192)
         Me.lNoSuratMeninggal.Name = "lNoSuratMeninggal"
-        Me.lNoSuratMeninggal.Size = New System.Drawing.Size(395, 24)
+        Me.lNoSuratMeninggal.Size = New System.Drawing.Size(592, 32)
         Me.lNoSuratMeninggal.Text = "No Surat Meninggal"
         Me.lNoSuratMeninggal.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lNoSuratMeninggal.TextSize = New System.Drawing.Size(120, 20)
@@ -634,12 +639,12 @@ Partial Class frmUpdate_Tanggal_Pulang
         '
         'lTanggalMeninggal
         '
-        Me.lTanggalMeninggal.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lTanggalMeninggal.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lTanggalMeninggal.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lTanggalMeninggal.Control = Me.deDATEMENINGGAL
-        Me.lTanggalMeninggal.Location = New System.Drawing.Point(0, 168)
+        Me.lTanggalMeninggal.Location = New System.Drawing.Point(0, 224)
         Me.lTanggalMeninggal.Name = "lTanggalMeninggal"
-        Me.lTanggalMeninggal.Size = New System.Drawing.Size(395, 24)
+        Me.lTanggalMeninggal.Size = New System.Drawing.Size(592, 32)
         Me.lTanggalMeninggal.Text = "Tgl Meninggal"
         Me.lTanggalMeninggal.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lTanggalMeninggal.TextSize = New System.Drawing.Size(120, 20)
@@ -651,9 +656,9 @@ Partial Class frmUpdate_Tanggal_Pulang
         Me.LayoutControlItem4.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem4.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem4.Control = Me.txtNOLPMANUAL
-        Me.LayoutControlItem4.Location = New System.Drawing.Point(0, 192)
+        Me.LayoutControlItem4.Location = New System.Drawing.Point(0, 256)
         Me.LayoutControlItem4.Name = "LayoutControlItem4"
-        Me.LayoutControlItem4.Size = New System.Drawing.Size(395, 53)
+        Me.LayoutControlItem4.Size = New System.Drawing.Size(592, 97)
         Me.LayoutControlItem4.Text = "No LP Manual"
         Me.LayoutControlItem4.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem4.TextSize = New System.Drawing.Size(120, 20)
@@ -663,9 +668,9 @@ Partial Class frmUpdate_Tanggal_Pulang
         '
         Me.Appearance.BackColor = System.Drawing.Color.FromArgb(CType(CType(235,Byte),Integer), CType(CType(236,Byte),Integer), CType(CType(239,Byte),Integer))
         Me.Appearance.Options.UseBackColor = true
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6!, 13!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9!, 19!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(692, 287)
+        Me.ClientSize = New System.Drawing.Size(1038, 419)
         Me.Controls.Add(Me.layoutControl)
         Me.Controls.Add(Me.barDockControlLeft)
         Me.Controls.Add(Me.barDockControlRight)
@@ -673,6 +678,7 @@ Partial Class frmUpdate_Tanggal_Pulang
         Me.Controls.Add(Me.barDockControlTop)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D
         Me.KeyPreview = true
+        Me.Margin = New System.Windows.Forms.Padding(4)
         Me.Name = "frmUpdate_Tanggal_Pulang"
         Me.ShowIcon = false
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen

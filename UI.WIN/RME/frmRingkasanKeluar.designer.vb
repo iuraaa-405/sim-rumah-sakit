@@ -220,137 +220,137 @@ Partial Class frmRingkasanKeluar
         Me.LabelControl26 = New DevExpress.XtraEditors.LabelControl()
         Me.deTANGGALMASUK = New DevExpress.XtraEditors.DateEdit()
         Me.LabelControl3 = New DevExpress.XtraEditors.LabelControl()
-        Me.Panel1.SuspendLayout()
-        CType(Me.barManager, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.progressBarSave, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.progressSave, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.Panel9.SuspendLayout()
-        CType(Me.PanelControl36, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.PanelControl36.SuspendLayout()
-        CType(Me.GroupControl5, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupControl5.SuspendLayout()
-        CType(Me.GroupControl8, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupControl8.SuspendLayout()
-        CType(Me.txtEdukasidanIntruksi.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GroupControl7, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupControl7.SuspendLayout()
-        CType(Me.txtObatPulang.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PanelControl24, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.PanelControl24.SuspendLayout()
-        CType(Me.CheckEdit25.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.CheckEdit32.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.CheckEdit31.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GroupControl6, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupControl6.SuspendLayout()
-        CType(Me.ComboBoxEdit1.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.CheckEdit22.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.DateEdit4.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.DateEdit4.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.CheckEdit24.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.CheckEdit21.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.CheckEdit23.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupBox10.SuspendLayout()
-        CType(Me.GroupControl4, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupControl4.SuspendLayout()
-        CType(Me.CheckEdit26.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.CheckEdit27.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.CheckEdit30.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.CheckEdit28.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.CheckEdit29.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GroupControl3, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupControl3.SuspendLayout()
-        CType(Me.chkKEADAANSAATKELUAR_1.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.chkKEADAANSAATKELUAR_2.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.chkKEADAANSAATKELUAR_5.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.chkKEADAANSAATKELUAR_3.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.chkKEADAANSAATKELUAR_4.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GroupControl2, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupControl2.SuspendLayout()
-        CType(Me.txtSebabKematian.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GroupControl1, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupControl1.SuspendLayout()
-        CType(Me.txtCatatanPenting.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PanelControl29, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.PanelControl29.SuspendLayout()
-        CType(Me.CheckEdit36.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.CheckEdit37.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.CheckEdit38.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.CheckEdit53.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.CheckEdit33.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.CheckEdit34.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.CheckEdit35.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupBox9.SuspendLayout()
-        CType(Me.txtTerapi.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupBox8.SuspendLayout()
-        CType(Me.grdPROSEDUR, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.mnuStripProsedur.SuspendLayout()
-        CType(Me.BindingSourceProsedur, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grvPROSEDUR, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RepositoryItemSearchLookUpEdit10, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GridView26, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RepositoryItemGridLookUpEdit4, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GridView48, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RepositoryItemCheckEdit5, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RepositoryItemSearchLookUpEdit11, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GridView49, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RepositoryItemMemoEdit5, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RepositoryItemSearchLookUpEdit12, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GridView50, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RepositoryItemComboBox4, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.TableLayoutPanel5.SuspendLayout()
-        CType(Me.GridLookUpEdit2.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GridView20, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grdDiagnosa, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.mnuStripDiagnosa.SuspendLayout()
-        CType(Me.BindingSourceDiagnosa, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grvDiagnosa, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RepositoryItemComboBox3, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RepositoryItemSearchLookUpEdit1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GridView16, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RepositoryItemGridLookUpEdit1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GridView17, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RepositoryItemCheckEdit4, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RepositoryItemSearchLookUpEdit2, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GridView18, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RepositoryItemMemoEdit4, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RepositoryItemSearchLookUpEdit3, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GridView19, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.TableLayoutPanel4.SuspendLayout()
-        CType(Me.grdCariDiagnosa.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GridView14, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupBox6.SuspendLayout()
-        CType(Me.txtIndikasiRawat.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupBox7.SuspendLayout()
-        CType(Me.txtHasilPemeriksaan.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupBox5.SuspendLayout()
-        CType(Me.txtPemeriksaanFisik.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupBox4.SuspendLayout()
-        CType(Me.txtKomorbiditasLain.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupBox3.SuspendLayout()
-        CType(Me.txtAnamnesa.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupBox2.SuspendLayout()
-        CType(Me.txtKeluhanUtama.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PanelControl28, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.PanelControl28.SuspendLayout()
-        Me.Panel6.SuspendLayout()
-        Me.TableLayoutPanel3.SuspendLayout()
-        CType(Me.grdDokter5.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GridView4, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grdDokter4.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GridView3, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grdDokter3.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GridView2, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grdDokter2.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GridView1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grdKDDEPARTMENT.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.SearchLookUpEdit1View, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grdDPJP.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grvDPJP, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.deTANGGALPULANG.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.deTANGGALPULANG.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.deTANGGALMASUK.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.deTANGGALMASUK.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.SuspendLayout()
+        Me.Panel1.SuspendLayout
+        CType(Me.barManager,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.progressBarSave,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.progressSave,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.Panel9.SuspendLayout
+        CType(Me.PanelControl36,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.PanelControl36.SuspendLayout
+        CType(Me.GroupControl5,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.GroupControl5.SuspendLayout
+        CType(Me.GroupControl8,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.GroupControl8.SuspendLayout
+        CType(Me.txtEdukasidanIntruksi.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GroupControl7,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.GroupControl7.SuspendLayout
+        CType(Me.txtObatPulang.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.PanelControl24,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.PanelControl24.SuspendLayout
+        CType(Me.CheckEdit25.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.CheckEdit32.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.CheckEdit31.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GroupControl6,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.GroupControl6.SuspendLayout
+        CType(Me.ComboBoxEdit1.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.CheckEdit22.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.DateEdit4.Properties.CalendarTimeProperties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.DateEdit4.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.CheckEdit24.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.CheckEdit21.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.CheckEdit23.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.GroupBox10.SuspendLayout
+        CType(Me.GroupControl4,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.GroupControl4.SuspendLayout
+        CType(Me.CheckEdit26.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.CheckEdit27.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.CheckEdit30.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.CheckEdit28.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.CheckEdit29.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GroupControl3,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.GroupControl3.SuspendLayout
+        CType(Me.chkKEADAANSAATKELUAR_1.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.chkKEADAANSAATKELUAR_2.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.chkKEADAANSAATKELUAR_5.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.chkKEADAANSAATKELUAR_3.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.chkKEADAANSAATKELUAR_4.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GroupControl2,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.GroupControl2.SuspendLayout
+        CType(Me.txtSebabKematian.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GroupControl1,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.GroupControl1.SuspendLayout
+        CType(Me.txtCatatanPenting.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.PanelControl29,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.PanelControl29.SuspendLayout
+        CType(Me.CheckEdit36.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.CheckEdit37.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.CheckEdit38.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.CheckEdit53.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.CheckEdit33.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.CheckEdit34.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.CheckEdit35.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.GroupBox9.SuspendLayout
+        CType(Me.txtTerapi.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.GroupBox8.SuspendLayout
+        CType(Me.grdPROSEDUR,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.mnuStripProsedur.SuspendLayout
+        CType(Me.BindingSourceProsedur,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grvPROSEDUR,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.RepositoryItemSearchLookUpEdit10,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GridView26,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.RepositoryItemGridLookUpEdit4,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GridView48,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.RepositoryItemCheckEdit5,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.RepositoryItemSearchLookUpEdit11,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GridView49,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.RepositoryItemMemoEdit5,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.RepositoryItemSearchLookUpEdit12,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GridView50,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.RepositoryItemComboBox4,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.TableLayoutPanel5.SuspendLayout
+        CType(Me.GridLookUpEdit2.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GridView20,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grdDiagnosa,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.mnuStripDiagnosa.SuspendLayout
+        CType(Me.BindingSourceDiagnosa,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grvDiagnosa,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.RepositoryItemComboBox3,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.RepositoryItemSearchLookUpEdit1,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GridView16,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.RepositoryItemGridLookUpEdit1,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GridView17,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.RepositoryItemCheckEdit4,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.RepositoryItemSearchLookUpEdit2,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GridView18,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.RepositoryItemMemoEdit4,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.RepositoryItemSearchLookUpEdit3,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GridView19,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.TableLayoutPanel4.SuspendLayout
+        CType(Me.grdCariDiagnosa.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GridView14,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.GroupBox6.SuspendLayout
+        CType(Me.txtIndikasiRawat.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.GroupBox7.SuspendLayout
+        CType(Me.txtHasilPemeriksaan.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.GroupBox5.SuspendLayout
+        CType(Me.txtPemeriksaanFisik.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.GroupBox4.SuspendLayout
+        CType(Me.txtKomorbiditasLain.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.GroupBox3.SuspendLayout
+        CType(Me.txtAnamnesa.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.GroupBox2.SuspendLayout
+        CType(Me.txtKeluhanUtama.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.PanelControl28,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.PanelControl28.SuspendLayout
+        Me.Panel6.SuspendLayout
+        Me.TableLayoutPanel3.SuspendLayout
+        CType(Me.grdDokter5.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GridView4,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grdDokter4.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GridView3,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grdDokter3.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GridView2,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grdDokter2.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GridView1,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grdKDDEPARTMENT.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.SearchLookUpEdit1View,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grdDPJP.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grvDPJP,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.deTANGGALPULANG.Properties.CalendarTimeProperties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.deTANGGALPULANG.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.deTANGGALMASUK.Properties.CalendarTimeProperties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.deTANGGALMASUK.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.SuspendLayout
         '
         'btnLoadData
         '
@@ -413,7 +413,7 @@ Partial Class frmRingkasanKeluar
         '
         'barManager
         '
-        Me.barManager.AllowQuickCustomization = False
+        Me.barManager.AllowQuickCustomization = false
         Me.barManager.Bars.AddRange(New DevExpress.XtraBars.Bar() {Me.Bar3})
         Me.barManager.DockControls.Add(Me.barDockControlTop)
         Me.barManager.DockControls.Add(Me.barDockControlBottom)
@@ -432,9 +432,9 @@ Partial Class frmRingkasanKeluar
         Me.Bar3.DockRow = 0
         Me.Bar3.DockStyle = DevExpress.XtraBars.BarDockStyle.Bottom
         Me.Bar3.FloatLocation = New System.Drawing.Point(46, 709)
-        Me.Bar3.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.btnSimpan), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.btnClosee, False)})
-        Me.Bar3.OptionsBar.MultiLine = True
-        Me.Bar3.OptionsBar.UseWholeRow = True
+        Me.Bar3.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.btnSimpan), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.btnClosee, false)})
+        Me.Bar3.OptionsBar.MultiLine = true
+        Me.Bar3.OptionsBar.UseWholeRow = true
         Me.Bar3.Text = "Custom 2"
         '
         'btnSimpan
@@ -451,7 +451,7 @@ Partial Class frmRingkasanKeluar
         '
         'barDockControlTop
         '
-        Me.barDockControlTop.CausesValidation = False
+        Me.barDockControlTop.CausesValidation = false
         Me.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top
         Me.barDockControlTop.Location = New System.Drawing.Point(0, 0)
         Me.barDockControlTop.Margin = New System.Windows.Forms.Padding(4)
@@ -459,7 +459,7 @@ Partial Class frmRingkasanKeluar
         '
         'barDockControlBottom
         '
-        Me.barDockControlBottom.CausesValidation = False
+        Me.barDockControlBottom.CausesValidation = false
         Me.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom
         Me.barDockControlBottom.Location = New System.Drawing.Point(0, 778)
         Me.barDockControlBottom.Margin = New System.Windows.Forms.Padding(4)
@@ -467,7 +467,7 @@ Partial Class frmRingkasanKeluar
         '
         'barDockControlLeft
         '
-        Me.barDockControlLeft.CausesValidation = False
+        Me.barDockControlLeft.CausesValidation = false
         Me.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left
         Me.barDockControlLeft.Location = New System.Drawing.Point(0, 0)
         Me.barDockControlLeft.Margin = New System.Windows.Forms.Padding(4)
@@ -475,7 +475,7 @@ Partial Class frmRingkasanKeluar
         '
         'barDockControlRight
         '
-        Me.barDockControlRight.CausesValidation = False
+        Me.barDockControlRight.CausesValidation = false
         Me.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right
         Me.barDockControlRight.Location = New System.Drawing.Point(1170, 0)
         Me.barDockControlRight.Margin = New System.Windows.Forms.Padding(4)
@@ -502,16 +502,16 @@ Partial Class frmRingkasanKeluar
         'progressBarSave
         '
         Me.progressBarSave.Name = "progressBarSave"
-        Me.progressBarSave.Stopped = True
+        Me.progressBarSave.Stopped = true
         '
         'progressSave
         '
         Me.progressSave.Name = "progressSave"
-        Me.progressSave.Paused = True
+        Me.progressSave.Paused = true
         '
         'Panel9
         '
-        Me.Panel9.AutoScroll = True
+        Me.Panel9.AutoScroll = true
         Me.Panel9.Controls.Add(Me.PanelControl36)
         Me.Panel9.Controls.Add(Me.PanelControl28)
         Me.Panel9.Dock = System.Windows.Forms.DockStyle.Fill
@@ -664,7 +664,7 @@ Partial Class frmRingkasanKeluar
         '
         'Label22
         '
-        Me.Label22.AutoSize = True
+        Me.Label22.AutoSize = true
         Me.Label22.Location = New System.Drawing.Point(26, 110)
         Me.Label22.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label22.Name = "Label22"
@@ -686,7 +686,7 @@ Partial Class frmRingkasanKeluar
         '
         'Label23
         '
-        Me.Label23.AutoSize = True
+        Me.Label23.AutoSize = true
         Me.Label23.Location = New System.Drawing.Point(80, 153)
         Me.Label23.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label23.Name = "Label23"
@@ -715,14 +715,14 @@ Partial Class frmRingkasanKeluar
         'DateEdit4
         '
         Me.DateEdit4.EditValue = Nothing
-        Me.DateEdit4.EnterMoveNextControl = True
+        Me.DateEdit4.EnterMoveNextControl = true
         Me.DateEdit4.Location = New System.Drawing.Point(459, 32)
         Me.DateEdit4.Margin = New System.Windows.Forms.Padding(4)
         Me.DateEdit4.Name = "DateEdit4"
         Me.DateEdit4.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.DateEdit4.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.DateEdit4.Properties.Mask.EditMask = "dd-MM-yyyy HH:mm"
-        Me.DateEdit4.Properties.Mask.UseMaskAsDisplayFormat = True
+        Me.DateEdit4.Properties.Mask.UseMaskAsDisplayFormat = true
         Me.DateEdit4.Size = New System.Drawing.Size(510, 26)
         Me.DateEdit4.TabIndex = 222
         '
@@ -767,7 +767,7 @@ Partial Class frmRingkasanKeluar
         Me.GroupBox10.Padding = New System.Windows.Forms.Padding(4)
         Me.GroupBox10.Size = New System.Drawing.Size(1138, 931)
         Me.GroupBox10.TabIndex = 254
-        Me.GroupBox10.TabStop = False
+        Me.GroupBox10.TabStop = false
         Me.GroupBox10.Text = "KONDISI SAAT PULANG"
         '
         'GroupControl4
@@ -1059,7 +1059,7 @@ Partial Class frmRingkasanKeluar
         '
         'Label1
         '
-        Me.Label1.AutoSize = True
+        Me.Label1.AutoSize = true
         Me.Label1.Location = New System.Drawing.Point(12, 25)
         Me.Label1.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label1.Name = "Label1"
@@ -1078,9 +1078,9 @@ Partial Class frmRingkasanKeluar
         '
         'Label14
         '
-        Me.Label14.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label14.AutoSize = True
+        Me.Label14.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left)  _
+            Or System.Windows.Forms.AnchorStyles.Right),System.Windows.Forms.AnchorStyles)
+        Me.Label14.AutoSize = true
         Me.Label14.Location = New System.Drawing.Point(75, 186)
         Me.Label14.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label14.Name = "Label14"
@@ -1099,9 +1099,9 @@ Partial Class frmRingkasanKeluar
         '
         'Label9
         '
-        Me.Label9.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label9.AutoSize = True
+        Me.Label9.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left)  _
+            Or System.Windows.Forms.AnchorStyles.Right),System.Windows.Forms.AnchorStyles)
+        Me.Label9.AutoSize = true
         Me.Label9.Location = New System.Drawing.Point(592, 265)
         Me.Label9.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label9.Name = "Label9"
@@ -1111,9 +1111,9 @@ Partial Class frmRingkasanKeluar
         '
         'Label7
         '
-        Me.Label7.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label7.AutoSize = True
+        Me.Label7.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left)  _
+            Or System.Windows.Forms.AnchorStyles.Right),System.Windows.Forms.AnchorStyles)
+        Me.Label7.AutoSize = true
         Me.Label7.Location = New System.Drawing.Point(594, 181)
         Me.Label7.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label7.Name = "Label7"
@@ -1123,9 +1123,9 @@ Partial Class frmRingkasanKeluar
         '
         'Label16
         '
-        Me.Label16.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label16.AutoSize = True
+        Me.Label16.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left)  _
+            Or System.Windows.Forms.AnchorStyles.Right),System.Windows.Forms.AnchorStyles)
+        Me.Label16.AutoSize = true
         Me.Label16.Location = New System.Drawing.Point(100, 225)
         Me.Label16.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label16.Name = "Label16"
@@ -1135,9 +1135,9 @@ Partial Class frmRingkasanKeluar
         '
         'Label15
         '
-        Me.Label15.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label15.AutoSize = True
+        Me.Label15.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left)  _
+            Or System.Windows.Forms.AnchorStyles.Right),System.Windows.Forms.AnchorStyles)
+        Me.Label15.AutoSize = true
         Me.Label15.Location = New System.Drawing.Point(262, 145)
         Me.Label15.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label15.Name = "Label15"
@@ -1147,9 +1147,9 @@ Partial Class frmRingkasanKeluar
         '
         'Label17
         '
-        Me.Label17.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label17.AutoSize = True
+        Me.Label17.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left)  _
+            Or System.Windows.Forms.AnchorStyles.Right),System.Windows.Forms.AnchorStyles)
+        Me.Label17.AutoSize = true
         Me.Label17.Location = New System.Drawing.Point(435, 140)
         Me.Label17.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label17.Name = "Label17"
@@ -1179,9 +1179,9 @@ Partial Class frmRingkasanKeluar
         '
         'Label20
         '
-        Me.Label20.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label20.AutoSize = True
+        Me.Label20.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left)  _
+            Or System.Windows.Forms.AnchorStyles.Right),System.Windows.Forms.AnchorStyles)
+        Me.Label20.AutoSize = true
         Me.Label20.Location = New System.Drawing.Point(262, 224)
         Me.Label20.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label20.Name = "Label20"
@@ -1191,9 +1191,9 @@ Partial Class frmRingkasanKeluar
         '
         'Label19
         '
-        Me.Label19.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label19.AutoSize = True
+        Me.Label19.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left)  _
+            Or System.Windows.Forms.AnchorStyles.Right),System.Windows.Forms.AnchorStyles)
+        Me.Label19.AutoSize = true
         Me.Label19.Location = New System.Drawing.Point(352, 183)
         Me.Label19.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label19.Name = "Label19"
@@ -1221,9 +1221,9 @@ Partial Class frmRingkasanKeluar
         '
         'Label6
         '
-        Me.Label6.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label6.AutoSize = True
+        Me.Label6.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left)  _
+            Or System.Windows.Forms.AnchorStyles.Right),System.Windows.Forms.AnchorStyles)
+        Me.Label6.AutoSize = true
         Me.Label6.Location = New System.Drawing.Point(596, 136)
         Me.Label6.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label6.Name = "Label6"
@@ -1233,9 +1233,9 @@ Partial Class frmRingkasanKeluar
         '
         'Label5
         '
-        Me.Label5.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label5.AutoSize = True
+        Me.Label5.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left)  _
+            Or System.Windows.Forms.AnchorStyles.Right),System.Windows.Forms.AnchorStyles)
+        Me.Label5.AutoSize = true
         Me.Label5.Location = New System.Drawing.Point(262, 263)
         Me.Label5.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label5.Name = "Label5"
@@ -1245,9 +1245,9 @@ Partial Class frmRingkasanKeluar
         '
         'Label4
         '
-        Me.Label4.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label4.AutoSize = True
+        Me.Label4.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left)  _
+            Or System.Windows.Forms.AnchorStyles.Right),System.Windows.Forms.AnchorStyles)
+        Me.Label4.AutoSize = true
         Me.Label4.Location = New System.Drawing.Point(262, 183)
         Me.Label4.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label4.Name = "Label4"
@@ -1266,9 +1266,9 @@ Partial Class frmRingkasanKeluar
         '
         'Label13
         '
-        Me.Label13.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label13.AutoSize = True
+        Me.Label13.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left)  _
+            Or System.Windows.Forms.AnchorStyles.Right),System.Windows.Forms.AnchorStyles)
+        Me.Label13.AutoSize = true
         Me.Label13.Location = New System.Drawing.Point(86, 146)
         Me.Label13.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label13.Name = "Label13"
@@ -1278,9 +1278,9 @@ Partial Class frmRingkasanKeluar
         '
         'Label18
         '
-        Me.Label18.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label18.AutoSize = True
+        Me.Label18.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left)  _
+            Or System.Windows.Forms.AnchorStyles.Right),System.Windows.Forms.AnchorStyles)
+        Me.Label18.AutoSize = true
         Me.Label18.Location = New System.Drawing.Point(74, 265)
         Me.Label18.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label18.Name = "Label18"
@@ -1290,7 +1290,7 @@ Partial Class frmRingkasanKeluar
         '
         'Label8
         '
-        Me.Label8.AutoSize = True
+        Me.Label8.AutoSize = true
         Me.Label8.Location = New System.Drawing.Point(382, 265)
         Me.Label8.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label8.Name = "Label8"
@@ -1300,7 +1300,7 @@ Partial Class frmRingkasanKeluar
         '
         'Label3
         '
-        Me.Label3.AutoSize = True
+        Me.Label3.AutoSize = true
         Me.Label3.Location = New System.Drawing.Point(441, 225)
         Me.Label3.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label3.Name = "Label3"
@@ -1321,7 +1321,7 @@ Partial Class frmRingkasanKeluar
         '
         'Label2
         '
-        Me.Label2.AutoSize = True
+        Me.Label2.AutoSize = true
         Me.Label2.Location = New System.Drawing.Point(46, 66)
         Me.Label2.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label2.Name = "Label2"
@@ -1331,9 +1331,9 @@ Partial Class frmRingkasanKeluar
         '
         'Label12
         '
-        Me.Label12.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label12.AutoSize = True
+        Me.Label12.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left)  _
+            Or System.Windows.Forms.AnchorStyles.Right),System.Windows.Forms.AnchorStyles)
+        Me.Label12.AutoSize = true
         Me.Label12.Location = New System.Drawing.Point(9, 107)
         Me.Label12.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label12.Name = "Label12"
@@ -1351,7 +1351,7 @@ Partial Class frmRingkasanKeluar
         Me.GroupBox9.Padding = New System.Windows.Forms.Padding(4)
         Me.GroupBox9.Size = New System.Drawing.Size(1138, 146)
         Me.GroupBox9.TabIndex = 253
-        Me.GroupBox9.TabStop = False
+        Me.GroupBox9.TabStop = false
         Me.GroupBox9.Text = "TERAPI - Medikamentosa Selama Rawat Inap"
         '
         'txtTerapi
@@ -1376,7 +1376,7 @@ Partial Class frmRingkasanKeluar
         Me.GroupBox8.Padding = New System.Windows.Forms.Padding(4)
         Me.GroupBox8.Size = New System.Drawing.Size(1138, 545)
         Me.GroupBox8.TabIndex = 252
-        Me.GroupBox8.TabStop = False
+        Me.GroupBox8.TabStop = false
         Me.GroupBox8.Text = "DIAGNOSA"
         '
         'grdPROSEDUR
@@ -1413,23 +1413,23 @@ Partial Class frmRingkasanKeluar
         '
         'grvPROSEDUR
         '
-        Me.grvPROSEDUR.Appearance.Row.Options.UseFont = True
+        Me.grvPROSEDUR.Appearance.Row.Options.UseFont = true
         Me.grvPROSEDUR.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.colNAMA, Me.colKDPROSEDUR})
         Me.grvPROSEDUR.GridControl = Me.grdPROSEDUR
         Me.grvPROSEDUR.Name = "grvPROSEDUR"
-        Me.grvPROSEDUR.OptionsDetail.EnableMasterViewMode = False
-        Me.grvPROSEDUR.OptionsNavigation.AutoFocusNewRow = True
-        Me.grvPROSEDUR.OptionsNavigation.EnterMoveNextColumn = True
+        Me.grvPROSEDUR.OptionsDetail.EnableMasterViewMode = false
+        Me.grvPROSEDUR.OptionsNavigation.AutoFocusNewRow = true
+        Me.grvPROSEDUR.OptionsNavigation.EnterMoveNextColumn = true
         Me.grvPROSEDUR.OptionsView.NewItemRowPosition = DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.Bottom
         Me.grvPROSEDUR.OptionsView.ShowFilterPanelMode = DevExpress.XtraGrid.Views.Base.ShowFilterPanelMode.Never
-        Me.grvPROSEDUR.OptionsView.ShowGroupPanel = False
+        Me.grvPROSEDUR.OptionsView.ShowGroupPanel = false
         '
         'colNAMA
         '
         Me.colNAMA.Caption = "Nama Prosedur"
         Me.colNAMA.FieldName = "NAMA"
         Me.colNAMA.Name = "colNAMA"
-        Me.colNAMA.Visible = True
+        Me.colNAMA.Visible = true
         Me.colNAMA.VisibleIndex = 0
         Me.colNAMA.Width = 413
         '
@@ -1438,13 +1438,13 @@ Partial Class frmRingkasanKeluar
         Me.colKDPROSEDUR.Caption = "Kode ICD - 9"
         Me.colKDPROSEDUR.FieldName = "KDPROSEDUR"
         Me.colKDPROSEDUR.Name = "colKDPROSEDUR"
-        Me.colKDPROSEDUR.Visible = True
+        Me.colKDPROSEDUR.Visible = true
         Me.colKDPROSEDUR.VisibleIndex = 1
         Me.colKDPROSEDUR.Width = 122
         '
         'RepositoryItemSearchLookUpEdit10
         '
-        Me.RepositoryItemSearchLookUpEdit10.AutoHeight = False
+        Me.RepositoryItemSearchLookUpEdit10.AutoHeight = false
         Me.RepositoryItemSearchLookUpEdit10.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.RepositoryItemSearchLookUpEdit10.Name = "RepositoryItemSearchLookUpEdit10"
         Me.RepositoryItemSearchLookUpEdit10.NullText = ""
@@ -1455,20 +1455,20 @@ Partial Class frmRingkasanKeluar
         Me.GridView26.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn49})
         Me.GridView26.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView26.Name = "GridView26"
-        Me.GridView26.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView26.OptionsView.ShowGroupPanel = False
+        Me.GridView26.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView26.OptionsView.ShowGroupPanel = false
         '
         'GridColumn49
         '
         Me.GridColumn49.Caption = "Keterangan"
         Me.GridColumn49.FieldName = "DESCRIPTION"
         Me.GridColumn49.Name = "GridColumn49"
-        Me.GridColumn49.Visible = True
+        Me.GridColumn49.Visible = true
         Me.GridColumn49.VisibleIndex = 0
         '
         'RepositoryItemGridLookUpEdit4
         '
-        Me.RepositoryItemGridLookUpEdit4.AutoHeight = False
+        Me.RepositoryItemGridLookUpEdit4.AutoHeight = false
         Me.RepositoryItemGridLookUpEdit4.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.RepositoryItemGridLookUpEdit4.Name = "RepositoryItemGridLookUpEdit4"
         Me.RepositoryItemGridLookUpEdit4.NullText = ""
@@ -1479,26 +1479,26 @@ Partial Class frmRingkasanKeluar
         Me.GridView48.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn50})
         Me.GridView48.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView48.Name = "GridView48"
-        Me.GridView48.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView48.OptionsView.ShowGroupPanel = False
+        Me.GridView48.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView48.OptionsView.ShowGroupPanel = false
         '
         'GridColumn50
         '
         Me.GridColumn50.Caption = "Tampilan Nama"
         Me.GridColumn50.FieldName = "DESCRIPTION"
         Me.GridColumn50.Name = "GridColumn50"
-        Me.GridColumn50.Visible = True
+        Me.GridColumn50.Visible = true
         Me.GridColumn50.VisibleIndex = 0
         '
         'RepositoryItemCheckEdit5
         '
-        Me.RepositoryItemCheckEdit5.AutoHeight = False
+        Me.RepositoryItemCheckEdit5.AutoHeight = false
         Me.RepositoryItemCheckEdit5.Name = "RepositoryItemCheckEdit5"
         Me.RepositoryItemCheckEdit5.NullStyle = DevExpress.XtraEditors.Controls.StyleIndeterminate.Unchecked
         '
         'RepositoryItemSearchLookUpEdit11
         '
-        Me.RepositoryItemSearchLookUpEdit11.AutoHeight = False
+        Me.RepositoryItemSearchLookUpEdit11.AutoHeight = false
         Me.RepositoryItemSearchLookUpEdit11.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.RepositoryItemSearchLookUpEdit11.Name = "RepositoryItemSearchLookUpEdit11"
         Me.RepositoryItemSearchLookUpEdit11.NullText = ""
@@ -1509,15 +1509,15 @@ Partial Class frmRingkasanKeluar
         Me.GridView49.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn51})
         Me.GridView49.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView49.Name = "GridView49"
-        Me.GridView49.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView49.OptionsView.ShowGroupPanel = False
+        Me.GridView49.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView49.OptionsView.ShowGroupPanel = false
         '
         'GridColumn51
         '
         Me.GridColumn51.Caption = "Tampilan Nama"
         Me.GridColumn51.FieldName = "DESCRIPTION"
         Me.GridColumn51.Name = "GridColumn51"
-        Me.GridColumn51.Visible = True
+        Me.GridColumn51.Visible = true
         Me.GridColumn51.VisibleIndex = 0
         '
         'RepositoryItemMemoEdit5
@@ -1526,7 +1526,7 @@ Partial Class frmRingkasanKeluar
         '
         'RepositoryItemSearchLookUpEdit12
         '
-        Me.RepositoryItemSearchLookUpEdit12.AutoHeight = False
+        Me.RepositoryItemSearchLookUpEdit12.AutoHeight = false
         Me.RepositoryItemSearchLookUpEdit12.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.RepositoryItemSearchLookUpEdit12.Name = "RepositoryItemSearchLookUpEdit12"
         Me.RepositoryItemSearchLookUpEdit12.NullText = ""
@@ -1537,20 +1537,20 @@ Partial Class frmRingkasanKeluar
         Me.GridView50.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn52})
         Me.GridView50.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView50.Name = "GridView50"
-        Me.GridView50.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView50.OptionsView.ShowGroupPanel = False
+        Me.GridView50.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView50.OptionsView.ShowGroupPanel = false
         '
         'GridColumn52
         '
         Me.GridColumn52.Caption = "Obat"
         Me.GridColumn52.FieldName = "NMITEM2"
         Me.GridColumn52.Name = "GridColumn52"
-        Me.GridColumn52.Visible = True
+        Me.GridColumn52.Visible = true
         Me.GridColumn52.VisibleIndex = 0
         '
         'RepositoryItemComboBox4
         '
-        Me.RepositoryItemComboBox4.AutoHeight = False
+        Me.RepositoryItemComboBox4.AutoHeight = false
         Me.RepositoryItemComboBox4.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.RepositoryItemComboBox4.Items.AddRange(New Object() {"Primer", "Sekunder"})
         Me.RepositoryItemComboBox4.Name = "RepositoryItemComboBox4"
@@ -1559,9 +1559,9 @@ Partial Class frmRingkasanKeluar
         'TableLayoutPanel5
         '
         Me.TableLayoutPanel5.ColumnCount = 3
-        Me.TableLayoutPanel5.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20.0!))
-        Me.TableLayoutPanel5.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30.0!))
-        Me.TableLayoutPanel5.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50.0!))
+        Me.TableLayoutPanel5.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20!))
+        Me.TableLayoutPanel5.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30!))
+        Me.TableLayoutPanel5.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50!))
         Me.TableLayoutPanel5.Controls.Add(Me.Button9, 0, 0)
         Me.TableLayoutPanel5.Controls.Add(Me.GridLookUpEdit2, 2, 0)
         Me.TableLayoutPanel5.Controls.Add(Me.TextBox10, 1, 0)
@@ -1570,8 +1570,8 @@ Partial Class frmRingkasanKeluar
         Me.TableLayoutPanel5.Margin = New System.Windows.Forms.Padding(4)
         Me.TableLayoutPanel5.Name = "TableLayoutPanel5"
         Me.TableLayoutPanel5.RowCount = 1
-        Me.TableLayoutPanel5.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100.0!))
-        Me.TableLayoutPanel5.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38.0!))
+        Me.TableLayoutPanel5.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100!))
+        Me.TableLayoutPanel5.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38!))
         Me.TableLayoutPanel5.Size = New System.Drawing.Size(1130, 38)
         Me.TableLayoutPanel5.TabIndex = 18
         '
@@ -1584,7 +1584,7 @@ Partial Class frmRingkasanKeluar
         Me.Button9.Size = New System.Drawing.Size(218, 30)
         Me.Button9.TabIndex = 3
         Me.Button9.Text = "Cari Prosedur"
-        Me.Button9.UseVisualStyleBackColor = True
+        Me.Button9.UseVisualStyleBackColor = true
         '
         'GridLookUpEdit2
         '
@@ -1605,15 +1605,15 @@ Partial Class frmRingkasanKeluar
         Me.GridView20.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn40, Me.GridColumn41})
         Me.GridView20.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView20.Name = "GridView20"
-        Me.GridView20.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView20.OptionsView.ShowGroupPanel = False
+        Me.GridView20.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView20.OptionsView.ShowGroupPanel = false
         '
         'GridColumn40
         '
         Me.GridColumn40.Caption = "Nama"
         Me.GridColumn40.FieldName = "nama"
         Me.GridColumn40.Name = "GridColumn40"
-        Me.GridColumn40.Visible = True
+        Me.GridColumn40.Visible = true
         Me.GridColumn40.VisibleIndex = 0
         Me.GridColumn40.Width = 566
         '
@@ -1622,7 +1622,7 @@ Partial Class frmRingkasanKeluar
         Me.GridColumn41.Caption = "Kode"
         Me.GridColumn41.FieldName = "kode"
         Me.GridColumn41.Name = "GridColumn41"
-        Me.GridColumn41.Visible = True
+        Me.GridColumn41.Visible = true
         Me.GridColumn41.VisibleIndex = 1
         Me.GridColumn41.Width = 143
         '
@@ -1670,23 +1670,23 @@ Partial Class frmRingkasanKeluar
         '
         'grvDiagnosa
         '
-        Me.grvDiagnosa.Appearance.Row.Options.UseFont = True
+        Me.grvDiagnosa.Appearance.Row.Options.UseFont = true
         Me.grvDiagnosa.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.colNAMADIAGNOSA, Me.colKDDIAGNOSA, Me.colKATEGORI})
         Me.grvDiagnosa.GridControl = Me.grdDiagnosa
         Me.grvDiagnosa.Name = "grvDiagnosa"
-        Me.grvDiagnosa.OptionsDetail.EnableMasterViewMode = False
-        Me.grvDiagnosa.OptionsNavigation.AutoFocusNewRow = True
-        Me.grvDiagnosa.OptionsNavigation.EnterMoveNextColumn = True
+        Me.grvDiagnosa.OptionsDetail.EnableMasterViewMode = false
+        Me.grvDiagnosa.OptionsNavigation.AutoFocusNewRow = true
+        Me.grvDiagnosa.OptionsNavigation.EnterMoveNextColumn = true
         Me.grvDiagnosa.OptionsView.NewItemRowPosition = DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.Bottom
         Me.grvDiagnosa.OptionsView.ShowFilterPanelMode = DevExpress.XtraGrid.Views.Base.ShowFilterPanelMode.Never
-        Me.grvDiagnosa.OptionsView.ShowGroupPanel = False
+        Me.grvDiagnosa.OptionsView.ShowGroupPanel = false
         '
         'colNAMADIAGNOSA
         '
         Me.colNAMADIAGNOSA.Caption = "Nama Diagnosa"
         Me.colNAMADIAGNOSA.FieldName = "NAMADIAGNOSA"
         Me.colNAMADIAGNOSA.Name = "colNAMADIAGNOSA"
-        Me.colNAMADIAGNOSA.Visible = True
+        Me.colNAMADIAGNOSA.Visible = true
         Me.colNAMADIAGNOSA.VisibleIndex = 0
         Me.colNAMADIAGNOSA.Width = 413
         '
@@ -1695,7 +1695,7 @@ Partial Class frmRingkasanKeluar
         Me.colKDDIAGNOSA.Caption = "Kode ICD - 10"
         Me.colKDDIAGNOSA.FieldName = "KDDIAGNOSA"
         Me.colKDDIAGNOSA.Name = "colKDDIAGNOSA"
-        Me.colKDDIAGNOSA.Visible = True
+        Me.colKDDIAGNOSA.Visible = true
         Me.colKDDIAGNOSA.VisibleIndex = 1
         Me.colKDDIAGNOSA.Width = 122
         '
@@ -1705,16 +1705,16 @@ Partial Class frmRingkasanKeluar
         Me.colKATEGORI.ColumnEdit = Me.RepositoryItemComboBox3
         Me.colKATEGORI.FieldName = "KATEGORI"
         Me.colKATEGORI.Name = "colKATEGORI"
-        Me.colKATEGORI.OptionsFilter.AllowAutoFilter = False
-        Me.colKATEGORI.OptionsFilter.AllowFilter = False
-        Me.colKATEGORI.OptionsFilter.ImmediateUpdateAutoFilter = False
-        Me.colKATEGORI.Visible = True
+        Me.colKATEGORI.OptionsFilter.AllowAutoFilter = false
+        Me.colKATEGORI.OptionsFilter.AllowFilter = false
+        Me.colKATEGORI.OptionsFilter.ImmediateUpdateAutoFilter = false
+        Me.colKATEGORI.Visible = true
         Me.colKATEGORI.VisibleIndex = 2
         Me.colKATEGORI.Width = 174
         '
         'RepositoryItemComboBox3
         '
-        Me.RepositoryItemComboBox3.AutoHeight = False
+        Me.RepositoryItemComboBox3.AutoHeight = false
         Me.RepositoryItemComboBox3.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.RepositoryItemComboBox3.Items.AddRange(New Object() {"Primer", "Sekunder"})
         Me.RepositoryItemComboBox3.Name = "RepositoryItemComboBox3"
@@ -1722,7 +1722,7 @@ Partial Class frmRingkasanKeluar
         '
         'RepositoryItemSearchLookUpEdit1
         '
-        Me.RepositoryItemSearchLookUpEdit1.AutoHeight = False
+        Me.RepositoryItemSearchLookUpEdit1.AutoHeight = false
         Me.RepositoryItemSearchLookUpEdit1.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.RepositoryItemSearchLookUpEdit1.Name = "RepositoryItemSearchLookUpEdit1"
         Me.RepositoryItemSearchLookUpEdit1.NullText = ""
@@ -1733,20 +1733,20 @@ Partial Class frmRingkasanKeluar
         Me.GridView16.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn36})
         Me.GridView16.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView16.Name = "GridView16"
-        Me.GridView16.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView16.OptionsView.ShowGroupPanel = False
+        Me.GridView16.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView16.OptionsView.ShowGroupPanel = false
         '
         'GridColumn36
         '
         Me.GridColumn36.Caption = "Keterangan"
         Me.GridColumn36.FieldName = "DESCRIPTION"
         Me.GridColumn36.Name = "GridColumn36"
-        Me.GridColumn36.Visible = True
+        Me.GridColumn36.Visible = true
         Me.GridColumn36.VisibleIndex = 0
         '
         'RepositoryItemGridLookUpEdit1
         '
-        Me.RepositoryItemGridLookUpEdit1.AutoHeight = False
+        Me.RepositoryItemGridLookUpEdit1.AutoHeight = false
         Me.RepositoryItemGridLookUpEdit1.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.RepositoryItemGridLookUpEdit1.Name = "RepositoryItemGridLookUpEdit1"
         Me.RepositoryItemGridLookUpEdit1.NullText = ""
@@ -1757,26 +1757,26 @@ Partial Class frmRingkasanKeluar
         Me.GridView17.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn37})
         Me.GridView17.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView17.Name = "GridView17"
-        Me.GridView17.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView17.OptionsView.ShowGroupPanel = False
+        Me.GridView17.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView17.OptionsView.ShowGroupPanel = false
         '
         'GridColumn37
         '
         Me.GridColumn37.Caption = "Tampilan Nama"
         Me.GridColumn37.FieldName = "DESCRIPTION"
         Me.GridColumn37.Name = "GridColumn37"
-        Me.GridColumn37.Visible = True
+        Me.GridColumn37.Visible = true
         Me.GridColumn37.VisibleIndex = 0
         '
         'RepositoryItemCheckEdit4
         '
-        Me.RepositoryItemCheckEdit4.AutoHeight = False
+        Me.RepositoryItemCheckEdit4.AutoHeight = false
         Me.RepositoryItemCheckEdit4.Name = "RepositoryItemCheckEdit4"
         Me.RepositoryItemCheckEdit4.NullStyle = DevExpress.XtraEditors.Controls.StyleIndeterminate.Unchecked
         '
         'RepositoryItemSearchLookUpEdit2
         '
-        Me.RepositoryItemSearchLookUpEdit2.AutoHeight = False
+        Me.RepositoryItemSearchLookUpEdit2.AutoHeight = false
         Me.RepositoryItemSearchLookUpEdit2.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.RepositoryItemSearchLookUpEdit2.Name = "RepositoryItemSearchLookUpEdit2"
         Me.RepositoryItemSearchLookUpEdit2.NullText = ""
@@ -1787,15 +1787,15 @@ Partial Class frmRingkasanKeluar
         Me.GridView18.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn38})
         Me.GridView18.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView18.Name = "GridView18"
-        Me.GridView18.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView18.OptionsView.ShowGroupPanel = False
+        Me.GridView18.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView18.OptionsView.ShowGroupPanel = false
         '
         'GridColumn38
         '
         Me.GridColumn38.Caption = "Tampilan Nama"
         Me.GridColumn38.FieldName = "DESCRIPTION"
         Me.GridColumn38.Name = "GridColumn38"
-        Me.GridColumn38.Visible = True
+        Me.GridColumn38.Visible = true
         Me.GridColumn38.VisibleIndex = 0
         '
         'RepositoryItemMemoEdit4
@@ -1804,7 +1804,7 @@ Partial Class frmRingkasanKeluar
         '
         'RepositoryItemSearchLookUpEdit3
         '
-        Me.RepositoryItemSearchLookUpEdit3.AutoHeight = False
+        Me.RepositoryItemSearchLookUpEdit3.AutoHeight = false
         Me.RepositoryItemSearchLookUpEdit3.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.RepositoryItemSearchLookUpEdit3.Name = "RepositoryItemSearchLookUpEdit3"
         Me.RepositoryItemSearchLookUpEdit3.NullText = ""
@@ -1815,23 +1815,23 @@ Partial Class frmRingkasanKeluar
         Me.GridView19.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn39})
         Me.GridView19.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView19.Name = "GridView19"
-        Me.GridView19.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView19.OptionsView.ShowGroupPanel = False
+        Me.GridView19.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView19.OptionsView.ShowGroupPanel = false
         '
         'GridColumn39
         '
         Me.GridColumn39.Caption = "Obat"
         Me.GridColumn39.FieldName = "NMITEM2"
         Me.GridColumn39.Name = "GridColumn39"
-        Me.GridColumn39.Visible = True
+        Me.GridColumn39.Visible = true
         Me.GridColumn39.VisibleIndex = 0
         '
         'TableLayoutPanel4
         '
         Me.TableLayoutPanel4.ColumnCount = 3
-        Me.TableLayoutPanel4.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20.0!))
-        Me.TableLayoutPanel4.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30.0!))
-        Me.TableLayoutPanel4.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50.0!))
+        Me.TableLayoutPanel4.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20!))
+        Me.TableLayoutPanel4.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30!))
+        Me.TableLayoutPanel4.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50!))
         Me.TableLayoutPanel4.Controls.Add(Me.btnCariDiagnosa, 0, 0)
         Me.TableLayoutPanel4.Controls.Add(Me.grdCariDiagnosa, 2, 0)
         Me.TableLayoutPanel4.Controls.Add(Me.txtCariDiagnosa, 1, 0)
@@ -1840,7 +1840,7 @@ Partial Class frmRingkasanKeluar
         Me.TableLayoutPanel4.Margin = New System.Windows.Forms.Padding(4)
         Me.TableLayoutPanel4.Name = "TableLayoutPanel4"
         Me.TableLayoutPanel4.RowCount = 1
-        Me.TableLayoutPanel4.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100.0!))
+        Me.TableLayoutPanel4.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100!))
         Me.TableLayoutPanel4.Size = New System.Drawing.Size(1130, 38)
         Me.TableLayoutPanel4.TabIndex = 18
         '
@@ -1853,7 +1853,7 @@ Partial Class frmRingkasanKeluar
         Me.btnCariDiagnosa.Size = New System.Drawing.Size(218, 30)
         Me.btnCariDiagnosa.TabIndex = 3
         Me.btnCariDiagnosa.Text = "Cari Diagnosa"
-        Me.btnCariDiagnosa.UseVisualStyleBackColor = True
+        Me.btnCariDiagnosa.UseVisualStyleBackColor = true
         '
         'grdCariDiagnosa
         '
@@ -1874,15 +1874,15 @@ Partial Class frmRingkasanKeluar
         Me.GridView14.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn25, Me.GridColumn26})
         Me.GridView14.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView14.Name = "GridView14"
-        Me.GridView14.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView14.OptionsView.ShowGroupPanel = False
+        Me.GridView14.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView14.OptionsView.ShowGroupPanel = false
         '
         'GridColumn25
         '
         Me.GridColumn25.Caption = "Nama"
         Me.GridColumn25.FieldName = "nama"
         Me.GridColumn25.Name = "GridColumn25"
-        Me.GridColumn25.Visible = True
+        Me.GridColumn25.Visible = true
         Me.GridColumn25.VisibleIndex = 0
         Me.GridColumn25.Width = 566
         '
@@ -1891,7 +1891,7 @@ Partial Class frmRingkasanKeluar
         Me.GridColumn26.Caption = "Kode"
         Me.GridColumn26.FieldName = "kode"
         Me.GridColumn26.Name = "GridColumn26"
-        Me.GridColumn26.Visible = True
+        Me.GridColumn26.Visible = true
         Me.GridColumn26.VisibleIndex = 1
         Me.GridColumn26.Width = 143
         '
@@ -1915,7 +1915,7 @@ Partial Class frmRingkasanKeluar
         Me.GroupBox6.Padding = New System.Windows.Forms.Padding(4)
         Me.GroupBox6.Size = New System.Drawing.Size(1138, 146)
         Me.GroupBox6.TabIndex = 251
-        Me.GroupBox6.TabStop = False
+        Me.GroupBox6.TabStop = false
         Me.GroupBox6.Text = "INDIKASI RAWAT"
         '
         'txtIndikasiRawat
@@ -1937,7 +1937,7 @@ Partial Class frmRingkasanKeluar
         Me.GroupBox7.Padding = New System.Windows.Forms.Padding(4)
         Me.GroupBox7.Size = New System.Drawing.Size(1138, 146)
         Me.GroupBox7.TabIndex = 250
-        Me.GroupBox7.TabStop = False
+        Me.GroupBox7.TabStop = false
         Me.GroupBox7.Text = "PEMERIKSAAN PENUNJANG"
         '
         'txtHasilPemeriksaan
@@ -1959,7 +1959,7 @@ Partial Class frmRingkasanKeluar
         Me.GroupBox5.Padding = New System.Windows.Forms.Padding(4)
         Me.GroupBox5.Size = New System.Drawing.Size(1138, 284)
         Me.GroupBox5.TabIndex = 250
-        Me.GroupBox5.TabStop = False
+        Me.GroupBox5.TabStop = false
         Me.GroupBox5.Text = "PEMERIKSAAN FISIK"
         '
         'txtPemeriksaanFisik
@@ -1981,7 +1981,7 @@ Partial Class frmRingkasanKeluar
         Me.GroupBox4.Padding = New System.Windows.Forms.Padding(4)
         Me.GroupBox4.Size = New System.Drawing.Size(1138, 146)
         Me.GroupBox4.TabIndex = 249
-        Me.GroupBox4.TabStop = False
+        Me.GroupBox4.TabStop = false
         Me.GroupBox4.Text = "KOMORBIDITAS"
         '
         'txtKomorbiditasLain
@@ -2003,7 +2003,7 @@ Partial Class frmRingkasanKeluar
         Me.GroupBox3.Padding = New System.Windows.Forms.Padding(4)
         Me.GroupBox3.Size = New System.Drawing.Size(1138, 219)
         Me.GroupBox3.TabIndex = 248
-        Me.GroupBox3.TabStop = False
+        Me.GroupBox3.TabStop = false
         Me.GroupBox3.Text = "ANAMNESA"
         '
         'txtAnamnesa
@@ -2025,7 +2025,7 @@ Partial Class frmRingkasanKeluar
         Me.GroupBox2.Padding = New System.Windows.Forms.Padding(4)
         Me.GroupBox2.Size = New System.Drawing.Size(1138, 79)
         Me.GroupBox2.TabIndex = 247
-        Me.GroupBox2.TabStop = False
+        Me.GroupBox2.TabStop = false
         Me.GroupBox2.Text = "KELUHAN UTAMA"
         '
         'txtKeluhanUtama
@@ -2049,7 +2049,7 @@ Partial Class frmRingkasanKeluar
         '
         'Panel6
         '
-        Me.Panel6.BackColor = System.Drawing.Color.FromArgb(CType(CType(235, Byte), Integer), CType(CType(236, Byte), Integer), CType(CType(239, Byte), Integer))
+        Me.Panel6.BackColor = System.Drawing.Color.FromArgb(CType(CType(235,Byte),Integer), CType(CType(236,Byte),Integer), CType(CType(239,Byte),Integer))
         Me.Panel6.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.Panel6.Controls.Add(Me.TableLayoutPanel3)
         Me.Panel6.Dock = System.Windows.Forms.DockStyle.Fill
@@ -2062,11 +2062,11 @@ Partial Class frmRingkasanKeluar
         'TableLayoutPanel3
         '
         Me.TableLayoutPanel3.ColumnCount = 4
-        Me.TableLayoutPanel3.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25.0!))
-        Me.TableLayoutPanel3.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25.0!))
-        Me.TableLayoutPanel3.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25.0!))
-        Me.TableLayoutPanel3.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25.0!))
-        Me.TableLayoutPanel3.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 30.0!))
+        Me.TableLayoutPanel3.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25!))
+        Me.TableLayoutPanel3.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25!))
+        Me.TableLayoutPanel3.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25!))
+        Me.TableLayoutPanel3.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25!))
+        Me.TableLayoutPanel3.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 30!))
         Me.TableLayoutPanel3.Controls.Add(Me.grdDokter5, 3, 3)
         Me.TableLayoutPanel3.Controls.Add(Me.grdDokter4, 3, 2)
         Me.TableLayoutPanel3.Controls.Add(Me.grdDokter3, 3, 1)
@@ -2088,17 +2088,17 @@ Partial Class frmRingkasanKeluar
         Me.TableLayoutPanel3.Margin = New System.Windows.Forms.Padding(4)
         Me.TableLayoutPanel3.Name = "TableLayoutPanel3"
         Me.TableLayoutPanel3.RowCount = 4
-        Me.TableLayoutPanel3.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25.0!))
-        Me.TableLayoutPanel3.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25.0!))
-        Me.TableLayoutPanel3.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25.0!))
-        Me.TableLayoutPanel3.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25.0!))
+        Me.TableLayoutPanel3.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25!))
+        Me.TableLayoutPanel3.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25!))
+        Me.TableLayoutPanel3.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25!))
+        Me.TableLayoutPanel3.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25!))
         Me.TableLayoutPanel3.Size = New System.Drawing.Size(1136, 176)
         Me.TableLayoutPanel3.TabIndex = 232
         '
         'grdDokter5
         '
         Me.grdDokter5.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.grdDokter5.EnterMoveNextControl = True
+        Me.grdDokter5.EnterMoveNextControl = true
         Me.grdDokter5.Location = New System.Drawing.Point(856, 136)
         Me.grdDokter5.Margin = New System.Windows.Forms.Padding(4)
         Me.grdDokter5.Name = "grdDokter5"
@@ -2114,22 +2114,22 @@ Partial Class frmRingkasanKeluar
         Me.GridView4.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn5})
         Me.GridView4.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView4.Name = "GridView4"
-        Me.GridView4.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView4.OptionsView.ShowAutoFilterRow = True
-        Me.GridView4.OptionsView.ShowGroupPanel = False
+        Me.GridView4.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView4.OptionsView.ShowAutoFilterRow = true
+        Me.GridView4.OptionsView.ShowGroupPanel = false
         '
         'GridColumn5
         '
         Me.GridColumn5.Caption = "Name Display"
         Me.GridColumn5.FieldName = "NAME_DISPLAY"
         Me.GridColumn5.Name = "GridColumn5"
-        Me.GridColumn5.Visible = True
+        Me.GridColumn5.Visible = true
         Me.GridColumn5.VisibleIndex = 0
         '
         'grdDokter4
         '
         Me.grdDokter4.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.grdDokter4.EnterMoveNextControl = True
+        Me.grdDokter4.EnterMoveNextControl = true
         Me.grdDokter4.Location = New System.Drawing.Point(856, 92)
         Me.grdDokter4.Margin = New System.Windows.Forms.Padding(4)
         Me.grdDokter4.Name = "grdDokter4"
@@ -2145,22 +2145,22 @@ Partial Class frmRingkasanKeluar
         Me.GridView3.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn3})
         Me.GridView3.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView3.Name = "GridView3"
-        Me.GridView3.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView3.OptionsView.ShowAutoFilterRow = True
-        Me.GridView3.OptionsView.ShowGroupPanel = False
+        Me.GridView3.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView3.OptionsView.ShowAutoFilterRow = true
+        Me.GridView3.OptionsView.ShowGroupPanel = false
         '
         'GridColumn3
         '
         Me.GridColumn3.Caption = "Name Display"
         Me.GridColumn3.FieldName = "NAME_DISPLAY"
         Me.GridColumn3.Name = "GridColumn3"
-        Me.GridColumn3.Visible = True
+        Me.GridColumn3.Visible = true
         Me.GridColumn3.VisibleIndex = 0
         '
         'grdDokter3
         '
         Me.grdDokter3.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.grdDokter3.EnterMoveNextControl = True
+        Me.grdDokter3.EnterMoveNextControl = true
         Me.grdDokter3.Location = New System.Drawing.Point(856, 48)
         Me.grdDokter3.Margin = New System.Windows.Forms.Padding(4)
         Me.grdDokter3.Name = "grdDokter3"
@@ -2176,16 +2176,16 @@ Partial Class frmRingkasanKeluar
         Me.GridView2.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn2})
         Me.GridView2.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView2.Name = "GridView2"
-        Me.GridView2.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView2.OptionsView.ShowAutoFilterRow = True
-        Me.GridView2.OptionsView.ShowGroupPanel = False
+        Me.GridView2.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView2.OptionsView.ShowAutoFilterRow = true
+        Me.GridView2.OptionsView.ShowGroupPanel = false
         '
         'GridColumn2
         '
         Me.GridColumn2.Caption = "Name Display"
         Me.GridColumn2.FieldName = "NAME_DISPLAY"
         Me.GridColumn2.Name = "GridColumn2"
-        Me.GridColumn2.Visible = True
+        Me.GridColumn2.Visible = true
         Me.GridColumn2.VisibleIndex = 0
         '
         'LabelControl4
@@ -2227,7 +2227,7 @@ Partial Class frmRingkasanKeluar
         'grdDokter2
         '
         Me.grdDokter2.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.grdDokter2.EnterMoveNextControl = True
+        Me.grdDokter2.EnterMoveNextControl = true
         Me.grdDokter2.Location = New System.Drawing.Point(856, 4)
         Me.grdDokter2.Margin = New System.Windows.Forms.Padding(4)
         Me.grdDokter2.Name = "grdDokter2"
@@ -2243,16 +2243,16 @@ Partial Class frmRingkasanKeluar
         Me.GridView1.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn1})
         Me.GridView1.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView1.Name = "GridView1"
-        Me.GridView1.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView1.OptionsView.ShowAutoFilterRow = True
-        Me.GridView1.OptionsView.ShowGroupPanel = False
+        Me.GridView1.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView1.OptionsView.ShowAutoFilterRow = true
+        Me.GridView1.OptionsView.ShowGroupPanel = false
         '
         'GridColumn1
         '
         Me.GridColumn1.Caption = "Name Display"
         Me.GridColumn1.FieldName = "NAME_DISPLAY"
         Me.GridColumn1.Name = "GridColumn1"
-        Me.GridColumn1.Visible = True
+        Me.GridColumn1.Visible = true
         Me.GridColumn1.VisibleIndex = 0
         '
         'grdKDDEPARTMENT
@@ -2264,7 +2264,6 @@ Partial Class frmRingkasanKeluar
         Me.grdKDDEPARTMENT.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDDEPARTMENT.Properties.NullText = ""
         Me.grdKDDEPARTMENT.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
-        Me.grdKDDEPARTMENT.Properties.ReadOnly = True
         Me.grdKDDEPARTMENT.Properties.View = Me.SearchLookUpEdit1View
         Me.grdKDDEPARTMENT.Size = New System.Drawing.Size(274, 26)
         Me.grdKDDEPARTMENT.TabIndex = 249
@@ -2274,16 +2273,16 @@ Partial Class frmRingkasanKeluar
         Me.SearchLookUpEdit1View.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn4, Me.colTERSEDIA})
         Me.SearchLookUpEdit1View.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.SearchLookUpEdit1View.Name = "SearchLookUpEdit1View"
-        Me.SearchLookUpEdit1View.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.SearchLookUpEdit1View.OptionsView.ShowAutoFilterRow = True
-        Me.SearchLookUpEdit1View.OptionsView.ShowGroupPanel = False
+        Me.SearchLookUpEdit1View.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.SearchLookUpEdit1View.OptionsView.ShowAutoFilterRow = true
+        Me.SearchLookUpEdit1View.OptionsView.ShowGroupPanel = false
         '
         'GridColumn4
         '
         Me.GridColumn4.Caption = "Name Display"
         Me.GridColumn4.FieldName = "NAME_DISPLAY"
         Me.GridColumn4.Name = "GridColumn4"
-        Me.GridColumn4.Visible = True
+        Me.GridColumn4.Visible = true
         Me.GridColumn4.VisibleIndex = 0
         '
         'colTERSEDIA
@@ -2291,19 +2290,18 @@ Partial Class frmRingkasanKeluar
         Me.colTERSEDIA.Caption = "Tersedia"
         Me.colTERSEDIA.FieldName = "TERSEDIA"
         Me.colTERSEDIA.Name = "colTERSEDIA"
-        Me.colTERSEDIA.Visible = True
+        Me.colTERSEDIA.Visible = true
         Me.colTERSEDIA.VisibleIndex = 1
         '
         'grdDPJP
         '
-        Me.grdDPJP.EnterMoveNextControl = True
+        Me.grdDPJP.EnterMoveNextControl = true
         Me.grdDPJP.Location = New System.Drawing.Point(288, 92)
         Me.grdDPJP.Margin = New System.Windows.Forms.Padding(4)
         Me.grdDPJP.Name = "grdDPJP"
         Me.grdDPJP.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdDPJP.Properties.NullText = ""
         Me.grdDPJP.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
-        Me.grdDPJP.Properties.ReadOnly = True
         Me.grdDPJP.Properties.View = Me.grvDPJP
         Me.grdDPJP.Size = New System.Drawing.Size(274, 26)
         Me.grdDPJP.TabIndex = 232
@@ -2313,30 +2311,30 @@ Partial Class frmRingkasanKeluar
         Me.grvDPJP.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn22})
         Me.grvDPJP.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvDPJP.Name = "grvDPJP"
-        Me.grvDPJP.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvDPJP.OptionsView.ShowAutoFilterRow = True
-        Me.grvDPJP.OptionsView.ShowGroupPanel = False
+        Me.grvDPJP.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvDPJP.OptionsView.ShowAutoFilterRow = true
+        Me.grvDPJP.OptionsView.ShowGroupPanel = false
         '
         'GridColumn22
         '
         Me.GridColumn22.Caption = "Name Display"
         Me.GridColumn22.FieldName = "NAME_DISPLAY"
         Me.GridColumn22.Name = "GridColumn22"
-        Me.GridColumn22.Visible = True
+        Me.GridColumn22.Visible = true
         Me.GridColumn22.VisibleIndex = 0
         '
         'deTANGGALPULANG
         '
         Me.deTANGGALPULANG.Dock = System.Windows.Forms.DockStyle.Fill
         Me.deTANGGALPULANG.EditValue = Nothing
-        Me.deTANGGALPULANG.EnterMoveNextControl = True
+        Me.deTANGGALPULANG.EnterMoveNextControl = true
         Me.deTANGGALPULANG.Location = New System.Drawing.Point(288, 48)
         Me.deTANGGALPULANG.Margin = New System.Windows.Forms.Padding(4)
         Me.deTANGGALPULANG.Name = "deTANGGALPULANG"
         Me.deTANGGALPULANG.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.deTANGGALPULANG.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.deTANGGALPULANG.Properties.Mask.EditMask = "dd-MM-yyyy HH:mm"
-        Me.deTANGGALPULANG.Properties.Mask.UseMaskAsDisplayFormat = True
+        Me.deTANGGALPULANG.Properties.Mask.UseMaskAsDisplayFormat = true
         Me.deTANGGALPULANG.Size = New System.Drawing.Size(276, 26)
         Me.deTANGGALPULANG.TabIndex = 222
         '
@@ -2392,15 +2390,15 @@ Partial Class frmRingkasanKeluar
         '
         Me.deTANGGALMASUK.Dock = System.Windows.Forms.DockStyle.Fill
         Me.deTANGGALMASUK.EditValue = Nothing
-        Me.deTANGGALMASUK.EnterMoveNextControl = True
+        Me.deTANGGALMASUK.EnterMoveNextControl = true
         Me.deTANGGALMASUK.Location = New System.Drawing.Point(288, 4)
         Me.deTANGGALMASUK.Margin = New System.Windows.Forms.Padding(4)
         Me.deTANGGALMASUK.Name = "deTANGGALMASUK"
         Me.deTANGGALMASUK.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.deTANGGALMASUK.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.deTANGGALMASUK.Properties.Mask.EditMask = "dd-MM-yyyy HH:mm"
-        Me.deTANGGALMASUK.Properties.Mask.UseMaskAsDisplayFormat = True
-        Me.deTANGGALMASUK.Properties.ReadOnly = True
+        Me.deTANGGALMASUK.Properties.Mask.UseMaskAsDisplayFormat = true
+        Me.deTANGGALMASUK.Properties.ReadOnly = true
         Me.deTANGGALMASUK.Size = New System.Drawing.Size(276, 26)
         Me.deTANGGALMASUK.TabIndex = 222
         '
@@ -2418,9 +2416,9 @@ Partial Class frmRingkasanKeluar
         '
         'frmRingkasanKeluar
         '
-        Me.Appearance.BackColor = System.Drawing.Color.FromArgb(CType(CType(235, Byte), Integer), CType(CType(236, Byte), Integer), CType(CType(239, Byte), Integer))
-        Me.Appearance.Options.UseBackColor = True
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 19.0!)
+        Me.Appearance.BackColor = System.Drawing.Color.FromArgb(CType(CType(235,Byte),Integer), CType(CType(236,Byte),Integer), CType(CType(239,Byte),Integer))
+        Me.Appearance.Options.UseBackColor = true
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9!, 19!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1170, 814)
         Me.Controls.Add(Me.Panel9)
@@ -2430,149 +2428,149 @@ Partial Class frmRingkasanKeluar
         Me.Controls.Add(Me.barDockControlBottom)
         Me.Controls.Add(Me.barDockControlTop)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D
-        Me.KeyPreview = True
+        Me.KeyPreview = true
         Me.Margin = New System.Windows.Forms.Padding(4)
         Me.Name = "frmRingkasanKeluar"
-        Me.ShowIcon = False
+        Me.ShowIcon = false
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Panel1.ResumeLayout(False)
-        CType(Me.barManager, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.progressBarSave, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.progressSave, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.Panel9.ResumeLayout(False)
-        CType(Me.PanelControl36, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.PanelControl36.ResumeLayout(False)
-        CType(Me.GroupControl5, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.GroupControl5.ResumeLayout(False)
-        CType(Me.GroupControl8, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.GroupControl8.ResumeLayout(False)
-        CType(Me.txtEdukasidanIntruksi.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.GroupControl7, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.GroupControl7.ResumeLayout(False)
-        CType(Me.txtObatPulang.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PanelControl24, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.PanelControl24.ResumeLayout(False)
-        CType(Me.CheckEdit25.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.CheckEdit32.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.CheckEdit31.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.GroupControl6, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.GroupControl6.ResumeLayout(False)
-        Me.GroupControl6.PerformLayout()
-        CType(Me.ComboBoxEdit1.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.CheckEdit22.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.DateEdit4.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.DateEdit4.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.CheckEdit24.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.CheckEdit21.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.CheckEdit23.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.GroupBox10.ResumeLayout(False)
-        CType(Me.GroupControl4, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.GroupControl4.ResumeLayout(False)
-        CType(Me.CheckEdit26.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.CheckEdit27.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.CheckEdit30.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.CheckEdit28.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.CheckEdit29.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.GroupControl3, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.GroupControl3.ResumeLayout(False)
-        CType(Me.chkKEADAANSAATKELUAR_1.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.chkKEADAANSAATKELUAR_2.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.chkKEADAANSAATKELUAR_5.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.chkKEADAANSAATKELUAR_3.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.chkKEADAANSAATKELUAR_4.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.GroupControl2, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.GroupControl2.ResumeLayout(False)
-        CType(Me.txtSebabKematian.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.GroupControl1, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.GroupControl1.ResumeLayout(False)
-        CType(Me.txtCatatanPenting.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PanelControl29, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.PanelControl29.ResumeLayout(False)
-        Me.PanelControl29.PerformLayout()
-        CType(Me.CheckEdit36.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.CheckEdit37.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.CheckEdit38.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.CheckEdit53.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.CheckEdit33.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.CheckEdit34.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.CheckEdit35.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.GroupBox9.ResumeLayout(False)
-        CType(Me.txtTerapi.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.GroupBox8.ResumeLayout(False)
-        CType(Me.grdPROSEDUR, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.mnuStripProsedur.ResumeLayout(False)
-        CType(Me.BindingSourceProsedur, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.grvPROSEDUR, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RepositoryItemSearchLookUpEdit10, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.GridView26, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RepositoryItemGridLookUpEdit4, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.GridView48, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RepositoryItemCheckEdit5, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RepositoryItemSearchLookUpEdit11, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.GridView49, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RepositoryItemMemoEdit5, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RepositoryItemSearchLookUpEdit12, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.GridView50, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RepositoryItemComboBox4, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.TableLayoutPanel5.ResumeLayout(False)
-        Me.TableLayoutPanel5.PerformLayout()
-        CType(Me.GridLookUpEdit2.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.GridView20, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.grdDiagnosa, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.mnuStripDiagnosa.ResumeLayout(False)
-        CType(Me.BindingSourceDiagnosa, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.grvDiagnosa, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RepositoryItemComboBox3, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RepositoryItemSearchLookUpEdit1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.GridView16, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RepositoryItemGridLookUpEdit1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.GridView17, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RepositoryItemCheckEdit4, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RepositoryItemSearchLookUpEdit2, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.GridView18, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RepositoryItemMemoEdit4, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RepositoryItemSearchLookUpEdit3, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.GridView19, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.TableLayoutPanel4.ResumeLayout(False)
-        Me.TableLayoutPanel4.PerformLayout()
-        CType(Me.grdCariDiagnosa.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.GridView14, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.GroupBox6.ResumeLayout(False)
-        CType(Me.txtIndikasiRawat.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.GroupBox7.ResumeLayout(False)
-        CType(Me.txtHasilPemeriksaan.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.GroupBox5.ResumeLayout(False)
-        CType(Me.txtPemeriksaanFisik.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.GroupBox4.ResumeLayout(False)
-        CType(Me.txtKomorbiditasLain.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.GroupBox3.ResumeLayout(False)
-        CType(Me.txtAnamnesa.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.GroupBox2.ResumeLayout(False)
-        CType(Me.txtKeluhanUtama.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PanelControl28, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.PanelControl28.ResumeLayout(False)
-        Me.Panel6.ResumeLayout(False)
-        Me.TableLayoutPanel3.ResumeLayout(False)
-        CType(Me.grdDokter5.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.GridView4, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.grdDokter4.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.GridView3, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.grdDokter3.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.GridView2, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.grdDokter2.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.GridView1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.grdKDDEPARTMENT.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.SearchLookUpEdit1View, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.grdDPJP.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.grvDPJP, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.deTANGGALPULANG.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.deTANGGALPULANG.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.deTANGGALMASUK.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.deTANGGALMASUK.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.ResumeLayout(False)
-        Me.PerformLayout()
+        Me.Panel1.ResumeLayout(false)
+        CType(Me.barManager,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.progressBarSave,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.progressSave,System.ComponentModel.ISupportInitialize).EndInit
+        Me.Panel9.ResumeLayout(false)
+        CType(Me.PanelControl36,System.ComponentModel.ISupportInitialize).EndInit
+        Me.PanelControl36.ResumeLayout(false)
+        CType(Me.GroupControl5,System.ComponentModel.ISupportInitialize).EndInit
+        Me.GroupControl5.ResumeLayout(false)
+        CType(Me.GroupControl8,System.ComponentModel.ISupportInitialize).EndInit
+        Me.GroupControl8.ResumeLayout(false)
+        CType(Me.txtEdukasidanIntruksi.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.GroupControl7,System.ComponentModel.ISupportInitialize).EndInit
+        Me.GroupControl7.ResumeLayout(false)
+        CType(Me.txtObatPulang.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.PanelControl24,System.ComponentModel.ISupportInitialize).EndInit
+        Me.PanelControl24.ResumeLayout(false)
+        CType(Me.CheckEdit25.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.CheckEdit32.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.CheckEdit31.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.GroupControl6,System.ComponentModel.ISupportInitialize).EndInit
+        Me.GroupControl6.ResumeLayout(false)
+        Me.GroupControl6.PerformLayout
+        CType(Me.ComboBoxEdit1.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.CheckEdit22.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.DateEdit4.Properties.CalendarTimeProperties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.DateEdit4.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.CheckEdit24.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.CheckEdit21.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.CheckEdit23.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        Me.GroupBox10.ResumeLayout(false)
+        CType(Me.GroupControl4,System.ComponentModel.ISupportInitialize).EndInit
+        Me.GroupControl4.ResumeLayout(false)
+        CType(Me.CheckEdit26.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.CheckEdit27.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.CheckEdit30.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.CheckEdit28.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.CheckEdit29.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.GroupControl3,System.ComponentModel.ISupportInitialize).EndInit
+        Me.GroupControl3.ResumeLayout(false)
+        CType(Me.chkKEADAANSAATKELUAR_1.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.chkKEADAANSAATKELUAR_2.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.chkKEADAANSAATKELUAR_5.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.chkKEADAANSAATKELUAR_3.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.chkKEADAANSAATKELUAR_4.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.GroupControl2,System.ComponentModel.ISupportInitialize).EndInit
+        Me.GroupControl2.ResumeLayout(false)
+        CType(Me.txtSebabKematian.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.GroupControl1,System.ComponentModel.ISupportInitialize).EndInit
+        Me.GroupControl1.ResumeLayout(false)
+        CType(Me.txtCatatanPenting.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.PanelControl29,System.ComponentModel.ISupportInitialize).EndInit
+        Me.PanelControl29.ResumeLayout(false)
+        Me.PanelControl29.PerformLayout
+        CType(Me.CheckEdit36.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.CheckEdit37.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.CheckEdit38.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.CheckEdit53.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.CheckEdit33.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.CheckEdit34.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.CheckEdit35.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        Me.GroupBox9.ResumeLayout(false)
+        CType(Me.txtTerapi.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        Me.GroupBox8.ResumeLayout(false)
+        CType(Me.grdPROSEDUR,System.ComponentModel.ISupportInitialize).EndInit
+        Me.mnuStripProsedur.ResumeLayout(false)
+        CType(Me.BindingSourceProsedur,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.grvPROSEDUR,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.RepositoryItemSearchLookUpEdit10,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.GridView26,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.RepositoryItemGridLookUpEdit4,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.GridView48,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.RepositoryItemCheckEdit5,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.RepositoryItemSearchLookUpEdit11,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.GridView49,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.RepositoryItemMemoEdit5,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.RepositoryItemSearchLookUpEdit12,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.GridView50,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.RepositoryItemComboBox4,System.ComponentModel.ISupportInitialize).EndInit
+        Me.TableLayoutPanel5.ResumeLayout(false)
+        Me.TableLayoutPanel5.PerformLayout
+        CType(Me.GridLookUpEdit2.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.GridView20,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.grdDiagnosa,System.ComponentModel.ISupportInitialize).EndInit
+        Me.mnuStripDiagnosa.ResumeLayout(false)
+        CType(Me.BindingSourceDiagnosa,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.grvDiagnosa,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.RepositoryItemComboBox3,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.RepositoryItemSearchLookUpEdit1,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.GridView16,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.RepositoryItemGridLookUpEdit1,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.GridView17,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.RepositoryItemCheckEdit4,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.RepositoryItemSearchLookUpEdit2,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.GridView18,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.RepositoryItemMemoEdit4,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.RepositoryItemSearchLookUpEdit3,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.GridView19,System.ComponentModel.ISupportInitialize).EndInit
+        Me.TableLayoutPanel4.ResumeLayout(false)
+        Me.TableLayoutPanel4.PerformLayout
+        CType(Me.grdCariDiagnosa.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.GridView14,System.ComponentModel.ISupportInitialize).EndInit
+        Me.GroupBox6.ResumeLayout(false)
+        CType(Me.txtIndikasiRawat.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        Me.GroupBox7.ResumeLayout(false)
+        CType(Me.txtHasilPemeriksaan.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        Me.GroupBox5.ResumeLayout(false)
+        CType(Me.txtPemeriksaanFisik.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        Me.GroupBox4.ResumeLayout(false)
+        CType(Me.txtKomorbiditasLain.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        Me.GroupBox3.ResumeLayout(false)
+        CType(Me.txtAnamnesa.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        Me.GroupBox2.ResumeLayout(false)
+        CType(Me.txtKeluhanUtama.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.PanelControl28,System.ComponentModel.ISupportInitialize).EndInit
+        Me.PanelControl28.ResumeLayout(false)
+        Me.Panel6.ResumeLayout(false)
+        Me.TableLayoutPanel3.ResumeLayout(false)
+        CType(Me.grdDokter5.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.GridView4,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.grdDokter4.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.GridView3,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.grdDokter3.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.GridView2,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.grdDokter2.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.GridView1,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.grdKDDEPARTMENT.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.SearchLookUpEdit1View,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.grdDPJP.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.grvDPJP,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.deTANGGALPULANG.Properties.CalendarTimeProperties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.deTANGGALPULANG.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.deTANGGALMASUK.Properties.CalendarTimeProperties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.deTANGGALMASUK.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        Me.ResumeLayout(false)
+        Me.PerformLayout
 
-    End Sub
+End Sub
     Friend WithEvents btnLoadData As DevExpress.XtraEditors.SimpleButton
     Friend WithEvents btnSave As DevExpress.XtraEditors.SimpleButton
     Friend WithEvents btnSaveAs As DevExpress.XtraEditors.SimpleButton

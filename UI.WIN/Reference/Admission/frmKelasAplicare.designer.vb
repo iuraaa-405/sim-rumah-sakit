@@ -76,39 +76,39 @@ Partial Class frmKelasAplicare
         Me.LayoutControlItem5 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.LayoutControlItem6 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.LayoutControlItem3 = New DevExpress.XtraLayout.LayoutControlItem()
-        CType(Me.layoutControl, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.layoutControl.SuspendLayout()
-        CType(Me.txtKODELAIN.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.barManager, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.progressBarSave, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.progressSave, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.tabControl, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.tabControl.SuspendLayout()
-        Me.tab1.SuspendLayout()
-        CType(Me.grdDetail_UOM, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.mnuStrip.SuspendLayout()
-        CType(Me.BindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grvDetail_UOM, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grdUOM, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grvUOM, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.chkISAPLICARE, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RepositoryItemButtonEdit1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grdCARI.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grvCARI, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtKDKELASAPLICARE.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.chkISDEFAULT.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.chkISACTIVE.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtMEMO.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlGroup1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.lMEMO, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem2, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.lKDKELASAPLICARE, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem4, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem5, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem6, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.SuspendLayout()
+        CType(Me.layoutControl,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.layoutControl.SuspendLayout
+        CType(Me.txtKODELAIN.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.barManager,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.progressBarSave,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.progressSave,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.tabControl,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.tabControl.SuspendLayout
+        Me.tab1.SuspendLayout
+        CType(Me.grdDetail_UOM,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.mnuStrip.SuspendLayout
+        CType(Me.BindingSource,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grvDetail_UOM,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grdUOM,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grvUOM,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.chkISAPLICARE,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.RepositoryItemButtonEdit1,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grdCARI.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grvCARI,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.txtKDKELASAPLICARE.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.chkISDEFAULT.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.chkISACTIVE.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.txtMEMO.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlGroup1,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.lMEMO,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem1,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem2,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.lKDKELASAPLICARE,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem4,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem5,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem6,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem3,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.SuspendLayout
         '
         'layoutControl
         '
@@ -122,7 +122,7 @@ Partial Class frmKelasAplicare
         Me.layoutControl.Controls.Add(Me.txtMEMO)
         Me.layoutControl.Dock = System.Windows.Forms.DockStyle.Fill
         Me.layoutControl.Location = New System.Drawing.Point(0, 0)
-        Me.layoutControl.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.layoutControl.Margin = New System.Windows.Forms.Padding(4)
         Me.layoutControl.Name = "layoutControl"
         Me.layoutControl.OptionsCustomizationForm.DesignTimeCustomizationFormPositionAndSize = New System.Drawing.Rectangle(774, 238, 250, 350)
         Me.layoutControl.Root = Me.LayoutControlGroup1
@@ -150,7 +150,7 @@ Partial Class frmKelasAplicare
         '
         'barManager
         '
-        Me.barManager.AllowQuickCustomization = False
+        Me.barManager.AllowQuickCustomization = false
         Me.barManager.Bars.AddRange(New DevExpress.XtraBars.Bar() {Me.barTop})
         Me.barManager.DockControls.Add(Me.barDockControlTop)
         Me.barManager.DockControls.Add(Me.barDockControlBottom)
@@ -169,9 +169,9 @@ Partial Class frmKelasAplicare
         Me.barTop.DockRow = 0
         Me.barTop.DockStyle = DevExpress.XtraBars.BarDockStyle.Bottom
         Me.barTop.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.btnSaveNew), New DevExpress.XtraBars.LinkPersistInfo(Me.btnSaveClose), New DevExpress.XtraBars.LinkPersistInfo(Me.btnKetersediaanKamar), New DevExpress.XtraBars.LinkPersistInfo(Me.btnClose)})
-        Me.barTop.OptionsBar.DrawDragBorder = False
-        Me.barTop.OptionsBar.MultiLine = True
-        Me.barTop.OptionsBar.UseWholeRow = True
+        Me.barTop.OptionsBar.DrawDragBorder = false
+        Me.barTop.OptionsBar.MultiLine = true
+        Me.barTop.OptionsBar.UseWholeRow = true
         Me.barTop.Text = "Main menu"
         '
         'btnSaveNew
@@ -200,45 +200,45 @@ Partial Class frmKelasAplicare
         '
         'barDockControlTop
         '
-        Me.barDockControlTop.CausesValidation = False
+        Me.barDockControlTop.CausesValidation = false
         Me.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top
         Me.barDockControlTop.Location = New System.Drawing.Point(0, 0)
-        Me.barDockControlTop.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.barDockControlTop.Margin = New System.Windows.Forms.Padding(4)
         Me.barDockControlTop.Size = New System.Drawing.Size(1248, 0)
         '
         'barDockControlBottom
         '
-        Me.barDockControlBottom.CausesValidation = False
+        Me.barDockControlBottom.CausesValidation = false
         Me.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom
         Me.barDockControlBottom.Location = New System.Drawing.Point(0, 826)
-        Me.barDockControlBottom.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.barDockControlBottom.Margin = New System.Windows.Forms.Padding(4)
         Me.barDockControlBottom.Size = New System.Drawing.Size(1248, 36)
         '
         'barDockControlLeft
         '
-        Me.barDockControlLeft.CausesValidation = False
+        Me.barDockControlLeft.CausesValidation = false
         Me.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left
         Me.barDockControlLeft.Location = New System.Drawing.Point(0, 0)
-        Me.barDockControlLeft.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.barDockControlLeft.Margin = New System.Windows.Forms.Padding(4)
         Me.barDockControlLeft.Size = New System.Drawing.Size(0, 826)
         '
         'barDockControlRight
         '
-        Me.barDockControlRight.CausesValidation = False
+        Me.barDockControlRight.CausesValidation = false
         Me.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right
         Me.barDockControlRight.Location = New System.Drawing.Point(1248, 0)
-        Me.barDockControlRight.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.barDockControlRight.Margin = New System.Windows.Forms.Padding(4)
         Me.barDockControlRight.Size = New System.Drawing.Size(0, 826)
         '
         'progressBarSave
         '
         Me.progressBarSave.Name = "progressBarSave"
-        Me.progressBarSave.Stopped = True
+        Me.progressBarSave.Stopped = true
         '
         'progressSave
         '
         Me.progressSave.Name = "progressSave"
-        Me.progressSave.Paused = True
+        Me.progressSave.Paused = true
         '
         'tabControl
         '
@@ -317,22 +317,22 @@ Partial Class frmKelasAplicare
         Me.grvDetail_UOM.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.colKDUOM, Me.colKDUPDATE_APLICARE, Me.colKAPASITAS, Me.colTERSEDIA, Me.colTERSEDIA_LAKI, Me.colTERSEDIA_PEREMPUAN, Me.colTERSEDIA_LAKIPEREMPUAN, Me.colIAPLICARE})
         Me.grvDetail_UOM.GridControl = Me.grdDetail_UOM
         Me.grvDetail_UOM.Name = "grvDetail_UOM"
-        Me.grvDetail_UOM.OptionsCustomization.AllowColumnMoving = False
-        Me.grvDetail_UOM.OptionsCustomization.AllowFilter = False
-        Me.grvDetail_UOM.OptionsCustomization.AllowGroup = False
-        Me.grvDetail_UOM.OptionsCustomization.AllowQuickHideColumns = False
-        Me.grvDetail_UOM.OptionsCustomization.AllowSort = False
-        Me.grvDetail_UOM.OptionsDetail.EnableMasterViewMode = False
-        Me.grvDetail_UOM.OptionsFind.AllowFindPanel = False
-        Me.grvDetail_UOM.OptionsMenu.EnableColumnMenu = False
-        Me.grvDetail_UOM.OptionsNavigation.AutoFocusNewRow = True
-        Me.grvDetail_UOM.OptionsNavigation.EnterMoveNextColumn = True
-        Me.grvDetail_UOM.OptionsView.EnableAppearanceEvenRow = True
-        Me.grvDetail_UOM.OptionsView.EnableAppearanceOddRow = True
+        Me.grvDetail_UOM.OptionsCustomization.AllowColumnMoving = false
+        Me.grvDetail_UOM.OptionsCustomization.AllowFilter = false
+        Me.grvDetail_UOM.OptionsCustomization.AllowGroup = false
+        Me.grvDetail_UOM.OptionsCustomization.AllowQuickHideColumns = false
+        Me.grvDetail_UOM.OptionsCustomization.AllowSort = false
+        Me.grvDetail_UOM.OptionsDetail.EnableMasterViewMode = false
+        Me.grvDetail_UOM.OptionsFind.AllowFindPanel = false
+        Me.grvDetail_UOM.OptionsMenu.EnableColumnMenu = false
+        Me.grvDetail_UOM.OptionsNavigation.AutoFocusNewRow = true
+        Me.grvDetail_UOM.OptionsNavigation.EnterMoveNextColumn = true
+        Me.grvDetail_UOM.OptionsView.EnableAppearanceEvenRow = true
+        Me.grvDetail_UOM.OptionsView.EnableAppearanceOddRow = true
         Me.grvDetail_UOM.OptionsView.NewItemRowPosition = DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.Bottom
         Me.grvDetail_UOM.OptionsView.ShowFilterPanelMode = DevExpress.XtraGrid.Views.Base.ShowFilterPanelMode.Never
-        Me.grvDetail_UOM.OptionsView.ShowFooter = True
-        Me.grvDetail_UOM.OptionsView.ShowGroupPanel = False
+        Me.grvDetail_UOM.OptionsView.ShowFooter = true
+        Me.grvDetail_UOM.OptionsView.ShowGroupPanel = false
         '
         'colKDUOM
         '
@@ -340,12 +340,12 @@ Partial Class frmKelasAplicare
         Me.colKDUOM.ColumnEdit = Me.grdUOM
         Me.colKDUOM.FieldName = "KDDEPARTMENT"
         Me.colKDUOM.Name = "colKDUOM"
-        Me.colKDUOM.Visible = True
+        Me.colKDUOM.Visible = true
         Me.colKDUOM.VisibleIndex = 0
         '
         'grdUOM
         '
-        Me.grdUOM.AutoHeight = False
+        Me.grdUOM.AutoHeight = false
         Me.grdUOM.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdUOM.Name = "grdUOM"
         Me.grdUOM.NullText = ""
@@ -357,16 +357,16 @@ Partial Class frmKelasAplicare
         Me.grvUOM.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn4})
         Me.grvUOM.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvUOM.Name = "grvUOM"
-        Me.grvUOM.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvUOM.OptionsView.ShowAutoFilterRow = True
-        Me.grvUOM.OptionsView.ShowGroupPanel = False
+        Me.grvUOM.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvUOM.OptionsView.ShowAutoFilterRow = true
+        Me.grvUOM.OptionsView.ShowGroupPanel = false
         '
         'GridColumn4
         '
         Me.GridColumn4.Caption = "Name Display"
         Me.GridColumn4.FieldName = "NAME_DISPLAY"
         Me.GridColumn4.Name = "GridColumn4"
-        Me.GridColumn4.Visible = True
+        Me.GridColumn4.Visible = true
         Me.GridColumn4.VisibleIndex = 0
         '
         'colKDUPDATE_APLICARE
@@ -374,7 +374,7 @@ Partial Class frmKelasAplicare
         Me.colKDUPDATE_APLICARE.Caption = "Kode Aplicare"
         Me.colKDUPDATE_APLICARE.FieldName = "KDUPDATE_APLICARE"
         Me.colKDUPDATE_APLICARE.Name = "colKDUPDATE_APLICARE"
-        Me.colKDUPDATE_APLICARE.Visible = True
+        Me.colKDUPDATE_APLICARE.Visible = true
         Me.colKDUPDATE_APLICARE.VisibleIndex = 1
         '
         'colKAPASITAS
@@ -384,7 +384,7 @@ Partial Class frmKelasAplicare
         Me.colKAPASITAS.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
         Me.colKAPASITAS.FieldName = "KAPASITAS"
         Me.colKAPASITAS.Name = "colKAPASITAS"
-        Me.colKAPASITAS.Visible = True
+        Me.colKAPASITAS.Visible = true
         Me.colKAPASITAS.VisibleIndex = 2
         '
         'colTERSEDIA
@@ -394,11 +394,11 @@ Partial Class frmKelasAplicare
         Me.colTERSEDIA.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
         Me.colTERSEDIA.FieldName = "TERSEDIA"
         Me.colTERSEDIA.Name = "colTERSEDIA"
-        Me.colTERSEDIA.OptionsColumn.AllowEdit = False
-        Me.colTERSEDIA.OptionsColumn.AllowFocus = False
-        Me.colTERSEDIA.OptionsColumn.ReadOnly = True
-        Me.colTERSEDIA.OptionsColumn.TabStop = False
-        Me.colTERSEDIA.Visible = True
+        Me.colTERSEDIA.OptionsColumn.AllowEdit = false
+        Me.colTERSEDIA.OptionsColumn.AllowFocus = false
+        Me.colTERSEDIA.OptionsColumn.ReadOnly = true
+        Me.colTERSEDIA.OptionsColumn.TabStop = false
+        Me.colTERSEDIA.Visible = true
         Me.colTERSEDIA.VisibleIndex = 3
         '
         'colTERSEDIA_LAKI
@@ -408,7 +408,7 @@ Partial Class frmKelasAplicare
         Me.colTERSEDIA_LAKI.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
         Me.colTERSEDIA_LAKI.FieldName = "TERSEDIA_LAKI"
         Me.colTERSEDIA_LAKI.Name = "colTERSEDIA_LAKI"
-        Me.colTERSEDIA_LAKI.Visible = True
+        Me.colTERSEDIA_LAKI.Visible = true
         Me.colTERSEDIA_LAKI.VisibleIndex = 4
         '
         'colTERSEDIA_PEREMPUAN
@@ -418,7 +418,7 @@ Partial Class frmKelasAplicare
         Me.colTERSEDIA_PEREMPUAN.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
         Me.colTERSEDIA_PEREMPUAN.FieldName = "TERSEDIA_PEREMPUAN"
         Me.colTERSEDIA_PEREMPUAN.Name = "colTERSEDIA_PEREMPUAN"
-        Me.colTERSEDIA_PEREMPUAN.Visible = True
+        Me.colTERSEDIA_PEREMPUAN.Visible = true
         Me.colTERSEDIA_PEREMPUAN.VisibleIndex = 5
         '
         'colTERSEDIA_LAKIPEREMPUAN
@@ -428,7 +428,7 @@ Partial Class frmKelasAplicare
         Me.colTERSEDIA_LAKIPEREMPUAN.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
         Me.colTERSEDIA_LAKIPEREMPUAN.FieldName = "TERSEDIA_LAKIPEREMPUAN"
         Me.colTERSEDIA_LAKIPEREMPUAN.Name = "colTERSEDIA_LAKIPEREMPUAN"
-        Me.colTERSEDIA_LAKIPEREMPUAN.Visible = True
+        Me.colTERSEDIA_LAKIPEREMPUAN.Visible = true
         Me.colTERSEDIA_LAKIPEREMPUAN.VisibleIndex = 6
         '
         'colIAPLICARE
@@ -437,28 +437,28 @@ Partial Class frmKelasAplicare
         Me.colIAPLICARE.ColumnEdit = Me.chkISAPLICARE
         Me.colIAPLICARE.FieldName = "ISAPLICARE"
         Me.colIAPLICARE.Name = "colIAPLICARE"
-        Me.colIAPLICARE.OptionsColumn.AllowEdit = False
-        Me.colIAPLICARE.OptionsColumn.AllowFocus = False
-        Me.colIAPLICARE.OptionsColumn.ReadOnly = True
-        Me.colIAPLICARE.OptionsColumn.TabStop = False
+        Me.colIAPLICARE.OptionsColumn.AllowEdit = false
+        Me.colIAPLICARE.OptionsColumn.AllowFocus = false
+        Me.colIAPLICARE.OptionsColumn.ReadOnly = true
+        Me.colIAPLICARE.OptionsColumn.TabStop = false
         '
         'chkISAPLICARE
         '
-        Me.chkISAPLICARE.AutoHeight = False
+        Me.chkISAPLICARE.AutoHeight = false
         Me.chkISAPLICARE.Name = "chkISAPLICARE"
         Me.chkISAPLICARE.NullStyle = DevExpress.XtraEditors.Controls.StyleIndeterminate.Unchecked
         '
         'RepositoryItemButtonEdit1
         '
-        Me.RepositoryItemButtonEdit1.AutoHeight = False
-        Me.RepositoryItemButtonEdit1.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", -1, True, True, False, DevExpress.XtraEditors.ImageLocation.MiddleCenter, CType(resources.GetObject("RepositoryItemButtonEdit1.Buttons"), System.Drawing.Image), New DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), SerializableAppearanceObject1, "", Nothing, Nothing, True)})
+        Me.RepositoryItemButtonEdit1.AutoHeight = false
+        Me.RepositoryItemButtonEdit1.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", -1, true, true, false, DevExpress.XtraEditors.ImageLocation.MiddleCenter, CType(resources.GetObject("RepositoryItemButtonEdit1.Buttons"),System.Drawing.Image), New DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), SerializableAppearanceObject1, "", Nothing, Nothing, true)})
         Me.RepositoryItemButtonEdit1.Name = "RepositoryItemButtonEdit1"
         Me.RepositoryItemButtonEdit1.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor
         '
         'grdCARI
         '
         Me.grdCARI.EditValue = ""
-        Me.grdCARI.EnterMoveNextControl = True
+        Me.grdCARI.EnterMoveNextControl = true
         Me.grdCARI.Location = New System.Drawing.Point(153, 18)
         Me.grdCARI.MenuManager = Me.barManager
         Me.grdCARI.Name = "grdCARI"
@@ -474,9 +474,9 @@ Partial Class frmKelasAplicare
         '
         Me.grvCARI.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvCARI.Name = "grvCARI"
-        Me.grvCARI.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvCARI.OptionsView.ShowAutoFilterRow = True
-        Me.grvCARI.OptionsView.ShowGroupPanel = False
+        Me.grvCARI.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvCARI.OptionsView.ShowAutoFilterRow = true
+        Me.grvCARI.OptionsView.ShowGroupPanel = false
         '
         'txtKDKELASAPLICARE
         '
@@ -489,7 +489,7 @@ Partial Class frmKelasAplicare
         '
         'chkISDEFAULT
         '
-        Me.chkISDEFAULT.EnterMoveNextControl = True
+        Me.chkISDEFAULT.EnterMoveNextControl = true
         Me.chkISDEFAULT.Location = New System.Drawing.Point(568, 47)
         Me.chkISDEFAULT.MenuManager = Me.barManager
         Me.chkISDEFAULT.Name = "chkISDEFAULT"
@@ -497,11 +497,11 @@ Partial Class frmKelasAplicare
         Me.chkISDEFAULT.Size = New System.Drawing.Size(662, 23)
         Me.chkISDEFAULT.StyleController = Me.layoutControl
         Me.chkISDEFAULT.TabIndex = 15
-        Me.chkISDEFAULT.TabStop = False
+        Me.chkISDEFAULT.TabStop = false
         '
         'chkISACTIVE
         '
-        Me.chkISACTIVE.EnterMoveNextControl = True
+        Me.chkISACTIVE.EnterMoveNextControl = true
         Me.chkISACTIVE.Location = New System.Drawing.Point(568, 18)
         Me.chkISACTIVE.MenuManager = Me.barManager
         Me.chkISACTIVE.Name = "chkISACTIVE"
@@ -510,7 +510,7 @@ Partial Class frmKelasAplicare
         Me.chkISACTIVE.Size = New System.Drawing.Size(662, 23)
         Me.chkISACTIVE.StyleController = Me.layoutControl
         Me.chkISACTIVE.TabIndex = 14
-        Me.chkISACTIVE.TabStop = False
+        Me.chkISACTIVE.TabStop = false
         '
         'txtMEMO
         '
@@ -525,16 +525,16 @@ Partial Class frmKelasAplicare
         '
         Me.LayoutControlGroup1.CustomizationFormText = "LayoutControlGroup1"
         Me.LayoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
-        Me.LayoutControlGroup1.GroupBordersVisible = False
+        Me.LayoutControlGroup1.GroupBordersVisible = false
         Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.lMEMO, Me.LayoutControlItem1, Me.LayoutControlItem2, Me.lKDKELASAPLICARE, Me.LayoutControlItem4, Me.LayoutControlItem5, Me.LayoutControlItem6, Me.LayoutControlItem3})
         Me.LayoutControlGroup1.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup1.Name = "LayoutControlGroup1"
         Me.LayoutControlGroup1.Size = New System.Drawing.Size(1248, 826)
-        Me.LayoutControlGroup1.TextVisible = False
+        Me.LayoutControlGroup1.TextVisible = false
         '
         'lMEMO
         '
-        Me.lMEMO.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lMEMO.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lMEMO.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lMEMO.AppearanceItemCaption.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Top
         Me.lMEMO.Control = Me.txtMEMO
@@ -555,7 +555,7 @@ Partial Class frmKelasAplicare
         Me.LayoutControlItem1.Name = "LayoutControlItem1"
         Me.LayoutControlItem1.Size = New System.Drawing.Size(668, 29)
         Me.LayoutControlItem1.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem1.TextVisible = False
+        Me.LayoutControlItem1.TextVisible = false
         '
         'LayoutControlItem2
         '
@@ -565,11 +565,11 @@ Partial Class frmKelasAplicare
         Me.LayoutControlItem2.Name = "LayoutControlItem2"
         Me.LayoutControlItem2.Size = New System.Drawing.Size(668, 101)
         Me.LayoutControlItem2.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem2.TextVisible = False
+        Me.LayoutControlItem2.TextVisible = false
         '
         'lKDKELASAPLICARE
         '
-        Me.lKDKELASAPLICARE.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lKDKELASAPLICARE.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKDKELASAPLICARE.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDKELASAPLICARE.Control = Me.txtKDKELASAPLICARE
         Me.lKDKELASAPLICARE.Location = New System.Drawing.Point(0, 32)
@@ -581,7 +581,7 @@ Partial Class frmKelasAplicare
         '
         'LayoutControlItem4
         '
-        Me.LayoutControlItem4.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem4.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem4.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem4.Control = Me.grdCARI
         Me.LayoutControlItem4.Location = New System.Drawing.Point(0, 0)
@@ -594,7 +594,7 @@ Partial Class frmKelasAplicare
         '
         'LayoutControlItem5
         '
-        Me.LayoutControlItem5.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem5.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem5.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem5.Control = Me.txtKODELAIN
         Me.LayoutControlItem5.Location = New System.Drawing.Point(0, 92)
@@ -612,7 +612,7 @@ Partial Class frmKelasAplicare
         Me.LayoutControlItem6.Name = "LayoutControlItem6"
         Me.LayoutControlItem6.Size = New System.Drawing.Size(211, 38)
         Me.LayoutControlItem6.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem6.TextVisible = False
+        Me.LayoutControlItem6.TextVisible = false
         '
         'LayoutControlItem3
         '
@@ -621,13 +621,13 @@ Partial Class frmKelasAplicare
         Me.LayoutControlItem3.Name = "LayoutControlItem3"
         Me.LayoutControlItem3.Size = New System.Drawing.Size(1218, 666)
         Me.LayoutControlItem3.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem3.TextVisible = False
+        Me.LayoutControlItem3.TextVisible = false
         '
         'frmKelasAplicare
         '
-        Me.Appearance.BackColor = System.Drawing.Color.FromArgb(CType(CType(235, Byte), Integer), CType(CType(236, Byte), Integer), CType(CType(239, Byte), Integer))
-        Me.Appearance.Options.UseBackColor = True
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 19.0!)
+        Me.Appearance.BackColor = System.Drawing.Color.FromArgb(CType(CType(235,Byte),Integer), CType(CType(236,Byte),Integer), CType(CType(239,Byte),Integer))
+        Me.Appearance.Options.UseBackColor = true
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9!, 19!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1248, 862)
         Me.Controls.Add(Me.layoutControl)
@@ -636,8 +636,8 @@ Partial Class frmKelasAplicare
         Me.Controls.Add(Me.barDockControlBottom)
         Me.Controls.Add(Me.barDockControlTop)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D
-        Me.KeyPreview = True
-        Me.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.KeyPreview = true
+        Me.Margin = New System.Windows.Forms.Padding(4)
         Me.Name = "frmKelasAplicare"
         Me.ShowIcon = false
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen

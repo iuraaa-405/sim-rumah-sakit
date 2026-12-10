@@ -58,53 +58,53 @@ Partial Class frmOrderRanapNonRacikanList
         Me.BarButtonItem1 = New DevExpress.XtraBars.BarButtonItem()
         Me.BarButtonItem2 = New DevExpress.XtraBars.BarButtonItem()
         Me.BarButtonItem3 = New DevExpress.XtraBars.BarButtonItem()
-        CType(Me.grv1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grd, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grv, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.mnuStrip.SuspendLayout()
-        CType(Me.PanelControl1, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.PanelControl1.SuspendLayout()
-        CType(Me.PanelControl3, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.PanelControl3.SuspendLayout()
-        CType(Me.LayoutControl1, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.LayoutControl1.SuspendLayout()
-        CType(Me.txtPENJAMIN.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtJENISKELAMIN.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtNIK.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtTANGGALLAHIR.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtNAMAPASIEN.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtRM.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlGroup1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem2, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem4, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem5, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem6, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PanelControl2, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.PanelControl2.SuspendLayout()
-        CType(Me.picAdd.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.picPrint.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.picDelete.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.picRefresh.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.picUpdate.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.SuspendLayout()
+        CType(Me.grv1,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grd,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grv,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.mnuStrip.SuspendLayout
+        CType(Me.PanelControl1,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.PanelControl1.SuspendLayout
+        CType(Me.PanelControl3,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.PanelControl3.SuspendLayout
+        CType(Me.LayoutControl1,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.LayoutControl1.SuspendLayout
+        CType(Me.txtPENJAMIN.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.txtJENISKELAMIN.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.txtNIK.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.txtTANGGALLAHIR.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.txtNAMAPASIEN.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.txtRM.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlGroup1,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem1,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem2,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem3,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem4,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem5,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem6,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.PanelControl2,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.PanelControl2.SuspendLayout
+        CType(Me.picAdd.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.picPrint.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.picDelete.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.picRefresh.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.picUpdate.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.SuspendLayout
         '
         'grv1
         '
         Me.grv1.GridControl = Me.grd
         Me.grv1.Name = "grv1"
-        Me.grv1.OptionsView.ShowAutoFilterRow = True
-        Me.grv1.OptionsView.ShowIndicator = False
+        Me.grv1.OptionsView.ShowAutoFilterRow = true
+        Me.grv1.OptionsView.ShowIndicator = false
         '
         'grd
         '
         Me.grd.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.grd.EmbeddedNavigator.Buttons.Append.Visible = False
-        Me.grd.EmbeddedNavigator.Buttons.CancelEdit.Visible = False
-        Me.grd.EmbeddedNavigator.Buttons.Edit.Visible = False
-        Me.grd.EmbeddedNavigator.Buttons.EndEdit.Visible = False
-        Me.grd.EmbeddedNavigator.Buttons.Remove.Visible = False
+        Me.grd.EmbeddedNavigator.Buttons.Append.Visible = false
+        Me.grd.EmbeddedNavigator.Buttons.CancelEdit.Visible = false
+        Me.grd.EmbeddedNavigator.Buttons.Edit.Visible = false
+        Me.grd.EmbeddedNavigator.Buttons.EndEdit.Visible = false
+        Me.grd.EmbeddedNavigator.Buttons.Remove.Visible = false
         Me.grd.EmbeddedNavigator.Margin = New System.Windows.Forms.Padding(4)
         GridLevelNode1.LevelTemplate = Me.grv1
         GridLevelNode1.RelationName = "Level1"
@@ -115,7 +115,7 @@ Partial Class frmOrderRanapNonRacikanList
         Me.grd.Name = "grd"
         Me.grd.Size = New System.Drawing.Size(1188, 562)
         Me.grd.TabIndex = 2
-        Me.grd.UseEmbeddedNavigator = True
+        Me.grd.UseEmbeddedNavigator = true
         Me.grd.ViewCollection.AddRange(New DevExpress.XtraGrid.Views.Base.BaseView() {Me.grv, Me.grv1})
         '
         'grv
@@ -123,14 +123,14 @@ Partial Class frmOrderRanapNonRacikanList
         Me.grv.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grv.GridControl = Me.grd
         Me.grv.Name = "grv"
-        Me.grv.OptionsBehavior.Editable = False
-        Me.grv.OptionsBehavior.ReadOnly = True
-        Me.grv.OptionsFind.AlwaysVisible = True
-        Me.grv.OptionsFind.ShowFindButton = False
-        Me.grv.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grv.OptionsView.ShowAutoFilterRow = True
-        Me.grv.OptionsView.ShowGroupedColumns = True
-        Me.grv.OptionsView.ShowGroupPanel = False
+        Me.grv.OptionsBehavior.Editable = false
+        Me.grv.OptionsBehavior.ReadOnly = true
+        Me.grv.OptionsFind.AlwaysVisible = true
+        Me.grv.OptionsFind.ShowFindButton = false
+        Me.grv.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grv.OptionsView.ShowAutoFilterRow = true
+        Me.grv.OptionsView.ShowGroupedColumns = true
+        Me.grv.OptionsView.ShowGroupPanel = false
         '
         'mnuStrip
         '
@@ -193,7 +193,7 @@ Partial Class frmOrderRanapNonRacikanList
         '
         Me.txtPENJAMIN.Location = New System.Drawing.Point(721, 82)
         Me.txtPENJAMIN.Name = "txtPENJAMIN"
-        Me.txtPENJAMIN.Properties.ReadOnly = True
+        Me.txtPENJAMIN.Properties.ReadOnly = true
         Me.txtPENJAMIN.Size = New System.Drawing.Size(437, 26)
         Me.txtPENJAMIN.StyleController = Me.LayoutControl1
         Me.txtPENJAMIN.TabIndex = 9
@@ -202,7 +202,7 @@ Partial Class frmOrderRanapNonRacikanList
         '
         Me.txtJENISKELAMIN.Location = New System.Drawing.Point(721, 50)
         Me.txtJENISKELAMIN.Name = "txtJENISKELAMIN"
-        Me.txtJENISKELAMIN.Properties.ReadOnly = True
+        Me.txtJENISKELAMIN.Properties.ReadOnly = true
         Me.txtJENISKELAMIN.Size = New System.Drawing.Size(437, 26)
         Me.txtJENISKELAMIN.StyleController = Me.LayoutControl1
         Me.txtJENISKELAMIN.TabIndex = 8
@@ -211,7 +211,7 @@ Partial Class frmOrderRanapNonRacikanList
         '
         Me.txtNIK.Location = New System.Drawing.Point(721, 18)
         Me.txtNIK.Name = "txtNIK"
-        Me.txtNIK.Properties.ReadOnly = True
+        Me.txtNIK.Properties.ReadOnly = true
         Me.txtNIK.Size = New System.Drawing.Size(437, 26)
         Me.txtNIK.StyleController = Me.LayoutControl1
         Me.txtNIK.TabIndex = 7
@@ -220,7 +220,7 @@ Partial Class frmOrderRanapNonRacikanList
         '
         Me.txtTANGGALLAHIR.Location = New System.Drawing.Point(123, 82)
         Me.txtTANGGALLAHIR.Name = "txtTANGGALLAHIR"
-        Me.txtTANGGALLAHIR.Properties.ReadOnly = True
+        Me.txtTANGGALLAHIR.Properties.ReadOnly = true
         Me.txtTANGGALLAHIR.Size = New System.Drawing.Size(487, 26)
         Me.txtTANGGALLAHIR.StyleController = Me.LayoutControl1
         Me.txtTANGGALLAHIR.TabIndex = 6
@@ -229,7 +229,7 @@ Partial Class frmOrderRanapNonRacikanList
         '
         Me.txtNAMAPASIEN.Location = New System.Drawing.Point(123, 50)
         Me.txtNAMAPASIEN.Name = "txtNAMAPASIEN"
-        Me.txtNAMAPASIEN.Properties.ReadOnly = True
+        Me.txtNAMAPASIEN.Properties.ReadOnly = true
         Me.txtNAMAPASIEN.Size = New System.Drawing.Size(487, 26)
         Me.txtNAMAPASIEN.StyleController = Me.LayoutControl1
         Me.txtNAMAPASIEN.TabIndex = 5
@@ -238,7 +238,7 @@ Partial Class frmOrderRanapNonRacikanList
         '
         Me.txtRM.Location = New System.Drawing.Point(123, 18)
         Me.txtRM.Name = "txtRM"
-        Me.txtRM.Properties.ReadOnly = True
+        Me.txtRM.Properties.ReadOnly = true
         Me.txtRM.Size = New System.Drawing.Size(487, 26)
         Me.txtRM.StyleController = Me.LayoutControl1
         Me.txtRM.TabIndex = 4
@@ -246,16 +246,16 @@ Partial Class frmOrderRanapNonRacikanList
         'LayoutControlGroup1
         '
         Me.LayoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
-        Me.LayoutControlGroup1.GroupBordersVisible = False
+        Me.LayoutControlGroup1.GroupBordersVisible = false
         Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem1, Me.LayoutControlItem2, Me.LayoutControlItem3, Me.LayoutControlItem4, Me.LayoutControlItem5, Me.LayoutControlItem6})
         Me.LayoutControlGroup1.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup1.Name = "LayoutControlGroup1"
         Me.LayoutControlGroup1.Size = New System.Drawing.Size(1176, 139)
-        Me.LayoutControlGroup1.TextVisible = False
+        Me.LayoutControlGroup1.TextVisible = false
         '
         'LayoutControlItem1
         '
-        Me.LayoutControlItem1.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem1.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem1.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem1.Control = Me.txtRM
         Me.LayoutControlItem1.Location = New System.Drawing.Point(0, 0)
@@ -268,7 +268,7 @@ Partial Class frmOrderRanapNonRacikanList
         '
         'LayoutControlItem2
         '
-        Me.LayoutControlItem2.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem2.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem2.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem2.Control = Me.txtNAMAPASIEN
         Me.LayoutControlItem2.Location = New System.Drawing.Point(0, 32)
@@ -281,7 +281,7 @@ Partial Class frmOrderRanapNonRacikanList
         '
         'LayoutControlItem3
         '
-        Me.LayoutControlItem3.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem3.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem3.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem3.Control = Me.txtTANGGALLAHIR
         Me.LayoutControlItem3.Location = New System.Drawing.Point(0, 64)
@@ -294,7 +294,7 @@ Partial Class frmOrderRanapNonRacikanList
         '
         'LayoutControlItem4
         '
-        Me.LayoutControlItem4.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem4.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem4.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem4.Control = Me.txtNIK
         Me.LayoutControlItem4.Location = New System.Drawing.Point(598, 0)
@@ -307,7 +307,7 @@ Partial Class frmOrderRanapNonRacikanList
         '
         'LayoutControlItem5
         '
-        Me.LayoutControlItem5.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem5.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem5.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem5.Control = Me.txtJENISKELAMIN
         Me.LayoutControlItem5.Location = New System.Drawing.Point(598, 32)
@@ -320,7 +320,7 @@ Partial Class frmOrderRanapNonRacikanList
         '
         'LayoutControlItem6
         '
-        Me.LayoutControlItem6.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem6.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem6.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem6.Control = Me.txtPENJAMIN
         Me.LayoutControlItem6.Location = New System.Drawing.Point(598, 64)
@@ -352,12 +352,12 @@ Partial Class frmOrderRanapNonRacikanList
         '
         'picAdd
         '
-        Me.picAdd.EditValue = CType(resources.GetObject("picAdd.EditValue"), Object)
+        Me.picAdd.EditValue = CType(resources.GetObject("picAdd.EditValue"),Object)
         Me.picAdd.Location = New System.Drawing.Point(15, 15)
         Me.picAdd.Margin = New System.Windows.Forms.Padding(4)
         Me.picAdd.Name = "picAdd"
         Me.picAdd.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
-        Me.picAdd.Properties.Appearance.Options.UseBackColor = True
+        Me.picAdd.Properties.Appearance.Options.UseBackColor = true
         Me.picAdd.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picAdd.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
         Me.picAdd.Size = New System.Drawing.Size(72, 70)
@@ -365,12 +365,12 @@ Partial Class frmOrderRanapNonRacikanList
         '
         'picPrint
         '
-        Me.picPrint.EditValue = CType(resources.GetObject("picPrint.EditValue"), Object)
+        Me.picPrint.EditValue = CType(resources.GetObject("picPrint.EditValue"),Object)
         Me.picPrint.Location = New System.Drawing.Point(258, 15)
         Me.picPrint.Margin = New System.Windows.Forms.Padding(4)
         Me.picPrint.Name = "picPrint"
         Me.picPrint.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
-        Me.picPrint.Properties.Appearance.Options.UseBackColor = True
+        Me.picPrint.Properties.Appearance.Options.UseBackColor = true
         Me.picPrint.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picPrint.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
         Me.picPrint.Size = New System.Drawing.Size(72, 70)
@@ -398,12 +398,12 @@ Partial Class frmOrderRanapNonRacikanList
         '
         'picDelete
         '
-        Me.picDelete.EditValue = CType(resources.GetObject("picDelete.EditValue"), Object)
+        Me.picDelete.EditValue = CType(resources.GetObject("picDelete.EditValue"),Object)
         Me.picDelete.Location = New System.Drawing.Point(177, 15)
         Me.picDelete.Margin = New System.Windows.Forms.Padding(4)
         Me.picDelete.Name = "picDelete"
         Me.picDelete.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
-        Me.picDelete.Properties.Appearance.Options.UseBackColor = True
+        Me.picDelete.Properties.Appearance.Options.UseBackColor = true
         Me.picDelete.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picDelete.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
         Me.picDelete.Size = New System.Drawing.Size(72, 70)
@@ -431,12 +431,12 @@ Partial Class frmOrderRanapNonRacikanList
         '
         'picRefresh
         '
-        Me.picRefresh.EditValue = CType(resources.GetObject("picRefresh.EditValue"), Object)
+        Me.picRefresh.EditValue = CType(resources.GetObject("picRefresh.EditValue"),Object)
         Me.picRefresh.Location = New System.Drawing.Point(339, 15)
         Me.picRefresh.Margin = New System.Windows.Forms.Padding(4)
         Me.picRefresh.Name = "picRefresh"
         Me.picRefresh.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
-        Me.picRefresh.Properties.Appearance.Options.UseBackColor = True
+        Me.picRefresh.Properties.Appearance.Options.UseBackColor = true
         Me.picRefresh.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picRefresh.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
         Me.picRefresh.Size = New System.Drawing.Size(72, 70)
@@ -444,12 +444,12 @@ Partial Class frmOrderRanapNonRacikanList
         '
         'picUpdate
         '
-        Me.picUpdate.EditValue = CType(resources.GetObject("picUpdate.EditValue"), Object)
+        Me.picUpdate.EditValue = CType(resources.GetObject("picUpdate.EditValue"),Object)
         Me.picUpdate.Location = New System.Drawing.Point(96, 15)
         Me.picUpdate.Margin = New System.Windows.Forms.Padding(4)
         Me.picUpdate.Name = "picUpdate"
         Me.picUpdate.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
-        Me.picUpdate.Properties.Appearance.Options.UseBackColor = True
+        Me.picUpdate.Properties.Appearance.Options.UseBackColor = true
         Me.picUpdate.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picUpdate.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
         Me.picUpdate.Size = New System.Drawing.Size(72, 70)
@@ -485,50 +485,50 @@ Partial Class frmOrderRanapNonRacikanList
         '
         'frmOrderRanapNonRacikanList
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 19.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9!, 19!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1188, 837)
         Me.Controls.Add(Me.grd)
         Me.Controls.Add(Me.PanelControl1)
-        Me.KeyPreview = True
+        Me.KeyPreview = true
         Me.Margin = New System.Windows.Forms.Padding(4)
         Me.Name = "frmOrderRanapNonRacikanList"
-        Me.ShowIcon = False
+        Me.ShowIcon = false
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        CType(Me.grv1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.grd, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.grv, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.mnuStrip.ResumeLayout(False)
-        CType(Me.PanelControl1, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.PanelControl1.ResumeLayout(False)
-        CType(Me.PanelControl3, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.PanelControl3.ResumeLayout(False)
-        CType(Me.LayoutControl1, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.LayoutControl1.ResumeLayout(False)
-        CType(Me.txtPENJAMIN.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtJENISKELAMIN.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtNIK.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtTANGGALLAHIR.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtNAMAPASIEN.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtRM.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlGroup1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem2, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem4, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem5, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem6, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PanelControl2, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.PanelControl2.ResumeLayout(False)
-        Me.PanelControl2.PerformLayout()
-        CType(Me.picAdd.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.picPrint.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.picDelete.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.picRefresh.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.picUpdate.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.ResumeLayout(False)
+        CType(Me.grv1,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.grd,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.grv,System.ComponentModel.ISupportInitialize).EndInit
+        Me.mnuStrip.ResumeLayout(false)
+        CType(Me.PanelControl1,System.ComponentModel.ISupportInitialize).EndInit
+        Me.PanelControl1.ResumeLayout(false)
+        CType(Me.PanelControl3,System.ComponentModel.ISupportInitialize).EndInit
+        Me.PanelControl3.ResumeLayout(false)
+        CType(Me.LayoutControl1,System.ComponentModel.ISupportInitialize).EndInit
+        Me.LayoutControl1.ResumeLayout(false)
+        CType(Me.txtPENJAMIN.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.txtJENISKELAMIN.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.txtNIK.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.txtTANGGALLAHIR.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.txtNAMAPASIEN.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.txtRM.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlGroup1,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem1,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem2,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem3,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem4,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem5,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem6,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.PanelControl2,System.ComponentModel.ISupportInitialize).EndInit
+        Me.PanelControl2.ResumeLayout(false)
+        Me.PanelControl2.PerformLayout
+        CType(Me.picAdd.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.picPrint.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.picDelete.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.picRefresh.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.picUpdate.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        Me.ResumeLayout(false)
 
-    End Sub
+End Sub
     Friend WithEvents BarButtonItem1 As DevExpress.XtraBars.BarButtonItem
     Friend WithEvents BarButtonItem2 As DevExpress.XtraBars.BarButtonItem
     Friend WithEvents BarButtonItem3 As DevExpress.XtraBars.BarButtonItem

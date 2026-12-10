@@ -10300,6 +10300,20 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "UNION "
 
             SQL &= "SELECT "
+            SQL &= "KDFORMULIR = A.KDLAPORANTINDAKAN "
+            SQL &= ",DESCRIPTION = 'LAPORAN TINDAKAN' "
+            SQL &= ",TANGGAL = A.DATE "
+            SQL &= ",A.KDPENDAFTARAN "
+            SQL &= ",TUJUAN = '-' "
+            SQL &= ",A.KDUSER "
+            SQL &= "FROM "
+            SQL &= "S_DIGITAL_OK_LAPORANTINDAKAN A "
+            SQL &= "WHERE A.KDCUSTOMER = '" & NoRM & "' "
+            SQL &= "AND A.ISDELETE = '0' "
+
+            SQL &= "UNION "
+
+            SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDREG "
             SQL &= ",DESCRIPTION = 'CATATAN MEDIS AWAL RAWAT INAP DAN DISCHARGE PLANNING' "
             SQL &= ",TANGGAL = A.DATE "
@@ -10710,6 +10724,21 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= ",NAMAFORMULIR = A.JENIS_OPERASI "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",A.KDPENDAFTARAN "
+            SQL &= ",A.KDUSER "
+            SQL &= "FROM "
+            SQL &= "S_DIGITAL_OK_LAPORANOPERASI A "
+            SQL &= "WHERE A.KDCUSTOMER = '" & NoRM & "' "
+            SQL &= "AND A.ISDELETE = 0 "
+
+            SQL &= "UNION "
+
+            SQL &= "SELECT "
+            SQL &= "KDFORMULIR = A.KDLAPORANTINDAKAN "
+            SQL &= ",DESCRIPTION = 'LAPORAN TINDAKAN' "
+            SQL &= ",NAMAFORMULIR = A.JENIS_OPERASI "
+            SQL &= ",TANGGAL = A.DATE "
+            SQL &= ",A.KDPENDAFTARAN "
+            SQL &= ",TUJUAN = '-' "
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
             SQL &= "S_DIGITAL_OK_LAPORANOPERASI A "
@@ -11946,7 +11975,79 @@ Public Class frmMedrekRawatNew2JalanList
             SplashScreenManager.CloseForm(False)
         Catch oErr As Exception
             SplashScreenManager.CloseForm(False)
-            MsgBox("Cetak Asesmen Medis" & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+            MsgBox("Cetak Laporan Operasi" & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+        End Try
+    End Sub
+    Private Sub xtraReportLaporanTindakan(ByVal Kode As String)
+        Try
+            PdfViewerAsesmenMedis.CloseDocument()
+
+            SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
+
+            SplashScreenManager.Default.SetWaitFormCaption("Processing data Laporan Tindakan.....")
+
+            Dim dataList As New List(Of Byte())
+            Dim Alamat As String = FolderSimpan & Kode & Now.ToString("yyyyMMddHHmmss") & ".pdf"
+            Dim oDigital As New EMedrek.clsS_DIGITAL_OK_LAPORANTINDAKAN 
+
+            Dim ds = oDigital.GetData(Kode)
+
+            Dim Odaftar As New Admission.clsPendaftaran
+
+            If ds IsNot Nothing Then
+                Dim dsPendaftaran = Odaftar.GetData(ds.KDPENDAFTARAN)
+
+                    If dsPendaftaran IsNot Nothing Then
+                        NAMA = dsPendaftaran.M_CUSTOMER.NAME_DISPLAY
+                        JENISKELAMIN = IIf(dsPendaftaran.M_CUSTOMER.KDJENISKELAMIN = "1", "L", "P")
+                        TANGGALLAHIR = dsPendaftaran.M_CUSTOMER.TANGGALLAHIR.ToString("dd-MM-yyyy")
+                        sKDUSER_TTD = ds.KDUSER
+                        USIA = frmRawatInapList.GetUmurPasien(ds.DATE, dsPendaftaran.M_CUSTOMER.TANGGALLAHIR)
+                    End If
+
+                    Dim rpt As New xtraREPORTLAPORANTINDAKAN 
+
+                    rpt.ShowPrintMarginsWarning = False
+                    rpt.Watermark.Text = sWATERMARK
+
+                    'sAttacment_1 = ds.SDIGITALRJ33_15
+
+                    rpt.BindingSource1.DataSource = ds
+                    rpt.ExportToPdf(Alamat)
+
+                    If FileIO.FileSystem.FileExists(Alamat) Then
+                        PdfViewerAsesmenMedis.LoadDocument(Alamat)
+                    End If
+                Else
+                    Dim dsPendaftaran = Odaftar.GetData(ds.KDPENDAFTARAN)
+
+                    If dsPendaftaran IsNot Nothing Then
+                        NAMA = dsPendaftaran.M_CUSTOMER.NAME_DISPLAY
+                        JENISKELAMIN = IIf(dsPendaftaran.M_CUSTOMER.KDJENISKELAMIN = "1", "L", "P")
+                        TANGGALLAHIR = dsPendaftaran.M_CUSTOMER.TANGGALLAHIR.ToString("dd-MM-yyyy")
+                        sKDUSER_TTD = ds.KDUSER
+                        USIA = frmRawatInapList.GetUmurPasien(ds.DATE, dsPendaftaran.M_CUSTOMER.TANGGALLAHIR)
+                    End If
+
+                    Dim rpt As New xtraREPORTLAPORANTINDAKAN
+
+                    rpt.ShowPrintMarginsWarning = False
+                    rpt.Watermark.Text = sWATERMARK
+
+                    'sAttacment_1 = ds.SDIGITALRJ33_15
+
+                    rpt.BindingSource1.DataSource = ds
+                    rpt.ExportToPdf(Alamat)
+
+                    If FileIO.FileSystem.FileExists(Alamat) Then
+                        PdfViewerAsesmenMedis.LoadDocument(Alamat)
+                    End If
+            End If
+
+            SplashScreenManager.CloseForm(False)
+        Catch oErr As Exception
+            SplashScreenManager.CloseForm(False)
+            MsgBox("Cetak laporan Tindakan" & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
         End Try
     End Sub
     Private Function AppendArray(Of T)(ByVal thisArray() As T, ByVal itemToAppend As T) As T()
@@ -12184,6 +12285,9 @@ Public Class frmMedrekRawatNew2JalanList
 
         If Not frmLaporanOperasi Is Nothing Then frmLaporanOperasi.Dispose()
         frmLaporanOperasi = Nothing
+        
+        If Not frmLaporanTindakan Is Nothing Then frmLaporanOperasi.Dispose()
+        frmLaporanTindakan = Nothing
     End Sub
     Private Sub btnAsesmenMedis_Back_Click(sender As Object, e As EventArgs) Handles btnAsesmenMedis_Back.Click
         fn_EmptyAsesmenMedis()
@@ -12261,6 +12365,21 @@ Public Class frmMedrekRawatNew2JalanList
                     ' Tampilkan form anak
                     frmLaporanOperasi.LoadMe(FORM_MODE.FORM_MODE_ADD, "", grdDPJP.EditValue, ds.KDDOCTOR, ds.KDCUSTOMER, oDataGrouper.GetData(ds.KDKUNJUNGAN).KDPENDAFTARAN)
                     frmLaporanOperasi.Show()
+                ElseIf grdKDFORMULIRMEDIS.Text = "LAPORAN TINDAKAN"
+                    ' Bersihkan konten panel
+                    pnlAsemenMedis_Transaksi.Controls.Clear()
+
+                    ' Set properti form anak
+                    frmLaporanTindakan.TopLevel = False
+                    frmLaporanTindakan.FormBorderStyle = FormBorderStyle.None
+                    frmLaporanTindakan.Dock = DockStyle.Fill
+
+                    ' Tambahkan form anak ke panel
+                    pnlAsemenMedis_Transaksi.Controls.Add(frmLaporanTindakan)
+
+                    ' Tampilkan form anak
+                    frmLaporanTindakan.LoadMe(FORM_MODE.FORM_MODE_ADD, "", grdDPJP.EditValue, ds.KDDOCTOR, ds.KDCUSTOMER, oDataGrouper.GetData(ds.KDKUNJUNGAN).KDPENDAFTARAN)
+                    frmLaporanTindakan.Show()
                 ElseIf grdKDFORMULIRMEDIS.Text = "RESUME RAWAT INAP"
                     Dim oDigital As New EMedrek.clsRingkasanKeluar
 
@@ -12989,6 +13108,33 @@ Public Class frmMedrekRawatNew2JalanList
                     ' Tampilkan form anak
                     frmLaporanOperasi.LoadMe(FORM_MODE.FORM_MODE_EDIT, dsDigital.KDLAPORANOPERASI, grdDPJP.EditValue, dsDigital.KDDOCTOR, dsDigital.KDCUSTOMER, dsDigital.KDPENDAFTARAN)
                     frmLaporanOperasi.Show()
+                Catch ex As Exception
+                    MsgBox("Load Form Detail : " & vbCrLf & ex.Message, MsgBoxStyle.Exclamation, Me.Text)
+                End Try
+            Else
+                MsgBox("Data Tidak Ada", MsgBoxStyle.Exclamation, Me.Text)
+            End If
+        ElseIf grvAsesmenMedis_Transaksi.GetFocusedRowCellValue("DESCRIPTION") = "LAPORAN TINDAKAN"
+            Dim oDigital As New EMedrek.clsS_DIGITAL_OK_LAPORANTINDAKAN
+
+            Dim dsDigital = oDigital.GetData(grvAsesmenMedis_Transaksi.GetFocusedRowCellValue("KDFORMULIR"))
+
+            If dsDigital IsNot Nothing Then
+                Try
+                    ' Bersihkan konten panel
+                    pnlAsemenMedis_Transaksi.Controls.Clear()
+
+                    ' Set properti form anak
+                    frmLaporanTindakan.TopLevel = False
+                    frmLaporanTindakan.FormBorderStyle = FormBorderStyle.None
+                    frmLaporanTindakan.Dock = DockStyle.Fill
+
+                    ' Tambahkan form anak ke panel
+                    pnlAsemenMedis_Transaksi.Controls.Add(frmLaporanTindakan)
+
+                    ' Tampilkan form anak
+                    frmLaporanTindakan.LoadMe(FORM_MODE.FORM_MODE_EDIT, dsDigital.KDLAPORANTINDAKAN, grdDPJP.EditValue, dsDigital.KDDOCTOR, dsDigital.KDCUSTOMER, dsDigital.KDPENDAFTARAN)
+                    frmLaporanTindakan.Show()
                 Catch ex As Exception
                     MsgBox("Load Form Detail : " & vbCrLf & ex.Message, MsgBoxStyle.Exclamation, Me.Text)
                 End Try
@@ -13843,6 +13989,9 @@ Public Class frmMedrekRawatNew2JalanList
 
         If Not frmLaporanOperasi Is Nothing Then frmLaporanOperasi.Dispose()
         frmLaporanOperasi = Nothing
+
+        If Not frmLaporanTindakan Is Nothing Then frmLaporanOperasi.Dispose()
+        frmLaporanTindakan = Nothing
     End Sub
 #End Region
 #Region "Event"
@@ -13901,6 +14050,8 @@ Public Class frmMedrekRawatNew2JalanList
                 xtraReportAsesmenAwalMedisRawatJalan(grvAsesmenMedis_PDF.GetFocusedRowCellValue("KDFORMULIR"))
             ElseIf grvAsesmenMedis_PDF.GetFocusedRowCellValue("DESCRIPTION") = "LAPORAN OPERASI" Then
                 xtraReportLaporanOperasi(grvAsesmenMedis_PDF.GetFocusedRowCellValue("KDFORMULIR"))
+             ElseIf grvAsesmenMedis_PDF.GetFocusedRowCellValue("DESCRIPTION") = "LAPORAN TINDAKAN" Then
+                xtraReportLaporanTindakan(grvAsesmenMedis_PDF.GetFocusedRowCellValue("KDFORMULIR"))
             End If
         Catch oErr As Exception
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)

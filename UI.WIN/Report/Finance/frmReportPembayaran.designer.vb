@@ -48,107 +48,107 @@ Partial Class frmReportPembayaran
         Me.GroupControl2 = New DevExpress.XtraEditors.GroupControl()
         Me.printSystem = New DevExpress.XtraPrinting.PrintingSystem(Me.components)
         Me.printableComponentLink = New DevExpress.XtraPrinting.PrintableComponentLink(Me.components)
-        CType(Me.grv1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grd, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.mnuStrip.SuspendLayout()
-        CType(Me.grv, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.deDATEFrom.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.deDATEFrom.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControl1, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.LayoutControl1.SuspendLayout()
-        CType(Me.cboTYPE.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControl2, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.Root, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.deDATETo.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.deDATETo.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlGroup1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.lDATEFROM, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.lDATETO, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.lTYPE, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GroupControl1, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupControl1.SuspendLayout()
-        CType(Me.panelMenu, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.panelMenu.SuspendLayout()
-        CType(Me.picRefresh.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.picPrint.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GroupControl2, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupControl2.SuspendLayout()
-        CType(Me.printSystem, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.SuspendLayout()
+        CType(Me.grv1,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grd,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.mnuStrip.SuspendLayout
+        CType(Me.grv,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.deDATEFrom.Properties.CalendarTimeProperties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.deDATEFrom.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControl1,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.LayoutControl1.SuspendLayout
+        CType(Me.cboTYPE.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControl2,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.Root,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.deDATETo.Properties.CalendarTimeProperties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.deDATETo.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlGroup1,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.lDATEFROM,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.lDATETO,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem3,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.lTYPE,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GroupControl1,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.GroupControl1.SuspendLayout
+        CType(Me.panelMenu,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.panelMenu.SuspendLayout
+        CType(Me.picRefresh.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.picPrint.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GroupControl2,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.GroupControl2.SuspendLayout
+        CType(Me.printSystem,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.SuspendLayout
         '
         'grv1
         '
         Me.grv1.AppearancePrint.EvenRow.BackColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.EvenRow.BackColor2 = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.EvenRow.BorderColor = System.Drawing.Color.Transparent
-        Me.grv1.AppearancePrint.EvenRow.Options.UseBackColor = True
-        Me.grv1.AppearancePrint.EvenRow.Options.UseBorderColor = True
+        Me.grv1.AppearancePrint.EvenRow.Options.UseBackColor = true
+        Me.grv1.AppearancePrint.EvenRow.Options.UseBorderColor = true
         Me.grv1.AppearancePrint.FilterPanel.BackColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.FilterPanel.BackColor2 = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.FilterPanel.BorderColor = System.Drawing.Color.Transparent
-        Me.grv1.AppearancePrint.FilterPanel.Options.UseBackColor = True
-        Me.grv1.AppearancePrint.FilterPanel.Options.UseBorderColor = True
+        Me.grv1.AppearancePrint.FilterPanel.Options.UseBackColor = true
+        Me.grv1.AppearancePrint.FilterPanel.Options.UseBorderColor = true
         Me.grv1.AppearancePrint.FooterPanel.BackColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.FooterPanel.BackColor2 = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.FooterPanel.BorderColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.FooterPanel.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
-        Me.grv1.AppearancePrint.FooterPanel.Options.UseBackColor = True
-        Me.grv1.AppearancePrint.FooterPanel.Options.UseBorderColor = True
-        Me.grv1.AppearancePrint.FooterPanel.Options.UseFont = True
+        Me.grv1.AppearancePrint.FooterPanel.Options.UseBackColor = true
+        Me.grv1.AppearancePrint.FooterPanel.Options.UseBorderColor = true
+        Me.grv1.AppearancePrint.FooterPanel.Options.UseFont = true
         Me.grv1.AppearancePrint.GroupFooter.BackColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.GroupFooter.BackColor2 = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.GroupFooter.BorderColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.GroupFooter.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
-        Me.grv1.AppearancePrint.GroupFooter.Options.UseBackColor = True
-        Me.grv1.AppearancePrint.GroupFooter.Options.UseBorderColor = True
-        Me.grv1.AppearancePrint.GroupFooter.Options.UseFont = True
+        Me.grv1.AppearancePrint.GroupFooter.Options.UseBackColor = true
+        Me.grv1.AppearancePrint.GroupFooter.Options.UseBorderColor = true
+        Me.grv1.AppearancePrint.GroupFooter.Options.UseFont = true
         Me.grv1.AppearancePrint.GroupRow.BackColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.GroupRow.BackColor2 = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.GroupRow.BorderColor = System.Drawing.Color.Transparent
-        Me.grv1.AppearancePrint.GroupRow.Options.UseBackColor = True
-        Me.grv1.AppearancePrint.GroupRow.Options.UseBorderColor = True
+        Me.grv1.AppearancePrint.GroupRow.Options.UseBackColor = true
+        Me.grv1.AppearancePrint.GroupRow.Options.UseBorderColor = true
         Me.grv1.AppearancePrint.HeaderPanel.BackColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.HeaderPanel.BackColor2 = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.HeaderPanel.BorderColor = System.Drawing.Color.Transparent
-        Me.grv1.AppearancePrint.HeaderPanel.Font = New System.Drawing.Font("Tahoma", 8.25!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Underline), System.Drawing.FontStyle))
-        Me.grv1.AppearancePrint.HeaderPanel.Options.UseBackColor = True
-        Me.grv1.AppearancePrint.HeaderPanel.Options.UseBorderColor = True
-        Me.grv1.AppearancePrint.HeaderPanel.Options.UseFont = True
-        Me.grv1.AppearancePrint.HeaderPanel.Options.UseTextOptions = True
+        Me.grv1.AppearancePrint.HeaderPanel.Font = New System.Drawing.Font("Tahoma", 8.25!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Underline),System.Drawing.FontStyle))
+        Me.grv1.AppearancePrint.HeaderPanel.Options.UseBackColor = true
+        Me.grv1.AppearancePrint.HeaderPanel.Options.UseBorderColor = true
+        Me.grv1.AppearancePrint.HeaderPanel.Options.UseFont = true
+        Me.grv1.AppearancePrint.HeaderPanel.Options.UseTextOptions = true
         Me.grv1.AppearancePrint.HeaderPanel.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near
         Me.grv1.AppearancePrint.Lines.BackColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.Lines.BackColor2 = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.Lines.BorderColor = System.Drawing.Color.Transparent
-        Me.grv1.AppearancePrint.Lines.Options.UseBackColor = True
-        Me.grv1.AppearancePrint.Lines.Options.UseBorderColor = True
+        Me.grv1.AppearancePrint.Lines.Options.UseBackColor = true
+        Me.grv1.AppearancePrint.Lines.Options.UseBorderColor = true
         Me.grv1.AppearancePrint.OddRow.BackColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.OddRow.BackColor2 = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.OddRow.BorderColor = System.Drawing.Color.Transparent
-        Me.grv1.AppearancePrint.OddRow.Options.UseBackColor = True
-        Me.grv1.AppearancePrint.OddRow.Options.UseBorderColor = True
+        Me.grv1.AppearancePrint.OddRow.Options.UseBackColor = true
+        Me.grv1.AppearancePrint.OddRow.Options.UseBorderColor = true
         Me.grv1.AppearancePrint.Preview.BackColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.Preview.BackColor2 = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.Preview.BorderColor = System.Drawing.Color.Transparent
-        Me.grv1.AppearancePrint.Preview.Options.UseBackColor = True
-        Me.grv1.AppearancePrint.Preview.Options.UseBorderColor = True
+        Me.grv1.AppearancePrint.Preview.Options.UseBackColor = true
+        Me.grv1.AppearancePrint.Preview.Options.UseBorderColor = true
         Me.grv1.AppearancePrint.Row.BackColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.Row.BackColor2 = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.Row.BorderColor = System.Drawing.Color.Transparent
-        Me.grv1.AppearancePrint.Row.Options.UseBackColor = True
-        Me.grv1.AppearancePrint.Row.Options.UseBorderColor = True
+        Me.grv1.AppearancePrint.Row.Options.UseBackColor = true
+        Me.grv1.AppearancePrint.Row.Options.UseBorderColor = true
         Me.grv1.GridControl = Me.grd
         Me.grv1.Name = "grv1"
-        Me.grv1.OptionsBehavior.Editable = False
-        Me.grv1.OptionsPrint.EnableAppearanceEvenRow = True
-        Me.grv1.OptionsPrint.EnableAppearanceOddRow = True
-        Me.grv1.OptionsPrint.PrintDetails = True
-        Me.grv1.OptionsPrint.PrintFilterInfo = True
-        Me.grv1.OptionsPrint.PrintHorzLines = False
-        Me.grv1.OptionsPrint.PrintVertLines = False
-        Me.grv1.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grv1.OptionsView.ShowAutoFilterRow = True
-        Me.grv1.OptionsView.ShowFooter = True
+        Me.grv1.OptionsBehavior.Editable = false
+        Me.grv1.OptionsPrint.EnableAppearanceEvenRow = true
+        Me.grv1.OptionsPrint.EnableAppearanceOddRow = true
+        Me.grv1.OptionsPrint.PrintDetails = true
+        Me.grv1.OptionsPrint.PrintFilterInfo = true
+        Me.grv1.OptionsPrint.PrintHorzLines = false
+        Me.grv1.OptionsPrint.PrintVertLines = false
+        Me.grv1.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grv1.OptionsView.ShowAutoFilterRow = true
+        Me.grv1.OptionsView.ShowFooter = true
         '
         'grd
         '
@@ -162,7 +162,7 @@ Partial Class frmReportPembayaran
         Me.grd.MainView = Me.grv
         Me.grd.Margin = New System.Windows.Forms.Padding(4)
         Me.grd.Name = "grd"
-        Me.grd.ShowOnlyPredefinedDetails = True
+        Me.grd.ShowOnlyPredefinedDetails = true
         Me.grd.Size = New System.Drawing.Size(960, 501)
         Me.grd.TabIndex = 3
         Me.grd.ViewCollection.AddRange(New DevExpress.XtraGrid.Views.Base.BaseView() {Me.grv, Me.grv1})
@@ -191,89 +191,89 @@ Partial Class frmReportPembayaran
         Me.grv.AppearancePrint.EvenRow.BackColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.EvenRow.BackColor2 = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.EvenRow.BorderColor = System.Drawing.Color.Transparent
-        Me.grv.AppearancePrint.EvenRow.Options.UseBackColor = True
-        Me.grv.AppearancePrint.EvenRow.Options.UseBorderColor = True
+        Me.grv.AppearancePrint.EvenRow.Options.UseBackColor = true
+        Me.grv.AppearancePrint.EvenRow.Options.UseBorderColor = true
         Me.grv.AppearancePrint.FilterPanel.BackColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.FilterPanel.BackColor2 = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.FilterPanel.BorderColor = System.Drawing.Color.Transparent
-        Me.grv.AppearancePrint.FilterPanel.Options.UseBackColor = True
-        Me.grv.AppearancePrint.FilterPanel.Options.UseBorderColor = True
+        Me.grv.AppearancePrint.FilterPanel.Options.UseBackColor = true
+        Me.grv.AppearancePrint.FilterPanel.Options.UseBorderColor = true
         Me.grv.AppearancePrint.FooterPanel.BackColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.FooterPanel.BackColor2 = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.FooterPanel.BorderColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.FooterPanel.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
-        Me.grv.AppearancePrint.FooterPanel.Options.UseBackColor = True
-        Me.grv.AppearancePrint.FooterPanel.Options.UseBorderColor = True
-        Me.grv.AppearancePrint.FooterPanel.Options.UseFont = True
+        Me.grv.AppearancePrint.FooterPanel.Options.UseBackColor = true
+        Me.grv.AppearancePrint.FooterPanel.Options.UseBorderColor = true
+        Me.grv.AppearancePrint.FooterPanel.Options.UseFont = true
         Me.grv.AppearancePrint.GroupFooter.BackColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.GroupFooter.BackColor2 = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.GroupFooter.BorderColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.GroupFooter.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
-        Me.grv.AppearancePrint.GroupFooter.Options.UseBackColor = True
-        Me.grv.AppearancePrint.GroupFooter.Options.UseBorderColor = True
-        Me.grv.AppearancePrint.GroupFooter.Options.UseFont = True
+        Me.grv.AppearancePrint.GroupFooter.Options.UseBackColor = true
+        Me.grv.AppearancePrint.GroupFooter.Options.UseBorderColor = true
+        Me.grv.AppearancePrint.GroupFooter.Options.UseFont = true
         Me.grv.AppearancePrint.GroupRow.BackColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.GroupRow.BackColor2 = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.GroupRow.BorderColor = System.Drawing.Color.Transparent
-        Me.grv.AppearancePrint.GroupRow.Options.UseBackColor = True
-        Me.grv.AppearancePrint.GroupRow.Options.UseBorderColor = True
+        Me.grv.AppearancePrint.GroupRow.Options.UseBackColor = true
+        Me.grv.AppearancePrint.GroupRow.Options.UseBorderColor = true
         Me.grv.AppearancePrint.HeaderPanel.BackColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.HeaderPanel.BackColor2 = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.HeaderPanel.BorderColor = System.Drawing.Color.Transparent
-        Me.grv.AppearancePrint.HeaderPanel.Font = New System.Drawing.Font("Tahoma", 8.25!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Underline), System.Drawing.FontStyle))
-        Me.grv.AppearancePrint.HeaderPanel.Options.UseBackColor = True
-        Me.grv.AppearancePrint.HeaderPanel.Options.UseBorderColor = True
-        Me.grv.AppearancePrint.HeaderPanel.Options.UseFont = True
-        Me.grv.AppearancePrint.HeaderPanel.Options.UseTextOptions = True
+        Me.grv.AppearancePrint.HeaderPanel.Font = New System.Drawing.Font("Tahoma", 8.25!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Underline),System.Drawing.FontStyle))
+        Me.grv.AppearancePrint.HeaderPanel.Options.UseBackColor = true
+        Me.grv.AppearancePrint.HeaderPanel.Options.UseBorderColor = true
+        Me.grv.AppearancePrint.HeaderPanel.Options.UseFont = true
+        Me.grv.AppearancePrint.HeaderPanel.Options.UseTextOptions = true
         Me.grv.AppearancePrint.HeaderPanel.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near
         Me.grv.AppearancePrint.Lines.BackColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.Lines.BackColor2 = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.Lines.BorderColor = System.Drawing.Color.Transparent
-        Me.grv.AppearancePrint.Lines.Options.UseBackColor = True
-        Me.grv.AppearancePrint.Lines.Options.UseBorderColor = True
+        Me.grv.AppearancePrint.Lines.Options.UseBackColor = true
+        Me.grv.AppearancePrint.Lines.Options.UseBorderColor = true
         Me.grv.AppearancePrint.OddRow.BackColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.OddRow.BackColor2 = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.OddRow.BorderColor = System.Drawing.Color.Transparent
-        Me.grv.AppearancePrint.OddRow.Options.UseBackColor = True
-        Me.grv.AppearancePrint.OddRow.Options.UseBorderColor = True
+        Me.grv.AppearancePrint.OddRow.Options.UseBackColor = true
+        Me.grv.AppearancePrint.OddRow.Options.UseBorderColor = true
         Me.grv.AppearancePrint.Preview.BackColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.Preview.BackColor2 = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.Preview.BorderColor = System.Drawing.Color.Transparent
-        Me.grv.AppearancePrint.Preview.Options.UseBackColor = True
-        Me.grv.AppearancePrint.Preview.Options.UseBorderColor = True
+        Me.grv.AppearancePrint.Preview.Options.UseBackColor = true
+        Me.grv.AppearancePrint.Preview.Options.UseBorderColor = true
         Me.grv.AppearancePrint.Row.BackColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.Row.BackColor2 = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.Row.BorderColor = System.Drawing.Color.Transparent
-        Me.grv.AppearancePrint.Row.Options.UseBackColor = True
-        Me.grv.AppearancePrint.Row.Options.UseBorderColor = True
+        Me.grv.AppearancePrint.Row.Options.UseBackColor = true
+        Me.grv.AppearancePrint.Row.Options.UseBorderColor = true
         Me.grv.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grv.GridControl = Me.grd
         Me.grv.Name = "grv"
-        Me.grv.OptionsBehavior.Editable = False
-        Me.grv.OptionsBehavior.ReadOnly = True
-        Me.grv.OptionsDetail.SmartDetailHeight = True
-        Me.grv.OptionsPrint.EnableAppearanceEvenRow = True
-        Me.grv.OptionsPrint.EnableAppearanceOddRow = True
-        Me.grv.OptionsPrint.ExpandAllDetails = True
-        Me.grv.OptionsPrint.PrintDetails = True
-        Me.grv.OptionsPrint.PrintFilterInfo = True
-        Me.grv.OptionsPrint.PrintHorzLines = False
-        Me.grv.OptionsPrint.PrintVertLines = False
-        Me.grv.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grv.OptionsSelection.MultiSelect = True
-        Me.grv.OptionsView.ShowAutoFilterRow = True
-        Me.grv.OptionsView.ShowFooter = True
+        Me.grv.OptionsBehavior.Editable = false
+        Me.grv.OptionsBehavior.ReadOnly = true
+        Me.grv.OptionsDetail.SmartDetailHeight = true
+        Me.grv.OptionsPrint.EnableAppearanceEvenRow = true
+        Me.grv.OptionsPrint.EnableAppearanceOddRow = true
+        Me.grv.OptionsPrint.ExpandAllDetails = true
+        Me.grv.OptionsPrint.PrintDetails = true
+        Me.grv.OptionsPrint.PrintFilterInfo = true
+        Me.grv.OptionsPrint.PrintHorzLines = false
+        Me.grv.OptionsPrint.PrintVertLines = false
+        Me.grv.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grv.OptionsSelection.MultiSelect = true
+        Me.grv.OptionsView.ShowAutoFilterRow = true
+        Me.grv.OptionsView.ShowFooter = true
         '
         'deDATEFrom
         '
         Me.deDATEFrom.EditValue = Nothing
-        Me.deDATEFrom.EnterMoveNextControl = True
+        Me.deDATEFrom.EnterMoveNextControl = true
         Me.deDATEFrom.Location = New System.Drawing.Point(123, 50)
         Me.deDATEFrom.Name = "deDATEFrom"
         Me.deDATEFrom.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.deDATEFrom.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.deDATEFrom.Properties.Mask.EditMask = "dd/MM/yyyy"
-        Me.deDATEFrom.Properties.Mask.UseMaskAsDisplayFormat = True
+        Me.deDATEFrom.Properties.Mask.UseMaskAsDisplayFormat = true
         Me.deDATEFrom.Size = New System.Drawing.Size(222, 26)
         Me.deDATEFrom.StyleController = Me.LayoutControl1
         Me.deDATEFrom.TabIndex = 0
@@ -316,22 +316,22 @@ Partial Class frmReportPembayaran
         '
         Me.Root.CustomizationFormText = "Root"
         Me.Root.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
-        Me.Root.GroupBordersVisible = False
+        Me.Root.GroupBordersVisible = false
         Me.Root.Location = New System.Drawing.Point(0, 0)
         Me.Root.Name = "Root"
         Me.Root.Size = New System.Drawing.Size(591, 103)
-        Me.Root.TextVisible = False
+        Me.Root.TextVisible = false
         '
         'deDATETo
         '
         Me.deDATETo.EditValue = Nothing
-        Me.deDATETo.EnterMoveNextControl = True
+        Me.deDATETo.EnterMoveNextControl = true
         Me.deDATETo.Location = New System.Drawing.Point(123, 82)
         Me.deDATETo.Name = "deDATETo"
         Me.deDATETo.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.deDATETo.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.deDATETo.Properties.Mask.EditMask = "dd/MM/yyyy"
-        Me.deDATETo.Properties.Mask.UseMaskAsDisplayFormat = True
+        Me.deDATETo.Properties.Mask.UseMaskAsDisplayFormat = true
         Me.deDATETo.Size = New System.Drawing.Size(222, 26)
         Me.deDATETo.StyleController = Me.LayoutControl1
         Me.deDATETo.TabIndex = 1
@@ -340,16 +340,16 @@ Partial Class frmReportPembayaran
         '
         Me.LayoutControlGroup1.CustomizationFormText = "LayoutControlGroup1"
         Me.LayoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
-        Me.LayoutControlGroup1.GroupBordersVisible = False
+        Me.LayoutControlGroup1.GroupBordersVisible = false
         Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.lDATEFROM, Me.lDATETO, Me.LayoutControlItem3, Me.lTYPE})
         Me.LayoutControlGroup1.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup1.Name = "LayoutControlGroup1"
         Me.LayoutControlGroup1.Size = New System.Drawing.Size(960, 139)
-        Me.LayoutControlGroup1.TextVisible = False
+        Me.LayoutControlGroup1.TextVisible = false
         '
         'lDATEFROM
         '
-        Me.lDATEFROM.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lDATEFROM.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lDATEFROM.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lDATEFROM.Control = Me.deDATEFrom
         Me.lDATEFROM.CustomizationFormText = "From Date :"
@@ -363,7 +363,7 @@ Partial Class frmReportPembayaran
         '
         'lDATETO
         '
-        Me.lDATETO.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lDATETO.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lDATETO.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lDATETO.Control = Me.deDATETo
         Me.lDATETO.CustomizationFormText = "To Date :"
@@ -383,11 +383,11 @@ Partial Class frmReportPembayaran
         Me.LayoutControlItem3.Name = "LayoutControlItem3"
         Me.LayoutControlItem3.Size = New System.Drawing.Size(597, 109)
         Me.LayoutControlItem3.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem3.TextVisible = False
+        Me.LayoutControlItem3.TextVisible = false
         '
         'lTYPE
         '
-        Me.lTYPE.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lTYPE.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lTYPE.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lTYPE.Control = Me.cboTYPE
         Me.lTYPE.CustomizationFormText = "Type :"
@@ -412,9 +412,9 @@ Partial Class frmReportPembayaran
         '
         'panelMenu
         '
-        Me.panelMenu.Appearance.BackColor = System.Drawing.Color.FromArgb(CType(CType(224, Byte), Integer), CType(CType(224, Byte), Integer), CType(CType(224, Byte), Integer))
-        Me.panelMenu.Appearance.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(224, Byte), Integer), CType(CType(224, Byte), Integer), CType(CType(224, Byte), Integer))
-        Me.panelMenu.Appearance.Options.UseBackColor = True
+        Me.panelMenu.Appearance.BackColor = System.Drawing.Color.FromArgb(CType(CType(224,Byte),Integer), CType(CType(224,Byte),Integer), CType(CType(224,Byte),Integer))
+        Me.panelMenu.Appearance.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(224,Byte),Integer), CType(CType(224,Byte),Integer), CType(CType(224,Byte),Integer))
+        Me.panelMenu.Appearance.Options.UseBackColor = true
         Me.panelMenu.Controls.Add(Me.LabelControl6)
         Me.panelMenu.Controls.Add(Me.LabelControl7)
         Me.panelMenu.Controls.Add(Me.picRefresh)
@@ -448,12 +448,12 @@ Partial Class frmReportPembayaran
         '
         'picRefresh
         '
-        Me.picRefresh.EditValue = CType(resources.GetObject("picRefresh.EditValue"), Object)
+        Me.picRefresh.EditValue = CType(resources.GetObject("picRefresh.EditValue"),Object)
         Me.picRefresh.Location = New System.Drawing.Point(99, 18)
         Me.picRefresh.Margin = New System.Windows.Forms.Padding(4)
         Me.picRefresh.Name = "picRefresh"
         Me.picRefresh.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
-        Me.picRefresh.Properties.Appearance.Options.UseBackColor = True
+        Me.picRefresh.Properties.Appearance.Options.UseBackColor = true
         Me.picRefresh.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picRefresh.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
         Me.picRefresh.Size = New System.Drawing.Size(72, 70)
@@ -461,12 +461,12 @@ Partial Class frmReportPembayaran
         '
         'picPrint
         '
-        Me.picPrint.EditValue = CType(resources.GetObject("picPrint.EditValue"), Object)
+        Me.picPrint.EditValue = CType(resources.GetObject("picPrint.EditValue"),Object)
         Me.picPrint.Location = New System.Drawing.Point(18, 18)
         Me.picPrint.Margin = New System.Windows.Forms.Padding(4)
         Me.picPrint.Name = "picPrint"
         Me.picPrint.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
-        Me.picPrint.Properties.Appearance.Options.UseBackColor = True
+        Me.picPrint.Properties.Appearance.Options.UseBackColor = true
         Me.picPrint.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picPrint.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
         Me.picPrint.Size = New System.Drawing.Size(72, 70)
@@ -489,22 +489,22 @@ Partial Class frmReportPembayaran
         '
         'printableComponentLink
         '
-        Me.printableComponentLink.Landscape = True
+        Me.printableComponentLink.Landscape = true
         Me.printableComponentLink.PaperKind = System.Drawing.Printing.PaperKind.Custom
         Me.printableComponentLink.PrintingSystemBase = Me.printSystem
         '
         'frmReportPembayaran
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 19.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9!, 19!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(966, 836)
         Me.Controls.Add(Me.GroupControl1)
         Me.Controls.Add(Me.GroupControl2)
         Me.Controls.Add(Me.panelMenu)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D
-        Me.KeyPreview = True
+        Me.KeyPreview = true
         Me.Margin = New System.Windows.Forms.Padding(4)
-        Me.MinimizeBox = False
+        Me.MinimizeBox = false
         Me.Name = "frmReportPembayaran"
         Me.ShowIcon = false
         Me.ShowInTaskbar = false

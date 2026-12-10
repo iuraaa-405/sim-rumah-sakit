@@ -226,6 +226,16 @@ Namespace My
                 Return CType(Me("DATABASERSConnectionString1"),String)
             End Get
         End Property
+        
+        <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.SpecialSettingAttribute(Global.System.Configuration.SpecialSetting.ConnectionString),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("Data Source=103.188.174.13;Initial Catalog=DATABASERME;User ID=sa")>  _
+        Public ReadOnly Property DATABASERMEConnectionString1() As String
+            Get
+                Return CType(Me("DATABASERMEConnectionString1"),String)
+            End Get
+        End Property
     End Class
 End Namespace
 

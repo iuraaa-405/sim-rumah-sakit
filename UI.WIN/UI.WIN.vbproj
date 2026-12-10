@@ -19,7 +19,7 @@
     <UpgradeBackupLocation />
     <IsWebBootstrapper>false</IsWebBootstrapper>
     <TargetFrameworkProfile />
-    <PublishUrl>publish\</PublishUrl>
+    <PublishUrl>D:\Publish SIM\PROJECT\</PublishUrl>
     <Install>true</Install>
     <InstallFrom>Disk</InstallFrom>
     <UpdateEnabled>true</UpdateEnabled>
@@ -30,8 +30,8 @@
     <UpdateRequired>true</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
     <UpdateUrl>\\100.20.10.5\Aplikasi\</UpdateUrl>
-    <MinimumRequiredVersion>2026.1.1.109</MinimumRequiredVersion>
-    <ApplicationRevision>109</ApplicationRevision>
+    <MinimumRequiredVersion>2026.1.1.111</MinimumRequiredVersion>
+    <ApplicationRevision>112</ApplicationRevision>
     <ApplicationVersion>2026.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
@@ -530,6 +530,12 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="MDI\frmDashboardNara.designer.vb">
+      <DependentUpon>frmDashboardNara.vb</DependentUpon>
+    </Compile>
+    <Compile Include="MDI\frmDashboardNara.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="MDI\frmMainMaterialSkin.Designer.vb">
       <DependentUpon>frmMainMaterialSkin.vb</DependentUpon>
     </Compile>
@@ -638,6 +644,12 @@
     <Compile Include="Reference\ERM\frmReferensiApotekOnline.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Reference\frmSetCounter.designer.vb">
+      <DependentUpon>frmSetCounter.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reference\frmSetCounter.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Reference\frmJenisDiet.designer.vb">
       <DependentUpon>frmJenisDiet.vb</DependentUpon>
     </Compile>
@@ -660,6 +672,12 @@
       <DependentUpon>frmBentukMakananList.vb</DependentUpon>
     </Compile>
     <Compile Include="Reference\frmBentukMakananList.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reference\frmSetCounterList.designer.vb">
+      <DependentUpon>frmSetCounterList.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reference\frmSetCounterList.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Reference\frmWarehouseDepartment.designer.vb">
@@ -1452,6 +1470,12 @@
       <DependentUpon>frmRiwayatResep.vb</DependentUpon>
     </Compile>
     <Compile Include="RME\frmRiwayatResep.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RME\frmSuratKeteranganKematian.designer.vb">
+      <DependentUpon>frmSuratKeteranganKematian.vb</DependentUpon>
+    </Compile>
+    <Compile Include="RME\frmSuratKeteranganKematian.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="RME\frmTriagePonek.designer.vb">
@@ -4754,6 +4778,9 @@
       <LastGenOutput>BentukMakanan.id-ID.Designer.vb</LastGenOutput>
       <CustomToolNamespace>My.Resources</CustomToolNamespace>
     </EmbeddedResource>
+    <EmbeddedResource Include="MDI\frmDashboardNara.resx">
+      <DependentUpon>frmDashboardNara.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="MDI\frmMainMaterialSkin.resx">
       <DependentUpon>frmMainMaterialSkin.vb</DependentUpon>
     </EmbeddedResource>
@@ -4808,6 +4835,9 @@
     <EmbeddedResource Include="Reference\ERM\frmReferensiApotekOnline.resx">
       <DependentUpon>frmReferensiApotekOnline.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reference\frmSetCounter.resx">
+      <DependentUpon>frmSetCounter.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reference\frmJenisDiet.resx">
       <DependentUpon>frmJenisDiet.vb</DependentUpon>
     </EmbeddedResource>
@@ -4819,6 +4849,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Reference\frmBentukMakananList.resx">
       <DependentUpon>frmBentukMakananList.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reference\frmSetCounterList.resx">
+      <DependentUpon>frmSetCounterList.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reference\frmWarehouseDepartment.resx">
       <DependentUpon>frmWarehouseDepartment.vb</DependentUpon>
@@ -5215,6 +5248,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="RME\frmRiwayatResep.resx">
       <DependentUpon>frmRiwayatResep.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RME\frmSuratKeteranganKematian.resx">
+      <DependentUpon>frmSuratKeteranganKematian.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="RME\frmTriagePonek.resx">
       <DependentUpon>frmTriagePonek.vb</DependentUpon>
@@ -9255,6 +9291,7 @@
     <None Include="Resources\KartuAnastesiB_1_monitoring.jpg" />
     <None Include="Resources\KartuAnastesiB_2_monitoring.jpg" />
     <None Include="Resources\Logo Oraka.jpeg.jpg" />
+    <None Include="Resources\Nara Icon.jpeg" />
     <Content Include="Resources\newrologi.JPG" />
     <None Include="Resources\paru paru.png" />
     <None Include="Resources\Oraka.AI.png" />

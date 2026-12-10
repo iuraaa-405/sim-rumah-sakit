@@ -140,6 +140,13 @@
             End If
             GetData = oConnection.db.S_SO_TRANSAKSI_Hs.OrderByDescending(Function(x) x.KDSOTRANSAKSI).ToList()
         End Function
+           Public Function GetData(ByVal reg1 As String, byval Reg2 As String ) As List(Of S_SO_TRANSAKSI_H)
+            If Not oConnection.GetConnection() Then
+                GetData = Nothing
+                Exit Function
+            End If
+            GetData = oConnection.db.S_SO_TRANSAKSI_Hs.Where(Function(x) x.S_PENDAFTARAN_KUNJUNGAN.KDPENDAFTARAN = reg1 Or x.S_PENDAFTARAN_KUNJUNGAN.KDPENDAFTARAN =Reg2 ).OrderByDescending(Function(x) x.KDSOTRANSAKSI).ToList()
+        End Function
         Public Function GetDataByCategoryBilling(ByVal Category As Integer, ByVal sDATEFROM As DateTime, sDATETO As DateTime) As List(Of S_SO_TRANSAKSI_H)
             If Not oConnection.GetConnection() Then
                 GetDataByCategoryBilling = Nothing

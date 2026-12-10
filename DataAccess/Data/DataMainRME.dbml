@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="DATABASERME" Class="DataMainRMEDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=localhost;Initial Catalog=DATABASERME;Integrated Security=True" SettingsObjectName="DataAccess.My.MySettings" SettingsPropertyName="DATABASERMEConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=103.188.174.13;Initial Catalog=DATABASERME;User ID=sa" SettingsObjectName="DataAccess.My.MySettings" SettingsPropertyName="DATABASERMEConnectionString1" Provider="System.Data.SqlClient" />
   <Table Name="dbo.A_IDENTITASPASIEN_LIST" Member="A_IDENTITASPASIEN_LISTs">
     <Type Name="A_IDENTITASPASIEN_LIST">
       <Column Name="DATECREATED" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
@@ -73,6 +73,7 @@
       <Association Name="A_IDENTITASPASIEN_LIST_R_ORDER_DARAH" Member="R_ORDER_DARAHs" ThisKey="KDIDENTITAS" OtherKey="KDIDENTITAS" Type="R_ORDER_DARAH" />
       <Association Name="A_IDENTITASPASIEN_LIST_R_CROSSMATCH" Member="R_CROSSMATCHes" ThisKey="KDIDENTITAS" OtherKey="KDIDENTITAS" Type="R_CROSSMATCH" />
       <Association Name="A_IDENTITASPASIEN_LIST_R_CPPT" Member="R_CPPTs" ThisKey="KDIDENTITAS" OtherKey="KDIDENTITAS" Type="R_CPPT" />
+      <Association Name="A_IDENTITASPASIEN_LIST_S_DIGITAL_KETERANGANKEMATIAN" Member="S_DIGITAL_KETERANGANKEMATIANs" ThisKey="KDIDENTITAS" OtherKey="KDIDENTITAS" Type="S_DIGITAL_KETERANGANKEMATIAN" />
     </Type>
   </Table>
   <Table Name="dbo.S_TRANSFER_INTERNAL" Member="S_TRANSFER_INTERNALs">
@@ -12307,6 +12308,31 @@
       <Association Name="R_CPPT_R_CPPT_VERIFIKASI" Member="R_CPPT_VERIFIKASI" ThisKey="KDCPPT" OtherKey="KDCPPT" Type="R_CPPT_VERIFIKASI" Cardinality="One" />
       <Association Name="A_IDENTITASPASIEN_LIST_R_CPPT" Member="A_IDENTITASPASIEN_LIST" ThisKey="KDIDENTITAS" OtherKey="KDIDENTITAS" Type="A_IDENTITASPASIEN_LIST" IsForeignKey="true" />
       <Association Name="R_CPPT_M_PROFESI_R_CPPT" Member="R_CPPT_M_PROFESI" ThisKey="KDPROFESI" OtherKey="KDPROFESI" Type="R_CPPT_M_PROFESI" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.S_DIGITAL_KETERANGANKEMATIAN" Member="S_DIGITAL_KETERANGANKEMATIANs">
+    <Type Name="S_DIGITAL_KETERANGANKEMATIAN">
+      <Column Name="KDIDENTITAS" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="KDKUNJUNGAN" Type="System.String" DbType="NVarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="DATECREATED" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
+      <Column Name="DATEUPDATED" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
+      <Column Name="DATE" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
+      <Column Name="HARI" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="JAM" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="TGL_MENINGGAL" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
+      <Column Name="KET" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="NOMOR" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="DOKTER_KODE" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="DOKTER_NAMEDISPLAY" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="DOKTER_PANGKAT" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="DOKTER_NRP" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="DOKTER_KESATUAN" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="CETAK" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="KDUSER" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="KDUSER_SIGNATURE" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="NOLPMANUAL" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
+      <Column Name="KETERANGAN" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Association Name="A_IDENTITASPASIEN_LIST_S_DIGITAL_KETERANGANKEMATIAN" Member="A_IDENTITASPASIEN_LIST" ThisKey="KDIDENTITAS" OtherKey="KDIDENTITAS" Type="A_IDENTITASPASIEN_LIST" IsForeignKey="true" />
     </Type>
   </Table>
 </Database>

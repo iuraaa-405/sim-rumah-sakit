@@ -14,8 +14,6 @@ Public Class frmUpdate_Tanggal_Pulang
     Private RESPONSE As String = String.Empty
     Private sPopUP As Boolean = False
     Private sAutomatis As Boolean = False
-    Private sTANGGALPULANG As DateTime = Now
-    Private sCaraPulang As String = String.Empty
 
 #End Region
 #Region "Function"
@@ -149,6 +147,13 @@ Public Class frmUpdate_Tanggal_Pulang
                 deDATEMENINGGAL.DateTime = .TANGGALMENINGGAL
                 txtNOLPMANUAL.Text = .NOLPMANUAL
 
+                If cboCARAPULANG.Text.Contains("Meninggal") Then
+                    lNoSuratMeninggal.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Always
+                    lTanggalMeninggal.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Always
+                Else
+                    lNoSuratMeninggal.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never
+                    lTanggalMeninggal.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never
+                End If
             End With
         Catch oErr As Exception
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
@@ -258,15 +263,50 @@ Public Class frmUpdate_Tanggal_Pulang
             tglPulang = deDATE.DateTime.ToString("yyyy-MM-dd")
             user = sUserID
 
+
+            'Atas Permintaan Sendiri
+            'Atas Persetujuan Dokter
+            'Dirujuk
+            'Lain-lain
+            'Meninggal
+            '-
+            'Meninggal < 48 Jam
+            'Meninggal > 48 Jam
+
+
+            '{"response":null,"metaData":{"code":"202","message":"Parameter statusPulang salah 
+            '(1:Atas Persetujuan Dokter, 
+            '3:Atas Permintaan Sendiri, 
+            '4:Meninggal, 5:Lain-lain"}}
+
+            Dim statusPulang As String = String.Empty
+
+            If cboCARAPULANG.Text = "Atas Permintaan Sendiri"
+                statusPulang = "3"
+            ElseIf cboCARAPULANG.Text = "Atas Persetujuan Dokter"
+                statusPulang = "1"
+            ElseIf cboCARAPULANG.Text = "Lain-lain"
+                statusPulang = "5"
+            ElseIf cboCARAPULANG.Text = "Meninggal"
+                statusPulang = "4"
+            ElseIf cboCARAPULANG.Text = "Meninggal < 48 Jam"
+                statusPulang = "4"
+            ElseIf cboCARAPULANG.Text = "Meninggal > 48 Jam"
+                statusPulang = "4"
+            Else
+                statusPulang = "5"
+            End If
+
+
             jsonRequest = "{ "
             jsonRequest &= """request"" :  { "
             jsonRequest &= """t_sep"": { "
             jsonRequest &= """noSep"": """ & noSep & ""","
-            jsonRequest &= """statusPulang"": """ & cboCARAPULANG.SelectedIndex + 1 & ""","
-            jsonRequest &= """noSuratMeninggal"": """ & txtNOSURATMENINGGAL.Text & ""","
-            jsonRequest &= """tglMeninggal"": """ & IIf(cboCARAPULANG.Text = "Meninggal", deDATEMENINGGAL.DateTime.ToString("yyyy-MM-dd"), "") & ""","
+            jsonRequest &= """statusPulang"": """ & statusPulang & ""","
+            jsonRequest &= """noSuratMeninggal"": """ & IIf(cboCARAPULANG.Text.Contains("Meninggal"), txtNOSURATMENINGGAL.Text, "") & ""","
+            jsonRequest &= """tglMeninggal"": """ & IIf(cboCARAPULANG.Text.Contains("Meninggal"), deDATEMENINGGAL.DateTime.ToString("yyyy-MM-dd"), "") & ""","
             jsonRequest &= """tglPulang"": """ & tglPulang & ""","
-            jsonRequest &= """noLPManual"": """ & IIf(cboCARAPULANG.Text = "Meninggal", txtNOLPMANUAL.Text, "") & ""","
+            jsonRequest &= """noLPManual"": """ & IIf(cboCARAPULANG.Text.Contains("Meninggal"), txtNOLPMANUAL.Text, "") & ""","
             jsonRequest &= """user"": """ & user & """"
             jsonRequest &= "} "
             jsonRequest &= "} "
@@ -290,12 +330,18 @@ Public Class frmUpdate_Tanggal_Pulang
 
                     If CodeResponse = "200" Then
                         REQUEST = jsonRequest
-                        RESPONSE = dsSetKoneksi
+                        RESPONSE = dsSetKoneksi.ToString() 
+                        
                         fn_UpdateTanggalPulangv2 = True
+
+                        'MsgBox(CodeResponse & " - " & messageResponse, MsgBoxStyle.Exclamation, Me.Text)
                     Else
                         fn_UpdateTanggalPulangv2 = False
+
+                        REQUEST = jsonRequest
+                        RESPONSE = dsSetKoneksi.ToString() 
+
                         MsgBox(CodeResponse & " - " & messageResponse, MsgBoxStyle.Exclamation, Me.Text)
-                        Exit Function
                     End If
                 Else
                     fn_UpdateTanggalPulangv2 = False
@@ -312,6 +358,14 @@ Public Class frmUpdate_Tanggal_Pulang
     End Function
     Private Function fn_Save() As Boolean
         Try
+            Dim sgagal As Boolean =False
+
+            If fn_UpdateTanggalPulangv2() = False Then
+                sgagal= False 
+            Else
+                sgagal=True 
+            End If
+           
             ' ***** HEADER *****
             Dim ds = oUpdate_Tanggal_Pulang.GetStructureHeader
             With ds
@@ -345,8 +399,14 @@ Public Class frmUpdate_Tanggal_Pulang
             End If
 
             If fn_Save = True Then
-                sTanggalPulang = deDATE.DateTime
-                sCaraPulang = cboCARAPULANG.Text
+                sTanggalPulang  = deDATE.DateTime
+                sCaraPulang= cboCARAPULANG.Text
+
+                If sgagal = False Then
+                    MsgBox("Data Tersimpan dan Gagal Update ke Vclaim", MsgBoxStyle.Exclamation, Me.Text)
+                Else
+                    MsgBox("Data Tersimpan dan Berhasil Update ke Vclaim", MsgBoxStyle.Information, Me.Text)
+                End If
             End If
         Catch oErr As Exception
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
@@ -390,9 +450,6 @@ Public Class frmUpdate_Tanggal_Pulang
         If fn_Save() = False Then
             MsgBox(Statement.SaveFail, MsgBoxStyle.Exclamation, Me.Text)
         Else
-            If fn_UpdateTanggalPulangv2() = True Then
-
-            End If
             MsgBox(Statement.SaveSuccess, MsgBoxStyle.Information, Me.Text)
             sStatusSave = "NEW"
             Me.Close()
@@ -408,9 +465,6 @@ Public Class frmUpdate_Tanggal_Pulang
         If fn_Save() = False Then
             MsgBox(Statement.SaveFail, MsgBoxStyle.Exclamation, Me.Text)
         Else
-            If fn_UpdateTanggalPulangv2() = True Then
-
-            End If
             MsgBox(Statement.SaveSuccess, MsgBoxStyle.Information, Me.Text)
             Me.Close()
         End If
@@ -545,21 +599,43 @@ Public Class frmUpdate_Tanggal_Pulang
     End Sub
     Private Sub txtCARI_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtCARI.KeyPress
         If Asc(e.KeyChar) = 13 Then
-            sPopUP = True
-            If txtCARI.Text = String.Empty Then Exit Sub
-            fn_LoadKDKUNJUNGAN(IIf(cboCARI.SelectedIndex = 0, txtCARI.Text.ToString.Trim, txtCARI.Text.ToString.Trim), cboCARI.SelectedIndex)
-            txtCARI.ResetText()
+            If oFormMode = FORM_MODE.FORM_MODE_ADD Then
+                sPopUP = True
+                If txtCARI.Text = String.Empty Then Exit Sub
+                fn_LoadKDKUNJUNGAN(IIf(cboCARI.SelectedIndex = 0, txtCARI.Text.ToString.Trim, txtCARI.Text.ToString.Trim), cboCARI.SelectedIndex)
+                txtCARI.ResetText()
+
+            Else
+                MsgBox("Tidak bisa cari pasien karena update data", MsgBoxStyle.Exclamation, Me.Text)
+            End If
         End If
     End Sub
     Private Sub Kode()
         Dim oTanggalPulang As New Admission.clsUpdate_Tanggal_Pulang
-        Dim ds = oTanggalPulang.GetDatabyKD(grdKDPENDAFTARAN.EditValue)
 
-        If ds IsNot Nothing Then
-            txtNAMAPASIEN.ResetText()
-            grdKDDEPARTMENT_H.ResetText()
-            grdKDDOCTOR_H.ResetText()
-            MsgBox("Pasien Atas Nama : " & ds.S_PENDAFTARAN_H.M_CUSTOMER.NAME_DISPLAY & " Sudah Ada Transaksi Pulang", MsgBoxStyle.Exclamation, Me.Text)
+        If oFormMode = FORM_MODE.FORM_MODE_ADD Then
+            Dim ds = oTanggalPulang.GetDatabyKD(grdKDPENDAFTARAN.EditValue)
+
+            If ds IsNot Nothing Then
+                txtNAMAPASIEN.ResetText()
+                grdKDDEPARTMENT_H.ResetText()
+                grdKDDOCTOR_H.ResetText()
+                MsgBox("Pasien Atas Nama : " & ds.S_PENDAFTARAN_H.M_CUSTOMER.NAME_DISPLAY & " Sudah Ada Transaksi Pulang", MsgBoxStyle.Exclamation, Me.Text)
+            Else
+                Dim oKunjungan As New Admission.clsPendaftaran
+                Dim dsKunjungan = oKunjungan.GetData(grdKDPENDAFTARAN.EditValue)
+                If dsKunjungan IsNot Nothing Then
+                    txtNAMAPASIEN.Text = dsKunjungan.M_CUSTOMER.NAME_DISPLAY & " / " & dsKunjungan.KDCUSTOMER
+                    grdKDDEPARTMENT_H.Text = dsKunjungan.KDDEPARTMENT
+                    grdKDDOCTOR_H.Text = dsKunjungan.KDDOCTOR
+                    txtNOMORSEP.Text = dsKunjungan.NOMORSEP
+                Else
+                    txtNAMAPASIEN.ResetText()
+                    grdKDDEPARTMENT_H.ResetText()
+                    grdKDDOCTOR_H.ResetText()
+                    txtNOMORSEP.ResetText()
+                End If
+            End If
         Else
             Dim oKunjungan As New Admission.clsPendaftaran
             Dim dsKunjungan = oKunjungan.GetData(grdKDPENDAFTARAN.EditValue)
@@ -575,6 +651,7 @@ Public Class frmUpdate_Tanggal_Pulang
                 txtNOMORSEP.ResetText()
             End If
         End If
+
     End Sub
     Private Sub grdKDPENDAFTARAN_KeyPress(sender As Object, e As KeyPressEventArgs) Handles grdKDPENDAFTARAN.KeyPress
         If Asc(e.KeyChar) = 13 Then

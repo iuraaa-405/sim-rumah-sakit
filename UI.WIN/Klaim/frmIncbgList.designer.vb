@@ -88,95 +88,95 @@ Partial Class frmIncbgList
         Me.LayoutControlItem6 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.EmptySpaceItem1 = New DevExpress.XtraLayout.EmptySpaceItem()
         Me.FolderBrowserDialog = New System.Windows.Forms.FolderBrowserDialog()
-        CType(Me.deDATETo.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.deDATETo.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.deDATEFrom.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.deDATEFrom.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.cboTYPE.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grd, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grv, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grv1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.picRefresh.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.picPrint.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.printSystem, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.SplitContainerControl2, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.SplitContainerControl2.SuspendLayout()
-        CType(Me.GroupControl4, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupControl4.SuspendLayout()
-        CType(Me.GroupControl3, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupControl3.SuspendLayout()
-        CType(Me.chkCPPT.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.chkTampilkanResep.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.picUpdate.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.chknorec.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PanelControl1, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.PanelControl1.SuspendLayout()
-        CType(Me.picHasilScan.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.picSimpanPdf.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.picKirimOnline.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.picGrouper.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.picUpload.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControl2, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.LayoutControl2.SuspendLayout()
-        CType(Me.chkCek.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.chkCPPTDokter.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.XtraTabControl1, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.XtraTabControl1.SuspendLayout()
-        Me.XtraTabPage1.SuspendLayout()
-        CType(Me.grdRincian, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.ContextMenuStrip1.SuspendLayout()
-        CType(Me.grvRincian, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RepositoryItemGridLookUpEdit5, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GridView17, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RepositoryItemGridLookUpEdit6, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.GridView18, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RepositoryItemMemoExEdit3, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.XtraTabPage2.SuspendLayout()
-        CType(Me.LayoutControl1, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.LayoutControl1.SuspendLayout()
-        CType(Me.LayoutControlGroup1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem1, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.XtraTabPage3.SuspendLayout()
-        CType(Me.LayoutControlGroup2, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem4, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem5, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem6, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.EmptySpaceItem1, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.SuspendLayout()
+        CType(Me.deDATETo.Properties.CalendarTimeProperties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.deDATETo.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.deDATEFrom.Properties.CalendarTimeProperties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.deDATEFrom.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.cboTYPE.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grd,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grv,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grv1,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.picRefresh.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.picPrint.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.printSystem,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.SplitContainerControl2,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.SplitContainerControl2.SuspendLayout
+        CType(Me.GroupControl4,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.GroupControl4.SuspendLayout
+        CType(Me.GroupControl3,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.GroupControl3.SuspendLayout
+        CType(Me.chkCPPT.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.chkTampilkanResep.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.picUpdate.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.chknorec.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.PanelControl1,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.PanelControl1.SuspendLayout
+        CType(Me.picHasilScan.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.picSimpanPdf.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.picKirimOnline.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.picGrouper.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.picUpload.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControl2,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.LayoutControl2.SuspendLayout
+        CType(Me.chkCek.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.chkCPPTDokter.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.XtraTabControl1,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.XtraTabControl1.SuspendLayout
+        Me.XtraTabPage1.SuspendLayout
+        CType(Me.grdRincian,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.ContextMenuStrip1.SuspendLayout
+        CType(Me.grvRincian,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.RepositoryItemGridLookUpEdit5,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GridView17,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.RepositoryItemGridLookUpEdit6,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.GridView18,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.RepositoryItemMemoExEdit3,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.XtraTabPage2.SuspendLayout
+        CType(Me.LayoutControl1,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.LayoutControl1.SuspendLayout
+        CType(Me.LayoutControlGroup1,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem1,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.XtraTabPage3.SuspendLayout
+        CType(Me.LayoutControlGroup2,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem4,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem3,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem5,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem6,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.EmptySpaceItem1,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.SuspendLayout
         '
         'deDATETo
         '
         Me.deDATETo.EditValue = Nothing
-        Me.deDATETo.EnterMoveNextControl = True
+        Me.deDATETo.EnterMoveNextControl = true
         Me.deDATETo.Location = New System.Drawing.Point(182, 105)
         Me.deDATETo.Margin = New System.Windows.Forms.Padding(4)
         Me.deDATETo.Name = "deDATETo"
         Me.deDATETo.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.deDATETo.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.deDATETo.Properties.Mask.EditMask = "dd/MM/yyyy"
-        Me.deDATETo.Properties.Mask.UseMaskAsDisplayFormat = True
+        Me.deDATETo.Properties.Mask.UseMaskAsDisplayFormat = true
         Me.deDATETo.Size = New System.Drawing.Size(262, 26)
         Me.deDATETo.TabIndex = 18
         '
         'deDATEFrom
         '
         Me.deDATEFrom.EditValue = Nothing
-        Me.deDATEFrom.EnterMoveNextControl = True
+        Me.deDATEFrom.EnterMoveNextControl = true
         Me.deDATEFrom.Location = New System.Drawing.Point(182, 69)
         Me.deDATEFrom.Margin = New System.Windows.Forms.Padding(4)
         Me.deDATEFrom.Name = "deDATEFrom"
         Me.deDATEFrom.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.deDATEFrom.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.deDATEFrom.Properties.Mask.EditMask = "dd/MM/yyyy"
-        Me.deDATEFrom.Properties.Mask.UseMaskAsDisplayFormat = True
+        Me.deDATEFrom.Properties.Mask.UseMaskAsDisplayFormat = true
         Me.deDATEFrom.Size = New System.Drawing.Size(262, 26)
         Me.deDATEFrom.TabIndex = 11
         '
         'cboTYPE
         '
         Me.cboTYPE.EditValue = "Rekap Rawat Jalan"
-        Me.cboTYPE.EnterMoveNextControl = True
+        Me.cboTYPE.EnterMoveNextControl = true
         Me.cboTYPE.Location = New System.Drawing.Point(182, 34)
         Me.cboTYPE.Margin = New System.Windows.Forms.Padding(4)
         Me.cboTYPE.Name = "cboTYPE"
@@ -197,7 +197,7 @@ Partial Class frmIncbgList
         Me.grd.Name = "grd"
         Me.grd.Size = New System.Drawing.Size(523, 620)
         Me.grd.TabIndex = 4
-        Me.grd.UseEmbeddedNavigator = True
+        Me.grd.UseEmbeddedNavigator = true
         Me.grd.ViewCollection.AddRange(New DevExpress.XtraGrid.Views.Base.BaseView() {Me.grv, Me.grv1})
         '
         'grv
@@ -205,154 +205,154 @@ Partial Class frmIncbgList
         Me.grv.AppearancePrint.EvenRow.BackColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.EvenRow.BackColor2 = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.EvenRow.BorderColor = System.Drawing.Color.Transparent
-        Me.grv.AppearancePrint.EvenRow.Options.UseBackColor = True
-        Me.grv.AppearancePrint.EvenRow.Options.UseBorderColor = True
+        Me.grv.AppearancePrint.EvenRow.Options.UseBackColor = true
+        Me.grv.AppearancePrint.EvenRow.Options.UseBorderColor = true
         Me.grv.AppearancePrint.FilterPanel.BackColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.FilterPanel.BackColor2 = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.FilterPanel.BorderColor = System.Drawing.Color.Transparent
-        Me.grv.AppearancePrint.FilterPanel.Options.UseBackColor = True
-        Me.grv.AppearancePrint.FilterPanel.Options.UseBorderColor = True
+        Me.grv.AppearancePrint.FilterPanel.Options.UseBackColor = true
+        Me.grv.AppearancePrint.FilterPanel.Options.UseBorderColor = true
         Me.grv.AppearancePrint.FooterPanel.BackColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.FooterPanel.BackColor2 = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.FooterPanel.BorderColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.FooterPanel.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
-        Me.grv.AppearancePrint.FooterPanel.Options.UseBackColor = True
-        Me.grv.AppearancePrint.FooterPanel.Options.UseBorderColor = True
-        Me.grv.AppearancePrint.FooterPanel.Options.UseFont = True
+        Me.grv.AppearancePrint.FooterPanel.Options.UseBackColor = true
+        Me.grv.AppearancePrint.FooterPanel.Options.UseBorderColor = true
+        Me.grv.AppearancePrint.FooterPanel.Options.UseFont = true
         Me.grv.AppearancePrint.GroupFooter.BackColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.GroupFooter.BackColor2 = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.GroupFooter.BorderColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.GroupFooter.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
-        Me.grv.AppearancePrint.GroupFooter.Options.UseBackColor = True
-        Me.grv.AppearancePrint.GroupFooter.Options.UseBorderColor = True
-        Me.grv.AppearancePrint.GroupFooter.Options.UseFont = True
+        Me.grv.AppearancePrint.GroupFooter.Options.UseBackColor = true
+        Me.grv.AppearancePrint.GroupFooter.Options.UseBorderColor = true
+        Me.grv.AppearancePrint.GroupFooter.Options.UseFont = true
         Me.grv.AppearancePrint.GroupRow.BackColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.GroupRow.BackColor2 = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.GroupRow.BorderColor = System.Drawing.Color.Transparent
-        Me.grv.AppearancePrint.GroupRow.Options.UseBackColor = True
-        Me.grv.AppearancePrint.GroupRow.Options.UseBorderColor = True
+        Me.grv.AppearancePrint.GroupRow.Options.UseBackColor = true
+        Me.grv.AppearancePrint.GroupRow.Options.UseBorderColor = true
         Me.grv.AppearancePrint.HeaderPanel.BackColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.HeaderPanel.BackColor2 = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.HeaderPanel.BorderColor = System.Drawing.Color.Transparent
-        Me.grv.AppearancePrint.HeaderPanel.Font = New System.Drawing.Font("Tahoma", 8.25!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Underline), System.Drawing.FontStyle))
-        Me.grv.AppearancePrint.HeaderPanel.Options.UseBackColor = True
-        Me.grv.AppearancePrint.HeaderPanel.Options.UseBorderColor = True
-        Me.grv.AppearancePrint.HeaderPanel.Options.UseFont = True
-        Me.grv.AppearancePrint.HeaderPanel.Options.UseTextOptions = True
+        Me.grv.AppearancePrint.HeaderPanel.Font = New System.Drawing.Font("Tahoma", 8.25!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Underline),System.Drawing.FontStyle))
+        Me.grv.AppearancePrint.HeaderPanel.Options.UseBackColor = true
+        Me.grv.AppearancePrint.HeaderPanel.Options.UseBorderColor = true
+        Me.grv.AppearancePrint.HeaderPanel.Options.UseFont = true
+        Me.grv.AppearancePrint.HeaderPanel.Options.UseTextOptions = true
         Me.grv.AppearancePrint.HeaderPanel.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near
         Me.grv.AppearancePrint.Lines.BackColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.Lines.BackColor2 = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.Lines.BorderColor = System.Drawing.Color.Transparent
-        Me.grv.AppearancePrint.Lines.Options.UseBackColor = True
-        Me.grv.AppearancePrint.Lines.Options.UseBorderColor = True
+        Me.grv.AppearancePrint.Lines.Options.UseBackColor = true
+        Me.grv.AppearancePrint.Lines.Options.UseBorderColor = true
         Me.grv.AppearancePrint.OddRow.BackColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.OddRow.BackColor2 = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.OddRow.BorderColor = System.Drawing.Color.Transparent
-        Me.grv.AppearancePrint.OddRow.Options.UseBackColor = True
-        Me.grv.AppearancePrint.OddRow.Options.UseBorderColor = True
+        Me.grv.AppearancePrint.OddRow.Options.UseBackColor = true
+        Me.grv.AppearancePrint.OddRow.Options.UseBorderColor = true
         Me.grv.AppearancePrint.Preview.BackColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.Preview.BackColor2 = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.Preview.BorderColor = System.Drawing.Color.Transparent
-        Me.grv.AppearancePrint.Preview.Options.UseBackColor = True
-        Me.grv.AppearancePrint.Preview.Options.UseBorderColor = True
+        Me.grv.AppearancePrint.Preview.Options.UseBackColor = true
+        Me.grv.AppearancePrint.Preview.Options.UseBorderColor = true
         Me.grv.AppearancePrint.Row.BackColor = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.Row.BackColor2 = System.Drawing.Color.Transparent
         Me.grv.AppearancePrint.Row.BorderColor = System.Drawing.Color.Transparent
-        Me.grv.AppearancePrint.Row.Options.UseBackColor = True
-        Me.grv.AppearancePrint.Row.Options.UseBorderColor = True
+        Me.grv.AppearancePrint.Row.Options.UseBackColor = true
+        Me.grv.AppearancePrint.Row.Options.UseBorderColor = true
         Me.grv.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grv.GridControl = Me.grd
         Me.grv.Name = "grv"
-        Me.grv.OptionsBehavior.Editable = False
-        Me.grv.OptionsBehavior.ReadOnly = True
-        Me.grv.OptionsDetail.SmartDetailHeight = True
-        Me.grv.OptionsFind.AlwaysVisible = True
-        Me.grv.OptionsPrint.EnableAppearanceEvenRow = True
-        Me.grv.OptionsPrint.EnableAppearanceOddRow = True
-        Me.grv.OptionsPrint.ExpandAllDetails = True
-        Me.grv.OptionsPrint.PrintDetails = True
-        Me.grv.OptionsPrint.PrintFilterInfo = True
-        Me.grv.OptionsPrint.PrintHorzLines = False
-        Me.grv.OptionsPrint.PrintVertLines = False
-        Me.grv.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grv.OptionsSelection.MultiSelect = True
-        Me.grv.OptionsView.ColumnAutoWidth = False
-        Me.grv.OptionsView.ShowAutoFilterRow = True
-        Me.grv.OptionsView.ShowFooter = True
-        Me.grv.OptionsView.ShowGroupPanel = False
+        Me.grv.OptionsBehavior.Editable = false
+        Me.grv.OptionsBehavior.ReadOnly = true
+        Me.grv.OptionsDetail.SmartDetailHeight = true
+        Me.grv.OptionsFind.AlwaysVisible = true
+        Me.grv.OptionsPrint.EnableAppearanceEvenRow = true
+        Me.grv.OptionsPrint.EnableAppearanceOddRow = true
+        Me.grv.OptionsPrint.ExpandAllDetails = true
+        Me.grv.OptionsPrint.PrintDetails = true
+        Me.grv.OptionsPrint.PrintFilterInfo = true
+        Me.grv.OptionsPrint.PrintHorzLines = false
+        Me.grv.OptionsPrint.PrintVertLines = false
+        Me.grv.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grv.OptionsSelection.MultiSelect = true
+        Me.grv.OptionsView.ColumnAutoWidth = false
+        Me.grv.OptionsView.ShowAutoFilterRow = true
+        Me.grv.OptionsView.ShowFooter = true
+        Me.grv.OptionsView.ShowGroupPanel = false
         '
         'grv1
         '
         Me.grv1.AppearancePrint.EvenRow.BackColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.EvenRow.BackColor2 = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.EvenRow.BorderColor = System.Drawing.Color.Transparent
-        Me.grv1.AppearancePrint.EvenRow.Options.UseBackColor = True
-        Me.grv1.AppearancePrint.EvenRow.Options.UseBorderColor = True
+        Me.grv1.AppearancePrint.EvenRow.Options.UseBackColor = true
+        Me.grv1.AppearancePrint.EvenRow.Options.UseBorderColor = true
         Me.grv1.AppearancePrint.FilterPanel.BackColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.FilterPanel.BackColor2 = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.FilterPanel.BorderColor = System.Drawing.Color.Transparent
-        Me.grv1.AppearancePrint.FilterPanel.Options.UseBackColor = True
-        Me.grv1.AppearancePrint.FilterPanel.Options.UseBorderColor = True
+        Me.grv1.AppearancePrint.FilterPanel.Options.UseBackColor = true
+        Me.grv1.AppearancePrint.FilterPanel.Options.UseBorderColor = true
         Me.grv1.AppearancePrint.FooterPanel.BackColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.FooterPanel.BackColor2 = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.FooterPanel.BorderColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.FooterPanel.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
-        Me.grv1.AppearancePrint.FooterPanel.Options.UseBackColor = True
-        Me.grv1.AppearancePrint.FooterPanel.Options.UseBorderColor = True
-        Me.grv1.AppearancePrint.FooterPanel.Options.UseFont = True
+        Me.grv1.AppearancePrint.FooterPanel.Options.UseBackColor = true
+        Me.grv1.AppearancePrint.FooterPanel.Options.UseBorderColor = true
+        Me.grv1.AppearancePrint.FooterPanel.Options.UseFont = true
         Me.grv1.AppearancePrint.GroupFooter.BackColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.GroupFooter.BackColor2 = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.GroupFooter.BorderColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.GroupFooter.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
-        Me.grv1.AppearancePrint.GroupFooter.Options.UseBackColor = True
-        Me.grv1.AppearancePrint.GroupFooter.Options.UseBorderColor = True
-        Me.grv1.AppearancePrint.GroupFooter.Options.UseFont = True
+        Me.grv1.AppearancePrint.GroupFooter.Options.UseBackColor = true
+        Me.grv1.AppearancePrint.GroupFooter.Options.UseBorderColor = true
+        Me.grv1.AppearancePrint.GroupFooter.Options.UseFont = true
         Me.grv1.AppearancePrint.GroupRow.BackColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.GroupRow.BackColor2 = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.GroupRow.BorderColor = System.Drawing.Color.Transparent
-        Me.grv1.AppearancePrint.GroupRow.Options.UseBackColor = True
-        Me.grv1.AppearancePrint.GroupRow.Options.UseBorderColor = True
+        Me.grv1.AppearancePrint.GroupRow.Options.UseBackColor = true
+        Me.grv1.AppearancePrint.GroupRow.Options.UseBorderColor = true
         Me.grv1.AppearancePrint.HeaderPanel.BackColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.HeaderPanel.BackColor2 = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.HeaderPanel.BorderColor = System.Drawing.Color.Transparent
-        Me.grv1.AppearancePrint.HeaderPanel.Font = New System.Drawing.Font("Tahoma", 8.25!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Underline), System.Drawing.FontStyle))
-        Me.grv1.AppearancePrint.HeaderPanel.Options.UseBackColor = True
-        Me.grv1.AppearancePrint.HeaderPanel.Options.UseBorderColor = True
-        Me.grv1.AppearancePrint.HeaderPanel.Options.UseFont = True
-        Me.grv1.AppearancePrint.HeaderPanel.Options.UseTextOptions = True
+        Me.grv1.AppearancePrint.HeaderPanel.Font = New System.Drawing.Font("Tahoma", 8.25!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Underline),System.Drawing.FontStyle))
+        Me.grv1.AppearancePrint.HeaderPanel.Options.UseBackColor = true
+        Me.grv1.AppearancePrint.HeaderPanel.Options.UseBorderColor = true
+        Me.grv1.AppearancePrint.HeaderPanel.Options.UseFont = true
+        Me.grv1.AppearancePrint.HeaderPanel.Options.UseTextOptions = true
         Me.grv1.AppearancePrint.HeaderPanel.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near
         Me.grv1.AppearancePrint.Lines.BackColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.Lines.BackColor2 = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.Lines.BorderColor = System.Drawing.Color.Transparent
-        Me.grv1.AppearancePrint.Lines.Options.UseBackColor = True
-        Me.grv1.AppearancePrint.Lines.Options.UseBorderColor = True
+        Me.grv1.AppearancePrint.Lines.Options.UseBackColor = true
+        Me.grv1.AppearancePrint.Lines.Options.UseBorderColor = true
         Me.grv1.AppearancePrint.OddRow.BackColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.OddRow.BackColor2 = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.OddRow.BorderColor = System.Drawing.Color.Transparent
-        Me.grv1.AppearancePrint.OddRow.Options.UseBackColor = True
-        Me.grv1.AppearancePrint.OddRow.Options.UseBorderColor = True
+        Me.grv1.AppearancePrint.OddRow.Options.UseBackColor = true
+        Me.grv1.AppearancePrint.OddRow.Options.UseBorderColor = true
         Me.grv1.AppearancePrint.Preview.BackColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.Preview.BackColor2 = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.Preview.BorderColor = System.Drawing.Color.Transparent
-        Me.grv1.AppearancePrint.Preview.Options.UseBackColor = True
-        Me.grv1.AppearancePrint.Preview.Options.UseBorderColor = True
+        Me.grv1.AppearancePrint.Preview.Options.UseBackColor = true
+        Me.grv1.AppearancePrint.Preview.Options.UseBorderColor = true
         Me.grv1.AppearancePrint.Row.BackColor = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.Row.BackColor2 = System.Drawing.Color.Transparent
         Me.grv1.AppearancePrint.Row.BorderColor = System.Drawing.Color.Transparent
-        Me.grv1.AppearancePrint.Row.Options.UseBackColor = True
-        Me.grv1.AppearancePrint.Row.Options.UseBorderColor = True
+        Me.grv1.AppearancePrint.Row.Options.UseBackColor = true
+        Me.grv1.AppearancePrint.Row.Options.UseBorderColor = true
         Me.grv1.GridControl = Me.grd
         Me.grv1.Name = "grv1"
-        Me.grv1.OptionsBehavior.Editable = False
-        Me.grv1.OptionsPrint.EnableAppearanceEvenRow = True
-        Me.grv1.OptionsPrint.EnableAppearanceOddRow = True
-        Me.grv1.OptionsPrint.PrintDetails = True
-        Me.grv1.OptionsPrint.PrintFilterInfo = True
-        Me.grv1.OptionsPrint.PrintHorzLines = False
-        Me.grv1.OptionsPrint.PrintVertLines = False
-        Me.grv1.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grv1.OptionsView.ShowAutoFilterRow = True
-        Me.grv1.OptionsView.ShowFooter = True
+        Me.grv1.OptionsBehavior.Editable = false
+        Me.grv1.OptionsPrint.EnableAppearanceEvenRow = true
+        Me.grv1.OptionsPrint.EnableAppearanceOddRow = true
+        Me.grv1.OptionsPrint.PrintDetails = true
+        Me.grv1.OptionsPrint.PrintFilterInfo = true
+        Me.grv1.OptionsPrint.PrintHorzLines = false
+        Me.grv1.OptionsPrint.PrintVertLines = false
+        Me.grv1.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grv1.OptionsView.ShowAutoFilterRow = true
+        Me.grv1.OptionsView.ShowFooter = true
         '
         'LabelControl6
         '
@@ -376,12 +376,12 @@ Partial Class frmIncbgList
         '
         'picRefresh
         '
-        Me.picRefresh.EditValue = CType(resources.GetObject("picRefresh.EditValue"), Object)
+        Me.picRefresh.EditValue = CType(resources.GetObject("picRefresh.EditValue"),Object)
         Me.picRefresh.Location = New System.Drawing.Point(99, 7)
         Me.picRefresh.Margin = New System.Windows.Forms.Padding(4)
         Me.picRefresh.Name = "picRefresh"
         Me.picRefresh.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
-        Me.picRefresh.Properties.Appearance.Options.UseBackColor = True
+        Me.picRefresh.Properties.Appearance.Options.UseBackColor = true
         Me.picRefresh.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picRefresh.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
         Me.picRefresh.Size = New System.Drawing.Size(72, 70)
@@ -389,12 +389,12 @@ Partial Class frmIncbgList
         '
         'picPrint
         '
-        Me.picPrint.EditValue = CType(resources.GetObject("picPrint.EditValue"), Object)
+        Me.picPrint.EditValue = CType(resources.GetObject("picPrint.EditValue"),Object)
         Me.picPrint.Location = New System.Drawing.Point(18, 7)
         Me.picPrint.Margin = New System.Windows.Forms.Padding(4)
         Me.picPrint.Name = "picPrint"
         Me.picPrint.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
-        Me.picPrint.Properties.Appearance.Options.UseBackColor = True
+        Me.picPrint.Properties.Appearance.Options.UseBackColor = true
         Me.picPrint.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picPrint.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
         Me.picPrint.Size = New System.Drawing.Size(72, 70)
@@ -406,7 +406,7 @@ Partial Class frmIncbgList
         '
         'printableComponentLink
         '
-        Me.printableComponentLink.Landscape = True
+        Me.printableComponentLink.Landscape = true
         Me.printableComponentLink.PaperKind = System.Drawing.Printing.PaperKind.Custom
         Me.printableComponentLink.PrintingSystemBase = Me.printSystem
         '
@@ -479,7 +479,7 @@ Partial Class frmIncbgList
         '
         'lUpdateSEP
         '
-        Me.lUpdateSEP.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lUpdateSEP.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right),System.Windows.Forms.AnchorStyles)
         Me.lUpdateSEP.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
         Me.lUpdateSEP.Location = New System.Drawing.Point(663, 115)
         Me.lUpdateSEP.Margin = New System.Windows.Forms.Padding(4)
@@ -490,13 +490,13 @@ Partial Class frmIncbgList
         '
         'picUpdate
         '
-        Me.picUpdate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.picUpdate.EditValue = CType(resources.GetObject("picUpdate.EditValue"), Object)
+        Me.picUpdate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right),System.Windows.Forms.AnchorStyles)
+        Me.picUpdate.EditValue = CType(resources.GetObject("picUpdate.EditValue"),Object)
         Me.picUpdate.Location = New System.Drawing.Point(689, 38)
         Me.picUpdate.Margin = New System.Windows.Forms.Padding(4)
         Me.picUpdate.Name = "picUpdate"
         Me.picUpdate.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
-        Me.picUpdate.Properties.Appearance.Options.UseBackColor = True
+        Me.picUpdate.Properties.Appearance.Options.UseBackColor = true
         Me.picUpdate.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picUpdate.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
         Me.picUpdate.Size = New System.Drawing.Size(72, 70)
@@ -510,7 +510,7 @@ Partial Class frmIncbgList
         Me.chknorec.Properties.Caption = "Norec?"
         Me.chknorec.Size = New System.Drawing.Size(112, 23)
         Me.chknorec.TabIndex = 20
-        Me.chknorec.Visible = False
+        Me.chknorec.Visible = false
         '
         'LabelControl4
         '
@@ -571,11 +571,11 @@ Partial Class frmIncbgList
         Me.SimpleButton1.Size = New System.Drawing.Size(112, 34)
         Me.SimpleButton1.TabIndex = 28
         Me.SimpleButton1.Text = "Coba IdRg"
-        Me.SimpleButton1.Visible = False
+        Me.SimpleButton1.Visible = false
         '
         'LabelControl9
         '
-        Me.LabelControl9.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.LabelControl9.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right),System.Windows.Forms.AnchorStyles)
         Me.LabelControl9.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
         Me.LabelControl9.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center
         Me.LabelControl9.Location = New System.Drawing.Point(716, 80)
@@ -583,17 +583,17 @@ Partial Class frmIncbgList
         Me.LabelControl9.Name = "LabelControl9"
         Me.LabelControl9.Size = New System.Drawing.Size(42, 42)
         Me.LabelControl9.TabIndex = 27
-        Me.LabelControl9.Text = "Hasil" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Scan"
+        Me.LabelControl9.Text = "Hasil"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"Scan"
         '
         'picHasilScan
         '
-        Me.picHasilScan.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.picHasilScan.EditValue = CType(resources.GetObject("picHasilScan.EditValue"), Object)
+        Me.picHasilScan.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right),System.Windows.Forms.AnchorStyles)
+        Me.picHasilScan.EditValue = CType(resources.GetObject("picHasilScan.EditValue"),Object)
         Me.picHasilScan.Location = New System.Drawing.Point(698, 7)
         Me.picHasilScan.Margin = New System.Windows.Forms.Padding(4)
         Me.picHasilScan.Name = "picHasilScan"
         Me.picHasilScan.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
-        Me.picHasilScan.Properties.Appearance.Options.UseBackColor = True
+        Me.picHasilScan.Properties.Appearance.Options.UseBackColor = true
         Me.picHasilScan.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picHasilScan.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
         Me.picHasilScan.Size = New System.Drawing.Size(72, 70)
@@ -608,16 +608,16 @@ Partial Class frmIncbgList
         Me.LabelControl8.Name = "LabelControl8"
         Me.LabelControl8.Size = New System.Drawing.Size(64, 42)
         Me.LabelControl8.TabIndex = 25
-        Me.LabelControl8.Text = "Simpan" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "PDF"
+        Me.LabelControl8.Text = "Simpan"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"PDF"
         '
         'picSimpanPdf
         '
-        Me.picSimpanPdf.EditValue = CType(resources.GetObject("picSimpanPdf.EditValue"), Object)
+        Me.picSimpanPdf.EditValue = CType(resources.GetObject("picSimpanPdf.EditValue"),Object)
         Me.picSimpanPdf.Location = New System.Drawing.Point(423, 7)
         Me.picSimpanPdf.Margin = New System.Windows.Forms.Padding(4)
         Me.picSimpanPdf.Name = "picSimpanPdf"
         Me.picSimpanPdf.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
-        Me.picSimpanPdf.Properties.Appearance.Options.UseBackColor = True
+        Me.picSimpanPdf.Properties.Appearance.Options.UseBackColor = true
         Me.picSimpanPdf.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picSimpanPdf.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
         Me.picSimpanPdf.Size = New System.Drawing.Size(72, 70)
@@ -632,16 +632,16 @@ Partial Class frmIncbgList
         Me.LabelControl5.Name = "LabelControl5"
         Me.LabelControl5.Size = New System.Drawing.Size(55, 42)
         Me.LabelControl5.TabIndex = 23
-        Me.LabelControl5.Text = "Kirim" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Online"
+        Me.LabelControl5.Text = "Kirim"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"Online"
         '
         'picKirimOnline
         '
-        Me.picKirimOnline.EditValue = CType(resources.GetObject("picKirimOnline.EditValue"), Object)
+        Me.picKirimOnline.EditValue = CType(resources.GetObject("picKirimOnline.EditValue"),Object)
         Me.picKirimOnline.Location = New System.Drawing.Point(342, 7)
         Me.picKirimOnline.Margin = New System.Windows.Forms.Padding(4)
         Me.picKirimOnline.Name = "picKirimOnline"
         Me.picKirimOnline.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
-        Me.picKirimOnline.Properties.Appearance.Options.UseBackColor = True
+        Me.picKirimOnline.Properties.Appearance.Options.UseBackColor = true
         Me.picKirimOnline.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picKirimOnline.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
         Me.picKirimOnline.Size = New System.Drawing.Size(72, 70)
@@ -656,16 +656,16 @@ Partial Class frmIncbgList
         Me.LabelControl1.Name = "LabelControl1"
         Me.LabelControl1.Size = New System.Drawing.Size(70, 42)
         Me.LabelControl1.TabIndex = 21
-        Me.LabelControl1.Text = "F5" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Grouper"
+        Me.LabelControl1.Text = "F5"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"Grouper"
         '
         'picGrouper
         '
-        Me.picGrouper.EditValue = CType(resources.GetObject("picGrouper.EditValue"), Object)
+        Me.picGrouper.EditValue = CType(resources.GetObject("picGrouper.EditValue"),Object)
         Me.picGrouper.Location = New System.Drawing.Point(261, 7)
         Me.picGrouper.Margin = New System.Windows.Forms.Padding(4)
         Me.picGrouper.Name = "picGrouper"
         Me.picGrouper.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
-        Me.picGrouper.Properties.Appearance.Options.UseBackColor = True
+        Me.picGrouper.Properties.Appearance.Options.UseBackColor = true
         Me.picGrouper.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picGrouper.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
         Me.picGrouper.Size = New System.Drawing.Size(72, 70)
@@ -681,16 +681,16 @@ Partial Class frmIncbgList
         Me.lblUpload.Name = "lblUpload"
         Me.lblUpload.Size = New System.Drawing.Size(61, 42)
         Me.lblUpload.TabIndex = 19
-        Me.lblUpload.Text = "Upload" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Daftar"
+        Me.lblUpload.Text = "Upload"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"Daftar"
         '
         'picUpload
         '
-        Me.picUpload.EditValue = CType(resources.GetObject("picUpload.EditValue"), Object)
+        Me.picUpload.EditValue = CType(resources.GetObject("picUpload.EditValue"),Object)
         Me.picUpload.Location = New System.Drawing.Point(180, 7)
         Me.picUpload.Margin = New System.Windows.Forms.Padding(4)
         Me.picUpload.Name = "picUpload"
         Me.picUpload.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
-        Me.picUpload.Properties.Appearance.Options.UseBackColor = True
+        Me.picUpload.Properties.Appearance.Options.UseBackColor = true
         Me.picUpload.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picUpload.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
         Me.picUpload.Size = New System.Drawing.Size(72, 70)
@@ -775,28 +775,28 @@ Partial Class frmIncbgList
         '
         Me.grvRincian.GridControl = Me.grdRincian
         Me.grvRincian.Name = "grvRincian"
-        Me.grvRincian.OptionsCustomization.AllowColumnMoving = False
-        Me.grvRincian.OptionsCustomization.AllowFilter = False
-        Me.grvRincian.OptionsCustomization.AllowGroup = False
-        Me.grvRincian.OptionsCustomization.AllowQuickHideColumns = False
-        Me.grvRincian.OptionsCustomization.AllowSort = False
-        Me.grvRincian.OptionsDetail.EnableMasterViewMode = False
-        Me.grvRincian.OptionsFind.AllowFindPanel = False
-        Me.grvRincian.OptionsLayout.StoreAllOptions = True
-        Me.grvRincian.OptionsLayout.StoreAppearance = True
-        Me.grvRincian.OptionsMenu.EnableColumnMenu = False
-        Me.grvRincian.OptionsNavigation.AutoFocusNewRow = True
-        Me.grvRincian.OptionsNavigation.EnterMoveNextColumn = True
-        Me.grvRincian.OptionsView.EnableAppearanceEvenRow = True
-        Me.grvRincian.OptionsView.EnableAppearanceOddRow = True
+        Me.grvRincian.OptionsCustomization.AllowColumnMoving = false
+        Me.grvRincian.OptionsCustomization.AllowFilter = false
+        Me.grvRincian.OptionsCustomization.AllowGroup = false
+        Me.grvRincian.OptionsCustomization.AllowQuickHideColumns = false
+        Me.grvRincian.OptionsCustomization.AllowSort = false
+        Me.grvRincian.OptionsDetail.EnableMasterViewMode = false
+        Me.grvRincian.OptionsFind.AllowFindPanel = false
+        Me.grvRincian.OptionsLayout.StoreAllOptions = true
+        Me.grvRincian.OptionsLayout.StoreAppearance = true
+        Me.grvRincian.OptionsMenu.EnableColumnMenu = false
+        Me.grvRincian.OptionsNavigation.AutoFocusNewRow = true
+        Me.grvRincian.OptionsNavigation.EnterMoveNextColumn = true
+        Me.grvRincian.OptionsView.EnableAppearanceEvenRow = true
+        Me.grvRincian.OptionsView.EnableAppearanceOddRow = true
         Me.grvRincian.OptionsView.NewItemRowPosition = DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.Bottom
         Me.grvRincian.OptionsView.ShowFilterPanelMode = DevExpress.XtraGrid.Views.Base.ShowFilterPanelMode.Never
-        Me.grvRincian.OptionsView.ShowFooter = True
-        Me.grvRincian.OptionsView.ShowGroupPanel = False
+        Me.grvRincian.OptionsView.ShowFooter = true
+        Me.grvRincian.OptionsView.ShowGroupPanel = false
         '
         'RepositoryItemGridLookUpEdit5
         '
-        Me.RepositoryItemGridLookUpEdit5.AutoHeight = False
+        Me.RepositoryItemGridLookUpEdit5.AutoHeight = false
         Me.RepositoryItemGridLookUpEdit5.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.RepositoryItemGridLookUpEdit5.Name = "RepositoryItemGridLookUpEdit5"
         Me.RepositoryItemGridLookUpEdit5.NullText = ""
@@ -808,16 +808,16 @@ Partial Class frmIncbgList
         Me.GridView17.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn26, Me.GridColumn27})
         Me.GridView17.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView17.Name = "GridView17"
-        Me.GridView17.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView17.OptionsView.ShowAutoFilterRow = True
-        Me.GridView17.OptionsView.ShowGroupPanel = False
+        Me.GridView17.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView17.OptionsView.ShowAutoFilterRow = true
+        Me.GridView17.OptionsView.ShowGroupPanel = false
         '
         'GridColumn26
         '
         Me.GridColumn26.Caption = "Item Name #2"
         Me.GridColumn26.FieldName = "NMITEM2"
         Me.GridColumn26.Name = "GridColumn26"
-        Me.GridColumn26.Visible = True
+        Me.GridColumn26.Visible = true
         Me.GridColumn26.VisibleIndex = 0
         '
         'GridColumn27
@@ -827,12 +827,12 @@ Partial Class frmIncbgList
         Me.GridColumn27.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
         Me.GridColumn27.FieldName = "STOK"
         Me.GridColumn27.Name = "GridColumn27"
-        Me.GridColumn27.Visible = True
+        Me.GridColumn27.Visible = true
         Me.GridColumn27.VisibleIndex = 1
         '
         'RepositoryItemGridLookUpEdit6
         '
-        Me.RepositoryItemGridLookUpEdit6.AutoHeight = False
+        Me.RepositoryItemGridLookUpEdit6.AutoHeight = false
         Me.RepositoryItemGridLookUpEdit6.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.RepositoryItemGridLookUpEdit6.Name = "RepositoryItemGridLookUpEdit6"
         Me.RepositoryItemGridLookUpEdit6.NullText = ""
@@ -844,21 +844,21 @@ Partial Class frmIncbgList
         Me.GridView18.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn28})
         Me.GridView18.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView18.Name = "GridView18"
-        Me.GridView18.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView18.OptionsView.ShowAutoFilterRow = True
-        Me.GridView18.OptionsView.ShowGroupPanel = False
+        Me.GridView18.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView18.OptionsView.ShowAutoFilterRow = true
+        Me.GridView18.OptionsView.ShowGroupPanel = false
         '
         'GridColumn28
         '
         Me.GridColumn28.Caption = "Description"
         Me.GridColumn28.FieldName = "MEMO"
         Me.GridColumn28.Name = "GridColumn28"
-        Me.GridColumn28.Visible = True
+        Me.GridColumn28.Visible = true
         Me.GridColumn28.VisibleIndex = 0
         '
         'RepositoryItemMemoExEdit3
         '
-        Me.RepositoryItemMemoExEdit3.AutoHeight = False
+        Me.RepositoryItemMemoExEdit3.AutoHeight = false
         Me.RepositoryItemMemoExEdit3.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.RepositoryItemMemoExEdit3.Name = "RepositoryItemMemoExEdit3"
         '
@@ -890,13 +890,13 @@ Partial Class frmIncbgList
         'LayoutControlGroup1
         '
         Me.LayoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
-        Me.LayoutControlGroup1.GroupBordersVisible = False
+        Me.LayoutControlGroup1.GroupBordersVisible = false
         Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem1})
         Me.LayoutControlGroup1.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup1.Name = "LayoutControlGroup1"
         Me.LayoutControlGroup1.Padding = New DevExpress.XtraLayout.Utils.Padding(0, 0, 0, 0)
         Me.LayoutControlGroup1.Size = New System.Drawing.Size(975, 836)
-        Me.LayoutControlGroup1.TextVisible = False
+        Me.LayoutControlGroup1.TextVisible = false
         '
         'LayoutControlItem1
         '
@@ -905,7 +905,7 @@ Partial Class frmIncbgList
         Me.LayoutControlItem1.Name = "LayoutControlItem1"
         Me.LayoutControlItem1.Size = New System.Drawing.Size(975, 836)
         Me.LayoutControlItem1.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem1.TextVisible = False
+        Me.LayoutControlItem1.TextVisible = false
         '
         'XtraTabPage3
         '
@@ -921,7 +921,7 @@ Partial Class frmIncbgList
         Me.PdfViewerCPPTRawatJalan.Name = "PdfViewerCPPTRawatJalan"
         Me.PdfViewerCPPTRawatJalan.Size = New System.Drawing.Size(975, 836)
         Me.PdfViewerCPPTRawatJalan.TabIndex = 35
-        Me.PdfViewerCPPTRawatJalan.ZoomFactor = 50.0!
+        Me.PdfViewerCPPTRawatJalan.ZoomFactor = 50!
         Me.PdfViewerCPPTRawatJalan.ZoomMode = DevExpress.XtraPdfViewer.PdfZoomMode.Custom
         '
         'btnCariPDFRincian
@@ -936,13 +936,13 @@ Partial Class frmIncbgList
         'LayoutControlGroup2
         '
         Me.LayoutControlGroup2.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
-        Me.LayoutControlGroup2.GroupBordersVisible = False
+        Me.LayoutControlGroup2.GroupBordersVisible = false
         Me.LayoutControlGroup2.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem4, Me.LayoutControlItem3, Me.LayoutControlItem5, Me.LayoutControlItem6, Me.EmptySpaceItem1})
         Me.LayoutControlGroup2.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup2.Name = "Root"
         Me.LayoutControlGroup2.Padding = New DevExpress.XtraLayout.Utils.Padding(0, 0, 0, 0)
         Me.LayoutControlGroup2.Size = New System.Drawing.Size(991, 922)
-        Me.LayoutControlGroup2.TextVisible = False
+        Me.LayoutControlGroup2.TextVisible = false
         '
         'LayoutControlItem4
         '
@@ -951,7 +951,7 @@ Partial Class frmIncbgList
         Me.LayoutControlItem4.Name = "LayoutControlItem4"
         Me.LayoutControlItem4.Size = New System.Drawing.Size(991, 884)
         Me.LayoutControlItem4.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem4.TextVisible = False
+        Me.LayoutControlItem4.TextVisible = false
         '
         'LayoutControlItem3
         '
@@ -960,7 +960,7 @@ Partial Class frmIncbgList
         Me.LayoutControlItem3.Name = "LayoutControlItem3"
         Me.LayoutControlItem3.Size = New System.Drawing.Size(108, 38)
         Me.LayoutControlItem3.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem3.TextVisible = False
+        Me.LayoutControlItem3.TextVisible = false
         '
         'LayoutControlItem5
         '
@@ -969,7 +969,7 @@ Partial Class frmIncbgList
         Me.LayoutControlItem5.Name = "LayoutControlItem5"
         Me.LayoutControlItem5.Size = New System.Drawing.Size(270, 38)
         Me.LayoutControlItem5.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem5.TextVisible = False
+        Me.LayoutControlItem5.TextVisible = false
         '
         'LayoutControlItem6
         '
@@ -978,11 +978,11 @@ Partial Class frmIncbgList
         Me.LayoutControlItem6.Name = "LayoutControlItem6"
         Me.LayoutControlItem6.Size = New System.Drawing.Size(349, 38)
         Me.LayoutControlItem6.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem6.TextVisible = False
+        Me.LayoutControlItem6.TextVisible = false
         '
         'EmptySpaceItem1
         '
-        Me.EmptySpaceItem1.AllowHotTrack = False
+        Me.EmptySpaceItem1.AllowHotTrack = false
         Me.EmptySpaceItem1.Location = New System.Drawing.Point(619, 0)
         Me.EmptySpaceItem1.Name = "EmptySpaceItem1"
         Me.EmptySpaceItem1.Size = New System.Drawing.Size(264, 38)
@@ -990,79 +990,79 @@ Partial Class frmIncbgList
         '
         'frmIncbgList
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 19.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9!, 19!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1528, 922)
         Me.Controls.Add(Me.SplitContainerControl2)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D
-        Me.KeyPreview = True
+        Me.KeyPreview = true
         Me.Margin = New System.Windows.Forms.Padding(4)
-        Me.MaximizeBox = False
-        Me.MinimizeBox = False
+        Me.MaximizeBox = false
+        Me.MinimizeBox = false
         Me.Name = "frmIncbgList"
-        Me.ShowIcon = False
-        Me.ShowInTaskbar = False
+        Me.ShowIcon = false
+        Me.ShowInTaskbar = false
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        CType(Me.deDATETo.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.deDATETo.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.deDATEFrom.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.deDATEFrom.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.cboTYPE.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.grd, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.grv, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.grv1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.picRefresh.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.picPrint.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.printSystem, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.SplitContainerControl2, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.SplitContainerControl2.ResumeLayout(False)
-        CType(Me.GroupControl4, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.GroupControl4.ResumeLayout(False)
-        CType(Me.GroupControl3, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.GroupControl3.ResumeLayout(False)
-        Me.GroupControl3.PerformLayout()
-        CType(Me.chkCPPT.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.chkTampilkanResep.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.picUpdate.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.chknorec.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PanelControl1, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.PanelControl1.ResumeLayout(False)
-        Me.PanelControl1.PerformLayout()
-        CType(Me.picHasilScan.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.picSimpanPdf.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.picKirimOnline.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.picGrouper.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.picUpload.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControl2, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.LayoutControl2.ResumeLayout(False)
-        CType(Me.chkCek.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.chkCPPTDokter.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.XtraTabControl1, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.XtraTabControl1.ResumeLayout(False)
-        Me.XtraTabPage1.ResumeLayout(False)
-        CType(Me.grdRincian, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.ContextMenuStrip1.ResumeLayout(False)
-        CType(Me.grvRincian, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RepositoryItemGridLookUpEdit5, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.GridView17, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RepositoryItemGridLookUpEdit6, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.GridView18, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RepositoryItemMemoExEdit3, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.XtraTabPage2.ResumeLayout(False)
-        CType(Me.LayoutControl1, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.LayoutControl1.ResumeLayout(False)
-        CType(Me.LayoutControlGroup1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem1, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.XtraTabPage3.ResumeLayout(False)
-        CType(Me.LayoutControlGroup2, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem4, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem5, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem6, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.EmptySpaceItem1, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.ResumeLayout(False)
+        CType(Me.deDATETo.Properties.CalendarTimeProperties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.deDATETo.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.deDATEFrom.Properties.CalendarTimeProperties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.deDATEFrom.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.cboTYPE.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.grd,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.grv,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.grv1,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.picRefresh.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.picPrint.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.printSystem,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.SplitContainerControl2,System.ComponentModel.ISupportInitialize).EndInit
+        Me.SplitContainerControl2.ResumeLayout(false)
+        CType(Me.GroupControl4,System.ComponentModel.ISupportInitialize).EndInit
+        Me.GroupControl4.ResumeLayout(false)
+        CType(Me.GroupControl3,System.ComponentModel.ISupportInitialize).EndInit
+        Me.GroupControl3.ResumeLayout(false)
+        Me.GroupControl3.PerformLayout
+        CType(Me.chkCPPT.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.chkTampilkanResep.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.picUpdate.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.chknorec.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.PanelControl1,System.ComponentModel.ISupportInitialize).EndInit
+        Me.PanelControl1.ResumeLayout(false)
+        Me.PanelControl1.PerformLayout
+        CType(Me.picHasilScan.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.picSimpanPdf.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.picKirimOnline.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.picGrouper.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.picUpload.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControl2,System.ComponentModel.ISupportInitialize).EndInit
+        Me.LayoutControl2.ResumeLayout(false)
+        CType(Me.chkCek.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.chkCPPTDokter.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.XtraTabControl1,System.ComponentModel.ISupportInitialize).EndInit
+        Me.XtraTabControl1.ResumeLayout(false)
+        Me.XtraTabPage1.ResumeLayout(false)
+        CType(Me.grdRincian,System.ComponentModel.ISupportInitialize).EndInit
+        Me.ContextMenuStrip1.ResumeLayout(false)
+        CType(Me.grvRincian,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.RepositoryItemGridLookUpEdit5,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.GridView17,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.RepositoryItemGridLookUpEdit6,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.GridView18,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.RepositoryItemMemoExEdit3,System.ComponentModel.ISupportInitialize).EndInit
+        Me.XtraTabPage2.ResumeLayout(false)
+        CType(Me.LayoutControl1,System.ComponentModel.ISupportInitialize).EndInit
+        Me.LayoutControl1.ResumeLayout(false)
+        CType(Me.LayoutControlGroup1,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem1,System.ComponentModel.ISupportInitialize).EndInit
+        Me.XtraTabPage3.ResumeLayout(false)
+        CType(Me.LayoutControlGroup2,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem4,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem3,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem5,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem6,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.EmptySpaceItem1,System.ComponentModel.ISupportInitialize).EndInit
+        Me.ResumeLayout(false)
 
-    End Sub
+End Sub
     Friend WithEvents printSystem As DevExpress.XtraPrinting.PrintingSystem
     Friend WithEvents printableComponentLink As DevExpress.XtraPrinting.PrintableComponentLink
     Friend WithEvents LabelControl6 As DevExpress.XtraEditors.LabelControl

@@ -636,14 +636,14 @@ Partial Class frmPendaftaran
         Me.txtANTRIANPOLI.MenuManager = Me.barManager
         Me.txtANTRIANPOLI.Name = "txtANTRIANPOLI"
         Me.txtANTRIANPOLI.Properties.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
-        Me.txtANTRIANPOLI.Properties.Appearance.Options.UseFont = True
+        Me.txtANTRIANPOLI.Properties.Appearance.Options.UseFont = true
         Me.txtANTRIANPOLI.Size = New System.Drawing.Size(361, 28)
         Me.txtANTRIANPOLI.StyleController = Me.layoutControl
         Me.txtANTRIANPOLI.TabIndex = 49
         '
         'barManager
         '
-        Me.barManager.AllowQuickCustomization = False
+        Me.barManager.AllowQuickCustomization = false
         Me.barManager.Bars.AddRange(New DevExpress.XtraBars.Bar() {Me.barTop})
         Me.barManager.DockControls.Add(Me.barDockControlTop)
         Me.barManager.DockControls.Add(Me.barDockControlBottom)
@@ -661,10 +661,10 @@ Partial Class frmPendaftaran
         Me.barTop.DockCol = 0
         Me.barTop.DockRow = 0
         Me.barTop.DockStyle = DevExpress.XtraBars.BarDockStyle.Bottom
-        Me.barTop.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.btnSaveNew), New DevExpress.XtraBars.LinkPersistInfo(Me.btnSaveClose), New DevExpress.XtraBars.LinkPersistInfo(Me.btnAddCustomer), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.btnNCI, False), New DevExpress.XtraBars.LinkPersistInfo(Me.btnPemetaan), New DevExpress.XtraBars.LinkPersistInfo(Me.btnCreateSEP), New DevExpress.XtraBars.LinkPersistInfo(Me.btnSKD), New DevExpress.XtraBars.LinkPersistInfo(Me.btnCari), New DevExpress.XtraBars.LinkPersistInfo(Me.btnClose), New DevExpress.XtraBars.LinkPersistInfo(Me.btnAntrian), New DevExpress.XtraBars.LinkPersistInfo(Me.btnKunjunganBPJS), New DevExpress.XtraBars.LinkPersistInfo(Me.btnListFinger)})
-        Me.barTop.OptionsBar.DrawDragBorder = False
-        Me.barTop.OptionsBar.MultiLine = True
-        Me.barTop.OptionsBar.UseWholeRow = True
+        Me.barTop.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.btnSaveNew), New DevExpress.XtraBars.LinkPersistInfo(Me.btnSaveClose), New DevExpress.XtraBars.LinkPersistInfo(Me.btnAddCustomer), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.btnNCI, false), New DevExpress.XtraBars.LinkPersistInfo(Me.btnPemetaan), New DevExpress.XtraBars.LinkPersistInfo(Me.btnCreateSEP), New DevExpress.XtraBars.LinkPersistInfo(Me.btnSKD), New DevExpress.XtraBars.LinkPersistInfo(Me.btnCari), New DevExpress.XtraBars.LinkPersistInfo(Me.btnClose), New DevExpress.XtraBars.LinkPersistInfo(Me.btnAntrian), New DevExpress.XtraBars.LinkPersistInfo(Me.btnKunjunganBPJS), New DevExpress.XtraBars.LinkPersistInfo(Me.btnListFinger)})
+        Me.barTop.OptionsBar.DrawDragBorder = false
+        Me.barTop.OptionsBar.MultiLine = true
+        Me.barTop.OptionsBar.UseWholeRow = true
         Me.barTop.Text = "Main menu"
         '
         'btnSaveNew
@@ -741,7 +741,7 @@ Partial Class frmPendaftaran
         '
         'barDockControlTop
         '
-        Me.barDockControlTop.CausesValidation = False
+        Me.barDockControlTop.CausesValidation = false
         Me.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top
         Me.barDockControlTop.Location = New System.Drawing.Point(0, 0)
         Me.barDockControlTop.Margin = New System.Windows.Forms.Padding(4)
@@ -749,7 +749,7 @@ Partial Class frmPendaftaran
         '
         'barDockControlBottom
         '
-        Me.barDockControlBottom.CausesValidation = False
+        Me.barDockControlBottom.CausesValidation = false
         Me.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom
         Me.barDockControlBottom.Location = New System.Drawing.Point(0, 888)
         Me.barDockControlBottom.Margin = New System.Windows.Forms.Padding(4)
@@ -757,7 +757,7 @@ Partial Class frmPendaftaran
         '
         'barDockControlLeft
         '
-        Me.barDockControlLeft.CausesValidation = False
+        Me.barDockControlLeft.CausesValidation = false
         Me.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left
         Me.barDockControlLeft.Location = New System.Drawing.Point(0, 0)
         Me.barDockControlLeft.Margin = New System.Windows.Forms.Padding(4)
@@ -765,7 +765,7 @@ Partial Class frmPendaftaran
         '
         'barDockControlRight
         '
-        Me.barDockControlRight.CausesValidation = False
+        Me.barDockControlRight.CausesValidation = false
         Me.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right
         Me.barDockControlRight.Location = New System.Drawing.Point(1394, 0)
         Me.barDockControlRight.Margin = New System.Windows.Forms.Padding(4)
@@ -774,12 +774,12 @@ Partial Class frmPendaftaran
         'progressBarSave
         '
         Me.progressBarSave.Name = "progressBarSave"
-        Me.progressBarSave.Stopped = True
+        Me.progressBarSave.Stopped = true
         '
         'progressSave
         '
         Me.progressSave.Name = "progressSave"
-        Me.progressSave.Paused = True
+        Me.progressSave.Paused = true
         '
         'btnIcare
         '
@@ -806,8 +806,8 @@ Partial Class frmPendaftaran
         Me.txtKDBOOKING.MenuManager = Me.barManager
         Me.txtKDBOOKING.Name = "txtKDBOOKING"
         Me.txtKDBOOKING.Properties.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
-        Me.txtKDBOOKING.Properties.Appearance.Options.UseFont = True
-        Me.txtKDBOOKING.Properties.ReadOnly = True
+        Me.txtKDBOOKING.Properties.Appearance.Options.UseFont = true
+        Me.txtKDBOOKING.Properties.ReadOnly = true
         Me.txtKDBOOKING.Size = New System.Drawing.Size(219, 28)
         Me.txtKDBOOKING.StyleController = Me.layoutControl
         Me.txtKDBOOKING.TabIndex = 48
@@ -884,7 +884,7 @@ Partial Class frmPendaftaran
         '
         'grdCARI
         '
-        Me.grdCARI.EnterMoveNextControl = True
+        Me.grdCARI.EnterMoveNextControl = true
         Me.grdCARI.Location = New System.Drawing.Point(37, 233)
         Me.grdCARI.MenuManager = Me.barManager
         Me.grdCARI.Name = "grdCARI"
@@ -901,16 +901,16 @@ Partial Class frmPendaftaran
         '
         Me.grvCARI.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvCARI.Name = "grvCARI"
-        Me.grvCARI.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvCARI.OptionsView.ShowAutoFilterRow = True
-        Me.grvCARI.OptionsView.ShowGroupPanel = False
+        Me.grvCARI.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvCARI.OptionsView.ShowAutoFilterRow = true
+        Me.grvCARI.OptionsView.ShowGroupPanel = false
         '
         'txtKDPENDAFTARAN_AWAL
         '
         Me.txtKDPENDAFTARAN_AWAL.Location = New System.Drawing.Point(524, 56)
         Me.txtKDPENDAFTARAN_AWAL.MenuManager = Me.barManager
         Me.txtKDPENDAFTARAN_AWAL.Name = "txtKDPENDAFTARAN_AWAL"
-        Me.txtKDPENDAFTARAN_AWAL.Properties.ReadOnly = True
+        Me.txtKDPENDAFTARAN_AWAL.Properties.ReadOnly = true
         Me.txtKDPENDAFTARAN_AWAL.Size = New System.Drawing.Size(132, 26)
         Me.txtKDPENDAFTARAN_AWAL.StyleController = Me.layoutControl
         Me.txtKDPENDAFTARAN_AWAL.TabIndex = 45
@@ -958,7 +958,7 @@ Partial Class frmPendaftaran
         '
         'grdKDDAFTAR_L4
         '
-        Me.grdKDDAFTAR_L4.EnterMoveNextControl = True
+        Me.grdKDDAFTAR_L4.EnterMoveNextControl = true
         Me.grdKDDAFTAR_L4.Location = New System.Drawing.Point(1148, 346)
         Me.grdKDDAFTAR_L4.MenuManager = Me.barManager
         Me.grdKDDAFTAR_L4.Name = "grdKDDAFTAR_L4"
@@ -975,21 +975,21 @@ Partial Class frmPendaftaran
         Me.GridView10.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn29})
         Me.GridView10.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView10.Name = "GridView10"
-        Me.GridView10.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView10.OptionsView.ShowAutoFilterRow = True
-        Me.GridView10.OptionsView.ShowGroupPanel = False
+        Me.GridView10.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView10.OptionsView.ShowAutoFilterRow = true
+        Me.GridView10.OptionsView.ShowGroupPanel = false
         '
         'GridColumn29
         '
         Me.GridColumn29.Caption = "Name Display"
         Me.GridColumn29.FieldName = "MEMO"
         Me.GridColumn29.Name = "GridColumn29"
-        Me.GridColumn29.Visible = True
+        Me.GridColumn29.Visible = true
         Me.GridColumn29.VisibleIndex = 0
         '
         'grdKDDAFTAR_L5
         '
-        Me.grdKDDAFTAR_L5.EnterMoveNextControl = True
+        Me.grdKDDAFTAR_L5.EnterMoveNextControl = true
         Me.grdKDDAFTAR_L5.Location = New System.Drawing.Point(1148, 314)
         Me.grdKDDAFTAR_L5.MenuManager = Me.barManager
         Me.grdKDDAFTAR_L5.Name = "grdKDDAFTAR_L5"
@@ -1006,21 +1006,21 @@ Partial Class frmPendaftaran
         Me.GridView11.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn31})
         Me.GridView11.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView11.Name = "GridView11"
-        Me.GridView11.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView11.OptionsView.ShowAutoFilterRow = True
-        Me.GridView11.OptionsView.ShowGroupPanel = False
+        Me.GridView11.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView11.OptionsView.ShowAutoFilterRow = true
+        Me.GridView11.OptionsView.ShowGroupPanel = false
         '
         'GridColumn31
         '
         Me.GridColumn31.Caption = "Name Display"
         Me.GridColumn31.FieldName = "MEMO"
         Me.GridColumn31.Name = "GridColumn31"
-        Me.GridColumn31.Visible = True
+        Me.GridColumn31.Visible = true
         Me.GridColumn31.VisibleIndex = 0
         '
         'grdKDKELASRAWAT
         '
-        Me.grdKDKELASRAWAT.EnterMoveNextControl = True
+        Me.grdKDKELASRAWAT.EnterMoveNextControl = true
         Me.grdKDKELASRAWAT.Location = New System.Drawing.Point(862, 282)
         Me.grdKDKELASRAWAT.MenuManager = Me.barManager
         Me.grdKDKELASRAWAT.Name = "grdKDKELASRAWAT"
@@ -1037,21 +1037,21 @@ Partial Class frmPendaftaran
         Me.GridView2.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn24})
         Me.GridView2.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView2.Name = "GridView2"
-        Me.GridView2.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView2.OptionsView.ShowAutoFilterRow = True
-        Me.GridView2.OptionsView.ShowGroupPanel = False
+        Me.GridView2.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView2.OptionsView.ShowAutoFilterRow = true
+        Me.GridView2.OptionsView.ShowGroupPanel = false
         '
         'GridColumn24
         '
         Me.GridColumn24.Caption = "Name Display"
         Me.GridColumn24.FieldName = "MEMO"
         Me.GridColumn24.Name = "GridColumn24"
-        Me.GridColumn24.Visible = True
+        Me.GridColumn24.Visible = true
         Me.GridColumn24.VisibleIndex = 0
         '
         'grdKDCOB
         '
-        Me.grdKDCOB.EnterMoveNextControl = True
+        Me.grdKDCOB.EnterMoveNextControl = true
         Me.grdKDCOB.Location = New System.Drawing.Point(862, 218)
         Me.grdKDCOB.MenuManager = Me.barManager
         Me.grdKDCOB.Name = "grdKDCOB"
@@ -1068,21 +1068,21 @@ Partial Class frmPendaftaran
         Me.GridView8.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn27})
         Me.GridView8.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView8.Name = "GridView8"
-        Me.GridView8.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView8.OptionsView.ShowAutoFilterRow = True
-        Me.GridView8.OptionsView.ShowGroupPanel = False
+        Me.GridView8.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView8.OptionsView.ShowAutoFilterRow = true
+        Me.GridView8.OptionsView.ShowGroupPanel = false
         '
         'GridColumn27
         '
         Me.GridColumn27.Caption = "Name Display"
         Me.GridColumn27.FieldName = "MEMO"
         Me.GridColumn27.Name = "GridColumn27"
-        Me.GridColumn27.Visible = True
+        Me.GridColumn27.Visible = true
         Me.GridColumn27.VisibleIndex = 0
         '
         'grdKDPPK
         '
-        Me.grdKDPPK.EnterMoveNextControl = True
+        Me.grdKDPPK.EnterMoveNextControl = true
         Me.grdKDPPK.Location = New System.Drawing.Point(1148, 84)
         Me.grdKDPPK.MenuManager = Me.barManager
         Me.grdKDPPK.Name = "grdKDPPK"
@@ -1099,16 +1099,16 @@ Partial Class frmPendaftaran
         Me.GridView5.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn30, Me.GridColumn26})
         Me.GridView5.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView5.Name = "GridView5"
-        Me.GridView5.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView5.OptionsView.ShowAutoFilterRow = True
-        Me.GridView5.OptionsView.ShowGroupPanel = False
+        Me.GridView5.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView5.OptionsView.ShowAutoFilterRow = true
+        Me.GridView5.OptionsView.ShowGroupPanel = false
         '
         'GridColumn30
         '
         Me.GridColumn30.Caption = "Kode Faskes"
         Me.GridColumn30.FieldName = "KODEFASKES"
         Me.GridColumn30.Name = "GridColumn30"
-        Me.GridColumn30.Visible = True
+        Me.GridColumn30.Visible = true
         Me.GridColumn30.VisibleIndex = 0
         '
         'GridColumn26
@@ -1116,7 +1116,7 @@ Partial Class frmPendaftaran
         Me.GridColumn26.Caption = "Name Display"
         Me.GridColumn26.FieldName = "MEMO"
         Me.GridColumn26.Name = "GridColumn26"
-        Me.GridColumn26.Visible = True
+        Me.GridColumn26.Visible = true
         Me.GridColumn26.VisibleIndex = 1
         '
         'chkCOB
@@ -1170,14 +1170,14 @@ Partial Class frmPendaftaran
         'deDATE_RUJUKAN
         '
         Me.deDATE_RUJUKAN.EditValue = Nothing
-        Me.deDATE_RUJUKAN.EnterMoveNextControl = True
+        Me.deDATE_RUJUKAN.EnterMoveNextControl = true
         Me.deDATE_RUJUKAN.Location = New System.Drawing.Point(1148, 116)
         Me.deDATE_RUJUKAN.MenuManager = Me.barManager
         Me.deDATE_RUJUKAN.Name = "deDATE_RUJUKAN"
         Me.deDATE_RUJUKAN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.deDATE_RUJUKAN.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.deDATE_RUJUKAN.Properties.Mask.EditMask = "dd/MM/yyyy"
-        Me.deDATE_RUJUKAN.Properties.Mask.UseMaskAsDisplayFormat = True
+        Me.deDATE_RUJUKAN.Properties.Mask.UseMaskAsDisplayFormat = true
         Me.deDATE_RUJUKAN.Size = New System.Drawing.Size(228, 26)
         Me.deDATE_RUJUKAN.StyleController = Me.layoutControl
         Me.deDATE_RUJUKAN.TabIndex = 21
@@ -1226,7 +1226,7 @@ Partial Class frmPendaftaran
         '
         'grdKDDAFTAR_L3
         '
-        Me.grdKDDAFTAR_L3.EnterMoveNextControl = True
+        Me.grdKDDAFTAR_L3.EnterMoveNextControl = true
         Me.grdKDDAFTAR_L3.Location = New System.Drawing.Point(862, 346)
         Me.grdKDDAFTAR_L3.MenuManager = Me.barManager
         Me.grdKDDAFTAR_L3.Name = "grdKDDAFTAR_L3"
@@ -1243,21 +1243,21 @@ Partial Class frmPendaftaran
         Me.grvKDDAFTAR_L3.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn11})
         Me.grvKDDAFTAR_L3.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvKDDAFTAR_L3.Name = "grvKDDAFTAR_L3"
-        Me.grvKDDAFTAR_L3.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvKDDAFTAR_L3.OptionsView.ShowAutoFilterRow = True
-        Me.grvKDDAFTAR_L3.OptionsView.ShowGroupPanel = False
+        Me.grvKDDAFTAR_L3.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvKDDAFTAR_L3.OptionsView.ShowAutoFilterRow = true
+        Me.grvKDDAFTAR_L3.OptionsView.ShowGroupPanel = false
         '
         'GridColumn11
         '
         Me.GridColumn11.Caption = "Name Display"
         Me.GridColumn11.FieldName = "MEMO"
         Me.GridColumn11.Name = "GridColumn11"
-        Me.GridColumn11.Visible = True
+        Me.GridColumn11.Visible = true
         Me.GridColumn11.VisibleIndex = 0
         '
         'grdKDDAFTAR_L2
         '
-        Me.grdKDDAFTAR_L2.EnterMoveNextControl = True
+        Me.grdKDDAFTAR_L2.EnterMoveNextControl = true
         Me.grdKDDAFTAR_L2.Location = New System.Drawing.Point(862, 314)
         Me.grdKDDAFTAR_L2.MenuManager = Me.barManager
         Me.grdKDDAFTAR_L2.Name = "grdKDDAFTAR_L2"
@@ -1274,16 +1274,16 @@ Partial Class frmPendaftaran
         Me.grvKDDAFTAR_L2.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn3})
         Me.grvKDDAFTAR_L2.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvKDDAFTAR_L2.Name = "grvKDDAFTAR_L2"
-        Me.grvKDDAFTAR_L2.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvKDDAFTAR_L2.OptionsView.ShowAutoFilterRow = True
-        Me.grvKDDAFTAR_L2.OptionsView.ShowGroupPanel = False
+        Me.grvKDDAFTAR_L2.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvKDDAFTAR_L2.OptionsView.ShowAutoFilterRow = true
+        Me.grvKDDAFTAR_L2.OptionsView.ShowGroupPanel = false
         '
         'GridColumn3
         '
         Me.GridColumn3.Caption = "Name Display"
         Me.GridColumn3.FieldName = "MEMO"
         Me.GridColumn3.Name = "GridColumn3"
-        Me.GridColumn3.Visible = True
+        Me.GridColumn3.Visible = true
         Me.GridColumn3.VisibleIndex = 0
         '
         'cboCARI
@@ -1311,7 +1311,7 @@ Partial Class frmPendaftaran
         '
         'grdKDDAFTAR_L1
         '
-        Me.grdKDDAFTAR_L1.EnterMoveNextControl = True
+        Me.grdKDDAFTAR_L1.EnterMoveNextControl = true
         Me.grdKDDAFTAR_L1.Location = New System.Drawing.Point(203, 88)
         Me.grdKDDAFTAR_L1.MenuManager = Me.barManager
         Me.grdKDDAFTAR_L1.Name = "grdKDDAFTAR_L1"
@@ -1328,16 +1328,16 @@ Partial Class frmPendaftaran
         Me.grvKDDAFTAR_L1.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn9})
         Me.grvKDDAFTAR_L1.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvKDDAFTAR_L1.Name = "grvKDDAFTAR_L1"
-        Me.grvKDDAFTAR_L1.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvKDDAFTAR_L1.OptionsView.ShowAutoFilterRow = True
-        Me.grvKDDAFTAR_L1.OptionsView.ShowGroupPanel = False
+        Me.grvKDDAFTAR_L1.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvKDDAFTAR_L1.OptionsView.ShowAutoFilterRow = true
+        Me.grvKDDAFTAR_L1.OptionsView.ShowGroupPanel = false
         '
         'GridColumn9
         '
         Me.GridColumn9.Caption = "Name Display"
         Me.GridColumn9.FieldName = "MEMO"
         Me.GridColumn9.Name = "GridColumn9"
-        Me.GridColumn9.Visible = True
+        Me.GridColumn9.Visible = true
         Me.GridColumn9.VisibleIndex = 0
         '
         'rbCATEGORY
@@ -1353,14 +1353,14 @@ Partial Class frmPendaftaran
         'deDATE
         '
         Me.deDATE.EditValue = Nothing
-        Me.deDATE.EnterMoveNextControl = True
+        Me.deDATE.EnterMoveNextControl = true
         Me.deDATE.Location = New System.Drawing.Point(203, 284)
         Me.deDATE.MenuManager = Me.barManager
         Me.deDATE.Name = "deDATE"
         Me.deDATE.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.deDATE.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.deDATE.Properties.Mask.EditMask = "dd/MM/yyyy HH:mm:ss"
-        Me.deDATE.Properties.Mask.UseMaskAsDisplayFormat = True
+        Me.deDATE.Properties.Mask.UseMaskAsDisplayFormat = true
         Me.deDATE.Size = New System.Drawing.Size(453, 26)
         Me.deDATE.StyleController = Me.layoutControl
         Me.deDATE.TabIndex = 20
@@ -1412,7 +1412,7 @@ Partial Class frmPendaftaran
         Me.txtKDJENISKELAMIN.Location = New System.Drawing.Point(556, 48)
         Me.txtKDJENISKELAMIN.MenuManager = Me.barManager
         Me.txtKDJENISKELAMIN.Name = "txtKDJENISKELAMIN"
-        Me.txtKDJENISKELAMIN.Properties.ReadOnly = True
+        Me.txtKDJENISKELAMIN.Properties.ReadOnly = true
         Me.txtKDJENISKELAMIN.Size = New System.Drawing.Size(75, 26)
         Me.txtKDJENISKELAMIN.StyleController = Me.LayoutControl1
         Me.txtKDJENISKELAMIN.TabIndex = 45
@@ -1422,14 +1422,14 @@ Partial Class frmPendaftaran
         Me.txtNAMAPASIEN.Location = New System.Drawing.Point(153, 48)
         Me.txtNAMAPASIEN.MenuManager = Me.barManager
         Me.txtNAMAPASIEN.Name = "txtNAMAPASIEN"
-        Me.txtNAMAPASIEN.Properties.ReadOnly = True
+        Me.txtNAMAPASIEN.Properties.ReadOnly = true
         Me.txtNAMAPASIEN.Size = New System.Drawing.Size(397, 26)
         Me.txtNAMAPASIEN.StyleController = Me.LayoutControl1
         Me.txtNAMAPASIEN.TabIndex = 44
         '
         'lblDINAS
         '
-        Me.lblDINAS.Appearance.Font = New System.Drawing.Font("Tahoma", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblDINAS.Appearance.Font = New System.Drawing.Font("Tahoma", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0,Byte))
         Me.lblDINAS.Appearance.ForeColor = System.Drawing.Color.Red
         Me.lblDINAS.Location = New System.Drawing.Point(18, 18)
         Me.lblDINAS.Name = "lblDINAS"
@@ -1468,28 +1468,28 @@ Partial Class frmPendaftaran
         '
         Me.grvHistoryPasien.GridControl = Me.grdHistoryPasien
         Me.grvHistoryPasien.Name = "grvHistoryPasien"
-        Me.grvHistoryPasien.OptionsCustomization.AllowColumnMoving = False
-        Me.grvHistoryPasien.OptionsCustomization.AllowFilter = False
-        Me.grvHistoryPasien.OptionsCustomization.AllowGroup = False
-        Me.grvHistoryPasien.OptionsCustomization.AllowQuickHideColumns = False
-        Me.grvHistoryPasien.OptionsCustomization.AllowSort = False
-        Me.grvHistoryPasien.OptionsDetail.EnableMasterViewMode = False
-        Me.grvHistoryPasien.OptionsFind.AllowFindPanel = False
-        Me.grvHistoryPasien.OptionsLayout.StoreAllOptions = True
-        Me.grvHistoryPasien.OptionsLayout.StoreAppearance = True
-        Me.grvHistoryPasien.OptionsMenu.EnableColumnMenu = False
-        Me.grvHistoryPasien.OptionsNavigation.AutoFocusNewRow = True
-        Me.grvHistoryPasien.OptionsNavigation.EnterMoveNextColumn = True
-        Me.grvHistoryPasien.OptionsView.EnableAppearanceEvenRow = True
-        Me.grvHistoryPasien.OptionsView.EnableAppearanceOddRow = True
+        Me.grvHistoryPasien.OptionsCustomization.AllowColumnMoving = false
+        Me.grvHistoryPasien.OptionsCustomization.AllowFilter = false
+        Me.grvHistoryPasien.OptionsCustomization.AllowGroup = false
+        Me.grvHistoryPasien.OptionsCustomization.AllowQuickHideColumns = false
+        Me.grvHistoryPasien.OptionsCustomization.AllowSort = false
+        Me.grvHistoryPasien.OptionsDetail.EnableMasterViewMode = false
+        Me.grvHistoryPasien.OptionsFind.AllowFindPanel = false
+        Me.grvHistoryPasien.OptionsLayout.StoreAllOptions = true
+        Me.grvHistoryPasien.OptionsLayout.StoreAppearance = true
+        Me.grvHistoryPasien.OptionsMenu.EnableColumnMenu = false
+        Me.grvHistoryPasien.OptionsNavigation.AutoFocusNewRow = true
+        Me.grvHistoryPasien.OptionsNavigation.EnterMoveNextColumn = true
+        Me.grvHistoryPasien.OptionsView.EnableAppearanceEvenRow = true
+        Me.grvHistoryPasien.OptionsView.EnableAppearanceOddRow = true
         Me.grvHistoryPasien.OptionsView.NewItemRowPosition = DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.Bottom
         Me.grvHistoryPasien.OptionsView.ShowFilterPanelMode = DevExpress.XtraGrid.Views.Base.ShowFilterPanelMode.Never
-        Me.grvHistoryPasien.OptionsView.ShowFooter = True
-        Me.grvHistoryPasien.OptionsView.ShowGroupPanel = False
+        Me.grvHistoryPasien.OptionsView.ShowFooter = true
+        Me.grvHistoryPasien.OptionsView.ShowGroupPanel = false
         '
         'grdKDITEM
         '
-        Me.grdKDITEM.AutoHeight = False
+        Me.grdKDITEM.AutoHeight = false
         Me.grdKDITEM.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDITEM.Name = "grdKDITEM"
         Me.grdKDITEM.NullText = ""
@@ -1501,16 +1501,16 @@ Partial Class frmPendaftaran
         Me.grvKDITEM.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn10, Me.GridColumn15, Me.GridColumn16})
         Me.grvKDITEM.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvKDITEM.Name = "grvKDITEM"
-        Me.grvKDITEM.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvKDITEM.OptionsView.ShowAutoFilterRow = True
-        Me.grvKDITEM.OptionsView.ShowGroupPanel = False
+        Me.grvKDITEM.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvKDITEM.OptionsView.ShowAutoFilterRow = true
+        Me.grvKDITEM.OptionsView.ShowGroupPanel = false
         '
         'GridColumn10
         '
         Me.GridColumn10.Caption = "Item Name #1"
         Me.GridColumn10.FieldName = "NMITEM1"
         Me.GridColumn10.Name = "GridColumn10"
-        Me.GridColumn10.Visible = True
+        Me.GridColumn10.Visible = true
         Me.GridColumn10.VisibleIndex = 0
         '
         'GridColumn15
@@ -1518,7 +1518,7 @@ Partial Class frmPendaftaran
         Me.GridColumn15.Caption = "Item Name #2"
         Me.GridColumn15.FieldName = "NMITEM2"
         Me.GridColumn15.Name = "GridColumn15"
-        Me.GridColumn15.Visible = True
+        Me.GridColumn15.Visible = true
         Me.GridColumn15.VisibleIndex = 1
         '
         'GridColumn16
@@ -1526,12 +1526,12 @@ Partial Class frmPendaftaran
         Me.GridColumn16.Caption = "Item Name #3"
         Me.GridColumn16.FieldName = "NMITEM3"
         Me.GridColumn16.Name = "GridColumn16"
-        Me.GridColumn16.Visible = True
+        Me.GridColumn16.Visible = true
         Me.GridColumn16.VisibleIndex = 2
         '
         'grdKDUOM
         '
-        Me.grdKDUOM.AutoHeight = False
+        Me.grdKDUOM.AutoHeight = false
         Me.grdKDUOM.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDUOM.Name = "grdKDUOM"
         Me.grdKDUOM.NullText = ""
@@ -1543,34 +1543,34 @@ Partial Class frmPendaftaran
         Me.grvKDUOM.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn17})
         Me.grvKDUOM.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvKDUOM.Name = "grvKDUOM"
-        Me.grvKDUOM.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvKDUOM.OptionsView.ShowAutoFilterRow = True
-        Me.grvKDUOM.OptionsView.ShowGroupPanel = False
+        Me.grvKDUOM.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvKDUOM.OptionsView.ShowAutoFilterRow = true
+        Me.grvKDUOM.OptionsView.ShowGroupPanel = false
         '
         'GridColumn17
         '
         Me.GridColumn17.Caption = "Description"
         Me.GridColumn17.FieldName = "MEMO"
         Me.GridColumn17.Name = "GridColumn17"
-        Me.GridColumn17.Visible = True
+        Me.GridColumn17.Visible = true
         Me.GridColumn17.VisibleIndex = 0
         '
         'txtREMARKS
         '
-        Me.txtREMARKS.AutoHeight = False
+        Me.txtREMARKS.AutoHeight = false
         Me.txtREMARKS.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.txtREMARKS.Name = "txtREMARKS"
         '
         'grdKDSTATUSKELUARGA
         '
-        Me.grdKDSTATUSKELUARGA.EnterMoveNextControl = True
+        Me.grdKDSTATUSKELUARGA.EnterMoveNextControl = true
         Me.grdKDSTATUSKELUARGA.Location = New System.Drawing.Point(153, 140)
         Me.grdKDSTATUSKELUARGA.MenuManager = Me.barManager
         Me.grdKDSTATUSKELUARGA.Name = "grdKDSTATUSKELUARGA"
         Me.grdKDSTATUSKELUARGA.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDSTATUSKELUARGA.Properties.NullText = ""
         Me.grdKDSTATUSKELUARGA.Properties.PopupFormMinSize = New System.Drawing.Size(1000, 300)
-        Me.grdKDSTATUSKELUARGA.Properties.ReadOnly = True
+        Me.grdKDSTATUSKELUARGA.Properties.ReadOnly = true
         Me.grdKDSTATUSKELUARGA.Properties.View = Me.grvKDSTATUSKELUARGA
         Me.grdKDSTATUSKELUARGA.Size = New System.Drawing.Size(192, 26)
         Me.grdKDSTATUSKELUARGA.StyleController = Me.LayoutControl1
@@ -1581,10 +1581,10 @@ Partial Class frmPendaftaran
         Me.grvKDSTATUSKELUARGA.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn1})
         Me.grvKDSTATUSKELUARGA.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvKDSTATUSKELUARGA.Name = "grvKDSTATUSKELUARGA"
-        Me.grvKDSTATUSKELUARGA.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvKDSTATUSKELUARGA.OptionsView.ShowAutoFilterRow = True
-        Me.grvKDSTATUSKELUARGA.OptionsView.ShowGroupPanel = False
-        Me.grvKDSTATUSKELUARGA.OptionsView.ShowPreview = True
+        Me.grvKDSTATUSKELUARGA.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvKDSTATUSKELUARGA.OptionsView.ShowAutoFilterRow = true
+        Me.grvKDSTATUSKELUARGA.OptionsView.ShowGroupPanel = false
+        Me.grvKDSTATUSKELUARGA.OptionsView.ShowPreview = true
         '
         'GridColumn1
         '
@@ -1598,7 +1598,7 @@ Partial Class frmPendaftaran
         Me.cboKDSTATUSKAWIN.Name = "cboKDSTATUSKAWIN"
         Me.cboKDSTATUSKAWIN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.cboKDSTATUSKAWIN.Properties.Items.AddRange(New Object() {"BELUM MENIKAH", "MENIKAH", "JANDA", "DUDA"})
-        Me.cboKDSTATUSKAWIN.Properties.ReadOnly = True
+        Me.cboKDSTATUSKAWIN.Properties.ReadOnly = true
         Me.cboKDSTATUSKAWIN.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor
         Me.cboKDSTATUSKAWIN.Size = New System.Drawing.Size(478, 26)
         Me.cboKDSTATUSKAWIN.StyleController = Me.LayoutControl1
@@ -1606,14 +1606,14 @@ Partial Class frmPendaftaran
         '
         'grdKDPENJAMIN
         '
-        Me.grdKDPENJAMIN.EnterMoveNextControl = True
+        Me.grdKDPENJAMIN.EnterMoveNextControl = true
         Me.grdKDPENJAMIN.Location = New System.Drawing.Point(153, 108)
         Me.grdKDPENJAMIN.MenuManager = Me.barManager
         Me.grdKDPENJAMIN.Name = "grdKDPENJAMIN"
         Me.grdKDPENJAMIN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDPENJAMIN.Properties.NullText = ""
         Me.grdKDPENJAMIN.Properties.PopupFormMinSize = New System.Drawing.Size(1000, 300)
-        Me.grdKDPENJAMIN.Properties.ReadOnly = True
+        Me.grdKDPENJAMIN.Properties.ReadOnly = true
         Me.grdKDPENJAMIN.Properties.View = Me.grvKDPENJAMIN
         Me.grdKDPENJAMIN.Size = New System.Drawing.Size(478, 26)
         Me.grdKDPENJAMIN.StyleController = Me.LayoutControl1
@@ -1624,17 +1624,17 @@ Partial Class frmPendaftaran
         Me.grvKDPENJAMIN.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn5})
         Me.grvKDPENJAMIN.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvKDPENJAMIN.Name = "grvKDPENJAMIN"
-        Me.grvKDPENJAMIN.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvKDPENJAMIN.OptionsView.ShowAutoFilterRow = True
-        Me.grvKDPENJAMIN.OptionsView.ShowGroupPanel = False
-        Me.grvKDPENJAMIN.OptionsView.ShowPreview = True
+        Me.grvKDPENJAMIN.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvKDPENJAMIN.OptionsView.ShowAutoFilterRow = true
+        Me.grvKDPENJAMIN.OptionsView.ShowGroupPanel = false
+        Me.grvKDPENJAMIN.OptionsView.ShowPreview = true
         '
         'GridColumn5
         '
         Me.GridColumn5.Caption = "Name Display"
         Me.GridColumn5.FieldName = "MEMO"
         Me.GridColumn5.Name = "GridColumn5"
-        Me.GridColumn5.Visible = True
+        Me.GridColumn5.Visible = true
         Me.GridColumn5.VisibleIndex = 0
         '
         'txtSTATUSKELUARGA
@@ -1642,7 +1642,7 @@ Partial Class frmPendaftaran
         Me.txtSTATUSKELUARGA.Location = New System.Drawing.Point(351, 140)
         Me.txtSTATUSKELUARGA.MenuManager = Me.barManager
         Me.txtSTATUSKELUARGA.Name = "txtSTATUSKELUARGA"
-        Me.txtSTATUSKELUARGA.Properties.ReadOnly = True
+        Me.txtSTATUSKELUARGA.Properties.ReadOnly = true
         Me.txtSTATUSKELUARGA.Size = New System.Drawing.Size(280, 26)
         Me.txtSTATUSKELUARGA.StyleController = Me.LayoutControl1
         Me.txtSTATUSKELUARGA.TabIndex = 42
@@ -1652,21 +1652,21 @@ Partial Class frmPendaftaran
         Me.txtALAMAT.Location = New System.Drawing.Point(153, 80)
         Me.txtALAMAT.MenuManager = Me.barManager
         Me.txtALAMAT.Name = "txtALAMAT"
-        Me.txtALAMAT.Properties.ReadOnly = True
+        Me.txtALAMAT.Properties.ReadOnly = true
         Me.txtALAMAT.Size = New System.Drawing.Size(478, 22)
         Me.txtALAMAT.StyleController = Me.LayoutControl1
         Me.txtALAMAT.TabIndex = 41
         '
         'grdKDPERUSAHAAN
         '
-        Me.grdKDPERUSAHAAN.EnterMoveNextControl = True
+        Me.grdKDPERUSAHAAN.EnterMoveNextControl = true
         Me.grdKDPERUSAHAAN.Location = New System.Drawing.Point(153, 332)
         Me.grdKDPERUSAHAAN.MenuManager = Me.barManager
         Me.grdKDPERUSAHAAN.Name = "grdKDPERUSAHAAN"
         Me.grdKDPERUSAHAAN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDPERUSAHAAN.Properties.NullText = ""
         Me.grdKDPERUSAHAAN.Properties.PopupFormMinSize = New System.Drawing.Size(1000, 300)
-        Me.grdKDPERUSAHAAN.Properties.ReadOnly = True
+        Me.grdKDPERUSAHAAN.Properties.ReadOnly = true
         Me.grdKDPERUSAHAAN.Properties.View = Me.grvKDPERUSAHAAN
         Me.grdKDPERUSAHAAN.Size = New System.Drawing.Size(478, 26)
         Me.grdKDPERUSAHAAN.StyleController = Me.LayoutControl1
@@ -1677,29 +1677,29 @@ Partial Class frmPendaftaran
         Me.grvKDPERUSAHAAN.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn23})
         Me.grvKDPERUSAHAAN.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvKDPERUSAHAAN.Name = "grvKDPERUSAHAAN"
-        Me.grvKDPERUSAHAAN.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvKDPERUSAHAAN.OptionsView.ShowAutoFilterRow = True
-        Me.grvKDPERUSAHAAN.OptionsView.ShowGroupPanel = False
-        Me.grvKDPERUSAHAAN.OptionsView.ShowPreview = True
+        Me.grvKDPERUSAHAAN.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvKDPERUSAHAAN.OptionsView.ShowAutoFilterRow = true
+        Me.grvKDPERUSAHAAN.OptionsView.ShowGroupPanel = false
+        Me.grvKDPERUSAHAAN.OptionsView.ShowPreview = true
         '
         'GridColumn23
         '
         Me.GridColumn23.Caption = "Name Display"
         Me.GridColumn23.FieldName = "NAME_DISPLAY"
         Me.GridColumn23.Name = "GridColumn23"
-        Me.GridColumn23.Visible = True
+        Me.GridColumn23.Visible = true
         Me.GridColumn23.VisibleIndex = 0
         '
         'grdKDKESATUAN
         '
-        Me.grdKDKESATUAN.EnterMoveNextControl = True
+        Me.grdKDKESATUAN.EnterMoveNextControl = true
         Me.grdKDKESATUAN.Location = New System.Drawing.Point(153, 172)
         Me.grdKDKESATUAN.MenuManager = Me.barManager
         Me.grdKDKESATUAN.Name = "grdKDKESATUAN"
         Me.grdKDKESATUAN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDKESATUAN.Properties.NullText = ""
         Me.grdKDKESATUAN.Properties.PopupFormMinSize = New System.Drawing.Size(1000, 300)
-        Me.grdKDKESATUAN.Properties.ReadOnly = True
+        Me.grdKDKESATUAN.Properties.ReadOnly = true
         Me.grdKDKESATUAN.Properties.View = Me.grvKDKESATUAN
         Me.grdKDKESATUAN.Size = New System.Drawing.Size(478, 26)
         Me.grdKDKESATUAN.StyleController = Me.LayoutControl1
@@ -1710,29 +1710,29 @@ Partial Class frmPendaftaran
         Me.grvKDKESATUAN.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn18})
         Me.grvKDKESATUAN.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvKDKESATUAN.Name = "grvKDKESATUAN"
-        Me.grvKDKESATUAN.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvKDKESATUAN.OptionsView.ShowAutoFilterRow = True
-        Me.grvKDKESATUAN.OptionsView.ShowGroupPanel = False
-        Me.grvKDKESATUAN.OptionsView.ShowPreview = True
+        Me.grvKDKESATUAN.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvKDKESATUAN.OptionsView.ShowAutoFilterRow = true
+        Me.grvKDKESATUAN.OptionsView.ShowGroupPanel = false
+        Me.grvKDKESATUAN.OptionsView.ShowPreview = true
         '
         'GridColumn18
         '
         Me.GridColumn18.Caption = "Name Display"
         Me.GridColumn18.FieldName = "MEMO"
         Me.GridColumn18.Name = "GridColumn18"
-        Me.GridColumn18.Visible = True
+        Me.GridColumn18.Visible = true
         Me.GridColumn18.VisibleIndex = 0
         '
         'grdKDPEKERJAAN
         '
-        Me.grdKDPEKERJAAN.EnterMoveNextControl = True
+        Me.grdKDPEKERJAAN.EnterMoveNextControl = true
         Me.grdKDPEKERJAAN.Location = New System.Drawing.Point(153, 300)
         Me.grdKDPEKERJAAN.MenuManager = Me.barManager
         Me.grdKDPEKERJAAN.Name = "grdKDPEKERJAAN"
         Me.grdKDPEKERJAAN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDPEKERJAAN.Properties.NullText = ""
         Me.grdKDPEKERJAAN.Properties.PopupFormMinSize = New System.Drawing.Size(1000, 300)
-        Me.grdKDPEKERJAAN.Properties.ReadOnly = True
+        Me.grdKDPEKERJAAN.Properties.ReadOnly = true
         Me.grdKDPEKERJAAN.Properties.View = Me.grvKDPEKERJAAN
         Me.grdKDPEKERJAAN.Size = New System.Drawing.Size(478, 26)
         Me.grdKDPEKERJAAN.StyleController = Me.LayoutControl1
@@ -1743,29 +1743,29 @@ Partial Class frmPendaftaran
         Me.grvKDPEKERJAAN.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn22})
         Me.grvKDPEKERJAAN.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvKDPEKERJAAN.Name = "grvKDPEKERJAAN"
-        Me.grvKDPEKERJAAN.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvKDPEKERJAAN.OptionsView.ShowAutoFilterRow = True
-        Me.grvKDPEKERJAAN.OptionsView.ShowGroupPanel = False
-        Me.grvKDPEKERJAAN.OptionsView.ShowPreview = True
+        Me.grvKDPEKERJAAN.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvKDPEKERJAAN.OptionsView.ShowAutoFilterRow = true
+        Me.grvKDPEKERJAAN.OptionsView.ShowGroupPanel = false
+        Me.grvKDPEKERJAAN.OptionsView.ShowPreview = true
         '
         'GridColumn22
         '
         Me.GridColumn22.Caption = "Name Display"
         Me.GridColumn22.FieldName = "MEMO"
         Me.GridColumn22.Name = "GridColumn22"
-        Me.GridColumn22.Visible = True
+        Me.GridColumn22.Visible = true
         Me.GridColumn22.VisibleIndex = 0
         '
         'grdKDGOLONGAN
         '
-        Me.grdKDGOLONGAN.EnterMoveNextControl = True
+        Me.grdKDGOLONGAN.EnterMoveNextControl = true
         Me.grdKDGOLONGAN.Location = New System.Drawing.Point(153, 236)
         Me.grdKDGOLONGAN.MenuManager = Me.barManager
         Me.grdKDGOLONGAN.Name = "grdKDGOLONGAN"
         Me.grdKDGOLONGAN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDGOLONGAN.Properties.NullText = ""
         Me.grdKDGOLONGAN.Properties.PopupFormMinSize = New System.Drawing.Size(1000, 300)
-        Me.grdKDGOLONGAN.Properties.ReadOnly = True
+        Me.grdKDGOLONGAN.Properties.ReadOnly = true
         Me.grdKDGOLONGAN.Properties.View = Me.grvKDGOLONGAN
         Me.grdKDGOLONGAN.Size = New System.Drawing.Size(478, 26)
         Me.grdKDGOLONGAN.StyleController = Me.LayoutControl1
@@ -1776,29 +1776,29 @@ Partial Class frmPendaftaran
         Me.grvKDGOLONGAN.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn20})
         Me.grvKDGOLONGAN.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvKDGOLONGAN.Name = "grvKDGOLONGAN"
-        Me.grvKDGOLONGAN.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvKDGOLONGAN.OptionsView.ShowAutoFilterRow = True
-        Me.grvKDGOLONGAN.OptionsView.ShowGroupPanel = False
-        Me.grvKDGOLONGAN.OptionsView.ShowPreview = True
+        Me.grvKDGOLONGAN.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvKDGOLONGAN.OptionsView.ShowAutoFilterRow = true
+        Me.grvKDGOLONGAN.OptionsView.ShowGroupPanel = false
+        Me.grvKDGOLONGAN.OptionsView.ShowPreview = true
         '
         'GridColumn20
         '
         Me.GridColumn20.Caption = "Name Display"
         Me.GridColumn20.FieldName = "MEMO"
         Me.GridColumn20.Name = "GridColumn20"
-        Me.GridColumn20.Visible = True
+        Me.GridColumn20.Visible = true
         Me.GridColumn20.VisibleIndex = 0
         '
         'grdKDPANGKAT
         '
-        Me.grdKDPANGKAT.EnterMoveNextControl = True
+        Me.grdKDPANGKAT.EnterMoveNextControl = true
         Me.grdKDPANGKAT.Location = New System.Drawing.Point(153, 204)
         Me.grdKDPANGKAT.MenuManager = Me.barManager
         Me.grdKDPANGKAT.Name = "grdKDPANGKAT"
         Me.grdKDPANGKAT.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDPANGKAT.Properties.NullText = ""
         Me.grdKDPANGKAT.Properties.PopupFormMinSize = New System.Drawing.Size(1000, 300)
-        Me.grdKDPANGKAT.Properties.ReadOnly = True
+        Me.grdKDPANGKAT.Properties.ReadOnly = true
         Me.grdKDPANGKAT.Properties.View = Me.grvKDPANGKAT
         Me.grdKDPANGKAT.Size = New System.Drawing.Size(478, 26)
         Me.grdKDPANGKAT.StyleController = Me.LayoutControl1
@@ -1809,29 +1809,29 @@ Partial Class frmPendaftaran
         Me.grvKDPANGKAT.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn19})
         Me.grvKDPANGKAT.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvKDPANGKAT.Name = "grvKDPANGKAT"
-        Me.grvKDPANGKAT.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvKDPANGKAT.OptionsView.ShowAutoFilterRow = True
-        Me.grvKDPANGKAT.OptionsView.ShowGroupPanel = False
-        Me.grvKDPANGKAT.OptionsView.ShowPreview = True
+        Me.grvKDPANGKAT.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvKDPANGKAT.OptionsView.ShowAutoFilterRow = true
+        Me.grvKDPANGKAT.OptionsView.ShowGroupPanel = false
+        Me.grvKDPANGKAT.OptionsView.ShowPreview = true
         '
         'GridColumn19
         '
         Me.GridColumn19.Caption = "Name Display"
         Me.GridColumn19.FieldName = "MEMO"
         Me.GridColumn19.Name = "GridColumn19"
-        Me.GridColumn19.Visible = True
+        Me.GridColumn19.Visible = true
         Me.GridColumn19.VisibleIndex = 0
         '
         'grdKDPENDIDIKAN
         '
-        Me.grdKDPENDIDIKAN.EnterMoveNextControl = True
+        Me.grdKDPENDIDIKAN.EnterMoveNextControl = true
         Me.grdKDPENDIDIKAN.Location = New System.Drawing.Point(153, 268)
         Me.grdKDPENDIDIKAN.MenuManager = Me.barManager
         Me.grdKDPENDIDIKAN.Name = "grdKDPENDIDIKAN"
         Me.grdKDPENDIDIKAN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDPENDIDIKAN.Properties.NullText = ""
         Me.grdKDPENDIDIKAN.Properties.PopupFormMinSize = New System.Drawing.Size(1000, 300)
-        Me.grdKDPENDIDIKAN.Properties.ReadOnly = True
+        Me.grdKDPENDIDIKAN.Properties.ReadOnly = true
         Me.grdKDPENDIDIKAN.Properties.View = Me.grvKDPENDIDIKAN
         Me.grdKDPENDIDIKAN.Size = New System.Drawing.Size(478, 26)
         Me.grdKDPENDIDIKAN.StyleController = Me.LayoutControl1
@@ -1842,32 +1842,32 @@ Partial Class frmPendaftaran
         Me.grvKDPENDIDIKAN.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn21})
         Me.grvKDPENDIDIKAN.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvKDPENDIDIKAN.Name = "grvKDPENDIDIKAN"
-        Me.grvKDPENDIDIKAN.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvKDPENDIDIKAN.OptionsView.ShowAutoFilterRow = True
-        Me.grvKDPENDIDIKAN.OptionsView.ShowGroupPanel = False
-        Me.grvKDPENDIDIKAN.OptionsView.ShowPreview = True
+        Me.grvKDPENDIDIKAN.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvKDPENDIDIKAN.OptionsView.ShowAutoFilterRow = true
+        Me.grvKDPENDIDIKAN.OptionsView.ShowGroupPanel = false
+        Me.grvKDPENDIDIKAN.OptionsView.ShowPreview = true
         '
         'GridColumn21
         '
         Me.GridColumn21.Caption = "Name Display"
         Me.GridColumn21.FieldName = "MEMO"
         Me.GridColumn21.Name = "GridColumn21"
-        Me.GridColumn21.Visible = True
+        Me.GridColumn21.Visible = true
         Me.GridColumn21.VisibleIndex = 0
         '
         'LayoutControlGroup2
         '
         Me.LayoutControlGroup2.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
-        Me.LayoutControlGroup2.GroupBordersVisible = False
+        Me.LayoutControlGroup2.GroupBordersVisible = false
         Me.LayoutControlGroup2.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.lSTATUSKELUARGA, Me.LayoutControlItem2, Me.lKESATUAN, Me.lPANGKAT, Me.lGOLONGAN, Me.lPENDIDIKAN, Me.lPEKERJAAN, Me.lPERUSAHAAN, Me.lSTATUSKAWIN, Me.LayoutControlItem6, Me.lPENJAMIN, Me.EmptySpaceItem2, Me.lNAMAPASIEN, Me.lALAMAT, Me.LayoutControlItem7, Me.LayoutControlItem22})
         Me.LayoutControlGroup2.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup2.Name = "Root"
         Me.LayoutControlGroup2.Size = New System.Drawing.Size(1322, 408)
-        Me.LayoutControlGroup2.TextVisible = False
+        Me.LayoutControlGroup2.TextVisible = false
         '
         'lSTATUSKELUARGA
         '
-        Me.lSTATUSKELUARGA.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lSTATUSKELUARGA.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lSTATUSKELUARGA.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lSTATUSKELUARGA.Control = Me.grdKDSTATUSKELUARGA
         Me.lSTATUSKELUARGA.Location = New System.Drawing.Point(0, 122)
@@ -1884,11 +1884,11 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem2.Name = "LayoutControlItem2"
         Me.LayoutControlItem2.Size = New System.Drawing.Size(286, 32)
         Me.LayoutControlItem2.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem2.TextVisible = False
+        Me.LayoutControlItem2.TextVisible = false
         '
         'lKESATUAN
         '
-        Me.lKESATUAN.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lKESATUAN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKESATUAN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKESATUAN.Control = Me.grdKDKESATUAN
         Me.lKESATUAN.Location = New System.Drawing.Point(0, 154)
@@ -1900,7 +1900,7 @@ Partial Class frmPendaftaran
         '
         'lPANGKAT
         '
-        Me.lPANGKAT.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lPANGKAT.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lPANGKAT.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lPANGKAT.Control = Me.grdKDPANGKAT
         Me.lPANGKAT.Location = New System.Drawing.Point(0, 186)
@@ -1912,7 +1912,7 @@ Partial Class frmPendaftaran
         '
         'lGOLONGAN
         '
-        Me.lGOLONGAN.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lGOLONGAN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lGOLONGAN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lGOLONGAN.Control = Me.grdKDGOLONGAN
         Me.lGOLONGAN.Location = New System.Drawing.Point(0, 218)
@@ -1924,7 +1924,7 @@ Partial Class frmPendaftaran
         '
         'lPENDIDIKAN
         '
-        Me.lPENDIDIKAN.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lPENDIDIKAN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lPENDIDIKAN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lPENDIDIKAN.Control = Me.grdKDPENDIDIKAN
         Me.lPENDIDIKAN.Location = New System.Drawing.Point(0, 250)
@@ -1936,7 +1936,7 @@ Partial Class frmPendaftaran
         '
         'lPEKERJAAN
         '
-        Me.lPEKERJAAN.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lPEKERJAAN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lPEKERJAAN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lPEKERJAAN.Control = Me.grdKDPEKERJAAN
         Me.lPEKERJAAN.Location = New System.Drawing.Point(0, 282)
@@ -1948,7 +1948,7 @@ Partial Class frmPendaftaran
         '
         'lPERUSAHAAN
         '
-        Me.lPERUSAHAAN.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lPERUSAHAAN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lPERUSAHAAN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lPERUSAHAAN.Control = Me.grdKDPERUSAHAAN
         Me.lPERUSAHAAN.Location = New System.Drawing.Point(0, 314)
@@ -1960,7 +1960,7 @@ Partial Class frmPendaftaran
         '
         'lSTATUSKAWIN
         '
-        Me.lSTATUSKAWIN.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lSTATUSKAWIN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lSTATUSKAWIN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lSTATUSKAWIN.Control = Me.cboKDSTATUSKAWIN
         Me.lSTATUSKAWIN.Location = New System.Drawing.Point(0, 346)
@@ -1977,11 +1977,11 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem6.Name = "LayoutControlItem6"
         Me.LayoutControlItem6.Size = New System.Drawing.Size(658, 348)
         Me.LayoutControlItem6.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem6.TextVisible = False
+        Me.LayoutControlItem6.TextVisible = false
         '
         'lPENJAMIN
         '
-        Me.lPENJAMIN.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lPENJAMIN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lPENJAMIN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lPENJAMIN.Control = Me.grdKDPENJAMIN
         Me.lPENJAMIN.Location = New System.Drawing.Point(0, 90)
@@ -1993,7 +1993,7 @@ Partial Class frmPendaftaran
         '
         'EmptySpaceItem2
         '
-        Me.EmptySpaceItem2.AllowHotTrack = False
+        Me.EmptySpaceItem2.AllowHotTrack = false
         Me.EmptySpaceItem2.Location = New System.Drawing.Point(619, 30)
         Me.EmptySpaceItem2.Name = "EmptySpaceItem2"
         Me.EmptySpaceItem2.Size = New System.Drawing.Size(15, 348)
@@ -2001,7 +2001,7 @@ Partial Class frmPendaftaran
         '
         'lNAMAPASIEN
         '
-        Me.lNAMAPASIEN.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lNAMAPASIEN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lNAMAPASIEN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lNAMAPASIEN.Control = Me.txtNAMAPASIEN
         Me.lNAMAPASIEN.Location = New System.Drawing.Point(0, 30)
@@ -2013,7 +2013,7 @@ Partial Class frmPendaftaran
         '
         'lALAMAT
         '
-        Me.lALAMAT.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lALAMAT.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lALAMAT.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lALAMAT.Control = Me.txtALAMAT
         Me.lALAMAT.Location = New System.Drawing.Point(0, 62)
@@ -2030,7 +2030,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem7.Name = "LayoutControlItem7"
         Me.LayoutControlItem7.Size = New System.Drawing.Size(1292, 30)
         Me.LayoutControlItem7.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem7.TextVisible = False
+        Me.LayoutControlItem7.TextVisible = false
         '
         'LayoutControlItem22
         '
@@ -2039,7 +2039,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem22.Name = "LayoutControlItem22"
         Me.LayoutControlItem22.Size = New System.Drawing.Size(81, 32)
         Me.LayoutControlItem22.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem22.TextVisible = False
+        Me.LayoutControlItem22.TextVisible = false
         '
         'tab2
         '
@@ -2105,16 +2105,16 @@ Partial Class frmPendaftaran
         'LayoutControlGroup5
         '
         Me.LayoutControlGroup5.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
-        Me.LayoutControlGroup5.GroupBordersVisible = False
+        Me.LayoutControlGroup5.GroupBordersVisible = false
         Me.LayoutControlGroup5.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem18, Me.LayoutControlItem19, Me.LayoutControlItem20, Me.LayoutControlItem21})
         Me.LayoutControlGroup5.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup5.Name = "LayoutControlGroup5"
         Me.LayoutControlGroup5.Size = New System.Drawing.Size(1348, 276)
-        Me.LayoutControlGroup5.TextVisible = False
+        Me.LayoutControlGroup5.TextVisible = false
         '
         'LayoutControlItem18
         '
-        Me.LayoutControlItem18.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem18.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem18.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem18.Control = Me.txtNAMAPENANGGUNGJAWAB
         Me.LayoutControlItem18.Location = New System.Drawing.Point(0, 0)
@@ -2127,7 +2127,7 @@ Partial Class frmPendaftaran
         '
         'LayoutControlItem19
         '
-        Me.LayoutControlItem19.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem19.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem19.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem19.AppearanceItemCaption.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Top
         Me.LayoutControlItem19.Control = Me.txtALAMATPENANGGUNGJAWAB
@@ -2141,7 +2141,7 @@ Partial Class frmPendaftaran
         '
         'LayoutControlItem20
         '
-        Me.LayoutControlItem20.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem20.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem20.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem20.Control = Me.cboHUBUNGANPENANGGUNGJAWAB
         Me.LayoutControlItem20.Location = New System.Drawing.Point(0, 32)
@@ -2154,7 +2154,7 @@ Partial Class frmPendaftaran
         '
         'LayoutControlItem21
         '
-        Me.LayoutControlItem21.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem21.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem21.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem21.Control = Me.txtNOMORTELEPONPENANGGUNGJAWAB
         Me.LayoutControlItem21.Location = New System.Drawing.Point(0, 214)
@@ -2226,7 +2226,7 @@ Partial Class frmPendaftaran
         '
         'grdSUPLESI
         '
-        Me.grdSUPLESI.EnterMoveNextControl = True
+        Me.grdSUPLESI.EnterMoveNextControl = true
         Me.grdSUPLESI.Location = New System.Drawing.Point(1118, 47)
         Me.grdSUPLESI.MenuManager = Me.barManager
         Me.grdSUPLESI.Name = "grdSUPLESI"
@@ -2242,9 +2242,9 @@ Partial Class frmPendaftaran
         '
         Me.grvSuplesi.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvSuplesi.Name = "grvSuplesi"
-        Me.grvSuplesi.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvSuplesi.OptionsView.ShowAutoFilterRow = True
-        Me.grvSuplesi.OptionsView.ShowGroupPanel = False
+        Me.grvSuplesi.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvSuplesi.OptionsView.ShowAutoFilterRow = true
+        Me.grvSuplesi.OptionsView.ShowGroupPanel = false
         '
         'txtCARISUPLESI
         '
@@ -2326,14 +2326,14 @@ Partial Class frmPendaftaran
         'deDATE_PENJAMIN_TGLKEJADIAN
         '
         Me.deDATE_PENJAMIN_TGLKEJADIAN.EditValue = Nothing
-        Me.deDATE_PENJAMIN_TGLKEJADIAN.EnterMoveNextControl = True
+        Me.deDATE_PENJAMIN_TGLKEJADIAN.EnterMoveNextControl = true
         Me.deDATE_PENJAMIN_TGLKEJADIAN.Location = New System.Drawing.Point(173, 163)
         Me.deDATE_PENJAMIN_TGLKEJADIAN.MenuManager = Me.barManager
         Me.deDATE_PENJAMIN_TGLKEJADIAN.Name = "deDATE_PENJAMIN_TGLKEJADIAN"
         Me.deDATE_PENJAMIN_TGLKEJADIAN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.deDATE_PENJAMIN_TGLKEJADIAN.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.deDATE_PENJAMIN_TGLKEJADIAN.Properties.Mask.EditMask = "dd/MM/yyyy"
-        Me.deDATE_PENJAMIN_TGLKEJADIAN.Properties.Mask.UseMaskAsDisplayFormat = True
+        Me.deDATE_PENJAMIN_TGLKEJADIAN.Properties.Mask.UseMaskAsDisplayFormat = true
         Me.deDATE_PENJAMIN_TGLKEJADIAN.Size = New System.Drawing.Size(525, 26)
         Me.deDATE_PENJAMIN_TGLKEJADIAN.StyleController = Me.LayoutControl2
         Me.deDATE_PENJAMIN_TGLKEJADIAN.TabIndex = 22
@@ -2351,12 +2351,12 @@ Partial Class frmPendaftaran
         'LayoutControlGroup3
         '
         Me.LayoutControlGroup3.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
-        Me.LayoutControlGroup3.GroupBordersVisible = False
+        Me.LayoutControlGroup3.GroupBordersVisible = false
         Me.LayoutControlGroup3.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem13, Me.LayoutControlItem15, Me.LayoutControlItem16, Me.LayoutControlItem17, Me.EmptySpaceItem1, Me.LayoutControlItem12, Me.lTAB3_TGLKEJADIAN, Me.LayoutControlItem10, Me.lTAB3_NOSEPSUPLESI, Me.LayoutControlItem30, Me.lTAB3_KETERANGAN, Me.LayoutControlItem34, Me.LayoutControlItem33, Me.LayoutControlItem32, Me.LayoutControlItem31})
         Me.LayoutControlGroup3.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup3.Name = "Root"
         Me.LayoutControlGroup3.Size = New System.Drawing.Size(1348, 276)
-        Me.LayoutControlGroup3.TextVisible = False
+        Me.LayoutControlGroup3.TextVisible = false
         '
         'LayoutControlItem13
         '
@@ -2365,7 +2365,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem13.Name = "LayoutControlItem13"
         Me.LayoutControlItem13.Size = New System.Drawing.Size(647, 29)
         Me.LayoutControlItem13.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem13.TextVisible = False
+        Me.LayoutControlItem13.TextVisible = false
         '
         'LayoutControlItem15
         '
@@ -2374,7 +2374,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem15.Name = "LayoutControlItem15"
         Me.LayoutControlItem15.Size = New System.Drawing.Size(647, 29)
         Me.LayoutControlItem15.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem15.TextVisible = False
+        Me.LayoutControlItem15.TextVisible = false
         '
         'LayoutControlItem16
         '
@@ -2383,7 +2383,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem16.Name = "LayoutControlItem16"
         Me.LayoutControlItem16.Size = New System.Drawing.Size(647, 29)
         Me.LayoutControlItem16.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem16.TextVisible = False
+        Me.LayoutControlItem16.TextVisible = false
         '
         'LayoutControlItem17
         '
@@ -2392,11 +2392,11 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem17.Name = "LayoutControlItem17"
         Me.LayoutControlItem17.Size = New System.Drawing.Size(647, 29)
         Me.LayoutControlItem17.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem17.TextVisible = False
+        Me.LayoutControlItem17.TextVisible = false
         '
         'EmptySpaceItem1
         '
-        Me.EmptySpaceItem1.AllowHotTrack = False
+        Me.EmptySpaceItem1.AllowHotTrack = false
         Me.EmptySpaceItem1.Location = New System.Drawing.Point(0, 29)
         Me.EmptySpaceItem1.Name = "EmptySpaceItem1"
         Me.EmptySpaceItem1.Size = New System.Drawing.Size(39, 116)
@@ -2409,11 +2409,11 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem12.Name = "LayoutControlItem12"
         Me.LayoutControlItem12.Size = New System.Drawing.Size(686, 29)
         Me.LayoutControlItem12.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem12.TextVisible = False
+        Me.LayoutControlItem12.TextVisible = false
         '
         'lTAB3_TGLKEJADIAN
         '
-        Me.lTAB3_TGLKEJADIAN.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lTAB3_TGLKEJADIAN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lTAB3_TGLKEJADIAN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lTAB3_TGLKEJADIAN.AppearanceItemCaption.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Top
         Me.lTAB3_TGLKEJADIAN.Control = Me.deDATE_PENJAMIN_TGLKEJADIAN
@@ -2431,11 +2431,11 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem10.Name = "LayoutControlItem10"
         Me.LayoutControlItem10.Size = New System.Drawing.Size(632, 29)
         Me.LayoutControlItem10.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem10.TextVisible = False
+        Me.LayoutControlItem10.TextVisible = false
         '
         'lTAB3_NOSEPSUPLESI
         '
-        Me.lTAB3_NOSEPSUPLESI.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lTAB3_NOSEPSUPLESI.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lTAB3_NOSEPSUPLESI.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lTAB3_NOSEPSUPLESI.AppearanceItemCaption.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Top
         Me.lTAB3_NOSEPSUPLESI.Control = Me.txtPENJAMIN_SUPLESI_NOSEPSUPLESI
@@ -2448,7 +2448,7 @@ Partial Class frmPendaftaran
         '
         'LayoutControlItem30
         '
-        Me.LayoutControlItem30.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem30.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem30.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem30.Control = Me.txtSUPLESI_KECAMATAN
         Me.LayoutControlItem30.Location = New System.Drawing.Point(686, 157)
@@ -2461,7 +2461,7 @@ Partial Class frmPendaftaran
         '
         'lTAB3_KETERANGAN
         '
-        Me.lTAB3_KETERANGAN.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lTAB3_KETERANGAN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lTAB3_KETERANGAN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lTAB3_KETERANGAN.AppearanceItemCaption.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Top
         Me.lTAB3_KETERANGAN.Control = Me.txtJAMINAN_PENJAMIN_KETERANGAN
@@ -2474,7 +2474,7 @@ Partial Class frmPendaftaran
         '
         'LayoutControlItem34
         '
-        Me.LayoutControlItem34.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem34.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem34.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem34.Control = Me.txtCARISUPLESI
         Me.LayoutControlItem34.Location = New System.Drawing.Point(686, 29)
@@ -2492,11 +2492,11 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem33.Name = "LayoutControlItem33"
         Me.LayoutControlItem33.Size = New System.Drawing.Size(218, 32)
         Me.LayoutControlItem33.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem33.TextVisible = False
+        Me.LayoutControlItem33.TextVisible = false
         '
         'LayoutControlItem32
         '
-        Me.LayoutControlItem32.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem32.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem32.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem32.Control = Me.txtSUPLESI_PROPINSI
         Me.LayoutControlItem32.Location = New System.Drawing.Point(686, 93)
@@ -2509,7 +2509,7 @@ Partial Class frmPendaftaran
         '
         'LayoutControlItem31
         '
-        Me.LayoutControlItem31.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem31.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem31.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem31.Control = Me.txtSUPLESI_KABUPATEN
         Me.LayoutControlItem31.Location = New System.Drawing.Point(686, 125)
@@ -2565,7 +2565,7 @@ Partial Class frmPendaftaran
         '
         'grdNAIKKELAS
         '
-        Me.grdNAIKKELAS.EnterMoveNextControl = True
+        Me.grdNAIKKELAS.EnterMoveNextControl = true
         Me.grdNAIKKELAS.Location = New System.Drawing.Point(173, 18)
         Me.grdNAIKKELAS.MenuManager = Me.barManager
         Me.grdNAIKKELAS.Name = "grdNAIKKELAS"
@@ -2582,31 +2582,31 @@ Partial Class frmPendaftaran
         Me.GridView1.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn33})
         Me.GridView1.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView1.Name = "GridView1"
-        Me.GridView1.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView1.OptionsView.ShowAutoFilterRow = True
-        Me.GridView1.OptionsView.ShowGroupPanel = False
+        Me.GridView1.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView1.OptionsView.ShowAutoFilterRow = true
+        Me.GridView1.OptionsView.ShowGroupPanel = false
         '
         'GridColumn33
         '
         Me.GridColumn33.Caption = "Name Display"
         Me.GridColumn33.FieldName = "MEMO"
         Me.GridColumn33.Name = "GridColumn33"
-        Me.GridColumn33.Visible = True
+        Me.GridColumn33.Visible = true
         Me.GridColumn33.VisibleIndex = 0
         '
         'LayoutControlGroup6
         '
         Me.LayoutControlGroup6.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
-        Me.LayoutControlGroup6.GroupBordersVisible = False
+        Me.LayoutControlGroup6.GroupBordersVisible = false
         Me.LayoutControlGroup6.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem23, Me.LayoutControlItem24, Me.LayoutControlItem25})
         Me.LayoutControlGroup6.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup6.Name = "LayoutControlGroup6"
         Me.LayoutControlGroup6.Size = New System.Drawing.Size(1348, 276)
-        Me.LayoutControlGroup6.TextVisible = False
+        Me.LayoutControlGroup6.TextVisible = false
         '
         'LayoutControlItem23
         '
-        Me.LayoutControlItem23.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem23.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem23.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem23.Control = Me.grdNAIKKELAS
         Me.LayoutControlItem23.Location = New System.Drawing.Point(0, 0)
@@ -2619,7 +2619,7 @@ Partial Class frmPendaftaran
         '
         'LayoutControlItem24
         '
-        Me.LayoutControlItem24.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem24.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem24.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem24.Control = Me.cboPEMBIAYAAN
         Me.LayoutControlItem24.Location = New System.Drawing.Point(0, 32)
@@ -2632,7 +2632,7 @@ Partial Class frmPendaftaran
         '
         'LayoutControlItem25
         '
-        Me.LayoutControlItem25.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem25.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem25.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem25.Control = Me.txtPENANGGUNGJAWAB
         Me.LayoutControlItem25.Location = New System.Drawing.Point(0, 64)
@@ -2711,9 +2711,9 @@ Partial Class frmPendaftaran
         '
         Me.grvNOMORSEURATSEP.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvNOMORSEURATSEP.Name = "grvNOMORSEURATSEP"
-        Me.grvNOMORSEURATSEP.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvNOMORSEURATSEP.OptionsView.ShowAutoFilterRow = True
-        Me.grvNOMORSEURATSEP.OptionsView.ShowGroupPanel = False
+        Me.grvNOMORSEURATSEP.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvNOMORSEURATSEP.OptionsView.ShowAutoFilterRow = true
+        Me.grvNOMORSEURATSEP.OptionsView.ShowGroupPanel = false
         '
         'btnDataSEPInternal
         '
@@ -2736,16 +2736,16 @@ Partial Class frmPendaftaran
         'LayoutControlGroup7
         '
         Me.LayoutControlGroup7.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
-        Me.LayoutControlGroup7.GroupBordersVisible = False
+        Me.LayoutControlGroup7.GroupBordersVisible = false
         Me.LayoutControlGroup7.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem35, Me.LayoutControlItem38, Me.LayoutControlItem39, Me.LayoutControlItem40, Me.LayoutControlItem36, Me.LayoutControlItem37, Me.EmptySpaceItem4, Me.EmptySpaceItem5})
         Me.LayoutControlGroup7.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup7.Name = "Root"
         Me.LayoutControlGroup7.Size = New System.Drawing.Size(1348, 276)
-        Me.LayoutControlGroup7.TextVisible = False
+        Me.LayoutControlGroup7.TextVisible = false
         '
         'LayoutControlItem35
         '
-        Me.LayoutControlItem35.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem35.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem35.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem35.Control = Me.txtSEPINTERNAL
         Me.LayoutControlItem35.Location = New System.Drawing.Point(0, 0)
@@ -2758,7 +2758,7 @@ Partial Class frmPendaftaran
         '
         'LayoutControlItem38
         '
-        Me.LayoutControlItem38.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem38.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem38.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem38.Control = Me.grdNOMORSEURATSEP
         Me.LayoutControlItem38.Location = New System.Drawing.Point(0, 38)
@@ -2771,7 +2771,7 @@ Partial Class frmPendaftaran
         '
         'LayoutControlItem39
         '
-        Me.LayoutControlItem39.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem39.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem39.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem39.Control = Me.txtTGLRUJUKANINTERNAL
         Me.LayoutControlItem39.Location = New System.Drawing.Point(0, 70)
@@ -2784,7 +2784,7 @@ Partial Class frmPendaftaran
         '
         'LayoutControlItem40
         '
-        Me.LayoutControlItem40.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem40.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem40.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem40.Control = Me.txtKODEPOLIINTERNAL
         Me.LayoutControlItem40.Location = New System.Drawing.Point(0, 102)
@@ -2802,7 +2802,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem36.Name = "LayoutControlItem36"
         Me.LayoutControlItem36.Size = New System.Drawing.Size(221, 38)
         Me.LayoutControlItem36.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem36.TextVisible = False
+        Me.LayoutControlItem36.TextVisible = false
         '
         'LayoutControlItem37
         '
@@ -2811,11 +2811,11 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem37.Name = "LayoutControlItem37"
         Me.LayoutControlItem37.Size = New System.Drawing.Size(240, 112)
         Me.LayoutControlItem37.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem37.TextVisible = False
+        Me.LayoutControlItem37.TextVisible = false
         '
         'EmptySpaceItem4
         '
-        Me.EmptySpaceItem4.AllowHotTrack = False
+        Me.EmptySpaceItem4.AllowHotTrack = false
         Me.EmptySpaceItem4.Location = New System.Drawing.Point(240, 134)
         Me.EmptySpaceItem4.Name = "EmptySpaceItem4"
         Me.EmptySpaceItem4.Size = New System.Drawing.Size(383, 112)
@@ -2823,7 +2823,7 @@ Partial Class frmPendaftaran
         '
         'EmptySpaceItem5
         '
-        Me.EmptySpaceItem5.AllowHotTrack = False
+        Me.EmptySpaceItem5.AllowHotTrack = false
         Me.EmptySpaceItem5.Location = New System.Drawing.Point(623, 0)
         Me.EmptySpaceItem5.Name = "EmptySpaceItem5"
         Me.EmptySpaceItem5.Size = New System.Drawing.Size(695, 246)
@@ -2832,14 +2832,14 @@ Partial Class frmPendaftaran
         'txtKDPENDAFTARAN
         '
         Me.txtKDPENDAFTARAN.EditValue = ""
-        Me.txtKDPENDAFTARAN.EnterMoveNextControl = True
+        Me.txtKDPENDAFTARAN.EnterMoveNextControl = true
         Me.txtKDPENDAFTARAN.Location = New System.Drawing.Point(203, 56)
         Me.txtKDPENDAFTARAN.Name = "txtKDPENDAFTARAN"
-        Me.txtKDPENDAFTARAN.Properties.ReadOnly = True
+        Me.txtKDPENDAFTARAN.Properties.ReadOnly = true
         Me.txtKDPENDAFTARAN.Size = New System.Drawing.Size(315, 26)
         Me.txtKDPENDAFTARAN.StyleController = Me.layoutControl
         Me.txtKDPENDAFTARAN.TabIndex = 9
-        Me.txtKDPENDAFTARAN.TabStop = False
+        Me.txtKDPENDAFTARAN.TabStop = false
         '
         'grdKDDEPARTMENT
         '
@@ -2859,16 +2859,16 @@ Partial Class frmPendaftaran
         Me.SearchLookUpEdit1View.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn4, Me.colTERSEDIA})
         Me.SearchLookUpEdit1View.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.SearchLookUpEdit1View.Name = "SearchLookUpEdit1View"
-        Me.SearchLookUpEdit1View.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.SearchLookUpEdit1View.OptionsView.ShowAutoFilterRow = True
-        Me.SearchLookUpEdit1View.OptionsView.ShowGroupPanel = False
+        Me.SearchLookUpEdit1View.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.SearchLookUpEdit1View.OptionsView.ShowAutoFilterRow = true
+        Me.SearchLookUpEdit1View.OptionsView.ShowGroupPanel = false
         '
         'GridColumn4
         '
         Me.GridColumn4.Caption = "Name Display"
         Me.GridColumn4.FieldName = "NAME_DISPLAY"
         Me.GridColumn4.Name = "GridColumn4"
-        Me.GridColumn4.Visible = True
+        Me.GridColumn4.Visible = true
         Me.GridColumn4.VisibleIndex = 0
         '
         'colTERSEDIA
@@ -2876,7 +2876,7 @@ Partial Class frmPendaftaran
         Me.colTERSEDIA.Caption = "Tersedia"
         Me.colTERSEDIA.FieldName = "TERSEDIA"
         Me.colTERSEDIA.Name = "colTERSEDIA"
-        Me.colTERSEDIA.Visible = True
+        Me.colTERSEDIA.Visible = true
         Me.colTERSEDIA.VisibleIndex = 1
         '
         'grdKDDIAGNOSA
@@ -2897,16 +2897,16 @@ Partial Class frmPendaftaran
         Me.GridView7.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn8})
         Me.GridView7.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView7.Name = "GridView7"
-        Me.GridView7.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView7.OptionsView.ShowAutoFilterRow = True
-        Me.GridView7.OptionsView.ShowGroupPanel = False
+        Me.GridView7.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView7.OptionsView.ShowAutoFilterRow = true
+        Me.GridView7.OptionsView.ShowGroupPanel = false
         '
         'GridColumn8
         '
         Me.GridColumn8.Caption = "Name Display"
         Me.GridColumn8.FieldName = "MEMO"
         Me.GridColumn8.Name = "GridColumn8"
-        Me.GridColumn8.Visible = True
+        Me.GridColumn8.Visible = true
         Me.GridColumn8.VisibleIndex = 0
         '
         'grdKDDOCTOR
@@ -2927,16 +2927,16 @@ Partial Class frmPendaftaran
         Me.GridView6.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn7})
         Me.GridView6.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView6.Name = "GridView6"
-        Me.GridView6.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView6.OptionsView.ShowAutoFilterRow = True
-        Me.GridView6.OptionsView.ShowGroupPanel = False
+        Me.GridView6.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView6.OptionsView.ShowAutoFilterRow = true
+        Me.GridView6.OptionsView.ShowGroupPanel = false
         '
         'GridColumn7
         '
         Me.GridColumn7.Caption = "Name Display"
         Me.GridColumn7.FieldName = "NAME_DISPLAY"
         Me.GridColumn7.Name = "GridColumn7"
-        Me.GridColumn7.Visible = True
+        Me.GridColumn7.Visible = true
         Me.GridColumn7.VisibleIndex = 0
         '
         'grdKDDOCTOR_SKD
@@ -2957,16 +2957,16 @@ Partial Class frmPendaftaran
         Me.GridView4.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn2})
         Me.GridView4.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView4.Name = "GridView4"
-        Me.GridView4.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView4.OptionsView.ShowAutoFilterRow = True
-        Me.GridView4.OptionsView.ShowGroupPanel = False
+        Me.GridView4.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView4.OptionsView.ShowAutoFilterRow = true
+        Me.GridView4.OptionsView.ShowGroupPanel = false
         '
         'GridColumn2
         '
         Me.GridColumn2.Caption = "Name Display"
         Me.GridColumn2.FieldName = "NAME_DISPLAY"
         Me.GridColumn2.Name = "GridColumn2"
-        Me.GridColumn2.Visible = True
+        Me.GridColumn2.Visible = true
         Me.GridColumn2.VisibleIndex = 0
         '
         'grdPEMETAAN
@@ -2987,16 +2987,16 @@ Partial Class frmPendaftaran
         Me.GridLookUpEdit1View.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn12, Me.GridColumn13, Me.GridColumn14, Me.GridColumn25, Me.GridColumn28, Me.GridColumn32})
         Me.GridLookUpEdit1View.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridLookUpEdit1View.Name = "GridLookUpEdit1View"
-        Me.GridLookUpEdit1View.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridLookUpEdit1View.OptionsView.ShowAutoFilterRow = True
-        Me.GridLookUpEdit1View.OptionsView.ShowGroupPanel = False
+        Me.GridLookUpEdit1View.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridLookUpEdit1View.OptionsView.ShowAutoFilterRow = true
+        Me.GridLookUpEdit1View.OptionsView.ShowGroupPanel = false
         '
         'GridColumn12
         '
         Me.GridColumn12.Caption = "Kelas"
         Me.GridColumn12.FieldName = "KELAS"
         Me.GridColumn12.Name = "GridColumn12"
-        Me.GridColumn12.Visible = True
+        Me.GridColumn12.Visible = true
         Me.GridColumn12.VisibleIndex = 0
         '
         'GridColumn13
@@ -3004,7 +3004,7 @@ Partial Class frmPendaftaran
         Me.GridColumn13.Caption = "Ruangan"
         Me.GridColumn13.FieldName = "RUANGAN"
         Me.GridColumn13.Name = "GridColumn13"
-        Me.GridColumn13.Visible = True
+        Me.GridColumn13.Visible = true
         Me.GridColumn13.VisibleIndex = 1
         '
         'GridColumn14
@@ -3012,7 +3012,7 @@ Partial Class frmPendaftaran
         Me.GridColumn14.Caption = "Kapasitas"
         Me.GridColumn14.FieldName = "KAPASITAS"
         Me.GridColumn14.Name = "GridColumn14"
-        Me.GridColumn14.Visible = True
+        Me.GridColumn14.Visible = true
         Me.GridColumn14.VisibleIndex = 2
         '
         'GridColumn25
@@ -3020,7 +3020,7 @@ Partial Class frmPendaftaran
         Me.GridColumn25.Caption = "Tersedia"
         Me.GridColumn25.FieldName = "TERSEDIA"
         Me.GridColumn25.Name = "GridColumn25"
-        Me.GridColumn25.Visible = True
+        Me.GridColumn25.Visible = true
         Me.GridColumn25.VisibleIndex = 3
         '
         'GridColumn28
@@ -3028,7 +3028,7 @@ Partial Class frmPendaftaran
         Me.GridColumn28.Caption = "Tersedia Laki-laki"
         Me.GridColumn28.FieldName = "TERSEDIA_LAKI"
         Me.GridColumn28.Name = "GridColumn28"
-        Me.GridColumn28.Visible = True
+        Me.GridColumn28.Visible = true
         Me.GridColumn28.VisibleIndex = 4
         '
         'GridColumn32
@@ -3036,19 +3036,19 @@ Partial Class frmPendaftaran
         Me.GridColumn32.Caption = "Tersedia Perempuan"
         Me.GridColumn32.FieldName = "TERSEDIA_PEREMPUAN"
         Me.GridColumn32.Name = "GridColumn32"
-        Me.GridColumn32.Visible = True
+        Me.GridColumn32.Visible = true
         Me.GridColumn32.VisibleIndex = 5
         '
         'LayoutControlGroup1
         '
         Me.LayoutControlGroup1.CustomizationFormText = "LayoutControlGroup1"
         Me.LayoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
-        Me.LayoutControlGroup1.GroupBordersVisible = False
+        Me.LayoutControlGroup1.GroupBordersVisible = false
         Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem5, Me.lCATEGORY, Me.lNOMORSEP, Me.lKDPENDAFATRAN, Me.lASALRUJUKAN, Me.lKDCOB, Me.lNOMORSKDP, Me.lKDDOCTOR_SKD, Me.lKDDEPARTMENT, Me.lKDDOCTOR, Me.lDATE, Me.lKDKELASRAWAT, Me.LayoutControlItem9, Me.lNOMORTELEPON, Me.lDAFTAR_L3, Me.lKDCUSTOMER, Me.lNOMORRUJUKAN, Me.LayoutControlItem3, Me.lNOKARTUBPJS, Me.lKTP, Me.LayoutControlItem8, Me.LayoutControlItem14, Me.lDAFTAR_L1, Me.lKDPENDAFTARAN_AWAL, Me.LayoutControlGroup4, Me.lDAFTAR_L2, Me.lCATATAN, Me.lKDDIAGNOSA, Me.lPEMETAAN, Me.lDAFTAR_L5, Me.lDAFTAR_L4, Me.lDATE_RUJUKAN, Me.lKDPPK, Me.LayoutControlItem26, Me.lFLAG, Me.lKODEKUNJUNGAN, Me.LayoutControlItem41, Me.lASESMEN, Me.LayoutControlItem27, Me.LayoutControlItem42, Me.LayoutControlItem28, Me.LayoutControlItem29, Me.LayoutControlItem43, Me.LayoutControlItem44, Me.LayoutControlItem45, Me.EmptySpaceItem3})
         Me.LayoutControlGroup1.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup1.Name = "Root"
         Me.LayoutControlGroup1.Size = New System.Drawing.Size(1394, 888)
-        Me.LayoutControlGroup1.TextVisible = False
+        Me.LayoutControlGroup1.TextVisible = false
         '
         'LayoutControlItem5
         '
@@ -3058,11 +3058,11 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem5.Name = "LayoutControlItem5"
         Me.LayoutControlItem5.Size = New System.Drawing.Size(1364, 324)
         Me.LayoutControlItem5.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem5.TextVisible = False
+        Me.LayoutControlItem5.TextVisible = false
         '
         'lCATEGORY
         '
-        Me.lCATEGORY.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lCATEGORY.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lCATEGORY.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lCATEGORY.Control = Me.rbCATEGORY
         Me.lCATEGORY.Location = New System.Drawing.Point(0, 102)
@@ -3074,7 +3074,7 @@ Partial Class frmPendaftaran
         '
         'lNOMORSEP
         '
-        Me.lNOMORSEP.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lNOMORSEP.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lNOMORSEP.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lNOMORSEP.Control = Me.txtNOMORSEP
         Me.lNOMORSEP.Location = New System.Drawing.Point(659, 34)
@@ -3086,7 +3086,7 @@ Partial Class frmPendaftaran
         '
         'lKDPENDAFATRAN
         '
-        Me.lKDPENDAFATRAN.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lKDPENDAFATRAN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKDPENDAFATRAN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDPENDAFATRAN.Control = Me.txtKDPENDAFTARAN
         Me.lKDPENDAFATRAN.CustomizationFormText = "Display Name * :"
@@ -3099,7 +3099,7 @@ Partial Class frmPendaftaran
         '
         'lASALRUJUKAN
         '
-        Me.lASALRUJUKAN.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lASALRUJUKAN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lASALRUJUKAN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lASALRUJUKAN.Control = Me.cboASALRUJUKAN
         Me.lASALRUJUKAN.Location = New System.Drawing.Point(659, 66)
@@ -3111,7 +3111,7 @@ Partial Class frmPendaftaran
         '
         'lKDCOB
         '
-        Me.lKDCOB.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lKDCOB.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKDCOB.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDCOB.Control = Me.grdKDCOB
         Me.lKDCOB.Location = New System.Drawing.Point(659, 200)
@@ -3123,7 +3123,7 @@ Partial Class frmPendaftaran
         '
         'lNOMORSKDP
         '
-        Me.lNOMORSKDP.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lNOMORSKDP.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lNOMORSKDP.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lNOMORSKDP.Control = Me.txtNOMORSKDP
         Me.lNOMORSKDP.Location = New System.Drawing.Point(659, 130)
@@ -3135,7 +3135,7 @@ Partial Class frmPendaftaran
         '
         'lKDDOCTOR_SKD
         '
-        Me.lKDDOCTOR_SKD.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lKDDOCTOR_SKD.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKDDOCTOR_SKD.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDDOCTOR_SKD.AppearanceItemCaption.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap
         Me.lKDDOCTOR_SKD.Control = Me.grdKDDOCTOR_SKD
@@ -3148,7 +3148,7 @@ Partial Class frmPendaftaran
         '
         'lKDDEPARTMENT
         '
-        Me.lKDDEPARTMENT.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lKDDEPARTMENT.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKDDEPARTMENT.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDDEPARTMENT.Control = Me.grdKDDEPARTMENT
         Me.lKDDEPARTMENT.Location = New System.Drawing.Point(0, 432)
@@ -3160,7 +3160,7 @@ Partial Class frmPendaftaran
         '
         'lKDDOCTOR
         '
-        Me.lKDDOCTOR.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lKDDOCTOR.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKDDOCTOR.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDDOCTOR.Control = Me.grdKDDOCTOR
         Me.lKDDOCTOR.Location = New System.Drawing.Point(0, 464)
@@ -3172,7 +3172,7 @@ Partial Class frmPendaftaran
         '
         'lDATE
         '
-        Me.lDATE.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lDATE.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lDATE.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lDATE.Control = Me.deDATE
         Me.lDATE.CustomizationFormText = "Date :"
@@ -3185,7 +3185,7 @@ Partial Class frmPendaftaran
         '
         'lKDKELASRAWAT
         '
-        Me.lKDKELASRAWAT.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lKDKELASRAWAT.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKDKELASRAWAT.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDKELASRAWAT.Control = Me.grdKDKELASRAWAT
         Me.lKDKELASRAWAT.Location = New System.Drawing.Point(659, 264)
@@ -3202,11 +3202,11 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem9.Name = "LayoutControlItem9"
         Me.LayoutControlItem9.Size = New System.Drawing.Size(195, 32)
         Me.LayoutControlItem9.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem9.TextVisible = False
+        Me.LayoutControlItem9.TextVisible = false
         '
         'lNOMORTELEPON
         '
-        Me.lNOMORTELEPON.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lNOMORTELEPON.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lNOMORTELEPON.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lNOMORTELEPON.Control = Me.txtNOMORTELEPON
         Me.lNOMORTELEPON.Location = New System.Drawing.Point(659, 232)
@@ -3218,7 +3218,7 @@ Partial Class frmPendaftaran
         '
         'lDAFTAR_L3
         '
-        Me.lDAFTAR_L3.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lDAFTAR_L3.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lDAFTAR_L3.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lDAFTAR_L3.Control = Me.grdKDDAFTAR_L3
         Me.lDAFTAR_L3.Location = New System.Drawing.Point(659, 328)
@@ -3230,7 +3230,7 @@ Partial Class frmPendaftaran
         '
         'lKDCUSTOMER
         '
-        Me.lKDCUSTOMER.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lKDCUSTOMER.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKDCUSTOMER.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDCUSTOMER.Control = Me.txtKDCUSTOMER
         Me.lKDCUSTOMER.Location = New System.Drawing.Point(0, 298)
@@ -3242,7 +3242,7 @@ Partial Class frmPendaftaran
         '
         'lNOMORRUJUKAN
         '
-        Me.lNOMORRUJUKAN.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lNOMORRUJUKAN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lNOMORRUJUKAN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lNOMORRUJUKAN.Control = Me.txtNOMORRUJUKAN
         Me.lNOMORRUJUKAN.Location = New System.Drawing.Point(659, 98)
@@ -3259,11 +3259,11 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem3.Name = "LayoutControlItem3"
         Me.LayoutControlItem3.Size = New System.Drawing.Size(110, 35)
         Me.LayoutControlItem3.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem3.TextVisible = False
+        Me.LayoutControlItem3.TextVisible = false
         '
         'lNOKARTUBPJS
         '
-        Me.lNOKARTUBPJS.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lNOKARTUBPJS.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lNOKARTUBPJS.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lNOKARTUBPJS.Control = Me.txtKARTUBPJS
         Me.lNOKARTUBPJS.Location = New System.Drawing.Point(0, 330)
@@ -3275,7 +3275,7 @@ Partial Class frmPendaftaran
         '
         'lKTP
         '
-        Me.lKTP.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lKTP.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKTP.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKTP.Control = Me.txtKTP
         Me.lKTP.Location = New System.Drawing.Point(0, 368)
@@ -3292,7 +3292,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem8.Name = "LayoutControlItem8"
         Me.LayoutControlItem8.Size = New System.Drawing.Size(111, 32)
         Me.LayoutControlItem8.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem8.TextVisible = False
+        Me.LayoutControlItem8.TextVisible = false
         '
         'LayoutControlItem14
         '
@@ -3301,11 +3301,11 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem14.Name = "LayoutControlItem14"
         Me.LayoutControlItem14.Size = New System.Drawing.Size(123, 32)
         Me.LayoutControlItem14.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem14.TextVisible = False
+        Me.LayoutControlItem14.TextVisible = false
         '
         'lDAFTAR_L1
         '
-        Me.lDAFTAR_L1.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lDAFTAR_L1.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lDAFTAR_L1.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lDAFTAR_L1.Control = Me.grdKDDAFTAR_L1
         Me.lDAFTAR_L1.Location = New System.Drawing.Point(0, 70)
@@ -3317,7 +3317,7 @@ Partial Class frmPendaftaran
         '
         'lKDPENDAFTARAN_AWAL
         '
-        Me.lKDPENDAFTARAN_AWAL.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lKDPENDAFTARAN_AWAL.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKDPENDAFTARAN_AWAL.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDPENDAFTARAN_AWAL.Control = Me.txtKDPENDAFTARAN_AWAL
         Me.lKDPENDAFTARAN_AWAL.Location = New System.Drawing.Point(506, 38)
@@ -3326,7 +3326,7 @@ Partial Class frmPendaftaran
         Me.lKDPENDAFTARAN_AWAL.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lKDPENDAFTARAN_AWAL.TextSize = New System.Drawing.Size(0, 0)
         Me.lKDPENDAFTARAN_AWAL.TextToControlDistance = 0
-        Me.lKDPENDAFTARAN_AWAL.TextVisible = False
+        Me.lKDPENDAFTARAN_AWAL.TextVisible = false
         '
         'LayoutControlGroup4
         '
@@ -3338,7 +3338,7 @@ Partial Class frmPendaftaran
         '
         'lCARI
         '
-        Me.lCARI.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lCARI.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lCARI.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lCARI.Control = Me.cboCARI
         Me.lCARI.Location = New System.Drawing.Point(0, 0)
@@ -3355,7 +3355,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem1.Name = "LayoutControlItem1"
         Me.LayoutControlItem1.Size = New System.Drawing.Size(229, 32)
         Me.LayoutControlItem1.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem1.TextVisible = False
+        Me.LayoutControlItem1.TextVisible = false
         '
         'LayoutControlItem11
         '
@@ -3364,11 +3364,11 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem11.Name = "LayoutControlItem11"
         Me.LayoutControlItem11.Size = New System.Drawing.Size(606, 32)
         Me.LayoutControlItem11.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem11.TextVisible = False
+        Me.LayoutControlItem11.TextVisible = false
         '
         'lDAFTAR_L2
         '
-        Me.lDAFTAR_L2.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lDAFTAR_L2.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lDAFTAR_L2.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lDAFTAR_L2.Control = Me.grdKDDAFTAR_L2
         Me.lDAFTAR_L2.Location = New System.Drawing.Point(659, 296)
@@ -3380,7 +3380,7 @@ Partial Class frmPendaftaran
         '
         'lCATATAN
         '
-        Me.lCATATAN.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lCATATAN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lCATATAN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lCATATAN.Control = Me.txtCATATAN
         Me.lCATATAN.Location = New System.Drawing.Point(659, 360)
@@ -3392,7 +3392,7 @@ Partial Class frmPendaftaran
         '
         'lKDDIAGNOSA
         '
-        Me.lKDDIAGNOSA.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lKDDIAGNOSA.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKDDIAGNOSA.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDDIAGNOSA.Control = Me.grdKDDIAGNOSA
         Me.lKDDIAGNOSA.Location = New System.Drawing.Point(0, 502)
@@ -3404,7 +3404,7 @@ Partial Class frmPendaftaran
         '
         'lPEMETAAN
         '
-        Me.lPEMETAAN.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lPEMETAAN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lPEMETAAN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lPEMETAAN.Control = Me.grdPEMETAAN
         Me.lPEMETAAN.Location = New System.Drawing.Point(0, 400)
@@ -3417,7 +3417,7 @@ Partial Class frmPendaftaran
         '
         'lDAFTAR_L5
         '
-        Me.lDAFTAR_L5.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lDAFTAR_L5.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lDAFTAR_L5.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lDAFTAR_L5.Control = Me.grdKDDAFTAR_L5
         Me.lDAFTAR_L5.Location = New System.Drawing.Point(1025, 296)
@@ -3429,7 +3429,7 @@ Partial Class frmPendaftaran
         '
         'lDAFTAR_L4
         '
-        Me.lDAFTAR_L4.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lDAFTAR_L4.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lDAFTAR_L4.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lDAFTAR_L4.Control = Me.grdKDDAFTAR_L4
         Me.lDAFTAR_L4.Location = New System.Drawing.Point(1025, 328)
@@ -3441,7 +3441,7 @@ Partial Class frmPendaftaran
         '
         'lDATE_RUJUKAN
         '
-        Me.lDATE_RUJUKAN.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lDATE_RUJUKAN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lDATE_RUJUKAN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lDATE_RUJUKAN.Control = Me.deDATE_RUJUKAN
         Me.lDATE_RUJUKAN.Location = New System.Drawing.Point(1025, 98)
@@ -3453,7 +3453,7 @@ Partial Class frmPendaftaran
         '
         'lKDPPK
         '
-        Me.lKDPPK.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lKDPPK.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKDPPK.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDPPK.Control = Me.grdKDPPK
         Me.lKDPPK.Location = New System.Drawing.Point(1025, 66)
@@ -3465,7 +3465,7 @@ Partial Class frmPendaftaran
         '
         'LayoutControlItem26
         '
-        Me.LayoutControlItem26.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem26.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem26.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem26.Control = Me.cboTUJUANKUNJUNGAN
         Me.LayoutControlItem26.Location = New System.Drawing.Point(659, 392)
@@ -3478,7 +3478,7 @@ Partial Class frmPendaftaran
         '
         'lFLAG
         '
-        Me.lFLAG.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lFLAG.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lFLAG.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lFLAG.Control = Me.cboFLAGPROCEDURE
         Me.lFLAG.Location = New System.Drawing.Point(659, 456)
@@ -3491,7 +3491,7 @@ Partial Class frmPendaftaran
         '
         'lKODEKUNJUNGAN
         '
-        Me.lKODEKUNJUNGAN.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lKODEKUNJUNGAN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKODEKUNJUNGAN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKODEKUNJUNGAN.Control = Me.cboKODEKUNJUNGAN
         Me.lKODEKUNJUNGAN.Location = New System.Drawing.Point(659, 488)
@@ -3509,11 +3509,11 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem41.Name = "LayoutControlItem41"
         Me.LayoutControlItem41.Size = New System.Drawing.Size(155, 38)
         Me.LayoutControlItem41.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem41.TextVisible = False
+        Me.LayoutControlItem41.TextVisible = false
         '
         'lASESMEN
         '
-        Me.lASESMEN.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lASESMEN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lASESMEN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lASESMEN.Control = Me.cboASESMENPELAYANAN
         Me.lASESMEN.Location = New System.Drawing.Point(659, 424)
@@ -3531,7 +3531,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem27.Name = "LayoutControlItem27"
         Me.LayoutControlItem27.Size = New System.Drawing.Size(66, 38)
         Me.LayoutControlItem27.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem27.TextVisible = False
+        Me.LayoutControlItem27.TextVisible = false
         '
         'LayoutControlItem42
         '
@@ -3540,13 +3540,13 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem42.Name = "LayoutControlItem42"
         Me.LayoutControlItem42.Size = New System.Drawing.Size(137, 38)
         Me.LayoutControlItem42.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem42.TextVisible = False
+        Me.LayoutControlItem42.TextVisible = false
         '
         'LayoutControlItem28
         '
         Me.LayoutControlItem28.AppearanceItemCaption.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
-        Me.LayoutControlItem28.AppearanceItemCaption.Options.UseFont = True
-        Me.LayoutControlItem28.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem28.AppearanceItemCaption.Options.UseFont = true
+        Me.LayoutControlItem28.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem28.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem28.Control = Me.txtKDBOOKING
         Me.LayoutControlItem28.Location = New System.Drawing.Point(0, 0)
@@ -3564,13 +3564,13 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem29.Name = "LayoutControlItem29"
         Me.LayoutControlItem29.Size = New System.Drawing.Size(153, 34)
         Me.LayoutControlItem29.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem29.TextVisible = False
+        Me.LayoutControlItem29.TextVisible = false
         '
         'LayoutControlItem43
         '
         Me.LayoutControlItem43.AppearanceItemCaption.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
-        Me.LayoutControlItem43.AppearanceItemCaption.Options.UseFont = True
-        Me.LayoutControlItem43.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem43.AppearanceItemCaption.Options.UseFont = true
+        Me.LayoutControlItem43.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem43.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem43.Control = Me.txtANTRIANPOLI
         Me.LayoutControlItem43.Location = New System.Drawing.Point(659, 0)
@@ -3588,7 +3588,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem44.Name = "LayoutControlItem44"
         Me.LayoutControlItem44.Size = New System.Drawing.Size(53, 38)
         Me.LayoutControlItem44.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem44.TextVisible = False
+        Me.LayoutControlItem44.TextVisible = false
         Me.LayoutControlItem44.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never
         '
         'LayoutControlItem45
@@ -3598,11 +3598,11 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem45.Name = "LayoutControlItem45"
         Me.LayoutControlItem45.Size = New System.Drawing.Size(181, 38)
         Me.LayoutControlItem45.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem45.TextVisible = False
+        Me.LayoutControlItem45.TextVisible = false
         '
         'EmptySpaceItem3
         '
-        Me.EmptySpaceItem3.AllowHotTrack = False
+        Me.EmptySpaceItem3.AllowHotTrack = false
         Me.EmptySpaceItem3.Location = New System.Drawing.Point(644, 0)
         Me.EmptySpaceItem3.Name = "EmptySpaceItem3"
         Me.EmptySpaceItem3.Size = New System.Drawing.Size(15, 534)
@@ -3613,7 +3613,7 @@ Partial Class frmPendaftaran
         Me.GridColumn6.Caption = "Number"
         Me.GridColumn6.FieldName = "KDSO"
         Me.GridColumn6.Name = "GridColumn6"
-        Me.GridColumn6.Visible = True
+        Me.GridColumn6.Visible = true
         Me.GridColumn6.VisibleIndex = 0
         '
         'SimpleButton1
@@ -3633,9 +3633,9 @@ Partial Class frmPendaftaran
         '
         'frmPendaftaran
         '
-        Me.Appearance.BackColor = System.Drawing.Color.FromArgb(CType(CType(235, Byte), Integer), CType(CType(236, Byte), Integer), CType(CType(239, Byte), Integer))
-        Me.Appearance.Options.UseBackColor = True
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 19.0!)
+        Me.Appearance.BackColor = System.Drawing.Color.FromArgb(CType(CType(235,Byte),Integer), CType(CType(236,Byte),Integer), CType(CType(239,Byte),Integer))
+        Me.Appearance.Options.UseBackColor = true
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9!, 19!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1394, 960)
         Me.Controls.Add(Me.layoutControl)
@@ -3644,7 +3644,7 @@ Partial Class frmPendaftaran
         Me.Controls.Add(Me.barDockControlBottom)
         Me.Controls.Add(Me.barDockControlTop)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D
-        Me.KeyPreview = True
+        Me.KeyPreview = true
         Me.Margin = New System.Windows.Forms.Padding(4)
         Me.Name = "frmPendaftaran"
         Me.ShowIcon = false

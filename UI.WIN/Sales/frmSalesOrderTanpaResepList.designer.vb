@@ -48,40 +48,40 @@ Partial Class frmSalesOrderTanpaResepList
         Me.BarButtonItem1 = New DevExpress.XtraBars.BarButtonItem()
         Me.BarButtonItem2 = New DevExpress.XtraBars.BarButtonItem()
         Me.BarButtonItem3 = New DevExpress.XtraBars.BarButtonItem()
-        CType(Me.grv1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.grd, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.mnuStrip.SuspendLayout()
-        CType(Me.grv, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PanelControl1, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.PanelControl1.SuspendLayout()
-        CType(Me.deDATETo.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.deDATETo.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.picAdd.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.deDATEFrom.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.deDATEFrom.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.picPembayaran.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.picRefresh.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.picUpdate.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.picDelete.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.picPrint.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.SuspendLayout()
+        CType(Me.grv1,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.grd,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.mnuStrip.SuspendLayout
+        CType(Me.grv,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.PanelControl1,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.PanelControl1.SuspendLayout
+        CType(Me.deDATETo.Properties.CalendarTimeProperties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.deDATETo.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.picAdd.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.deDATEFrom.Properties.CalendarTimeProperties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.deDATEFrom.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.picPembayaran.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.picRefresh.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.picUpdate.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.picDelete.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.picPrint.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.SuspendLayout
         '
         'grv1
         '
         Me.grv1.GridControl = Me.grd
         Me.grv1.Name = "grv1"
-        Me.grv1.OptionsView.ShowAutoFilterRow = True
-        Me.grv1.OptionsView.ShowIndicator = False
+        Me.grv1.OptionsView.ShowAutoFilterRow = true
+        Me.grv1.OptionsView.ShowIndicator = false
         '
         'grd
         '
         Me.grd.ContextMenuStrip = Me.mnuStrip
         Me.grd.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.grd.EmbeddedNavigator.Buttons.Append.Visible = False
-        Me.grd.EmbeddedNavigator.Buttons.CancelEdit.Visible = False
-        Me.grd.EmbeddedNavigator.Buttons.Edit.Visible = False
-        Me.grd.EmbeddedNavigator.Buttons.EndEdit.Visible = False
-        Me.grd.EmbeddedNavigator.Buttons.Remove.Visible = False
+        Me.grd.EmbeddedNavigator.Buttons.Append.Visible = false
+        Me.grd.EmbeddedNavigator.Buttons.CancelEdit.Visible = false
+        Me.grd.EmbeddedNavigator.Buttons.Edit.Visible = false
+        Me.grd.EmbeddedNavigator.Buttons.EndEdit.Visible = false
+        Me.grd.EmbeddedNavigator.Buttons.Remove.Visible = false
         Me.grd.EmbeddedNavigator.Margin = New System.Windows.Forms.Padding(4)
         GridLevelNode1.LevelTemplate = Me.grv1
         GridLevelNode1.RelationName = "Level1"
@@ -92,7 +92,7 @@ Partial Class frmSalesOrderTanpaResepList
         Me.grd.Name = "grd"
         Me.grd.Size = New System.Drawing.Size(1188, 627)
         Me.grd.TabIndex = 2
-        Me.grd.UseEmbeddedNavigator = True
+        Me.grd.UseEmbeddedNavigator = true
         Me.grd.ViewCollection.AddRange(New DevExpress.XtraGrid.Views.Base.BaseView() {Me.grv, Me.grv1})
         '
         'mnuStrip
@@ -119,14 +119,14 @@ Partial Class frmSalesOrderTanpaResepList
         Me.grv.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grv.GridControl = Me.grd
         Me.grv.Name = "grv"
-        Me.grv.OptionsBehavior.Editable = False
-        Me.grv.OptionsBehavior.ReadOnly = True
-        Me.grv.OptionsFind.AlwaysVisible = True
-        Me.grv.OptionsFind.ShowFindButton = False
-        Me.grv.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grv.OptionsView.ShowAutoFilterRow = True
-        Me.grv.OptionsView.ShowFooter = True
-        Me.grv.OptionsView.ShowGroupedColumns = True
+        Me.grv.OptionsBehavior.Editable = false
+        Me.grv.OptionsBehavior.ReadOnly = true
+        Me.grv.OptionsFind.AlwaysVisible = true
+        Me.grv.OptionsFind.ShowFindButton = false
+        Me.grv.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grv.OptionsView.ShowAutoFilterRow = true
+        Me.grv.OptionsView.ShowFooter = true
+        Me.grv.OptionsView.ShowGroupedColumns = true
         '
         'PanelControl1
         '
@@ -156,20 +156,20 @@ Partial Class frmSalesOrderTanpaResepList
         'deDATETo
         '
         Me.deDATETo.EditValue = Nothing
-        Me.deDATETo.EnterMoveNextControl = True
+        Me.deDATETo.EnterMoveNextControl = true
         Me.deDATETo.Location = New System.Drawing.Point(172, 164)
         Me.deDATETo.Margin = New System.Windows.Forms.Padding(4)
         Me.deDATETo.Name = "deDATETo"
         Me.deDATETo.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.deDATETo.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.deDATETo.Properties.Mask.EditMask = "dd/MM/yyyy"
-        Me.deDATETo.Properties.Mask.UseMaskAsDisplayFormat = True
+        Me.deDATETo.Properties.Mask.UseMaskAsDisplayFormat = true
         Me.deDATETo.Size = New System.Drawing.Size(170, 26)
         Me.deDATETo.TabIndex = 16
         '
         'LabelControl2
         '
-        Me.LabelControl2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.LabelControl2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right),System.Windows.Forms.AnchorStyles)
         Me.LabelControl2.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
         Me.LabelControl2.Location = New System.Drawing.Point(1069, 88)
         Me.LabelControl2.Margin = New System.Windows.Forms.Padding(4)
@@ -190,7 +190,7 @@ Partial Class frmSalesOrderTanpaResepList
         '
         'Label2
         '
-        Me.Label2.AutoSize = True
+        Me.Label2.AutoSize = true
         Me.Label2.Location = New System.Drawing.Point(24, 168)
         Me.Label2.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label2.Name = "Label2"
@@ -200,12 +200,12 @@ Partial Class frmSalesOrderTanpaResepList
         '
         'picAdd
         '
-        Me.picAdd.EditValue = CType(resources.GetObject("picAdd.EditValue"), Object)
+        Me.picAdd.EditValue = CType(resources.GetObject("picAdd.EditValue"),Object)
         Me.picAdd.Location = New System.Drawing.Point(27, 15)
         Me.picAdd.Margin = New System.Windows.Forms.Padding(4)
         Me.picAdd.Name = "picAdd"
         Me.picAdd.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
-        Me.picAdd.Properties.Appearance.Options.UseBackColor = True
+        Me.picAdd.Properties.Appearance.Options.UseBackColor = true
         Me.picAdd.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picAdd.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
         Me.picAdd.Size = New System.Drawing.Size(72, 70)
@@ -213,7 +213,7 @@ Partial Class frmSalesOrderTanpaResepList
         '
         'Label1
         '
-        Me.Label1.AutoSize = True
+        Me.Label1.AutoSize = true
         Me.Label1.Location = New System.Drawing.Point(46, 133)
         Me.Label1.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label1.Name = "Label1"
@@ -234,26 +234,26 @@ Partial Class frmSalesOrderTanpaResepList
         'deDATEFrom
         '
         Me.deDATEFrom.EditValue = Nothing
-        Me.deDATEFrom.EnterMoveNextControl = True
+        Me.deDATEFrom.EnterMoveNextControl = true
         Me.deDATEFrom.Location = New System.Drawing.Point(172, 129)
         Me.deDATEFrom.Margin = New System.Windows.Forms.Padding(4)
         Me.deDATEFrom.Name = "deDATEFrom"
         Me.deDATEFrom.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.deDATEFrom.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.deDATEFrom.Properties.Mask.EditMask = "dd/MM/yyyy"
-        Me.deDATEFrom.Properties.Mask.UseMaskAsDisplayFormat = True
+        Me.deDATEFrom.Properties.Mask.UseMaskAsDisplayFormat = true
         Me.deDATEFrom.Size = New System.Drawing.Size(170, 26)
         Me.deDATEFrom.TabIndex = 17
         '
         'picPembayaran
         '
-        Me.picPembayaran.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.picPembayaran.EditValue = CType(resources.GetObject("picPembayaran.EditValue"), Object)
+        Me.picPembayaran.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right),System.Windows.Forms.AnchorStyles)
+        Me.picPembayaran.EditValue = CType(resources.GetObject("picPembayaran.EditValue"),Object)
         Me.picPembayaran.Location = New System.Drawing.Point(1085, 15)
         Me.picPembayaran.Margin = New System.Windows.Forms.Padding(4)
         Me.picPembayaran.Name = "picPembayaran"
         Me.picPembayaran.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
-        Me.picPembayaran.Properties.Appearance.Options.UseBackColor = True
+        Me.picPembayaran.Properties.Appearance.Options.UseBackColor = true
         Me.picPembayaran.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picPembayaran.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
         Me.picPembayaran.Size = New System.Drawing.Size(72, 70)
@@ -261,12 +261,12 @@ Partial Class frmSalesOrderTanpaResepList
         '
         'picRefresh
         '
-        Me.picRefresh.EditValue = CType(resources.GetObject("picRefresh.EditValue"), Object)
+        Me.picRefresh.EditValue = CType(resources.GetObject("picRefresh.EditValue"),Object)
         Me.picRefresh.Location = New System.Drawing.Point(351, 15)
         Me.picRefresh.Margin = New System.Windows.Forms.Padding(4)
         Me.picRefresh.Name = "picRefresh"
         Me.picRefresh.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
-        Me.picRefresh.Properties.Appearance.Options.UseBackColor = True
+        Me.picRefresh.Properties.Appearance.Options.UseBackColor = true
         Me.picRefresh.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picRefresh.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
         Me.picRefresh.Size = New System.Drawing.Size(72, 70)
@@ -284,12 +284,12 @@ Partial Class frmSalesOrderTanpaResepList
         '
         'picUpdate
         '
-        Me.picUpdate.EditValue = CType(resources.GetObject("picUpdate.EditValue"), Object)
+        Me.picUpdate.EditValue = CType(resources.GetObject("picUpdate.EditValue"),Object)
         Me.picUpdate.Location = New System.Drawing.Point(108, 15)
         Me.picUpdate.Margin = New System.Windows.Forms.Padding(4)
         Me.picUpdate.Name = "picUpdate"
         Me.picUpdate.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
-        Me.picUpdate.Properties.Appearance.Options.UseBackColor = True
+        Me.picUpdate.Properties.Appearance.Options.UseBackColor = true
         Me.picUpdate.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picUpdate.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
         Me.picUpdate.Size = New System.Drawing.Size(72, 70)
@@ -307,12 +307,12 @@ Partial Class frmSalesOrderTanpaResepList
         '
         'picDelete
         '
-        Me.picDelete.EditValue = CType(resources.GetObject("picDelete.EditValue"), Object)
+        Me.picDelete.EditValue = CType(resources.GetObject("picDelete.EditValue"),Object)
         Me.picDelete.Location = New System.Drawing.Point(189, 15)
         Me.picDelete.Margin = New System.Windows.Forms.Padding(4)
         Me.picDelete.Name = "picDelete"
         Me.picDelete.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
-        Me.picDelete.Properties.Appearance.Options.UseBackColor = True
+        Me.picDelete.Properties.Appearance.Options.UseBackColor = true
         Me.picDelete.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picDelete.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
         Me.picDelete.Size = New System.Drawing.Size(72, 70)
@@ -330,12 +330,12 @@ Partial Class frmSalesOrderTanpaResepList
         '
         'picPrint
         '
-        Me.picPrint.EditValue = CType(resources.GetObject("picPrint.EditValue"), Object)
+        Me.picPrint.EditValue = CType(resources.GetObject("picPrint.EditValue"),Object)
         Me.picPrint.Location = New System.Drawing.Point(270, 15)
         Me.picPrint.Margin = New System.Windows.Forms.Padding(4)
         Me.picPrint.Name = "picPrint"
         Me.picPrint.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
-        Me.picPrint.Properties.Appearance.Options.UseBackColor = True
+        Me.picPrint.Properties.Appearance.Options.UseBackColor = true
         Me.picPrint.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picPrint.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
         Me.picPrint.Size = New System.Drawing.Size(72, 70)
@@ -361,35 +361,35 @@ Partial Class frmSalesOrderTanpaResepList
         '
         'frmSalesOrderTanpaResepList
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 19.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9!, 19!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1188, 837)
         Me.Controls.Add(Me.grd)
         Me.Controls.Add(Me.PanelControl1)
-        Me.KeyPreview = True
+        Me.KeyPreview = true
         Me.Margin = New System.Windows.Forms.Padding(4)
         Me.Name = "frmSalesOrderTanpaResepList"
-        Me.ShowIcon = False
-        CType(Me.grv1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.grd, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.mnuStrip.ResumeLayout(False)
-        CType(Me.grv, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PanelControl1, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.PanelControl1.ResumeLayout(False)
-        Me.PanelControl1.PerformLayout()
-        CType(Me.deDATETo.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.deDATETo.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.picAdd.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.deDATEFrom.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.deDATEFrom.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.picPembayaran.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.picRefresh.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.picUpdate.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.picDelete.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.picPrint.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.ResumeLayout(False)
+        Me.ShowIcon = false
+        CType(Me.grv1,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.grd,System.ComponentModel.ISupportInitialize).EndInit
+        Me.mnuStrip.ResumeLayout(false)
+        CType(Me.grv,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.PanelControl1,System.ComponentModel.ISupportInitialize).EndInit
+        Me.PanelControl1.ResumeLayout(false)
+        Me.PanelControl1.PerformLayout
+        CType(Me.deDATETo.Properties.CalendarTimeProperties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.deDATETo.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.picAdd.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.deDATEFrom.Properties.CalendarTimeProperties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.deDATEFrom.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.picPembayaran.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.picRefresh.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.picUpdate.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.picDelete.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.picPrint.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        Me.ResumeLayout(false)
 
-    End Sub
+End Sub
     Friend WithEvents BarButtonItem1 As DevExpress.XtraBars.BarButtonItem
     Friend WithEvents BarButtonItem2 As DevExpress.XtraBars.BarButtonItem
     Friend WithEvents BarButtonItem3 As DevExpress.XtraBars.BarButtonItem

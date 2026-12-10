@@ -182,25 +182,25 @@ Partial Class frmSalesOrderTanpaResep
         '
         'txtTUSLAH
         '
-        Me.txtTUSLAH.EnterMoveNextControl = True
+        Me.txtTUSLAH.EnterMoveNextControl = true
         Me.txtTUSLAH.Location = New System.Drawing.Point(893, 659)
         Me.txtTUSLAH.MenuManager = Me.barManager
         Me.txtTUSLAH.Name = "txtTUSLAH"
-        Me.txtTUSLAH.Properties.Appearance.Options.UseTextOptions = True
+        Me.txtTUSLAH.Properties.Appearance.Options.UseTextOptions = true
         Me.txtTUSLAH.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.txtTUSLAH.Properties.Mask.EditMask = "n2"
         Me.txtTUSLAH.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Numeric
-        Me.txtTUSLAH.Properties.Mask.UseMaskAsDisplayFormat = True
+        Me.txtTUSLAH.Properties.Mask.UseMaskAsDisplayFormat = true
         Me.txtTUSLAH.Properties.NullText = "0.00"
-        Me.txtTUSLAH.Properties.ReadOnly = True
+        Me.txtTUSLAH.Properties.ReadOnly = true
         Me.txtTUSLAH.Size = New System.Drawing.Size(274, 26)
         Me.txtTUSLAH.StyleController = Me.layoutControl
         Me.txtTUSLAH.TabIndex = 38
-        Me.txtTUSLAH.TabStop = False
+        Me.txtTUSLAH.TabStop = false
         '
         'barManager
         '
-        Me.barManager.AllowQuickCustomization = False
+        Me.barManager.AllowQuickCustomization = false
         Me.barManager.Bars.AddRange(New DevExpress.XtraBars.Bar() {Me.barTop})
         Me.barManager.DockControls.Add(Me.barDockControlTop)
         Me.barManager.DockControls.Add(Me.barDockControlBottom)
@@ -219,9 +219,9 @@ Partial Class frmSalesOrderTanpaResep
         Me.barTop.DockRow = 0
         Me.barTop.DockStyle = DevExpress.XtraBars.BarDockStyle.Bottom
         Me.barTop.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.btnSaveNew), New DevExpress.XtraBars.LinkPersistInfo(Me.btnSaveClose), New DevExpress.XtraBars.LinkPersistInfo(Me.btnClose)})
-        Me.barTop.OptionsBar.DrawDragBorder = False
-        Me.barTop.OptionsBar.MultiLine = True
-        Me.barTop.OptionsBar.UseWholeRow = True
+        Me.barTop.OptionsBar.DrawDragBorder = false
+        Me.barTop.OptionsBar.MultiLine = true
+        Me.barTop.OptionsBar.UseWholeRow = true
         Me.barTop.Text = "Main menu"
         '
         'btnSaveNew
@@ -244,7 +244,7 @@ Partial Class frmSalesOrderTanpaResep
         '
         'barDockControlTop
         '
-        Me.barDockControlTop.CausesValidation = False
+        Me.barDockControlTop.CausesValidation = false
         Me.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top
         Me.barDockControlTop.Location = New System.Drawing.Point(0, 0)
         Me.barDockControlTop.Margin = New System.Windows.Forms.Padding(4)
@@ -252,7 +252,7 @@ Partial Class frmSalesOrderTanpaResep
         '
         'barDockControlBottom
         '
-        Me.barDockControlBottom.CausesValidation = False
+        Me.barDockControlBottom.CausesValidation = false
         Me.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom
         Me.barDockControlBottom.Location = New System.Drawing.Point(0, 799)
         Me.barDockControlBottom.Margin = New System.Windows.Forms.Padding(4)
@@ -260,7 +260,7 @@ Partial Class frmSalesOrderTanpaResep
         '
         'barDockControlLeft
         '
-        Me.barDockControlLeft.CausesValidation = False
+        Me.barDockControlLeft.CausesValidation = false
         Me.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left
         Me.barDockControlLeft.Location = New System.Drawing.Point(0, 0)
         Me.barDockControlLeft.Margin = New System.Windows.Forms.Padding(4)
@@ -268,7 +268,7 @@ Partial Class frmSalesOrderTanpaResep
         '
         'barDockControlRight
         '
-        Me.barDockControlRight.CausesValidation = False
+        Me.barDockControlRight.CausesValidation = false
         Me.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right
         Me.barDockControlRight.Location = New System.Drawing.Point(1185, 0)
         Me.barDockControlRight.Margin = New System.Windows.Forms.Padding(4)
@@ -277,17 +277,17 @@ Partial Class frmSalesOrderTanpaResep
         'progressBarSave
         '
         Me.progressBarSave.Name = "progressBarSave"
-        Me.progressBarSave.Stopped = True
+        Me.progressBarSave.Stopped = true
         '
         'progressSave
         '
         Me.progressSave.Name = "progressSave"
-        Me.progressSave.Paused = True
+        Me.progressSave.Paused = true
         '
         'grdKDWAREHOUSE
         '
         Me.grdKDWAREHOUSE.EditValue = ""
-        Me.grdKDWAREHOUSE.EnterMoveNextControl = True
+        Me.grdKDWAREHOUSE.EnterMoveNextControl = true
         Me.grdKDWAREHOUSE.Location = New System.Drawing.Point(715, 18)
         Me.grdKDWAREHOUSE.MenuManager = Me.barManager
         Me.grdKDWAREHOUSE.Name = "grdKDWAREHOUSE"
@@ -304,16 +304,16 @@ Partial Class frmSalesOrderTanpaResep
         Me.GridView2.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn11})
         Me.GridView2.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.GridView2.Name = "GridView2"
-        Me.GridView2.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.GridView2.OptionsView.ShowAutoFilterRow = True
-        Me.GridView2.OptionsView.ShowGroupPanel = False
+        Me.GridView2.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.GridView2.OptionsView.ShowAutoFilterRow = true
+        Me.GridView2.OptionsView.ShowGroupPanel = false
         '
         'GridColumn11
         '
         Me.GridColumn11.Caption = "Name Display"
         Me.GridColumn11.FieldName = "NAME_DISPLAY"
         Me.GridColumn11.Name = "GridColumn11"
-        Me.GridColumn11.Visible = True
+        Me.GridColumn11.Visible = true
         Me.GridColumn11.VisibleIndex = 0
         '
         'txtNOMORTELEPON
@@ -336,87 +336,87 @@ Partial Class frmSalesOrderTanpaResep
         '
         'txtGRANDTOTAL
         '
-        Me.txtGRANDTOTAL.EnterMoveNextControl = True
+        Me.txtGRANDTOTAL.EnterMoveNextControl = true
         Me.txtGRANDTOTAL.Location = New System.Drawing.Point(893, 755)
         Me.txtGRANDTOTAL.MenuManager = Me.barManager
         Me.txtGRANDTOTAL.Name = "txtGRANDTOTAL"
-        Me.txtGRANDTOTAL.Properties.Appearance.Options.UseTextOptions = True
+        Me.txtGRANDTOTAL.Properties.Appearance.Options.UseTextOptions = true
         Me.txtGRANDTOTAL.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.txtGRANDTOTAL.Properties.Mask.EditMask = "n2"
         Me.txtGRANDTOTAL.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Numeric
-        Me.txtGRANDTOTAL.Properties.Mask.UseMaskAsDisplayFormat = True
+        Me.txtGRANDTOTAL.Properties.Mask.UseMaskAsDisplayFormat = true
         Me.txtGRANDTOTAL.Properties.NullText = "0.00"
-        Me.txtGRANDTOTAL.Properties.ReadOnly = True
+        Me.txtGRANDTOTAL.Properties.ReadOnly = true
         Me.txtGRANDTOTAL.Size = New System.Drawing.Size(274, 26)
         Me.txtGRANDTOTAL.StyleController = Me.layoutControl
         Me.txtGRANDTOTAL.TabIndex = 36
-        Me.txtGRANDTOTAL.TabStop = False
+        Me.txtGRANDTOTAL.TabStop = false
         '
         'txtTAX
         '
-        Me.txtTAX.EnterMoveNextControl = True
+        Me.txtTAX.EnterMoveNextControl = true
         Me.txtTAX.Location = New System.Drawing.Point(893, 723)
         Me.txtTAX.MenuManager = Me.barManager
         Me.txtTAX.Name = "txtTAX"
-        Me.txtTAX.Properties.Appearance.Options.UseTextOptions = True
+        Me.txtTAX.Properties.Appearance.Options.UseTextOptions = true
         Me.txtTAX.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.txtTAX.Properties.Mask.EditMask = "n2"
         Me.txtTAX.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Numeric
-        Me.txtTAX.Properties.Mask.UseMaskAsDisplayFormat = True
+        Me.txtTAX.Properties.Mask.UseMaskAsDisplayFormat = true
         Me.txtTAX.Properties.NullText = "0.00"
-        Me.txtTAX.Properties.ReadOnly = True
+        Me.txtTAX.Properties.ReadOnly = true
         Me.txtTAX.Size = New System.Drawing.Size(274, 26)
         Me.txtTAX.StyleController = Me.layoutControl
         Me.txtTAX.TabIndex = 36
-        Me.txtTAX.TabStop = False
+        Me.txtTAX.TabStop = false
         '
         'txtDISCOUNT
         '
-        Me.txtDISCOUNT.EnterMoveNextControl = True
+        Me.txtDISCOUNT.EnterMoveNextControl = true
         Me.txtDISCOUNT.Location = New System.Drawing.Point(893, 691)
         Me.txtDISCOUNT.MenuManager = Me.barManager
         Me.txtDISCOUNT.Name = "txtDISCOUNT"
-        Me.txtDISCOUNT.Properties.Appearance.Options.UseTextOptions = True
+        Me.txtDISCOUNT.Properties.Appearance.Options.UseTextOptions = true
         Me.txtDISCOUNT.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.txtDISCOUNT.Properties.Mask.EditMask = "n2"
         Me.txtDISCOUNT.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Numeric
-        Me.txtDISCOUNT.Properties.Mask.UseMaskAsDisplayFormat = True
+        Me.txtDISCOUNT.Properties.Mask.UseMaskAsDisplayFormat = true
         Me.txtDISCOUNT.Properties.NullText = "0.00"
-        Me.txtDISCOUNT.Properties.ReadOnly = True
+        Me.txtDISCOUNT.Properties.ReadOnly = true
         Me.txtDISCOUNT.Size = New System.Drawing.Size(274, 26)
         Me.txtDISCOUNT.StyleController = Me.layoutControl
         Me.txtDISCOUNT.TabIndex = 36
-        Me.txtDISCOUNT.TabStop = False
+        Me.txtDISCOUNT.TabStop = false
         '
         'txtSUBTOTAL
         '
-        Me.txtSUBTOTAL.EnterMoveNextControl = True
+        Me.txtSUBTOTAL.EnterMoveNextControl = true
         Me.txtSUBTOTAL.Location = New System.Drawing.Point(893, 627)
         Me.txtSUBTOTAL.MenuManager = Me.barManager
         Me.txtSUBTOTAL.Name = "txtSUBTOTAL"
-        Me.txtSUBTOTAL.Properties.Appearance.Options.UseTextOptions = True
+        Me.txtSUBTOTAL.Properties.Appearance.Options.UseTextOptions = true
         Me.txtSUBTOTAL.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.txtSUBTOTAL.Properties.Mask.EditMask = "n2"
         Me.txtSUBTOTAL.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Numeric
-        Me.txtSUBTOTAL.Properties.Mask.UseMaskAsDisplayFormat = True
+        Me.txtSUBTOTAL.Properties.Mask.UseMaskAsDisplayFormat = true
         Me.txtSUBTOTAL.Properties.NullText = "0.00"
-        Me.txtSUBTOTAL.Properties.ReadOnly = True
+        Me.txtSUBTOTAL.Properties.ReadOnly = true
         Me.txtSUBTOTAL.Size = New System.Drawing.Size(274, 26)
         Me.txtSUBTOTAL.StyleController = Me.layoutControl
         Me.txtSUBTOTAL.TabIndex = 36
-        Me.txtSUBTOTAL.TabStop = False
+        Me.txtSUBTOTAL.TabStop = false
         '
         'deDATE
         '
         Me.deDATE.EditValue = Nothing
-        Me.deDATE.EnterMoveNextControl = True
+        Me.deDATE.EnterMoveNextControl = true
         Me.deDATE.Location = New System.Drawing.Point(123, 50)
         Me.deDATE.MenuManager = Me.barManager
         Me.deDATE.Name = "deDATE"
         Me.deDATE.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.deDATE.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.deDATE.Properties.Mask.EditMask = "dd/MM/yyyy"
-        Me.deDATE.Properties.Mask.UseMaskAsDisplayFormat = True
+        Me.deDATE.Properties.Mask.UseMaskAsDisplayFormat = true
         Me.deDATE.Size = New System.Drawing.Size(481, 26)
         Me.deDATE.StyleController = Me.layoutControl
         Me.deDATE.TabIndex = 20
@@ -473,24 +473,24 @@ Partial Class frmSalesOrderTanpaResep
         Me.grvDetail.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.colKDITEM, Me.colQTY, Me.colISRACIK, Me.colKDUOM, Me.colKDSIGNA, Me.colPRICE, Me.colSUBTOTAL, Me.colDISCOUNT, Me.colGRANDTOTAL, Me.colREMARKS})
         Me.grvDetail.GridControl = Me.grdDetail
         Me.grvDetail.Name = "grvDetail"
-        Me.grvDetail.OptionsCustomization.AllowColumnMoving = False
-        Me.grvDetail.OptionsCustomization.AllowFilter = False
-        Me.grvDetail.OptionsCustomization.AllowGroup = False
-        Me.grvDetail.OptionsCustomization.AllowQuickHideColumns = False
-        Me.grvDetail.OptionsCustomization.AllowSort = False
-        Me.grvDetail.OptionsDetail.EnableMasterViewMode = False
-        Me.grvDetail.OptionsFind.AllowFindPanel = False
-        Me.grvDetail.OptionsLayout.StoreAllOptions = True
-        Me.grvDetail.OptionsLayout.StoreAppearance = True
-        Me.grvDetail.OptionsMenu.EnableColumnMenu = False
-        Me.grvDetail.OptionsNavigation.AutoFocusNewRow = True
-        Me.grvDetail.OptionsNavigation.EnterMoveNextColumn = True
-        Me.grvDetail.OptionsView.EnableAppearanceEvenRow = True
-        Me.grvDetail.OptionsView.EnableAppearanceOddRow = True
+        Me.grvDetail.OptionsCustomization.AllowColumnMoving = false
+        Me.grvDetail.OptionsCustomization.AllowFilter = false
+        Me.grvDetail.OptionsCustomization.AllowGroup = false
+        Me.grvDetail.OptionsCustomization.AllowQuickHideColumns = false
+        Me.grvDetail.OptionsCustomization.AllowSort = false
+        Me.grvDetail.OptionsDetail.EnableMasterViewMode = false
+        Me.grvDetail.OptionsFind.AllowFindPanel = false
+        Me.grvDetail.OptionsLayout.StoreAllOptions = true
+        Me.grvDetail.OptionsLayout.StoreAppearance = true
+        Me.grvDetail.OptionsMenu.EnableColumnMenu = false
+        Me.grvDetail.OptionsNavigation.AutoFocusNewRow = true
+        Me.grvDetail.OptionsNavigation.EnterMoveNextColumn = true
+        Me.grvDetail.OptionsView.EnableAppearanceEvenRow = true
+        Me.grvDetail.OptionsView.EnableAppearanceOddRow = true
         Me.grvDetail.OptionsView.NewItemRowPosition = DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.Bottom
         Me.grvDetail.OptionsView.ShowFilterPanelMode = DevExpress.XtraGrid.Views.Base.ShowFilterPanelMode.Never
-        Me.grvDetail.OptionsView.ShowFooter = True
-        Me.grvDetail.OptionsView.ShowGroupPanel = False
+        Me.grvDetail.OptionsView.ShowFooter = true
+        Me.grvDetail.OptionsView.ShowGroupPanel = false
         '
         'colKDITEM
         '
@@ -498,12 +498,12 @@ Partial Class frmSalesOrderTanpaResep
         Me.colKDITEM.ColumnEdit = Me.grdKDITEM
         Me.colKDITEM.FieldName = "KDITEM"
         Me.colKDITEM.Name = "colKDITEM"
-        Me.colKDITEM.Visible = True
+        Me.colKDITEM.Visible = true
         Me.colKDITEM.VisibleIndex = 0
         '
         'grdKDITEM
         '
-        Me.grdKDITEM.AutoHeight = False
+        Me.grdKDITEM.AutoHeight = false
         Me.grdKDITEM.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDITEM.Name = "grdKDITEM"
         Me.grdKDITEM.NullText = ""
@@ -515,16 +515,16 @@ Partial Class frmSalesOrderTanpaResep
         Me.grvKDITEM.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn2, Me.colSTOK})
         Me.grvKDITEM.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvKDITEM.Name = "grvKDITEM"
-        Me.grvKDITEM.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvKDITEM.OptionsView.ShowAutoFilterRow = True
-        Me.grvKDITEM.OptionsView.ShowGroupPanel = False
+        Me.grvKDITEM.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvKDITEM.OptionsView.ShowAutoFilterRow = true
+        Me.grvKDITEM.OptionsView.ShowGroupPanel = false
         '
         'GridColumn2
         '
         Me.GridColumn2.Caption = "Item Name #2"
         Me.GridColumn2.FieldName = "NMITEM2"
         Me.GridColumn2.Name = "GridColumn2"
-        Me.GridColumn2.Visible = True
+        Me.GridColumn2.Visible = true
         Me.GridColumn2.VisibleIndex = 0
         '
         'colSTOK
@@ -534,19 +534,19 @@ Partial Class frmSalesOrderTanpaResep
         Me.colSTOK.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
         Me.colSTOK.FieldName = "STOK"
         Me.colSTOK.Name = "colSTOK"
-        Me.colSTOK.Visible = True
+        Me.colSTOK.Visible = true
         Me.colSTOK.VisibleIndex = 1
         '
         'colQTY
         '
-        Me.colQTY.AppearanceCell.Options.UseTextOptions = True
+        Me.colQTY.AppearanceCell.Options.UseTextOptions = true
         Me.colQTY.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.colQTY.Caption = "Qty"
         Me.colQTY.DisplayFormat.FormatString = "{0:n2}"
         Me.colQTY.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
         Me.colQTY.FieldName = "QTY"
         Me.colQTY.Name = "colQTY"
-        Me.colQTY.Visible = True
+        Me.colQTY.Visible = true
         Me.colQTY.VisibleIndex = 1
         '
         'colISRACIK
@@ -555,12 +555,12 @@ Partial Class frmSalesOrderTanpaResep
         Me.colISRACIK.ColumnEdit = Me.chkISRACIK
         Me.colISRACIK.FieldName = "ISRACIK"
         Me.colISRACIK.Name = "colISRACIK"
-        Me.colISRACIK.Visible = True
+        Me.colISRACIK.Visible = true
         Me.colISRACIK.VisibleIndex = 2
         '
         'chkISRACIK
         '
-        Me.chkISRACIK.AutoHeight = False
+        Me.chkISRACIK.AutoHeight = false
         Me.chkISRACIK.Name = "chkISRACIK"
         Me.chkISRACIK.NullStyle = DevExpress.XtraEditors.Controls.StyleIndeterminate.Unchecked
         '
@@ -570,13 +570,13 @@ Partial Class frmSalesOrderTanpaResep
         Me.colKDUOM.ColumnEdit = Me.grdKDUOM
         Me.colKDUOM.FieldName = "KDUOM"
         Me.colKDUOM.Name = "colKDUOM"
-        Me.colKDUOM.OptionsColumn.TabStop = False
-        Me.colKDUOM.Visible = True
+        Me.colKDUOM.OptionsColumn.TabStop = false
+        Me.colKDUOM.Visible = true
         Me.colKDUOM.VisibleIndex = 3
         '
         'grdKDUOM
         '
-        Me.grdKDUOM.AutoHeight = False
+        Me.grdKDUOM.AutoHeight = false
         Me.grdKDUOM.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDUOM.Name = "grdKDUOM"
         Me.grdKDUOM.NullText = ""
@@ -588,16 +588,16 @@ Partial Class frmSalesOrderTanpaResep
         Me.grvKDUOM.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn4})
         Me.grvKDUOM.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvKDUOM.Name = "grvKDUOM"
-        Me.grvKDUOM.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvKDUOM.OptionsView.ShowAutoFilterRow = True
-        Me.grvKDUOM.OptionsView.ShowGroupPanel = False
+        Me.grvKDUOM.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvKDUOM.OptionsView.ShowAutoFilterRow = true
+        Me.grvKDUOM.OptionsView.ShowGroupPanel = false
         '
         'GridColumn4
         '
         Me.GridColumn4.Caption = "Memo"
         Me.GridColumn4.FieldName = "MEMO"
         Me.GridColumn4.Name = "GridColumn4"
-        Me.GridColumn4.Visible = True
+        Me.GridColumn4.Visible = true
         Me.GridColumn4.VisibleIndex = 0
         '
         'colKDSIGNA
@@ -609,7 +609,7 @@ Partial Class frmSalesOrderTanpaResep
         '
         'grdKDSIGNA
         '
-        Me.grdKDSIGNA.AutoHeight = False
+        Me.grdKDSIGNA.AutoHeight = false
         Me.grdKDSIGNA.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDSIGNA.Name = "grdKDSIGNA"
         Me.grdKDSIGNA.NullText = ""
@@ -620,14 +620,14 @@ Partial Class frmSalesOrderTanpaResep
         Me.grvKDSIGNA.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.MEMO})
         Me.grvKDSIGNA.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvKDSIGNA.Name = "grvKDSIGNA"
-        Me.grvKDSIGNA.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvKDSIGNA.OptionsView.ShowGroupPanel = False
+        Me.grvKDSIGNA.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvKDSIGNA.OptionsView.ShowGroupPanel = false
         '
         'MEMO
         '
         Me.MEMO.Caption = "Memo"
         Me.MEMO.Name = "MEMO"
-        Me.MEMO.Visible = True
+        Me.MEMO.Visible = true
         Me.MEMO.VisibleIndex = 0
         '
         'colPRICE
@@ -637,7 +637,7 @@ Partial Class frmSalesOrderTanpaResep
         Me.colPRICE.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
         Me.colPRICE.FieldName = "PRICE"
         Me.colPRICE.Name = "colPRICE"
-        Me.colPRICE.Visible = True
+        Me.colPRICE.Visible = true
         Me.colPRICE.VisibleIndex = 4
         '
         'colSUBTOTAL
@@ -647,7 +647,7 @@ Partial Class frmSalesOrderTanpaResep
         Me.colSUBTOTAL.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
         Me.colSUBTOTAL.FieldName = "SUBTOTAL"
         Me.colSUBTOTAL.Name = "colSUBTOTAL"
-        Me.colSUBTOTAL.Visible = True
+        Me.colSUBTOTAL.Visible = true
         Me.colSUBTOTAL.VisibleIndex = 5
         '
         'colDISCOUNT
@@ -657,7 +657,7 @@ Partial Class frmSalesOrderTanpaResep
         Me.colDISCOUNT.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
         Me.colDISCOUNT.FieldName = "DISCOUNT"
         Me.colDISCOUNT.Name = "colDISCOUNT"
-        Me.colDISCOUNT.Visible = True
+        Me.colDISCOUNT.Visible = true
         Me.colDISCOUNT.VisibleIndex = 6
         '
         'colGRANDTOTAL
@@ -667,29 +667,29 @@ Partial Class frmSalesOrderTanpaResep
         Me.colGRANDTOTAL.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
         Me.colGRANDTOTAL.FieldName = "GRANDTOTAL"
         Me.colGRANDTOTAL.Name = "colGRANDTOTAL"
-        Me.colGRANDTOTAL.Visible = True
+        Me.colGRANDTOTAL.Visible = true
         Me.colGRANDTOTAL.VisibleIndex = 7
         '
         'colREMARKS
         '
-        Me.colREMARKS.AppearanceCell.Options.UseTextOptions = True
+        Me.colREMARKS.AppearanceCell.Options.UseTextOptions = true
         Me.colREMARKS.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.colREMARKS.Caption = "Remarks"
         Me.colREMARKS.ColumnEdit = Me.txtREMARKS
         Me.colREMARKS.FieldName = "REMARKS"
         Me.colREMARKS.Name = "colREMARKS"
-        Me.colREMARKS.Visible = True
+        Me.colREMARKS.Visible = true
         Me.colREMARKS.VisibleIndex = 8
         '
         'txtREMARKS
         '
-        Me.txtREMARKS.AutoHeight = False
+        Me.txtREMARKS.AutoHeight = false
         Me.txtREMARKS.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.txtREMARKS.Name = "txtREMARKS"
         '
         'grdKDDOCTOR
         '
-        Me.grdKDDOCTOR.AutoHeight = False
+        Me.grdKDDOCTOR.AutoHeight = false
         Me.grdKDDOCTOR.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDDOCTOR.Name = "grdKDDOCTOR"
         Me.grdKDDOCTOR.NullText = ""
@@ -700,20 +700,20 @@ Partial Class frmSalesOrderTanpaResep
         Me.grvKDDOCTOR.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn7})
         Me.grvKDDOCTOR.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvKDDOCTOR.Name = "grvKDDOCTOR"
-        Me.grvKDDOCTOR.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvKDDOCTOR.OptionsView.ShowGroupPanel = False
+        Me.grvKDDOCTOR.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvKDDOCTOR.OptionsView.ShowGroupPanel = false
         '
         'GridColumn7
         '
         Me.GridColumn7.Caption = "Name Display"
         Me.GridColumn7.FieldName = "NAME_DISPLAY"
         Me.GridColumn7.Name = "GridColumn7"
-        Me.GridColumn7.Visible = True
+        Me.GridColumn7.Visible = true
         Me.GridColumn7.VisibleIndex = 0
         '
         'grdKDDEPARTMENT
         '
-        Me.grdKDDEPARTMENT.AutoHeight = False
+        Me.grdKDDEPARTMENT.AutoHeight = false
         Me.grdKDDEPARTMENT.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDDEPARTMENT.Name = "grdKDDEPARTMENT"
         Me.grdKDDEPARTMENT.NullText = ""
@@ -724,15 +724,15 @@ Partial Class frmSalesOrderTanpaResep
         Me.grvKDDEPARTMENT.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn8})
         Me.grvKDDEPARTMENT.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
         Me.grvKDDEPARTMENT.Name = "grvKDDEPARTMENT"
-        Me.grvKDDEPARTMENT.OptionsSelection.EnableAppearanceFocusedCell = False
-        Me.grvKDDEPARTMENT.OptionsView.ShowGroupPanel = False
+        Me.grvKDDEPARTMENT.OptionsSelection.EnableAppearanceFocusedCell = false
+        Me.grvKDDEPARTMENT.OptionsView.ShowGroupPanel = false
         '
         'GridColumn8
         '
         Me.GridColumn8.Caption = "Name Display"
         Me.GridColumn8.FieldName = "NAME_DISPLAY"
         Me.GridColumn8.Name = "GridColumn8"
-        Me.GridColumn8.Visible = True
+        Me.GridColumn8.Visible = true
         Me.GridColumn8.VisibleIndex = 0
         '
         'tab2
@@ -755,7 +755,7 @@ Partial Class frmSalesOrderTanpaResep
         '
         'txtMEMO
         '
-        Me.txtMEMO.EnterMoveNextControl = True
+        Me.txtMEMO.EnterMoveNextControl = true
         Me.txtMEMO.Location = New System.Drawing.Point(18, 18)
         Me.txtMEMO.MenuManager = Me.barManager
         Me.txtMEMO.Name = "txtMEMO"
@@ -767,12 +767,12 @@ Partial Class frmSalesOrderTanpaResep
         '
         Me.s.CustomizationFormText = "s"
         Me.s.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
-        Me.s.GroupBordersVisible = False
+        Me.s.GroupBordersVisible = false
         Me.s.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem7})
         Me.s.Location = New System.Drawing.Point(0, 0)
         Me.s.Name = "s"
         Me.s.Size = New System.Drawing.Size(1139, 433)
-        Me.s.TextVisible = False
+        Me.s.TextVisible = false
         '
         'LayoutControlItem7
         '
@@ -782,34 +782,34 @@ Partial Class frmSalesOrderTanpaResep
         Me.LayoutControlItem7.Name = "LayoutControlItem7"
         Me.LayoutControlItem7.Size = New System.Drawing.Size(1109, 403)
         Me.LayoutControlItem7.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem7.TextVisible = False
+        Me.LayoutControlItem7.TextVisible = false
         '
         'txtKDSOTRANPARESEP
         '
         Me.txtKDSOTRANPARESEP.EditValue = ""
-        Me.txtKDSOTRANPARESEP.EnterMoveNextControl = True
+        Me.txtKDSOTRANPARESEP.EnterMoveNextControl = true
         Me.txtKDSOTRANPARESEP.Location = New System.Drawing.Point(123, 18)
         Me.txtKDSOTRANPARESEP.Name = "txtKDSOTRANPARESEP"
-        Me.txtKDSOTRANPARESEP.Properties.ReadOnly = True
+        Me.txtKDSOTRANPARESEP.Properties.ReadOnly = true
         Me.txtKDSOTRANPARESEP.Size = New System.Drawing.Size(481, 26)
         Me.txtKDSOTRANPARESEP.StyleController = Me.layoutControl
         Me.txtKDSOTRANPARESEP.TabIndex = 9
-        Me.txtKDSOTRANPARESEP.TabStop = False
+        Me.txtKDSOTRANPARESEP.TabStop = false
         '
         'LayoutControlGroup1
         '
         Me.LayoutControlGroup1.CustomizationFormText = "LayoutControlGroup1"
         Me.LayoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
-        Me.LayoutControlGroup1.GroupBordersVisible = False
+        Me.LayoutControlGroup1.GroupBordersVisible = false
         Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.lKDSOTANPARESEP, Me.LayoutControlItem5, Me.lDATE, Me.lTAX, Me.lGRANDTOTAL, Me.lDISCOUNT, Me.lSUBTOTAL, Me.EmptySpaceItem2, Me.lNAMAPASIEN, Me.LNOMORTELEPON, Me.EmptySpaceItem1, Me.lKDWAREHOUSE, Me.lTUSLAH})
         Me.LayoutControlGroup1.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup1.Name = "Root"
         Me.LayoutControlGroup1.Size = New System.Drawing.Size(1185, 799)
-        Me.LayoutControlGroup1.TextVisible = False
+        Me.LayoutControlGroup1.TextVisible = false
         '
         'lKDSOTANPARESEP
         '
-        Me.lKDSOTANPARESEP.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lKDSOTANPARESEP.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKDSOTANPARESEP.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDSOTANPARESEP.Control = Me.txtKDSOTRANPARESEP
         Me.lKDSOTANPARESEP.CustomizationFormText = "Display Name * :"
@@ -829,11 +829,11 @@ Partial Class frmSalesOrderTanpaResep
         Me.LayoutControlItem5.Name = "LayoutControlItem5"
         Me.LayoutControlItem5.Size = New System.Drawing.Size(1155, 481)
         Me.LayoutControlItem5.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem5.TextVisible = False
+        Me.LayoutControlItem5.TextVisible = false
         '
         'lDATE
         '
-        Me.lDATE.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lDATE.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lDATE.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lDATE.Control = Me.deDATE
         Me.lDATE.CustomizationFormText = "Date :"
@@ -847,7 +847,7 @@ Partial Class frmSalesOrderTanpaResep
         '
         'lTAX
         '
-        Me.lTAX.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lTAX.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lTAX.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lTAX.Control = Me.txtTAX
         Me.lTAX.Location = New System.Drawing.Point(770, 705)
@@ -859,7 +859,7 @@ Partial Class frmSalesOrderTanpaResep
         '
         'lGRANDTOTAL
         '
-        Me.lGRANDTOTAL.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lGRANDTOTAL.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lGRANDTOTAL.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lGRANDTOTAL.Control = Me.txtGRANDTOTAL
         Me.lGRANDTOTAL.Location = New System.Drawing.Point(770, 737)
@@ -871,7 +871,7 @@ Partial Class frmSalesOrderTanpaResep
         '
         'lDISCOUNT
         '
-        Me.lDISCOUNT.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lDISCOUNT.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lDISCOUNT.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lDISCOUNT.Control = Me.txtDISCOUNT
         Me.lDISCOUNT.Location = New System.Drawing.Point(770, 673)
@@ -883,7 +883,7 @@ Partial Class frmSalesOrderTanpaResep
         '
         'lSUBTOTAL
         '
-        Me.lSUBTOTAL.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lSUBTOTAL.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lSUBTOTAL.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lSUBTOTAL.Control = Me.txtSUBTOTAL
         Me.lSUBTOTAL.Location = New System.Drawing.Point(770, 609)
@@ -895,7 +895,7 @@ Partial Class frmSalesOrderTanpaResep
         '
         'EmptySpaceItem2
         '
-        Me.EmptySpaceItem2.AllowHotTrack = False
+        Me.EmptySpaceItem2.AllowHotTrack = false
         Me.EmptySpaceItem2.Location = New System.Drawing.Point(0, 609)
         Me.EmptySpaceItem2.Name = "EmptySpaceItem2"
         Me.EmptySpaceItem2.Size = New System.Drawing.Size(770, 160)
@@ -903,7 +903,7 @@ Partial Class frmSalesOrderTanpaResep
         '
         'lNAMAPASIEN
         '
-        Me.lNAMAPASIEN.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lNAMAPASIEN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lNAMAPASIEN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lNAMAPASIEN.Control = Me.txtNAMAPASIEN
         Me.lNAMAPASIEN.Location = New System.Drawing.Point(0, 64)
@@ -915,7 +915,7 @@ Partial Class frmSalesOrderTanpaResep
         '
         'LNOMORTELEPON
         '
-        Me.LNOMORTELEPON.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LNOMORTELEPON.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LNOMORTELEPON.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LNOMORTELEPON.Control = Me.txtNOMORTELEPON
         Me.LNOMORTELEPON.Location = New System.Drawing.Point(0, 96)
@@ -927,7 +927,7 @@ Partial Class frmSalesOrderTanpaResep
         '
         'EmptySpaceItem1
         '
-        Me.EmptySpaceItem1.AllowHotTrack = False
+        Me.EmptySpaceItem1.AllowHotTrack = false
         Me.EmptySpaceItem1.Location = New System.Drawing.Point(592, 64)
         Me.EmptySpaceItem1.Name = "EmptySpaceItem1"
         Me.EmptySpaceItem1.Size = New System.Drawing.Size(563, 64)
@@ -935,7 +935,7 @@ Partial Class frmSalesOrderTanpaResep
         '
         'lKDWAREHOUSE
         '
-        Me.lKDWAREHOUSE.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lKDWAREHOUSE.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKDWAREHOUSE.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDWAREHOUSE.Control = Me.grdKDWAREHOUSE
         Me.lKDWAREHOUSE.Location = New System.Drawing.Point(592, 0)
@@ -947,7 +947,7 @@ Partial Class frmSalesOrderTanpaResep
         '
         'lTUSLAH
         '
-        Me.lTUSLAH.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lTUSLAH.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lTUSLAH.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lTUSLAH.Control = Me.txtTUSLAH
         Me.lTUSLAH.Location = New System.Drawing.Point(770, 641)
@@ -963,14 +963,14 @@ Partial Class frmSalesOrderTanpaResep
         Me.GridColumn6.Caption = "Number"
         Me.GridColumn6.FieldName = "KDSO"
         Me.GridColumn6.Name = "GridColumn6"
-        Me.GridColumn6.Visible = True
+        Me.GridColumn6.Visible = true
         Me.GridColumn6.VisibleIndex = 0
         '
         'frmSalesOrderTanpaResep
         '
-        Me.Appearance.BackColor = System.Drawing.Color.FromArgb(CType(CType(235, Byte), Integer), CType(CType(236, Byte), Integer), CType(CType(239, Byte), Integer))
-        Me.Appearance.Options.UseBackColor = True
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 19.0!)
+        Me.Appearance.BackColor = System.Drawing.Color.FromArgb(CType(CType(235,Byte),Integer), CType(CType(236,Byte),Integer), CType(CType(239,Byte),Integer))
+        Me.Appearance.Options.UseBackColor = true
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9!, 19!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1185, 835)
         Me.Controls.Add(Me.layoutControl)
@@ -979,7 +979,7 @@ Partial Class frmSalesOrderTanpaResep
         Me.Controls.Add(Me.barDockControlBottom)
         Me.Controls.Add(Me.barDockControlTop)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D
-        Me.KeyPreview = True
+        Me.KeyPreview = true
         Me.Margin = New System.Windows.Forms.Padding(4)
         Me.Name = "frmSalesOrderTanpaResep"
         Me.ShowIcon = false

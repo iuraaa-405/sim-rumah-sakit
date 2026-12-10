@@ -892,7 +892,7 @@ Public Class frmCashIn
 
         Try
             Dim ds = From x In oKunjungan.GetDataKunjunganSalesOrder(grdKDPENDAFTARAN.EditValue, txtKDPENDAFTARAN_AWAL.Text)
-                     Join y In oSalesTransaksi.GetData
+                     Join y In oSalesTransaksi.GetData(grdKDPENDAFTARAN.EditValue, txtKDPENDAFTARAN_AWAL.Text)
                      On x.KDKUNJUNGAN Equals y.KDKUNJUNGAN
                      Where y.GRANDTOTAL > y.PAYAMOUNT
                      Select NOINVOICE = y.KDSOTRANSAKSI, y.DATE, y.GRANDTOTAL, y.PAYAMOUNT

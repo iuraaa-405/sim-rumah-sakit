@@ -167,6 +167,7 @@
     <Compile Include="Rawat Inap\clsS_DIGITAL_RI_29.vb" />
     <Compile Include="Rawat Inap\clsTemplateRingkasanKeluar.vb" />
     <Compile Include="Reference\Admission\clsDepartmentBPJSRME.vb" />
+    <Compile Include="Reference\clsSetCounter.vb" />
     <Compile Include="Reference\clsJenisDiet.vb" />
     <Compile Include="Reference\clsBentukMakanan.vb" />
     <Compile Include="Reference\clsWarehouseDepartment.vb" />
@@ -191,6 +192,7 @@
     <Compile Include="Reference\clsSimpanPACS.vb" />
     <Compile Include="RME\clsDiet.vb" />
     <Compile Include="RME\clsCppt_Verifikasi.vb" />
+    <Compile Include="RME\clsDigital_SURATKETKEMATIAN.vb" />
     <Compile Include="RME\clsGeneralICU.vb" />
     <Compile Include="RME\clsCrossmatch.vb" />
     <Compile Include="RME\clsOrderDarah.vb" />

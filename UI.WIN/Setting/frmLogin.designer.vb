@@ -31,39 +31,39 @@ Partial Class frmLogin
         Me.SimpleButton1 = New DevExpress.XtraEditors.SimpleButton()
         Me.Timer1 = New System.Windows.Forms.Timer(Me.components)
         Me.LabelControl1 = New DevExpress.XtraEditors.LabelControl()
-        CType(Me.txtUsername.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtPassword.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureEdit1.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.SuspendLayout()
+        CType(Me.txtUsername.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.txtPassword.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.PictureEdit1.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.SuspendLayout
         '
         'txtUsername
         '
-        Me.txtUsername.EnterMoveNextControl = True
+        Me.txtUsername.EnterMoveNextControl = true
         Me.txtUsername.Location = New System.Drawing.Point(309, 32)
-        Me.txtUsername.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.txtUsername.Margin = New System.Windows.Forms.Padding(4)
         Me.txtUsername.Name = "txtUsername"
-        Me.txtUsername.Properties.Appearance.Font = New System.Drawing.Font("Tahoma", 12.0!)
-        Me.txtUsername.Properties.Appearance.Options.UseFont = True
+        Me.txtUsername.Properties.Appearance.Font = New System.Drawing.Font("Tahoma", 12!)
+        Me.txtUsername.Properties.Appearance.Options.UseFont = true
         Me.txtUsername.Size = New System.Drawing.Size(234, 36)
         Me.txtUsername.TabIndex = 0
         '
         'txtPassword
         '
-        Me.txtPassword.EnterMoveNextControl = True
+        Me.txtPassword.EnterMoveNextControl = true
         Me.txtPassword.Location = New System.Drawing.Point(309, 79)
-        Me.txtPassword.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.txtPassword.Margin = New System.Windows.Forms.Padding(4)
         Me.txtPassword.Name = "txtPassword"
-        Me.txtPassword.Properties.Appearance.Font = New System.Drawing.Font("Tahoma", 12.0!)
-        Me.txtPassword.Properties.Appearance.Options.UseFont = True
+        Me.txtPassword.Properties.Appearance.Font = New System.Drawing.Font("Tahoma", 12!)
+        Me.txtPassword.Properties.Appearance.Options.UseFont = true
         Me.txtPassword.Properties.PasswordChar = Global.Microsoft.VisualBasic.ChrW(42)
         Me.txtPassword.Size = New System.Drawing.Size(234, 36)
         Me.txtPassword.TabIndex = 1
         '
         'lblUsername
         '
-        Me.lblUsername.Appearance.Font = New System.Drawing.Font("Tahoma", 12.0!)
+        Me.lblUsername.Appearance.Font = New System.Drawing.Font("Tahoma", 12!)
         Me.lblUsername.Location = New System.Drawing.Point(177, 38)
-        Me.lblUsername.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.lblUsername.Margin = New System.Windows.Forms.Padding(4)
         Me.lblUsername.Name = "lblUsername"
         Me.lblUsername.Size = New System.Drawing.Size(124, 29)
         Me.lblUsername.TabIndex = 1
@@ -71,9 +71,9 @@ Partial Class frmLogin
         '
         'lblPassword
         '
-        Me.lblPassword.Appearance.Font = New System.Drawing.Font("Tahoma", 12.0!)
+        Me.lblPassword.Appearance.Font = New System.Drawing.Font("Tahoma", 12!)
         Me.lblPassword.Location = New System.Drawing.Point(183, 83)
-        Me.lblPassword.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.lblPassword.Margin = New System.Windows.Forms.Padding(4)
         Me.lblPassword.Name = "lblPassword"
         Me.lblPassword.Size = New System.Drawing.Size(117, 29)
         Me.lblPassword.TabIndex = 1
@@ -81,10 +81,10 @@ Partial Class frmLogin
         '
         'btnLogin
         '
-        Me.btnLogin.Appearance.Font = New System.Drawing.Font("Tahoma", 12.0!)
-        Me.btnLogin.Appearance.Options.UseFont = True
+        Me.btnLogin.Appearance.Font = New System.Drawing.Font("Tahoma", 12!)
+        Me.btnLogin.Appearance.Options.UseFont = true
         Me.btnLogin.Location = New System.Drawing.Point(309, 126)
-        Me.btnLogin.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.btnLogin.Margin = New System.Windows.Forms.Padding(4)
         Me.btnLogin.Name = "btnLogin"
         Me.btnLogin.Size = New System.Drawing.Size(112, 51)
         Me.btnLogin.TabIndex = 2
@@ -92,10 +92,10 @@ Partial Class frmLogin
         '
         'btnClose
         '
-        Me.btnClose.Appearance.Font = New System.Drawing.Font("Tahoma", 12.0!)
-        Me.btnClose.Appearance.Options.UseFont = True
+        Me.btnClose.Appearance.Font = New System.Drawing.Font("Tahoma", 12!)
+        Me.btnClose.Appearance.Options.UseFont = true
         Me.btnClose.Location = New System.Drawing.Point(430, 126)
-        Me.btnClose.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.btnClose.Margin = New System.Windows.Forms.Padding(4)
         Me.btnClose.Name = "btnClose"
         Me.btnClose.Size = New System.Drawing.Size(112, 51)
         Me.btnClose.TabIndex = 3
@@ -103,12 +103,12 @@ Partial Class frmLogin
         '
         'PictureEdit1
         '
-        Me.PictureEdit1.EditValue = CType(resources.GetObject("PictureEdit1.EditValue"), Object)
+        Me.PictureEdit1.EditValue = CType(resources.GetObject("PictureEdit1.EditValue"),Object)
         Me.PictureEdit1.Location = New System.Drawing.Point(18, 19)
-        Me.PictureEdit1.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.PictureEdit1.Margin = New System.Windows.Forms.Padding(4)
         Me.PictureEdit1.Name = "PictureEdit1"
         Me.PictureEdit1.Properties.Appearance.BackColor = System.Drawing.Color.Silver
-        Me.PictureEdit1.Properties.Appearance.Options.UseBackColor = True
+        Me.PictureEdit1.Properties.Appearance.Options.UseBackColor = true
         Me.PictureEdit1.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.PictureEdit1.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
         Me.PictureEdit1.Size = New System.Drawing.Size(150, 140)
@@ -116,10 +116,10 @@ Partial Class frmLogin
         '
         'SimpleButton1
         '
-        Me.SimpleButton1.Appearance.Font = New System.Drawing.Font("Tahoma", 12.0!)
-        Me.SimpleButton1.Appearance.Options.UseFont = True
+        Me.SimpleButton1.Appearance.Font = New System.Drawing.Font("Tahoma", 12!)
+        Me.SimpleButton1.Appearance.Options.UseFont = true
         Me.SimpleButton1.Location = New System.Drawing.Point(12, 162)
-        Me.SimpleButton1.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.SimpleButton1.Margin = New System.Windows.Forms.Padding(4)
         Me.SimpleButton1.Name = "SimpleButton1"
         Me.SimpleButton1.Size = New System.Drawing.Size(66, 39)
         Me.SimpleButton1.TabIndex = 7
@@ -135,13 +135,13 @@ Partial Class frmLogin
         Me.LabelControl1.Size = New System.Drawing.Size(18, 19)
         Me.LabelControl1.TabIndex = 8
         Me.LabelControl1.Text = "30"
-        Me.LabelControl1.Visible = False
+        Me.LabelControl1.Visible = false
         '
         'frmLogin
         '
         Me.Appearance.BackColor = System.Drawing.Color.Silver
-        Me.Appearance.Options.UseBackColor = True
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 19.0!)
+        Me.Appearance.Options.UseBackColor = true
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9!, 19!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(568, 212)
         Me.Controls.Add(Me.LabelControl1)
@@ -154,20 +154,20 @@ Partial Class frmLogin
         Me.Controls.Add(Me.txtPassword)
         Me.Controls.Add(Me.txtUsername)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
-        Me.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.Margin = New System.Windows.Forms.Padding(4)
         Me.Name = "frmLogin"
-        Me.ShowIcon = False
-        Me.ShowInTaskbar = False
+        Me.ShowIcon = false
+        Me.ShowInTaskbar = false
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Login"
-        Me.TopMost = True
-        CType(Me.txtUsername.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtPassword.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureEdit1.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.ResumeLayout(False)
-        Me.PerformLayout()
+        Me.TopMost = true
+        CType(Me.txtUsername.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.txtPassword.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.PictureEdit1.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        Me.ResumeLayout(false)
+        Me.PerformLayout
 
-    End Sub
+End Sub
     Friend WithEvents txtUsername As DevExpress.XtraEditors.TextEdit
     Friend WithEvents txtPassword As DevExpress.XtraEditors.TextEdit
     Friend WithEvents lblUsername As DevExpress.XtraEditors.LabelControl

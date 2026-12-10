@@ -1662,7 +1662,7 @@ Namespace Brigging
 
                 Dim req As WinHttp.WinHttpRequest
 
-                Dim Url As String = ALAMATWEB & "SEP/2.0/updtglplgg"
+                Dim Url As String = ALAMATWEB & "SEP/2.0/updtglplg"
 
                 req = New WinHttp.WinHttpRequest
                 req.Open("PUT", Url, False)
