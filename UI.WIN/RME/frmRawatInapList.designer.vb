@@ -2977,8 +2977,8 @@ Partial Class frmRawatInapList
         Me.tabbedControlGroup1.Location = New System.Drawing.Point(0, 0)
         Me.tabbedControlGroup1.MultiLine = DevExpress.Utils.DefaultBoolean.[True]
         Me.tabbedControlGroup1.Name = "tabbedControlGroup1"
-        Me.tabbedControlGroup1.SelectedTabPage = Me.LayoutControlGroup5
-        Me.tabbedControlGroup1.SelectedTabPageIndex = 3
+        Me.tabbedControlGroup1.SelectedTabPage = Me.LayoutControlGroup9
+        Me.tabbedControlGroup1.SelectedTabPageIndex = 4
         Me.tabbedControlGroup1.Size = New System.Drawing.Size(723, 1082)
         Me.tabbedControlGroup1.TabPages.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlGroup4, Me.LayoutControlGroup11, Me.LayoutControlGroup12, Me.LayoutControlGroup5, Me.LayoutControlGroup9, Me.LayoutControlGroup10, Me.LayoutControlGroup14, Me.LayoutControlGroup15, Me.LayoutControlGroup16, Me.LayoutControlGroup17, Me.LayoutControlGroup18, Me.LayoutControlGroup19, Me.LayoutControlGroup20, Me.LayoutControlGroup22, Me.LayoutControlGroup24, Me.LayoutControlGroup34})
         Me.tabbedControlGroup1.Text = "SBAR"

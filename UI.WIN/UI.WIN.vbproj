@@ -1316,6 +1316,18 @@
     <Compile Include="RME\Formulir RME\Rencana Operasi\Report\xtraReportKARTUANESTESI_A.vb">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="RME\Formulir RME\Surat Keterangan Kematian\Report\xtraKeteranganPulang.designer.vb">
+      <DependentUpon>xtraKeteranganPulang.vb</DependentUpon>
+    </Compile>
+    <Compile Include="RME\Formulir RME\Surat Keterangan Kematian\Report\xtraKeteranganPulang.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="RME\Formulir RME\Surat Keterangan Kematian\Report\xtraSKKematian.designer.vb">
+      <DependentUpon>xtraSKKematian.vb</DependentUpon>
+    </Compile>
+    <Compile Include="RME\Formulir RME\Surat Keterangan Kematian\Report\xtraSKKematian.vb">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="RME\frmDiet.designer.vb">
       <DependentUpon>frmDiet.vb</DependentUpon>
     </Compile>
@@ -5171,6 +5183,12 @@
     <EmbeddedResource Include="RME\Formulir RME\Rencana Operasi\Report\xtraReportKARTUANESTESI_A.resx">
       <DependentUpon>xtraReportKARTUANESTESI_A.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="RME\Formulir RME\Surat Keterangan Kematian\Report\xtraKeteranganPulang.resx">
+      <DependentUpon>xtraKeteranganPulang.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RME\Formulir RME\Surat Keterangan Kematian\Report\xtraSKKematian.resx">
+      <DependentUpon>xtraSKKematian.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="RME\frmDiet.resx">
       <DependentUpon>frmDiet.vb</DependentUpon>
     </EmbeddedResource>
@@ -7388,6 +7406,7 @@
     <None Include="My Project\DataSources\DataAccess.S_SO_TRANSAKSI_D_HASIL_RADIOLOGI_H.datasource" />
     <None Include="My Project\DataSources\DataAccess.S_SO_TRANSAKSI_D_PCR.datasource" />
     <None Include="My Project\DataSources\DataAccess.S_SO_TRANSAKSI_H1.datasource" />
+    <None Include="My Project\DataSources\DataAccess.T_UPDATE_TANGGAL_PULANG.datasource" />
     <None Include="packages.config" />
     <None Include="UI.WIN_1_TemporaryKey.pfx" />
   </ItemGroup>

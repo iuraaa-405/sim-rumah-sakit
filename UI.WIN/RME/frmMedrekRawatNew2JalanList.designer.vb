@@ -1457,7 +1457,7 @@ Partial Class frmMedrekRawatNew2JalanList
         '
         Me.lblSelisih.Appearance.Font = New System.Drawing.Font("Tahoma", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0,Byte))
         Me.lblSelisih.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None
-        Me.lblSelisih.Location = New System.Drawing.Point(529, 678)
+        Me.lblSelisih.Location = New System.Drawing.Point(444, 678)
         Me.lblSelisih.Name = "lblSelisih"
         Me.lblSelisih.Size = New System.Drawing.Size(184, 24)
         Me.lblSelisih.StyleController = Me.LayoutControl1
@@ -1470,7 +1470,7 @@ Partial Class frmMedrekRawatNew2JalanList
         Me.btnSave.Appearance.Options.UseFont = true
         Me.btnSave.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnSave.Image = CType(resources.GetObject("btnSave.Image"),System.Drawing.Image)
-        Me.btnSave.Location = New System.Drawing.Point(8, 708)
+        Me.btnSave.Location = New System.Drawing.Point(-77, 708)
         Me.btnSave.Name = "btnSave"
         Me.btnSave.Size = New System.Drawing.Size(340, 44)
         Me.btnSave.StyleController = Me.LayoutControl1
@@ -1481,7 +1481,7 @@ Partial Class frmMedrekRawatNew2JalanList
         '
         Me.LabelControl87.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LabelControl87.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None
-        Me.LabelControl87.Location = New System.Drawing.Point(354, 678)
+        Me.LabelControl87.Location = New System.Drawing.Point(269, 678)
         Me.LabelControl87.Name = "LabelControl87"
         Me.LabelControl87.Size = New System.Drawing.Size(169, 19)
         Me.LabelControl87.StyleController = Me.LayoutControl1
@@ -1492,7 +1492,7 @@ Partial Class frmMedrekRawatNew2JalanList
         '
         Me.lblTarifPaket.Appearance.Font = New System.Drawing.Font("Tahoma", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0,Byte))
         Me.lblTarifPaket.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None
-        Me.lblTarifPaket.Location = New System.Drawing.Point(529, 648)
+        Me.lblTarifPaket.Location = New System.Drawing.Point(444, 648)
         Me.lblTarifPaket.Name = "lblTarifPaket"
         Me.lblTarifPaket.Size = New System.Drawing.Size(184, 24)
         Me.lblTarifPaket.StyleController = Me.LayoutControl1
@@ -1505,7 +1505,7 @@ Partial Class frmMedrekRawatNew2JalanList
         Me.btnBATAL.Appearance.Options.UseFont = true
         Me.btnBATAL.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnBATAL.Image = CType(resources.GetObject("btnBATAL.Image"),System.Drawing.Image)
-        Me.btnBATAL.Location = New System.Drawing.Point(354, 708)
+        Me.btnBATAL.Location = New System.Drawing.Point(269, 708)
         Me.btnBATAL.Name = "btnBATAL"
         Me.btnBATAL.Size = New System.Drawing.Size(359, 44)
         Me.btnBATAL.StyleController = Me.LayoutControl1
@@ -1516,7 +1516,7 @@ Partial Class frmMedrekRawatNew2JalanList
         '
         Me.lblTarifInacbg.Appearance.Font = New System.Drawing.Font("Tahoma", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0,Byte))
         Me.lblTarifInacbg.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None
-        Me.lblTarifInacbg.Location = New System.Drawing.Point(529, 618)
+        Me.lblTarifInacbg.Location = New System.Drawing.Point(444, 618)
         Me.lblTarifInacbg.Name = "lblTarifInacbg"
         Me.lblTarifInacbg.Size = New System.Drawing.Size(184, 24)
         Me.lblTarifInacbg.StyleController = Me.LayoutControl1
@@ -1527,7 +1527,7 @@ Partial Class frmMedrekRawatNew2JalanList
         '
         Me.LabelControl86.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LabelControl86.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None
-        Me.LabelControl86.Location = New System.Drawing.Point(354, 648)
+        Me.LabelControl86.Location = New System.Drawing.Point(269, 648)
         Me.LabelControl86.Name = "LabelControl86"
         Me.LabelControl86.Size = New System.Drawing.Size(169, 19)
         Me.LabelControl86.StyleController = Me.LayoutControl1
@@ -1540,7 +1540,7 @@ Partial Class frmMedrekRawatNew2JalanList
         Me.txtNOMORANTRIAN.Appearance.BackColor = System.Drawing.Color.Silver
         Me.txtNOMORANTRIAN.Appearance.Font = New System.Drawing.Font("Tahoma", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0,Byte))
         Me.txtNOMORANTRIAN.Appearance.ForeColor = System.Drawing.Color.Black
-        Me.txtNOMORANTRIAN.Location = New System.Drawing.Point(485, 0)
+        Me.txtNOMORANTRIAN.Location = New System.Drawing.Point(400, 0)
         Me.txtNOMORANTRIAN.Name = "txtNOMORANTRIAN"
         Me.txtNOMORANTRIAN.Padding = New System.Windows.Forms.Padding(5)
         Me.txtNOMORANTRIAN.Size = New System.Drawing.Size(23, 45)
@@ -1552,7 +1552,7 @@ Partial Class frmMedrekRawatNew2JalanList
         '
         Me.lblTarifObatKronis.Appearance.Font = New System.Drawing.Font("Tahoma", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0,Byte))
         Me.lblTarifObatKronis.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None
-        Me.lblTarifObatKronis.Location = New System.Drawing.Point(155, 648)
+        Me.lblTarifObatKronis.Location = New System.Drawing.Point(70, 648)
         Me.lblTarifObatKronis.Name = "lblTarifObatKronis"
         Me.lblTarifObatKronis.Size = New System.Drawing.Size(193, 24)
         Me.lblTarifObatKronis.StyleController = Me.LayoutControl1
@@ -1562,7 +1562,7 @@ Partial Class frmMedrekRawatNew2JalanList
         'txtLayananRataRata
         '
         Me.txtLayananRataRata.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right),System.Windows.Forms.AnchorStyles)
-        Me.txtLayananRataRata.Location = New System.Drawing.Point(666, 5)
+        Me.txtLayananRataRata.Location = New System.Drawing.Point(581, 5)
         Me.txtLayananRataRata.Name = "txtLayananRataRata"
         Me.txtLayananRataRata.Properties.Appearance.ForeColor = System.Drawing.Color.Blue
         Me.txtLayananRataRata.Properties.Appearance.Options.UseForeColor = true
@@ -1574,7 +1574,7 @@ Partial Class frmMedrekRawatNew2JalanList
         '
         Me.LabelControl43.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LabelControl43.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None
-        Me.LabelControl43.Location = New System.Drawing.Point(354, 618)
+        Me.LabelControl43.Location = New System.Drawing.Point(269, 618)
         Me.LabelControl43.Name = "LabelControl43"
         Me.LabelControl43.Size = New System.Drawing.Size(169, 19)
         Me.LabelControl43.StyleController = Me.LayoutControl1
@@ -1587,7 +1587,7 @@ Partial Class frmMedrekRawatNew2JalanList
         Me.LabelControl30.Appearance.BackColor = System.Drawing.Color.Silver
         Me.LabelControl30.Appearance.Font = New System.Drawing.Font("Tahoma", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0,Byte))
         Me.LabelControl30.Appearance.ForeColor = System.Drawing.Color.Black
-        Me.LabelControl30.Location = New System.Drawing.Point(508, 0)
+        Me.LabelControl30.Location = New System.Drawing.Point(423, 0)
         Me.LabelControl30.Name = "LabelControl30"
         Me.LabelControl30.Padding = New System.Windows.Forms.Padding(5)
         Me.LabelControl30.Size = New System.Drawing.Size(153, 45)
@@ -1600,7 +1600,7 @@ Partial Class frmMedrekRawatNew2JalanList
         Me.lblTotalAntrian.Appearance.BackColor = System.Drawing.Color.Silver
         Me.lblTotalAntrian.Appearance.Font = New System.Drawing.Font("Tahoma", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0,Byte))
         Me.lblTotalAntrian.Appearance.ForeColor = System.Drawing.Color.Black
-        Me.lblTotalAntrian.Location = New System.Drawing.Point(0, 0)
+        Me.lblTotalAntrian.Location = New System.Drawing.Point(-85, 0)
         Me.lblTotalAntrian.Name = "lblTotalAntrian"
         Me.lblTotalAntrian.Padding = New System.Windows.Forms.Padding(5)
         Me.lblTotalAntrian.Size = New System.Drawing.Size(229, 45)
@@ -1613,7 +1613,7 @@ Partial Class frmMedrekRawatNew2JalanList
         Me.lblTotalTelayani.Appearance.BackColor = System.Drawing.Color.Silver
         Me.lblTotalTelayani.Appearance.Font = New System.Drawing.Font("Tahoma", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0,Byte))
         Me.lblTotalTelayani.Appearance.ForeColor = System.Drawing.Color.Black
-        Me.lblTotalTelayani.Location = New System.Drawing.Point(229, 0)
+        Me.lblTotalTelayani.Location = New System.Drawing.Point(144, 0)
         Me.lblTotalTelayani.Name = "lblTotalTelayani"
         Me.lblTotalTelayani.Padding = New System.Windows.Forms.Padding(5)
         Me.lblTotalTelayani.Size = New System.Drawing.Size(256, 45)
@@ -1625,7 +1625,7 @@ Partial Class frmMedrekRawatNew2JalanList
         '
         Me.LabelControl42.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LabelControl42.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None
-        Me.LabelControl42.Location = New System.Drawing.Point(8, 648)
+        Me.LabelControl42.Location = New System.Drawing.Point(-77, 648)
         Me.LabelControl42.Name = "LabelControl42"
         Me.LabelControl42.Size = New System.Drawing.Size(141, 19)
         Me.LabelControl42.StyleController = Me.LayoutControl1
@@ -1636,7 +1636,7 @@ Partial Class frmMedrekRawatNew2JalanList
         '
         Me.LabelControl23.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LabelControl23.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None
-        Me.LabelControl23.Location = New System.Drawing.Point(8, 205)
+        Me.LabelControl23.Location = New System.Drawing.Point(-77, 205)
         Me.LabelControl23.Name = "LabelControl23"
         Me.LabelControl23.Size = New System.Drawing.Size(14, 19)
         Me.LabelControl23.StyleController = Me.LayoutControl1
@@ -1647,7 +1647,7 @@ Partial Class frmMedrekRawatNew2JalanList
         '
         Me.lblTarifRS.Appearance.Font = New System.Drawing.Font("Tahoma", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0,Byte))
         Me.lblTarifRS.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None
-        Me.lblTarifRS.Location = New System.Drawing.Point(155, 618)
+        Me.lblTarifRS.Location = New System.Drawing.Point(70, 618)
         Me.lblTarifRS.Name = "lblTarifRS"
         Me.lblTarifRS.Size = New System.Drawing.Size(193, 24)
         Me.lblTarifRS.StyleController = Me.LayoutControl1
@@ -1658,7 +1658,7 @@ Partial Class frmMedrekRawatNew2JalanList
         '
         Me.LabelControl33.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LabelControl33.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None
-        Me.LabelControl33.Location = New System.Drawing.Point(8, 618)
+        Me.LabelControl33.Location = New System.Drawing.Point(-77, 618)
         Me.LabelControl33.Name = "LabelControl33"
         Me.LabelControl33.Size = New System.Drawing.Size(141, 19)
         Me.LabelControl33.StyleController = Me.LayoutControl1
@@ -1667,7 +1667,7 @@ Partial Class frmMedrekRawatNew2JalanList
         '
         'LabelControl19
         '
-        Me.LabelControl19.Location = New System.Drawing.Point(8, 230)
+        Me.LabelControl19.Location = New System.Drawing.Point(-77, 230)
         Me.LabelControl19.Name = "LabelControl19"
         Me.LabelControl19.Size = New System.Drawing.Size(5, 19)
         Me.LabelControl19.StyleController = Me.LayoutControl1
@@ -1676,7 +1676,7 @@ Partial Class frmMedrekRawatNew2JalanList
         '
         'LabelControl18
         '
-        Me.LabelControl18.Location = New System.Drawing.Point(8, 180)
+        Me.LabelControl18.Location = New System.Drawing.Point(-77, 180)
         Me.LabelControl18.Name = "LabelControl18"
         Me.LabelControl18.Size = New System.Drawing.Size(5, 19)
         Me.LabelControl18.StyleController = Me.LayoutControl1
@@ -1685,7 +1685,7 @@ Partial Class frmMedrekRawatNew2JalanList
         '
         'LabelControl17
         '
-        Me.LabelControl17.Location = New System.Drawing.Point(8, 155)
+        Me.LabelControl17.Location = New System.Drawing.Point(-77, 155)
         Me.LabelControl17.Name = "LabelControl17"
         Me.LabelControl17.Size = New System.Drawing.Size(5, 19)
         Me.LabelControl17.StyleController = Me.LayoutControl1
@@ -1694,7 +1694,7 @@ Partial Class frmMedrekRawatNew2JalanList
         '
         'LabelControl16
         '
-        Me.LabelControl16.Location = New System.Drawing.Point(8, 130)
+        Me.LabelControl16.Location = New System.Drawing.Point(-77, 130)
         Me.LabelControl16.Name = "LabelControl16"
         Me.LabelControl16.Size = New System.Drawing.Size(5, 19)
         Me.LabelControl16.StyleController = Me.LayoutControl1
@@ -1703,7 +1703,7 @@ Partial Class frmMedrekRawatNew2JalanList
         '
         'LabelControl15
         '
-        Me.LabelControl15.Location = New System.Drawing.Point(8, 105)
+        Me.LabelControl15.Location = New System.Drawing.Point(-77, 105)
         Me.LabelControl15.Name = "LabelControl15"
         Me.LabelControl15.Size = New System.Drawing.Size(5, 19)
         Me.LabelControl15.StyleController = Me.LayoutControl1
@@ -1712,7 +1712,7 @@ Partial Class frmMedrekRawatNew2JalanList
         '
         'LabelControl14
         '
-        Me.LabelControl14.Location = New System.Drawing.Point(8, 80)
+        Me.LabelControl14.Location = New System.Drawing.Point(-77, 80)
         Me.LabelControl14.Name = "LabelControl14"
         Me.LabelControl14.Size = New System.Drawing.Size(5, 19)
         Me.LabelControl14.StyleController = Me.LayoutControl1
@@ -1748,7 +1748,7 @@ Partial Class frmMedrekRawatNew2JalanList
         Me.PanelControl2.Controls.Add(Me.grdKDDEPARTMENT)
         Me.PanelControl2.Controls.Add(Me.deDATE)
         Me.PanelControl2.Controls.Add(Me.grdDPJP)
-        Me.PanelControl2.Location = New System.Drawing.Point(28, 80)
+        Me.PanelControl2.Location = New System.Drawing.Point(-57, 80)
         Me.PanelControl2.Name = "PanelControl2"
         Me.PanelControl2.Size = New System.Drawing.Size(685, 169)
         Me.PanelControl2.TabIndex = 68
@@ -2071,7 +2071,7 @@ Partial Class frmMedrekRawatNew2JalanList
         Me.Panel1.Controls.Add(Me.GroupControl8)
         Me.Panel1.Controls.Add(Me.GroupControl7)
         Me.Panel1.Controls.Add(Me.GroupControl6)
-        Me.Panel1.Location = New System.Drawing.Point(8, 419)
+        Me.Panel1.Location = New System.Drawing.Point(-77, 419)
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(705, 193)
         Me.Panel1.TabIndex = 62
@@ -2351,7 +2351,7 @@ Partial Class frmMedrekRawatNew2JalanList
         '
         'grvCPPT_Tindakan
         '
-        Me.grvCPPT_Tindakan.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.colCPPT_ISPERAWAT, Me.colCPPT_KDITEMTINDAKAN, Me.colCPPT_MEMOTINDAKAN, Me.colCPPT_KDUOMTINDAKAN, Me.colCPPT_JUMLAHTINDAKAN, Me.colCPPT_HARGATINDAKAN, Me.colCPPT_TOTALTINDAKAN, Me.colCPPT_ISBACA})
+        Me.grvCPPT_Tindakan.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.colCPPT_ISPERAWAT, Me.colCPPT_KDITEMTINDAKAN, Me.colCPPT_HARGATINDAKAN, Me.colCPPT_MEMOTINDAKAN, Me.colCPPT_KDUOMTINDAKAN, Me.colCPPT_JUMLAHTINDAKAN, Me.colCPPT_TOTALTINDAKAN, Me.colCPPT_ISBACA})
         Me.grvCPPT_Tindakan.GridControl = Me.grdCPPT_Tindakan
         Me.grvCPPT_Tindakan.Name = "grvCPPT_Tindakan"
         Me.grvCPPT_Tindakan.OptionsCustomization.AllowColumnMoving = false
@@ -2426,7 +2426,7 @@ Partial Class frmMedrekRawatNew2JalanList
         Me.colCPPT_MEMOTINDAKAN.FieldName = "MEMO"
         Me.colCPPT_MEMOTINDAKAN.Name = "colCPPT_MEMOTINDAKAN"
         Me.colCPPT_MEMOTINDAKAN.Visible = true
-        Me.colCPPT_MEMOTINDAKAN.VisibleIndex = 2
+        Me.colCPPT_MEMOTINDAKAN.VisibleIndex = 3
         Me.colCPPT_MEMOTINDAKAN.Width = 144
         '
         'RepositoryItemMemoExEdit1
@@ -2475,8 +2475,12 @@ Partial Class frmMedrekRawatNew2JalanList
         'colCPPT_HARGATINDAKAN
         '
         Me.colCPPT_HARGATINDAKAN.Caption = "Harga"
+        Me.colCPPT_HARGATINDAKAN.DisplayFormat.FormatString = "{0:n0}"
+        Me.colCPPT_HARGATINDAKAN.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
         Me.colCPPT_HARGATINDAKAN.FieldName = "HARGA"
         Me.colCPPT_HARGATINDAKAN.Name = "colCPPT_HARGATINDAKAN"
+        Me.colCPPT_HARGATINDAKAN.Visible = true
+        Me.colCPPT_HARGATINDAKAN.VisibleIndex = 2
         '
         'colCPPT_TOTALTINDAKAN
         '
@@ -5896,7 +5900,7 @@ Partial Class frmMedrekRawatNew2JalanList
         Me.grdListPasien.EmbeddedNavigator.Buttons.Edit.Visible = false
         Me.grdListPasien.EmbeddedNavigator.Buttons.EndEdit.Visible = false
         Me.grdListPasien.EmbeddedNavigator.Buttons.Remove.Visible = false
-        Me.grdListPasien.Location = New System.Drawing.Point(8, 255)
+        Me.grdListPasien.Location = New System.Drawing.Point(-77, 255)
         Me.grdListPasien.MainView = Me.grvListPasien
         Me.grdListPasien.Name = "grdListPasien"
         Me.grdListPasien.Size = New System.Drawing.Size(705, 121)
@@ -6002,7 +6006,7 @@ Partial Class frmMedrekRawatNew2JalanList
         Me.LayoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
         Me.LayoutControlGroup1.GroupBordersVisible = false
         Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.lGROUPLISTPASIEN, Me.lGROUPFORM, Me.lRawatJalan, Me.lRawatJalan_0, Me.lRawatJalan_2, Me.lRawatJalan_3, Me.lRawatJalan_1})
-        Me.LayoutControlGroup1.Location = New System.Drawing.Point(0, 0)
+        Me.LayoutControlGroup1.Location = New System.Drawing.Point(-85, 0)
         Me.LayoutControlGroup1.Name = "Root"
         Me.LayoutControlGroup1.Padding = New DevExpress.XtraLayout.Utils.Padding(0, 0, 0, 0)
         Me.LayoutControlGroup1.Size = New System.Drawing.Size(721, 760)

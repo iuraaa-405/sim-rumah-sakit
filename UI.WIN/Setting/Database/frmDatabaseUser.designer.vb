@@ -38,7 +38,7 @@ Partial Class frmDatabaseUser
         'LabelControl2
         '
         Me.LabelControl2.Location = New System.Drawing.Point(62, 66)
-        Me.LabelControl2.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.LabelControl2.Margin = New System.Windows.Forms.Padding(4)
         Me.LabelControl2.Name = "LabelControl2"
         Me.LabelControl2.Size = New System.Drawing.Size(75, 19)
         Me.LabelControl2.TabIndex = 1
@@ -47,7 +47,7 @@ Partial Class frmDatabaseUser
         'LabelControl1
         '
         Me.LabelControl1.Location = New System.Drawing.Point(82, 28)
-        Me.LabelControl1.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.LabelControl1.Margin = New System.Windows.Forms.Padding(4)
         Me.LabelControl1.Name = "LabelControl1"
         Me.LabelControl1.Size = New System.Drawing.Size(56, 19)
         Me.LabelControl1.TabIndex = 1
@@ -57,7 +57,7 @@ Partial Class frmDatabaseUser
         '
         Me.txtMainServer.EnterMoveNextControl = true
         Me.txtMainServer.Location = New System.Drawing.Point(156, 23)
-        Me.txtMainServer.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.txtMainServer.Margin = New System.Windows.Forms.Padding(4)
         Me.txtMainServer.Name = "txtMainServer"
         Me.txtMainServer.Size = New System.Drawing.Size(240, 26)
         Me.txtMainServer.TabIndex = 0
@@ -65,7 +65,7 @@ Partial Class frmDatabaseUser
         'btnSave
         '
         Me.btnSave.Location = New System.Drawing.Point(156, 181)
-        Me.btnSave.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.btnSave.Margin = New System.Windows.Forms.Padding(4)
         Me.btnSave.Name = "btnSave"
         Me.btnSave.Size = New System.Drawing.Size(112, 34)
         Me.btnSave.TabIndex = 4
@@ -74,7 +74,7 @@ Partial Class frmDatabaseUser
         'btnCancel
         '
         Me.btnCancel.Location = New System.Drawing.Point(278, 181)
-        Me.btnCancel.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.btnCancel.Margin = New System.Windows.Forms.Padding(4)
         Me.btnCancel.Name = "btnCancel"
         Me.btnCancel.Size = New System.Drawing.Size(112, 34)
         Me.btnCancel.TabIndex = 5
@@ -84,7 +84,7 @@ Partial Class frmDatabaseUser
         '
         Me.txtMainDatabase.EnterMoveNextControl = true
         Me.txtMainDatabase.Location = New System.Drawing.Point(156, 61)
-        Me.txtMainDatabase.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.txtMainDatabase.Margin = New System.Windows.Forms.Padding(4)
         Me.txtMainDatabase.Name = "txtMainDatabase"
         Me.txtMainDatabase.Size = New System.Drawing.Size(240, 26)
         Me.txtMainDatabase.TabIndex = 1
@@ -93,7 +93,7 @@ Partial Class frmDatabaseUser
         '
         Me.txtPassword.EnterMoveNextControl = true
         Me.txtPassword.Location = New System.Drawing.Point(156, 137)
-        Me.txtPassword.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.txtPassword.Margin = New System.Windows.Forms.Padding(4)
         Me.txtPassword.Name = "txtPassword"
         Me.txtPassword.Properties.PasswordChar = Global.Microsoft.VisualBasic.ChrW(42)
         Me.txtPassword.Size = New System.Drawing.Size(240, 26)
@@ -102,7 +102,7 @@ Partial Class frmDatabaseUser
         'LabelControl3
         '
         Me.LabelControl3.Location = New System.Drawing.Point(62, 142)
-        Me.LabelControl3.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.LabelControl3.Margin = New System.Windows.Forms.Padding(4)
         Me.LabelControl3.Name = "LabelControl3"
         Me.LabelControl3.Size = New System.Drawing.Size(78, 19)
         Me.LabelControl3.TabIndex = 1
@@ -111,7 +111,7 @@ Partial Class frmDatabaseUser
         'LabelControl4
         '
         Me.LabelControl4.Location = New System.Drawing.Point(93, 104)
-        Me.LabelControl4.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.LabelControl4.Margin = New System.Windows.Forms.Padding(4)
         Me.LabelControl4.Name = "LabelControl4"
         Me.LabelControl4.Size = New System.Drawing.Size(50, 19)
         Me.LabelControl4.TabIndex = 1
@@ -121,7 +121,7 @@ Partial Class frmDatabaseUser
         '
         Me.txtLogin.EnterMoveNextControl = true
         Me.txtLogin.Location = New System.Drawing.Point(156, 99)
-        Me.txtLogin.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.txtLogin.Margin = New System.Windows.Forms.Padding(4)
         Me.txtLogin.Name = "txtLogin"
         Me.txtLogin.Size = New System.Drawing.Size(240, 26)
         Me.txtLogin.TabIndex = 2
@@ -142,7 +142,7 @@ Partial Class frmDatabaseUser
         Me.Controls.Add(Me.txtLogin)
         Me.Controls.Add(Me.txtMainDatabase)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
-        Me.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.Margin = New System.Windows.Forms.Padding(4)
         Me.Name = "frmDatabaseUser"
         Me.ShowIcon = false
         Me.ShowInTaskbar = false

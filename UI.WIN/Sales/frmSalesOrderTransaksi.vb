@@ -791,6 +791,64 @@ Public Class frmSalesOrderTransaksi
         Try
             fn_Validate = True
 
+            If oFormMode = FORM_MODE.FORM_MODE_EDIT
+                'If entity.CATEGORY = 0 Then
+                '        sMODUL = "SORJ"
+                '    ElseIf entity.CATEGORY = 1 Then
+                '        sMODUL = "SORI"
+                '    ElseIf entity.CATEGORY = 2 Then
+                '        sMODUL = "SOLB"
+                '    ElseIf entity.CATEGORY = 3 Then
+                '        sMODUL = "SORD"
+                '    ElseIf entity.CATEGORY = 4 Then
+                '        sMODUL = "SOFM"
+                '    ElseIf entity.CATEGORY = 5 Then
+                '        sMODUL = "SOBD"
+                '    End If
+                If sNoId.Contains("SORJ") 
+                    If sCategoryBilling <> 0
+                        MsgBox("Kategori Billing " & sCategoryBilling & " Tidak sama dengan kode SORJ, Silahkan hapus billing terlebih dahulu jika ada perbaikan!", MsgBoxStyle.Exclamation, Me.Text)
+                        fn_Validate = False
+                        Exit Function
+                    End If
+                End If
+                If sNoId.Contains("SORI") 
+                    If sCategoryBilling <> 1
+                        MsgBox("Kategori Billing " & sCategoryBilling & " Tidak sama dengan kode SORI, Silahkan hapus billing terlebih dahulu jika ada perbaikan!", MsgBoxStyle.Exclamation, Me.Text)
+                        fn_Validate = False
+                        Exit Function
+                    End If
+                End If
+                If sNoId.Contains("SOLB") 
+                    If sCategoryBilling <> 2
+                        MsgBox("Kategori Billing " & sCategoryBilling & " Tidak sama dengan kode SOLB, Silahkan hapus billing terlebih dahulu jika ada perbaikan!", MsgBoxStyle.Exclamation, Me.Text)
+                        fn_Validate = False
+                        Exit Function
+                    End If
+                End If
+                If sNoId.Contains("SORD") 
+                    If sCategoryBilling <> 3
+                        MsgBox("Kategori Billing " & sCategoryBilling & " Tidak sama dengan kode SORD, Silahkan hapus billing terlebih dahulu jika ada perbaikan!", MsgBoxStyle.Exclamation, Me.Text)
+                        fn_Validate = False
+                        Exit Function
+                    End If
+                End If
+                If sNoId.Contains("SOFM") 
+                    If sCategoryBilling <> 4
+                        MsgBox("Kategori Billing " & sCategoryBilling & " Tidak sama dengan kode SOFM, Silahkan hapus billing terlebih dahulu jika ada perbaikan!", MsgBoxStyle.Exclamation, Me.Text)
+                        fn_Validate = False
+                        Exit Function
+                    End If
+                End If
+                If sNoId.Contains("SOBD") 
+                    If sCategoryBilling <> 5
+                        MsgBox("Kategori Billing " & sCategoryBilling & " Tidak sama dengan kode SOBD, Silahkan hapus billing terlebih dahulu jika ada perbaikan!", MsgBoxStyle.Exclamation, Me.Text)
+                        fn_Validate = False
+                        Exit Function
+                    End If
+                End If
+            End If
+
             If grdDOCTOR.Text = String.Empty Then
                 grdDOCTOR.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
                 grdDOCTOR.ErrorText = Statement.ErrorRequired

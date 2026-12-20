@@ -67,6 +67,7 @@ Public Class frmRequestRadiologi
             Try
                 picPrint.Enabled = ds.ISPRINT
                 picByhasilPasien.Enabled = ds.ISPRINT
+                picByhasilPasienLab.Enabled = ds.ISPRINT
                 picRefresh.Enabled = ds.ISVIEW
 
                 If ds.ISVIEW = True Then
@@ -80,6 +81,7 @@ Public Class frmRequestRadiologi
 
                 picPrint.Enabled = False
                 picByhasilPasien.Enabled = False
+                picByhasilPasienLab.Enabled = False
                 picRefresh.Enabled = False
             End Try
         Catch oErr As Exception
@@ -535,6 +537,7 @@ Public Class frmRequestRadiologi
             MsgBox("Belum Ada Hasil untuk Pasien ini", MsgBoxStyle.Exclamation, Me.Text)
         End If
     End Sub
+
     Private Function AppendArray(Of T)(ByVal thisArray() As T, ByVal itemToAppend As T) As T()
         If thisArray Is Nothing Then thisArray = New T() {}
         Dim tempList As List(Of T) = thisArray.ToList
@@ -991,6 +994,175 @@ Public Class frmRequestRadiologi
     End Sub
     Private Sub RawatInapToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RawatInapToolStripMenuItem.Click
         fn_LoadPdfViewerCPPTRANANP(normcek)
+    End Sub
+
+    Private Sub picByhasilPasienLab_Click(sender As Object, e As EventArgs) Handles picByhasilPasienLab.Click
+        If picByhasilPasien.Enabled = False Then Exit Sub
+
+        Dim NOrm As String = ""
+
+        If grv.GetFocusedRowCellValue("NOMORREKAMMEDIS") Is Nothing Then
+
+        Else
+            NOrm = grv.GetFocusedRowCellValue("NOMORREKAMMEDIS")
+        End If
+
+        If grv.GetFocusedRowCellValue("KDCUSTOMER") Is Nothing Then
+
+        Else
+            NOrm = grv.GetFocusedRowCellValue("KDCUSTOMER")
+        End If
+
+        If grv.GetFocusedRowCellValue("REKAMMEDIS") Is Nothing Then
+
+        Else
+            NOrm = grv.GetFocusedRowCellValue("REKAMMEDIS")
+        End If
+
+
+        Dim FolderSimpan = "C:/Source/RMEHASILLAB/"
+        Dim oRME As New RME.clsRME
+        Dim oSalesOrder As New Sales.clsSalesOrderTransaksi
+
+        If Not IO.Directory.Exists(FolderSimpan) Then
+            IO.Directory.CreateDirectory(FolderSimpan)
+        Else
+            oRME.DeleteDirectory(FolderSimpan)
+            IO.Directory.CreateDirectory(FolderSimpan)
+        End If
+
+        If sHargaApotik = False Then
+            Try
+                Dim arrfname2 As New List(Of String)()
+
+                For Each xloop In oSalesOrder.GetDataByRM(NOrm)
+                    Dim ds = oSalesOrder.GetData(xloop.KDSOTRANSAKSI)
+                    Dim Alamat2 As String = FolderSimpan & xloop.KDSOTRANSAKSI & Now.ToString("yyyyMMddHHmmss") & ".pdf"
+
+                    If ds IsNot Nothing Then
+                        Try
+                            Dim oHasilLab As New Grouper.clsHasiLab
+                            Dim dsHasil = oHasilLab.GetDataDetailTransaksiFirst(ds.KDSOTRANSAKSI)
+
+                            If dsHasil IsNot Nothing Then
+                                sSIPNIP = ds.S_SO_TRANSAKSI_D_HASIL_LABORATORIUMs.FirstOrDefault.M_DOCTOR.SIP
+                                sUSIA = oRME.GetUmurPasien(ds.DATE, ds.S_PENDAFTARAN_KUNJUNGAN.S_PENDAFTARAN_H.M_CUSTOMER.TANGGALLAHIR)
+
+                                Dim rpt As New xtraHasilLabSementara
+
+                                rpt.ShowPrintMarginsWarning = False
+                                rpt.Watermark.Text = sWATERMARK
+                                rpt.bindingSource.DataSource = ds
+                                rpt.ExportToPdf(Alamat2)
+
+                                If FileIO.FileSystem.FileExists(Alamat2) Then
+                                    arrfname2.Add(Alamat2)
+                                End If
+                            End If
+                        Catch ex As Exception
+
+                        End Try
+                    End If
+                Next
+
+                Dim sinputFiles2() As String = {}
+                For Each ifname In arrfname2
+                    sinputFiles2 = AppendArray(sinputFiles2, ifname)
+                Next
+
+                Dim AlamatMerge As String = FolderSimpan & Now.ToString("yyyyMMddHHmmss") & "XZHASIL" & ".pdf"
+
+                'If System.IO.File.Exists(AlamatMerge) Then
+                '    PdfViewerAsesmenMedis.LoadDocument(AlamatMerge)
+                'End If
+                frmMedrekRawatNew2JalanList.MergePdfFiles(sinputFiles2, AlamatMerge)
+
+                If FileIO.FileSystem.FileExists(AlamatMerge) Then
+
+                    Dim frmPopPDF As New frmPopPDF
+                    Try
+                        frmPopPDF.fn_LoadMe(AlamatMerge)
+                        frmPopPDF.ShowDialog(Me)
+                    Catch oErr As Exception
+                        MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+                    Finally
+                        If Not frmPopPDF Is Nothing Then frmCustomer.Dispose()
+                        frmPopPDF = Nothing
+                    End Try
+                Else
+                    MsgBox("Belum Ada Hasil untuk Pasien ini", MsgBoxStyle.Exclamation, Me.Text)
+                End If
+            Catch oErr As Exception
+                MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+            End Try
+        Else
+            Try
+                Dim arrfname2 As New List(Of String)()
+
+                For Each xloop In oSalesOrder.GetDataByRM(NOrm)
+                    Dim ds = oSalesOrder.GetData(xloop.KDSOTRANSAKSI)
+                    Dim Alamat2 As String = FolderSimpan & xloop.KDSOTRANSAKSI & Now.ToString("yyyyMMddHHmmss") & ".pdf"
+
+                    If ds IsNot Nothing Then
+                        Try
+                            Dim oHasilLab As New Grouper.clsHasiLab
+                            Dim dsHasil = oHasilLab.GetDataDetailTransaksiFirst(ds.KDSOTRANSAKSI)
+
+                            If dsHasil IsNot Nothing Then
+                                sSIPNIP = ds.S_SO_TRANSAKSI_D_HASIL_LABORATORIUMs.FirstOrDefault.M_DOCTOR.SIP
+                                sUSIA = oRME.GetUmurPasien(ds.DATE, ds.S_PENDAFTARAN_KUNJUNGAN.S_PENDAFTARAN_H.M_CUSTOMER.TANGGALLAHIR)
+
+                                Dim rpt As New xtraHasilLabSementaraVersi2
+
+                                rpt.ShowPrintMarginsWarning = False
+                                rpt.Watermark.Text = sWATERMARK
+                                rpt.bindingSource.DataSource = ds
+                                rpt.ExportToPdf(Alamat2)
+
+                                If FileIO.FileSystem.FileExists(Alamat2) Then
+                                    arrfname2.Add(Alamat2)
+                                End If
+                            End If
+
+                        Catch ex As Exception
+
+                        End Try
+
+                    End If
+                Next
+
+                Dim sinputFiles2() As String = {}
+                For Each ifname In arrfname2
+                    sinputFiles2 = AppendArray(sinputFiles2, ifname)
+                Next
+
+                Dim AlamatMerge As String = FolderSimpan & Now.ToString("yyyyMMddHHmmss") & "XZHASIL" & ".pdf"
+
+                frmMedrekRawatNew2JalanList.MergePdfFiles(sinputFiles2, AlamatMerge)
+
+                If FileIO.FileSystem.FileExists(AlamatMerge) Then
+
+                    'If System.IO.File.Exists(AlamatMerge) Then
+                    '    PdfViewerAsesmenMedis.LoadDocument(AlamatMerge)
+                    'End If
+                    Dim frmPopPDF As New frmPopPDF
+                    Try
+                        frmPopPDF.fn_LoadMe(AlamatMerge)
+                        frmPopPDF.ShowDialog(Me)
+                    Catch oErr As Exception
+                        MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+                    Finally
+                        If Not frmPopPDF Is Nothing Then frmCustomer.Dispose()
+                        frmPopPDF = Nothing
+                    End Try
+                Else
+                    MsgBox("Belum Ada Hasil untuk Pasien ini", MsgBoxStyle.Exclamation, Me.Text)
+                End If
+
+            Catch oErr As Exception
+                MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+            End Try
+        End If
     End Sub
 #End Region
 End Class

@@ -171,6 +171,9 @@ Partial Class frmCustomer
         Me.lKARTUBPJS = New DevExpress.XtraLayout.LayoutControlItem()
         Me.lSTATUSHIDUP = New DevExpress.XtraLayout.LayoutControlItem()
         Me.LayoutControlItem17 = New DevExpress.XtraLayout.LayoutControlItem()
+        Me.chkValidasiNIKdanBPJS = New DevExpress.XtraEditors.CheckEdit()
+        Me.LayoutControlItem14 = New DevExpress.XtraLayout.LayoutControlItem()
+        Me.EmptySpaceItem2 = New DevExpress.XtraLayout.EmptySpaceItem()
         CType(Me.layoutControl,System.ComponentModel.ISupportInitialize).BeginInit
         Me.layoutControl.SuspendLayout
         CType(Me.cboJENISKELAMIN.Properties,System.ComponentModel.ISupportInitialize).BeginInit
@@ -295,10 +298,14 @@ Partial Class frmCustomer
         CType(Me.lKARTUBPJS,System.ComponentModel.ISupportInitialize).BeginInit
         CType(Me.lSTATUSHIDUP,System.ComponentModel.ISupportInitialize).BeginInit
         CType(Me.LayoutControlItem17,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.chkValidasiNIKdanBPJS.Properties,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.LayoutControlItem14,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.EmptySpaceItem2,System.ComponentModel.ISupportInitialize).BeginInit
         Me.SuspendLayout
         '
         'layoutControl
         '
+        Me.layoutControl.Controls.Add(Me.chkValidasiNIKdanBPJS)
         Me.layoutControl.Controls.Add(Me.lblIDSATUSEHAT)
         Me.layoutControl.Controls.Add(Me.cboJENISKELAMIN)
         Me.layoutControl.Controls.Add(Me.txtBILL_COUNTRY)
@@ -351,22 +358,22 @@ Partial Class frmCustomer
         Me.lblIDSATUSEHAT.Appearance.ForeColor = System.Drawing.Color.Blue
         Me.lblIDSATUSEHAT.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center
         Me.lblIDSATUSEHAT.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None
-        Me.lblIDSATUSEHAT.Location = New System.Drawing.Point(740, 50)
+        Me.lblIDSATUSEHAT.Location = New System.Drawing.Point(692, 50)
         Me.lblIDSATUSEHAT.Name = "lblIDSATUSEHAT"
-        Me.lblIDSATUSEHAT.Size = New System.Drawing.Size(378, 29)
+        Me.lblIDSATUSEHAT.Size = New System.Drawing.Size(183, 29)
         Me.lblIDSATUSEHAT.StyleController = Me.layoutControl
         Me.lblIDSATUSEHAT.TabIndex = 32
         Me.lblIDSATUSEHAT.Text = "-"
         '
         'cboJENISKELAMIN
         '
-        Me.cboJENISKELAMIN.Location = New System.Drawing.Point(740, 252)
+        Me.cboJENISKELAMIN.Location = New System.Drawing.Point(692, 252)
         Me.cboJENISKELAMIN.MenuManager = Me.barManager
         Me.cboJENISKELAMIN.Name = "cboJENISKELAMIN"
         Me.cboJENISKELAMIN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.cboJENISKELAMIN.Properties.Items.AddRange(New Object() {"Perempuan", "Laki-laki", "Tidak diketahui", "Tidak dapat ditentukan", "Tidak mengisi"})
         Me.cboJENISKELAMIN.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor
-        Me.cboJENISKELAMIN.Size = New System.Drawing.Size(378, 26)
+        Me.cboJENISKELAMIN.Size = New System.Drawing.Size(426, 26)
         Me.cboJENISKELAMIN.StyleController = Me.layoutControl
         Me.cboJENISKELAMIN.TabIndex = 31
         '
@@ -490,9 +497,9 @@ Partial Class frmCustomer
         'txtBILL_COUNTRY
         '
         Me.txtBILL_COUNTRY.EnterMoveNextControl = true
-        Me.txtBILL_COUNTRY.Location = New System.Drawing.Point(740, 284)
+        Me.txtBILL_COUNTRY.Location = New System.Drawing.Point(692, 284)
         Me.txtBILL_COUNTRY.Name = "txtBILL_COUNTRY"
-        Me.txtBILL_COUNTRY.Size = New System.Drawing.Size(378, 26)
+        Me.txtBILL_COUNTRY.Size = New System.Drawing.Size(426, 26)
         Me.txtBILL_COUNTRY.StyleController = Me.layoutControl
         Me.txtBILL_COUNTRY.TabIndex = 10
         '
@@ -501,7 +508,7 @@ Partial Class frmCustomer
         Me.txtJENISPESERTA.EnterMoveNextControl = true
         Me.txtJENISPESERTA.Location = New System.Drawing.Point(143, 82)
         Me.txtJENISPESERTA.Name = "txtJENISPESERTA"
-        Me.txtJENISPESERTA.Size = New System.Drawing.Size(451, 26)
+        Me.txtJENISPESERTA.Size = New System.Drawing.Size(403, 26)
         Me.txtJENISPESERTA.StyleController = Me.layoutControl
         Me.txtJENISPESERTA.TabIndex = 9
         '
@@ -511,7 +518,7 @@ Partial Class frmCustomer
         Me.txtKDCUSTOMERLAMA.EnterMoveNextControl = true
         Me.txtKDCUSTOMERLAMA.Location = New System.Drawing.Point(386, 18)
         Me.txtKDCUSTOMERLAMA.Name = "txtKDCUSTOMERLAMA"
-        Me.txtKDCUSTOMERLAMA.Size = New System.Drawing.Size(208, 26)
+        Me.txtKDCUSTOMERLAMA.Size = New System.Drawing.Size(160, 26)
         Me.txtKDCUSTOMERLAMA.StyleController = Me.layoutControl
         Me.txtKDCUSTOMERLAMA.TabIndex = 11
         '
@@ -519,7 +526,7 @@ Partial Class frmCustomer
         '
         Me.btnAddPerusahaan.Location = New System.Drawing.Point(516, 266)
         Me.btnAddPerusahaan.Name = "btnAddPerusahaan"
-        Me.btnAddPerusahaan.Size = New System.Drawing.Size(78, 32)
+        Me.btnAddPerusahaan.Size = New System.Drawing.Size(30, 32)
         Me.btnAddPerusahaan.StyleController = Me.layoutControl
         Me.btnAddPerusahaan.TabIndex = 30
         Me.btnAddPerusahaan.Text = "+"
@@ -528,7 +535,7 @@ Partial Class frmCustomer
         '
         Me.btnAddKesatuan.Location = New System.Drawing.Point(516, 152)
         Me.btnAddKesatuan.Name = "btnAddKesatuan"
-        Me.btnAddKesatuan.Size = New System.Drawing.Size(78, 32)
+        Me.btnAddKesatuan.Size = New System.Drawing.Size(30, 32)
         Me.btnAddKesatuan.StyleController = Me.layoutControl
         Me.btnAddKesatuan.TabIndex = 30
         Me.btnAddKesatuan.Text = "+"
@@ -539,7 +546,7 @@ Partial Class frmCustomer
         Me.btnAddPenjamin.Appearance.Options.UseFont = true
         Me.btnAddPenjamin.Location = New System.Drawing.Point(516, 114)
         Me.btnAddPenjamin.Name = "btnAddPenjamin"
-        Me.btnAddPenjamin.Size = New System.Drawing.Size(78, 32)
+        Me.btnAddPenjamin.Size = New System.Drawing.Size(30, 32)
         Me.btnAddPenjamin.StyleController = Me.layoutControl
         Me.btnAddPenjamin.TabIndex = 30
         Me.btnAddPenjamin.Text = "+"
@@ -652,7 +659,7 @@ Partial Class frmCustomer
         '
         Me.btnAddPangkat.Location = New System.Drawing.Point(516, 190)
         Me.btnAddPangkat.Name = "btnAddPangkat"
-        Me.btnAddPangkat.Size = New System.Drawing.Size(78, 32)
+        Me.btnAddPangkat.Size = New System.Drawing.Size(30, 32)
         Me.btnAddPangkat.StyleController = Me.layoutControl
         Me.btnAddPangkat.TabIndex = 29
         Me.btnAddPangkat.Text = "+"
@@ -661,7 +668,7 @@ Partial Class frmCustomer
         '
         Me.btnAddStatusKeluarga.Location = New System.Drawing.Point(516, 342)
         Me.btnAddStatusKeluarga.Name = "btnAddStatusKeluarga"
-        Me.btnAddStatusKeluarga.Size = New System.Drawing.Size(78, 32)
+        Me.btnAddStatusKeluarga.Size = New System.Drawing.Size(30, 32)
         Me.btnAddStatusKeluarga.StyleController = Me.layoutControl
         Me.btnAddStatusKeluarga.TabIndex = 28
         Me.btnAddStatusKeluarga.Text = "+"
@@ -670,7 +677,7 @@ Partial Class frmCustomer
         '
         Me.btnAddPekerjaan.Location = New System.Drawing.Point(516, 228)
         Me.btnAddPekerjaan.Name = "btnAddPekerjaan"
-        Me.btnAddPekerjaan.Size = New System.Drawing.Size(78, 32)
+        Me.btnAddPekerjaan.Size = New System.Drawing.Size(30, 32)
         Me.btnAddPekerjaan.StyleController = Me.layoutControl
         Me.btnAddPekerjaan.TabIndex = 29
         Me.btnAddPekerjaan.Text = "+"
@@ -679,7 +686,7 @@ Partial Class frmCustomer
         '
         Me.btnAddSuku.Location = New System.Drawing.Point(516, 304)
         Me.btnAddSuku.Name = "btnAddSuku"
-        Me.btnAddSuku.Size = New System.Drawing.Size(78, 32)
+        Me.btnAddSuku.Size = New System.Drawing.Size(30, 32)
         Me.btnAddSuku.StyleController = Me.layoutControl
         Me.btnAddSuku.TabIndex = 28
         Me.btnAddSuku.Text = "+"
@@ -688,9 +695,9 @@ Partial Class frmCustomer
         '
         Me.txtKARTUBPJS.EditValue = ""
         Me.txtKARTUBPJS.EnterMoveNextControl = true
-        Me.txtKARTUBPJS.Location = New System.Drawing.Point(740, 85)
+        Me.txtKARTUBPJS.Location = New System.Drawing.Point(692, 85)
         Me.txtKARTUBPJS.Name = "txtKARTUBPJS"
-        Me.txtKARTUBPJS.Size = New System.Drawing.Size(235, 26)
+        Me.txtKARTUBPJS.Size = New System.Drawing.Size(183, 26)
         Me.txtKARTUBPJS.StyleController = Me.layoutControl
         Me.txtKARTUBPJS.TabIndex = 10
         '
@@ -700,7 +707,7 @@ Partial Class frmCustomer
         Me.txtNAMAKELUARGA.EnterMoveNextControl = true
         Me.txtNAMAKELUARGA.Location = New System.Drawing.Point(143, 380)
         Me.txtNAMAKELUARGA.Name = "txtNAMAKELUARGA"
-        Me.txtNAMAKELUARGA.Size = New System.Drawing.Size(451, 26)
+        Me.txtNAMAKELUARGA.Size = New System.Drawing.Size(403, 26)
         Me.txtNAMAKELUARGA.StyleController = Me.layoutControl
         Me.txtNAMAKELUARGA.TabIndex = 11
         '
@@ -738,12 +745,12 @@ Partial Class frmCustomer
         '
         'chkSTATUSHIDUP
         '
-        Me.chkSTATUSHIDUP.Location = New System.Drawing.Point(981, 85)
+        Me.chkSTATUSHIDUP.Location = New System.Drawing.Point(891, 76)
         Me.chkSTATUSHIDUP.MenuManager = Me.barManager
         Me.chkSTATUSHIDUP.Name = "chkSTATUSHIDUP"
         Me.chkSTATUSHIDUP.Properties.Caption = "Status Hidup?"
         Me.chkSTATUSHIDUP.Properties.NullStyle = DevExpress.XtraEditors.Controls.StyleIndeterminate.Unchecked
-        Me.chkSTATUSHIDUP.Size = New System.Drawing.Size(137, 23)
+        Me.chkSTATUSHIDUP.Size = New System.Drawing.Size(227, 23)
         Me.chkSTATUSHIDUP.StyleController = Me.layoutControl
         Me.chkSTATUSHIDUP.TabIndex = 15
         Me.chkSTATUSHIDUP.TabStop = false
@@ -752,13 +759,13 @@ Partial Class frmCustomer
         '
         Me.deTANGGLLAHIR.EditValue = Nothing
         Me.deTANGGLLAHIR.EnterMoveNextControl = true
-        Me.deTANGGLLAHIR.Location = New System.Drawing.Point(740, 181)
+        Me.deTANGGLLAHIR.Location = New System.Drawing.Point(692, 181)
         Me.deTANGGLLAHIR.Name = "deTANGGLLAHIR"
         Me.deTANGGLLAHIR.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.deTANGGLLAHIR.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.deTANGGLLAHIR.Properties.Mask.EditMask = "dd/MM/yyyy HH:mm"
         Me.deTANGGLLAHIR.Properties.Mask.UseMaskAsDisplayFormat = true
-        Me.deTANGGLLAHIR.Size = New System.Drawing.Size(378, 26)
+        Me.deTANGGLLAHIR.Size = New System.Drawing.Size(426, 26)
         Me.deTANGGLLAHIR.StyleController = Me.layoutControl
         Me.deTANGGLLAHIR.TabIndex = 5
         '
@@ -766,9 +773,9 @@ Partial Class frmCustomer
         '
         Me.txtTEMPATLAHIR.EditValue = ""
         Me.txtTEMPATLAHIR.EnterMoveNextControl = true
-        Me.txtTEMPATLAHIR.Location = New System.Drawing.Point(740, 149)
+        Me.txtTEMPATLAHIR.Location = New System.Drawing.Point(692, 149)
         Me.txtTEMPATLAHIR.Name = "txtTEMPATLAHIR"
-        Me.txtTEMPATLAHIR.Size = New System.Drawing.Size(378, 26)
+        Me.txtTEMPATLAHIR.Size = New System.Drawing.Size(426, 26)
         Me.txtTEMPATLAHIR.StyleController = Me.layoutControl
         Me.txtTEMPATLAHIR.TabIndex = 10
         '
@@ -808,41 +815,41 @@ Partial Class frmCustomer
         '
         Me.txtNRP.EditValue = ""
         Me.txtNRP.EnterMoveNextControl = true
-        Me.txtNRP.Location = New System.Drawing.Point(740, 117)
+        Me.txtNRP.Location = New System.Drawing.Point(692, 117)
         Me.txtNRP.Name = "txtNRP"
-        Me.txtNRP.Size = New System.Drawing.Size(378, 26)
+        Me.txtNRP.Size = New System.Drawing.Size(426, 26)
         Me.txtNRP.StyleController = Me.layoutControl
         Me.txtNRP.TabIndex = 11
         '
         'rbWNI
         '
-        Me.rbWNI.Location = New System.Drawing.Point(740, 213)
+        Me.rbWNI.Location = New System.Drawing.Point(692, 213)
         Me.rbWNI.MenuManager = Me.barManager
         Me.rbWNI.Name = "rbWNI"
         Me.rbWNI.Properties.Items.AddRange(New DevExpress.XtraEditors.Controls.RadioGroupItem() {New DevExpress.XtraEditors.Controls.RadioGroupItem(Nothing, "Ya"), New DevExpress.XtraEditors.Controls.RadioGroupItem(Nothing, "Bukan")})
-        Me.rbWNI.Size = New System.Drawing.Size(378, 33)
+        Me.rbWNI.Size = New System.Drawing.Size(426, 33)
         Me.rbWNI.StyleController = Me.layoutControl
         Me.rbWNI.TabIndex = 25
         '
         'cboKDSTATUSKAWIN
         '
-        Me.cboKDSTATUSKAWIN.Location = New System.Drawing.Point(740, 348)
+        Me.cboKDSTATUSKAWIN.Location = New System.Drawing.Point(692, 348)
         Me.cboKDSTATUSKAWIN.Name = "cboKDSTATUSKAWIN"
         Me.cboKDSTATUSKAWIN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.cboKDSTATUSKAWIN.Properties.Items.AddRange(New Object() {"BELUM MENIKAH", "MENIKAH", "JANDA", "DUDA", "-"})
         Me.cboKDSTATUSKAWIN.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor
-        Me.cboKDSTATUSKAWIN.Size = New System.Drawing.Size(378, 26)
+        Me.cboKDSTATUSKAWIN.Size = New System.Drawing.Size(426, 26)
         Me.cboKDSTATUSKAWIN.StyleController = Me.layoutControl
         Me.cboKDSTATUSKAWIN.TabIndex = 7
         '
         'cboKDGOLONGANDARAH
         '
-        Me.cboKDGOLONGANDARAH.Location = New System.Drawing.Point(740, 316)
+        Me.cboKDGOLONGANDARAH.Location = New System.Drawing.Point(692, 316)
         Me.cboKDGOLONGANDARAH.Name = "cboKDGOLONGANDARAH"
         Me.cboKDGOLONGANDARAH.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.cboKDGOLONGANDARAH.Properties.Items.AddRange(New Object() {"A", "B", "AB", "O", "-"})
         Me.cboKDGOLONGANDARAH.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor
-        Me.cboKDGOLONGANDARAH.Size = New System.Drawing.Size(378, 26)
+        Me.cboKDGOLONGANDARAH.Size = New System.Drawing.Size(426, 26)
         Me.cboKDGOLONGANDARAH.StyleController = Me.layoutControl
         Me.cboKDGOLONGANDARAH.TabIndex = 6
         '
@@ -850,14 +857,14 @@ Partial Class frmCustomer
         '
         Me.grdKDAGAMA.EditValue = ""
         Me.grdKDAGAMA.EnterMoveNextControl = true
-        Me.grdKDAGAMA.Location = New System.Drawing.Point(740, 412)
+        Me.grdKDAGAMA.Location = New System.Drawing.Point(692, 412)
         Me.grdKDAGAMA.MenuManager = Me.barManager
         Me.grdKDAGAMA.Name = "grdKDAGAMA"
         Me.grdKDAGAMA.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDAGAMA.Properties.NullText = ""
         Me.grdKDAGAMA.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdKDAGAMA.Properties.View = Me.GridView6
-        Me.grdKDAGAMA.Size = New System.Drawing.Size(378, 26)
+        Me.grdKDAGAMA.Size = New System.Drawing.Size(426, 26)
         Me.grdKDAGAMA.StyleController = Me.layoutControl
         Me.grdKDAGAMA.TabIndex = 23
         '
@@ -921,7 +928,7 @@ Partial Class frmCustomer
         Me.grdKDPENDIDIKAN.Properties.NullText = ""
         Me.grdKDPENDIDIKAN.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdKDPENDIDIKAN.Properties.View = Me.GridView3
-        Me.grdKDPENDIDIKAN.Size = New System.Drawing.Size(451, 26)
+        Me.grdKDPENDIDIKAN.Size = New System.Drawing.Size(403, 26)
         Me.grdKDPENDIDIKAN.StyleController = Me.layoutControl
         Me.grdKDPENDIDIKAN.TabIndex = 23
         '
@@ -946,14 +953,14 @@ Partial Class frmCustomer
         '
         Me.grdKDGOLONGAN.EditValue = ""
         Me.grdKDGOLONGAN.EnterMoveNextControl = true
-        Me.grdKDGOLONGAN.Location = New System.Drawing.Point(740, 380)
+        Me.grdKDGOLONGAN.Location = New System.Drawing.Point(692, 380)
         Me.grdKDGOLONGAN.MenuManager = Me.barManager
         Me.grdKDGOLONGAN.Name = "grdKDGOLONGAN"
         Me.grdKDGOLONGAN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDGOLONGAN.Properties.NullText = ""
         Me.grdKDGOLONGAN.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdKDGOLONGAN.Properties.View = Me.GridView2
-        Me.grdKDGOLONGAN.Size = New System.Drawing.Size(378, 26)
+        Me.grdKDGOLONGAN.Size = New System.Drawing.Size(426, 26)
         Me.grdKDGOLONGAN.StyleController = Me.layoutControl
         Me.grdKDGOLONGAN.TabIndex = 23
         '
@@ -1010,9 +1017,9 @@ Partial Class frmCustomer
         '
         Me.txtKTP.EditValue = ""
         Me.txtKTP.EnterMoveNextControl = true
-        Me.txtKTP.Location = New System.Drawing.Point(740, 18)
+        Me.txtKTP.Location = New System.Drawing.Point(692, 18)
         Me.txtKTP.Name = "txtKTP"
-        Me.txtKTP.Size = New System.Drawing.Size(286, 26)
+        Me.txtKTP.Size = New System.Drawing.Size(183, 26)
         Me.txtKTP.StyleController = Me.layoutControl
         Me.txtKTP.TabIndex = 10
         '
@@ -1028,12 +1035,12 @@ Partial Class frmCustomer
         '
         'chkISACTIVE
         '
-        Me.chkISACTIVE.Location = New System.Drawing.Point(1032, 18)
+        Me.chkISACTIVE.Location = New System.Drawing.Point(891, 47)
         Me.chkISACTIVE.MenuManager = Me.barManager
         Me.chkISACTIVE.Name = "chkISACTIVE"
         Me.chkISACTIVE.Properties.Caption = "Active?"
         Me.chkISACTIVE.Properties.NullStyle = DevExpress.XtraEditors.Controls.StyleIndeterminate.Unchecked
-        Me.chkISACTIVE.Size = New System.Drawing.Size(86, 23)
+        Me.chkISACTIVE.Size = New System.Drawing.Size(227, 23)
         Me.chkISACTIVE.StyleController = Me.layoutControl
         Me.chkISACTIVE.TabIndex = 14
         Me.chkISACTIVE.TabStop = false
@@ -1485,7 +1492,7 @@ Partial Class frmCustomer
         Me.txtNAME_DISPLAY.EnterMoveNextControl = true
         Me.txtNAME_DISPLAY.Location = New System.Drawing.Point(143, 50)
         Me.txtNAME_DISPLAY.Name = "txtNAME_DISPLAY"
-        Me.txtNAME_DISPLAY.Size = New System.Drawing.Size(451, 26)
+        Me.txtNAME_DISPLAY.Size = New System.Drawing.Size(403, 26)
         Me.txtNAME_DISPLAY.StyleController = Me.layoutControl
         Me.txtNAME_DISPLAY.TabIndex = 9
         '
@@ -1494,7 +1501,7 @@ Partial Class frmCustomer
         Me.LayoutControlGroup1.CustomizationFormText = "LayoutControlGroup1"
         Me.LayoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
         Me.LayoutControlGroup1.GroupBordersVisible = false
-        Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.lNAME_DISPLAY, Me.LayoutControlItem9, Me.lRM, Me.lGOLONGAN, Me.lPEKERJAAN, Me.lSTATUSKAWIN, Me.lKTP, Me.lNRP, Me.LayoutControlItem5, Me.lKESATUAN, Me.lPERUSAHAAN, Me.lPENJAMIN, Me.LayoutControlItem2, Me.LayoutControlItem3, Me.LayoutControlItem8, Me.lKDSTATUSKELUARGA, Me.LayoutControlItem6, Me.lPANGKAT, Me.LayoutControlItem7, Me.lGOLONGANDARAH, Me.lAGAMA, Me.lSUKU, Me.LayoutControlItem4, Me.lWNI, Me.lNAMAKELUARGA, Me.lTANGGALLAHIR, Me.lTEMPATLAHIR, Me.lPENDIDIKAN, Me.LayoutControlItem10, Me.EmptySpaceItem1, Me.LayoutControlItem11, Me.lBILL_COUNTRY, Me.LayoutControlItem1, Me.lJENISKELAMIN, Me.lKARTUBPJS, Me.lSTATUSHIDUP, Me.LayoutControlItem17})
+        Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.lNAME_DISPLAY, Me.LayoutControlItem9, Me.lRM, Me.lGOLONGAN, Me.lPEKERJAAN, Me.lSTATUSKAWIN, Me.lKTP, Me.lNRP, Me.LayoutControlItem5, Me.lKESATUAN, Me.lPERUSAHAAN, Me.lPENJAMIN, Me.LayoutControlItem2, Me.LayoutControlItem3, Me.LayoutControlItem8, Me.lKDSTATUSKELUARGA, Me.LayoutControlItem6, Me.lPANGKAT, Me.LayoutControlItem7, Me.lGOLONGANDARAH, Me.lAGAMA, Me.lSUKU, Me.LayoutControlItem4, Me.lWNI, Me.lNAMAKELUARGA, Me.lTANGGALLAHIR, Me.lTEMPATLAHIR, Me.lPENDIDIKAN, Me.LayoutControlItem10, Me.EmptySpaceItem1, Me.LayoutControlItem11, Me.lBILL_COUNTRY, Me.LayoutControlItem1, Me.lJENISKELAMIN, Me.lKARTUBPJS, Me.lSTATUSHIDUP, Me.LayoutControlItem17, Me.EmptySpaceItem2, Me.LayoutControlItem14})
         Me.LayoutControlGroup1.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup1.Name = "Root"
         Me.LayoutControlGroup1.Size = New System.Drawing.Size(1136, 762)
@@ -1508,7 +1515,7 @@ Partial Class frmCustomer
         Me.lNAME_DISPLAY.CustomizationFormText = "Display Name * :"
         Me.lNAME_DISPLAY.Location = New System.Drawing.Point(0, 32)
         Me.lNAME_DISPLAY.Name = "lNAME_DISPLAY"
-        Me.lNAME_DISPLAY.Size = New System.Drawing.Size(582, 32)
+        Me.lNAME_DISPLAY.Size = New System.Drawing.Size(534, 32)
         Me.lNAME_DISPLAY.Text = "Display Name * :"
         Me.lNAME_DISPLAY.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lNAME_DISPLAY.TextSize = New System.Drawing.Size(120, 20)
@@ -1541,9 +1548,9 @@ Partial Class frmCustomer
         Me.lGOLONGAN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lGOLONGAN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lGOLONGAN.Control = Me.grdKDGOLONGAN
-        Me.lGOLONGAN.Location = New System.Drawing.Point(597, 362)
+        Me.lGOLONGAN.Location = New System.Drawing.Point(549, 362)
         Me.lGOLONGAN.Name = "lGOLONGAN"
-        Me.lGOLONGAN.Size = New System.Drawing.Size(509, 32)
+        Me.lGOLONGAN.Size = New System.Drawing.Size(557, 32)
         Me.lGOLONGAN.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lGOLONGAN.TextSize = New System.Drawing.Size(120, 20)
         Me.lGOLONGAN.TextToControlDistance = 5
@@ -1565,9 +1572,9 @@ Partial Class frmCustomer
         Me.lSTATUSKAWIN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lSTATUSKAWIN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lSTATUSKAWIN.Control = Me.cboKDSTATUSKAWIN
-        Me.lSTATUSKAWIN.Location = New System.Drawing.Point(597, 330)
+        Me.lSTATUSKAWIN.Location = New System.Drawing.Point(549, 330)
         Me.lSTATUSKAWIN.Name = "lSTATUSKAWIN"
-        Me.lSTATUSKAWIN.Size = New System.Drawing.Size(509, 32)
+        Me.lSTATUSKAWIN.Size = New System.Drawing.Size(557, 32)
         Me.lSTATUSKAWIN.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lSTATUSKAWIN.TextSize = New System.Drawing.Size(120, 20)
         Me.lSTATUSKAWIN.TextToControlDistance = 5
@@ -1577,9 +1584,9 @@ Partial Class frmCustomer
         Me.lKTP.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKTP.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKTP.Control = Me.txtKTP
-        Me.lKTP.Location = New System.Drawing.Point(597, 0)
+        Me.lKTP.Location = New System.Drawing.Point(549, 0)
         Me.lKTP.Name = "lKTP"
-        Me.lKTP.Size = New System.Drawing.Size(417, 32)
+        Me.lKTP.Size = New System.Drawing.Size(314, 32)
         Me.lKTP.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lKTP.TextSize = New System.Drawing.Size(120, 20)
         Me.lKTP.TextToControlDistance = 5
@@ -1589,9 +1596,9 @@ Partial Class frmCustomer
         Me.lNRP.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lNRP.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lNRP.Control = Me.txtNRP
-        Me.lNRP.Location = New System.Drawing.Point(597, 99)
+        Me.lNRP.Location = New System.Drawing.Point(549, 99)
         Me.lNRP.Name = "lNRP"
-        Me.lNRP.Size = New System.Drawing.Size(509, 32)
+        Me.lNRP.Size = New System.Drawing.Size(557, 32)
         Me.lNRP.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lNRP.TextSize = New System.Drawing.Size(120, 20)
         Me.lNRP.TextToControlDistance = 5
@@ -1601,7 +1608,7 @@ Partial Class frmCustomer
         Me.LayoutControlItem5.Control = Me.btnAddPekerjaan
         Me.LayoutControlItem5.Location = New System.Drawing.Point(498, 210)
         Me.LayoutControlItem5.Name = "LayoutControlItem5"
-        Me.LayoutControlItem5.Size = New System.Drawing.Size(84, 38)
+        Me.LayoutControlItem5.Size = New System.Drawing.Size(36, 38)
         Me.LayoutControlItem5.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem5.TextVisible = false
         '
@@ -1646,7 +1653,7 @@ Partial Class frmCustomer
         Me.LayoutControlItem2.Control = Me.btnAddPenjamin
         Me.LayoutControlItem2.Location = New System.Drawing.Point(498, 96)
         Me.LayoutControlItem2.Name = "LayoutControlItem2"
-        Me.LayoutControlItem2.Size = New System.Drawing.Size(84, 38)
+        Me.LayoutControlItem2.Size = New System.Drawing.Size(36, 38)
         Me.LayoutControlItem2.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem2.TextVisible = false
         '
@@ -1655,7 +1662,7 @@ Partial Class frmCustomer
         Me.LayoutControlItem3.Control = Me.btnAddKesatuan
         Me.LayoutControlItem3.Location = New System.Drawing.Point(498, 134)
         Me.LayoutControlItem3.Name = "LayoutControlItem3"
-        Me.LayoutControlItem3.Size = New System.Drawing.Size(84, 38)
+        Me.LayoutControlItem3.Size = New System.Drawing.Size(36, 38)
         Me.LayoutControlItem3.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem3.TextVisible = false
         '
@@ -1664,7 +1671,7 @@ Partial Class frmCustomer
         Me.LayoutControlItem8.Control = Me.btnAddPerusahaan
         Me.LayoutControlItem8.Location = New System.Drawing.Point(498, 248)
         Me.LayoutControlItem8.Name = "LayoutControlItem8"
-        Me.LayoutControlItem8.Size = New System.Drawing.Size(84, 38)
+        Me.LayoutControlItem8.Size = New System.Drawing.Size(36, 38)
         Me.LayoutControlItem8.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem8.TextVisible = false
         '
@@ -1685,7 +1692,7 @@ Partial Class frmCustomer
         Me.LayoutControlItem6.Control = Me.btnAddStatusKeluarga
         Me.LayoutControlItem6.Location = New System.Drawing.Point(498, 324)
         Me.LayoutControlItem6.Name = "LayoutControlItem6"
-        Me.LayoutControlItem6.Size = New System.Drawing.Size(84, 38)
+        Me.LayoutControlItem6.Size = New System.Drawing.Size(36, 38)
         Me.LayoutControlItem6.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem6.TextVisible = false
         '
@@ -1706,7 +1713,7 @@ Partial Class frmCustomer
         Me.LayoutControlItem7.Control = Me.btnAddPangkat
         Me.LayoutControlItem7.Location = New System.Drawing.Point(498, 172)
         Me.LayoutControlItem7.Name = "LayoutControlItem7"
-        Me.LayoutControlItem7.Size = New System.Drawing.Size(84, 38)
+        Me.LayoutControlItem7.Size = New System.Drawing.Size(36, 38)
         Me.LayoutControlItem7.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem7.TextVisible = false
         '
@@ -1715,9 +1722,9 @@ Partial Class frmCustomer
         Me.lGOLONGANDARAH.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lGOLONGANDARAH.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lGOLONGANDARAH.Control = Me.cboKDGOLONGANDARAH
-        Me.lGOLONGANDARAH.Location = New System.Drawing.Point(597, 298)
+        Me.lGOLONGANDARAH.Location = New System.Drawing.Point(549, 298)
         Me.lGOLONGANDARAH.Name = "lGOLONGANDARAH"
-        Me.lGOLONGANDARAH.Size = New System.Drawing.Size(509, 32)
+        Me.lGOLONGANDARAH.Size = New System.Drawing.Size(557, 32)
         Me.lGOLONGANDARAH.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lGOLONGANDARAH.TextSize = New System.Drawing.Size(120, 20)
         Me.lGOLONGANDARAH.TextToControlDistance = 5
@@ -1727,9 +1734,9 @@ Partial Class frmCustomer
         Me.lAGAMA.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lAGAMA.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lAGAMA.Control = Me.grdKDAGAMA
-        Me.lAGAMA.Location = New System.Drawing.Point(597, 394)
+        Me.lAGAMA.Location = New System.Drawing.Point(549, 394)
         Me.lAGAMA.Name = "lAGAMA"
-        Me.lAGAMA.Size = New System.Drawing.Size(509, 32)
+        Me.lAGAMA.Size = New System.Drawing.Size(557, 32)
         Me.lAGAMA.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lAGAMA.TextSize = New System.Drawing.Size(120, 20)
         Me.lAGAMA.TextToControlDistance = 5
@@ -1751,7 +1758,7 @@ Partial Class frmCustomer
         Me.LayoutControlItem4.Control = Me.btnAddSuku
         Me.LayoutControlItem4.Location = New System.Drawing.Point(498, 286)
         Me.LayoutControlItem4.Name = "LayoutControlItem4"
-        Me.LayoutControlItem4.Size = New System.Drawing.Size(84, 38)
+        Me.LayoutControlItem4.Size = New System.Drawing.Size(36, 38)
         Me.LayoutControlItem4.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem4.TextVisible = false
         '
@@ -1760,9 +1767,9 @@ Partial Class frmCustomer
         Me.lWNI.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lWNI.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lWNI.Control = Me.rbWNI
-        Me.lWNI.Location = New System.Drawing.Point(597, 195)
+        Me.lWNI.Location = New System.Drawing.Point(549, 195)
         Me.lWNI.Name = "lWNI"
-        Me.lWNI.Size = New System.Drawing.Size(509, 39)
+        Me.lWNI.Size = New System.Drawing.Size(557, 39)
         Me.lWNI.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lWNI.TextSize = New System.Drawing.Size(120, 20)
         Me.lWNI.TextToControlDistance = 5
@@ -1774,7 +1781,7 @@ Partial Class frmCustomer
         Me.lNAMAKELUARGA.Control = Me.txtNAMAKELUARGA
         Me.lNAMAKELUARGA.Location = New System.Drawing.Point(0, 362)
         Me.lNAMAKELUARGA.Name = "lNAMAKELUARGA"
-        Me.lNAMAKELUARGA.Size = New System.Drawing.Size(582, 32)
+        Me.lNAMAKELUARGA.Size = New System.Drawing.Size(534, 32)
         Me.lNAMAKELUARGA.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lNAMAKELUARGA.TextSize = New System.Drawing.Size(120, 20)
         Me.lNAMAKELUARGA.TextToControlDistance = 5
@@ -1784,9 +1791,9 @@ Partial Class frmCustomer
         Me.lTANGGALLAHIR.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lTANGGALLAHIR.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lTANGGALLAHIR.Control = Me.deTANGGLLAHIR
-        Me.lTANGGALLAHIR.Location = New System.Drawing.Point(597, 163)
+        Me.lTANGGALLAHIR.Location = New System.Drawing.Point(549, 163)
         Me.lTANGGALLAHIR.Name = "lTANGGALLAHIR"
-        Me.lTANGGALLAHIR.Size = New System.Drawing.Size(509, 32)
+        Me.lTANGGALLAHIR.Size = New System.Drawing.Size(557, 32)
         Me.lTANGGALLAHIR.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lTANGGALLAHIR.TextSize = New System.Drawing.Size(120, 20)
         Me.lTANGGALLAHIR.TextToControlDistance = 5
@@ -1796,9 +1803,9 @@ Partial Class frmCustomer
         Me.lTEMPATLAHIR.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lTEMPATLAHIR.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lTEMPATLAHIR.Control = Me.txtTEMPATLAHIR
-        Me.lTEMPATLAHIR.Location = New System.Drawing.Point(597, 131)
+        Me.lTEMPATLAHIR.Location = New System.Drawing.Point(549, 131)
         Me.lTEMPATLAHIR.Name = "lTEMPATLAHIR"
-        Me.lTEMPATLAHIR.Size = New System.Drawing.Size(509, 32)
+        Me.lTEMPATLAHIR.Size = New System.Drawing.Size(557, 32)
         Me.lTEMPATLAHIR.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lTEMPATLAHIR.TextSize = New System.Drawing.Size(120, 20)
         Me.lTEMPATLAHIR.TextToControlDistance = 5
@@ -1810,7 +1817,7 @@ Partial Class frmCustomer
         Me.lPENDIDIKAN.Control = Me.grdKDPENDIDIKAN
         Me.lPENDIDIKAN.Location = New System.Drawing.Point(0, 394)
         Me.lPENDIDIKAN.Name = "lPENDIDIKAN"
-        Me.lPENDIDIKAN.Size = New System.Drawing.Size(582, 32)
+        Me.lPENDIDIKAN.Size = New System.Drawing.Size(534, 32)
         Me.lPENDIDIKAN.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lPENDIDIKAN.TextSize = New System.Drawing.Size(120, 20)
         Me.lPENDIDIKAN.TextToControlDistance = 5
@@ -1820,14 +1827,14 @@ Partial Class frmCustomer
         Me.LayoutControlItem10.Control = Me.txtKDCUSTOMERLAMA
         Me.LayoutControlItem10.Location = New System.Drawing.Point(368, 0)
         Me.LayoutControlItem10.Name = "LayoutControlItem10"
-        Me.LayoutControlItem10.Size = New System.Drawing.Size(214, 32)
+        Me.LayoutControlItem10.Size = New System.Drawing.Size(166, 32)
         Me.LayoutControlItem10.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem10.TextVisible = false
         '
         'EmptySpaceItem1
         '
         Me.EmptySpaceItem1.AllowHotTrack = false
-        Me.EmptySpaceItem1.Location = New System.Drawing.Point(582, 0)
+        Me.EmptySpaceItem1.Location = New System.Drawing.Point(534, 0)
         Me.EmptySpaceItem1.Name = "EmptySpaceItem1"
         Me.EmptySpaceItem1.Size = New System.Drawing.Size(15, 426)
         Me.EmptySpaceItem1.TextSize = New System.Drawing.Size(0, 0)
@@ -1839,7 +1846,7 @@ Partial Class frmCustomer
         Me.LayoutControlItem11.Control = Me.txtJENISPESERTA
         Me.LayoutControlItem11.Location = New System.Drawing.Point(0, 64)
         Me.LayoutControlItem11.Name = "LayoutControlItem11"
-        Me.LayoutControlItem11.Size = New System.Drawing.Size(582, 32)
+        Me.LayoutControlItem11.Size = New System.Drawing.Size(534, 32)
         Me.LayoutControlItem11.Text = "Jenis Peserta :"
         Me.LayoutControlItem11.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem11.TextSize = New System.Drawing.Size(120, 20)
@@ -1850,9 +1857,9 @@ Partial Class frmCustomer
         Me.lBILL_COUNTRY.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lBILL_COUNTRY.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lBILL_COUNTRY.Control = Me.txtBILL_COUNTRY
-        Me.lBILL_COUNTRY.Location = New System.Drawing.Point(597, 266)
+        Me.lBILL_COUNTRY.Location = New System.Drawing.Point(549, 266)
         Me.lBILL_COUNTRY.Name = "lBILL_COUNTRY"
-        Me.lBILL_COUNTRY.Size = New System.Drawing.Size(509, 32)
+        Me.lBILL_COUNTRY.Size = New System.Drawing.Size(557, 32)
         Me.lBILL_COUNTRY.Text = "Negara :"
         Me.lBILL_COUNTRY.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lBILL_COUNTRY.TextSize = New System.Drawing.Size(120, 20)
@@ -1862,9 +1869,9 @@ Partial Class frmCustomer
         '
         Me.LayoutControlItem1.Control = Me.chkISACTIVE
         Me.LayoutControlItem1.CustomizationFormText = "LayoutControlItem1"
-        Me.LayoutControlItem1.Location = New System.Drawing.Point(1014, 0)
+        Me.LayoutControlItem1.Location = New System.Drawing.Point(873, 29)
         Me.LayoutControlItem1.Name = "LayoutControlItem1"
-        Me.LayoutControlItem1.Size = New System.Drawing.Size(92, 32)
+        Me.LayoutControlItem1.Size = New System.Drawing.Size(233, 29)
         Me.LayoutControlItem1.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem1.TextVisible = false
         '
@@ -1873,9 +1880,9 @@ Partial Class frmCustomer
         Me.lJENISKELAMIN.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lJENISKELAMIN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lJENISKELAMIN.Control = Me.cboJENISKELAMIN
-        Me.lJENISKELAMIN.Location = New System.Drawing.Point(597, 234)
+        Me.lJENISKELAMIN.Location = New System.Drawing.Point(549, 234)
         Me.lJENISKELAMIN.Name = "lJENISKELAMIN"
-        Me.lJENISKELAMIN.Size = New System.Drawing.Size(509, 32)
+        Me.lJENISKELAMIN.Size = New System.Drawing.Size(557, 32)
         Me.lJENISKELAMIN.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lJENISKELAMIN.TextSize = New System.Drawing.Size(120, 20)
         Me.lJENISKELAMIN.TextToControlDistance = 5
@@ -1885,9 +1892,9 @@ Partial Class frmCustomer
         Me.lKARTUBPJS.AppearanceItemCaption.Options.UseTextOptions = true
         Me.lKARTUBPJS.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKARTUBPJS.Control = Me.txtKARTUBPJS
-        Me.lKARTUBPJS.Location = New System.Drawing.Point(597, 67)
+        Me.lKARTUBPJS.Location = New System.Drawing.Point(549, 67)
         Me.lKARTUBPJS.Name = "lKARTUBPJS"
-        Me.lKARTUBPJS.Size = New System.Drawing.Size(366, 32)
+        Me.lKARTUBPJS.Size = New System.Drawing.Size(314, 32)
         Me.lKARTUBPJS.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lKARTUBPJS.TextSize = New System.Drawing.Size(120, 20)
         Me.lKARTUBPJS.TextToControlDistance = 5
@@ -1895,9 +1902,9 @@ Partial Class frmCustomer
         'lSTATUSHIDUP
         '
         Me.lSTATUSHIDUP.Control = Me.chkSTATUSHIDUP
-        Me.lSTATUSHIDUP.Location = New System.Drawing.Point(963, 67)
+        Me.lSTATUSHIDUP.Location = New System.Drawing.Point(873, 58)
         Me.lSTATUSHIDUP.Name = "lSTATUSHIDUP"
-        Me.lSTATUSHIDUP.Size = New System.Drawing.Size(143, 32)
+        Me.lSTATUSHIDUP.Size = New System.Drawing.Size(233, 41)
         Me.lSTATUSHIDUP.TextSize = New System.Drawing.Size(0, 0)
         Me.lSTATUSHIDUP.TextVisible = false
         '
@@ -1906,13 +1913,40 @@ Partial Class frmCustomer
         Me.LayoutControlItem17.AppearanceItemCaption.Options.UseTextOptions = true
         Me.LayoutControlItem17.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem17.Control = Me.lblIDSATUSEHAT
-        Me.LayoutControlItem17.Location = New System.Drawing.Point(597, 32)
+        Me.LayoutControlItem17.Location = New System.Drawing.Point(549, 32)
         Me.LayoutControlItem17.Name = "LayoutControlItem17"
-        Me.LayoutControlItem17.Size = New System.Drawing.Size(509, 35)
+        Me.LayoutControlItem17.Size = New System.Drawing.Size(314, 35)
         Me.LayoutControlItem17.Text = "IHS :"
         Me.LayoutControlItem17.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem17.TextSize = New System.Drawing.Size(120, 20)
         Me.LayoutControlItem17.TextToControlDistance = 5
+        '
+        'chkValidasiNIKdanBPJS
+        '
+        Me.chkValidasiNIKdanBPJS.Location = New System.Drawing.Point(891, 18)
+        Me.chkValidasiNIKdanBPJS.MenuManager = Me.barManager
+        Me.chkValidasiNIKdanBPJS.Name = "chkValidasiNIKdanBPJS"
+        Me.chkValidasiNIKdanBPJS.Properties.Caption = "Boleh Kosong NIK dan BPJS?"
+        Me.chkValidasiNIKdanBPJS.Size = New System.Drawing.Size(227, 23)
+        Me.chkValidasiNIKdanBPJS.StyleController = Me.layoutControl
+        Me.chkValidasiNIKdanBPJS.TabIndex = 33
+        '
+        'LayoutControlItem14
+        '
+        Me.LayoutControlItem14.Control = Me.chkValidasiNIKdanBPJS
+        Me.LayoutControlItem14.Location = New System.Drawing.Point(873, 0)
+        Me.LayoutControlItem14.Name = "LayoutControlItem14"
+        Me.LayoutControlItem14.Size = New System.Drawing.Size(233, 29)
+        Me.LayoutControlItem14.TextSize = New System.Drawing.Size(0, 0)
+        Me.LayoutControlItem14.TextVisible = false
+        '
+        'EmptySpaceItem2
+        '
+        Me.EmptySpaceItem2.AllowHotTrack = false
+        Me.EmptySpaceItem2.Location = New System.Drawing.Point(863, 0)
+        Me.EmptySpaceItem2.Name = "EmptySpaceItem2"
+        Me.EmptySpaceItem2.Size = New System.Drawing.Size(10, 99)
+        Me.EmptySpaceItem2.TextSize = New System.Drawing.Size(0, 0)
         '
         'frmCustomer
         '
@@ -2056,6 +2090,9 @@ Partial Class frmCustomer
         CType(Me.lKARTUBPJS,System.ComponentModel.ISupportInitialize).EndInit
         CType(Me.lSTATUSHIDUP,System.ComponentModel.ISupportInitialize).EndInit
         CType(Me.LayoutControlItem17,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.chkValidasiNIKdanBPJS.Properties,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.LayoutControlItem14,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.EmptySpaceItem2,System.ComponentModel.ISupportInitialize).EndInit
         Me.ResumeLayout(false)
         Me.PerformLayout
 
@@ -2211,4 +2248,7 @@ End Sub
     Friend WithEvents lWEBSITE As DevExpress.XtraLayout.LayoutControlItem
     Friend WithEvents lFAX As DevExpress.XtraLayout.LayoutControlItem
     Friend WithEvents lOTHER As DevExpress.XtraLayout.LayoutControlItem
+    Friend WithEvents chkValidasiNIKdanBPJS As DevExpress.XtraEditors.CheckEdit
+    Friend WithEvents LayoutControlItem14 As DevExpress.XtraLayout.LayoutControlItem
+    Friend WithEvents EmptySpaceItem2 As DevExpress.XtraLayout.EmptySpaceItem
 End Class

@@ -297,22 +297,32 @@ Public Class frmUpdate_Tanggal_PulangList
         fn_LoadSecurity()
     End Sub
     Private Sub picPrint_Click() Handles picPrint.Click
-        'Try
-        '    Dim xtraUpdate_Tanggal_Pulang As New xtraUpdate_Tanggal_Pulang
+        Try
+            If grv.GetFocusedRowCellValue("KDUPDATE_TANGGAL_PULANG") = String.Empty Then Exit Sub
 
-        '    Dim Update_Tanggal_PulangUpdate_Tanggal_Pulang As New List(Of String)
-        '    For i As Integer = 0 To grv.RowCount - 1
-        '        Update_Tanggal_PulangUpdate_Tanggal_Pulang.Add(grv.GetRowCellValue(i, "KDUPDATE_TANGGAL_PULANG"))
-        '    Next
+            If grv.GetFocusedRowCellValue("TANGGALMENINGGAL") <> "-"
+                Dim rpt As New xtraSKKematian
 
-        '    Dim ds = oUpdate_Tanggal_Pulang.GetData.Where(Function(x) Update_Tanggal_PulangUpdate_Tanggal_Pulang.Contains(x.KDUpdate_Tanggal_Pulang)).ToList
+                rpt.ShowPrintMarginsWarning = False
+                rpt.Watermark.Text = sWATERMARK
+                Dim ds = oUpdate_Tanggal_Pulang.GetData(grv.GetFocusedRowCellValue("KDUPDATE_TANGGAL_PULANG"))
+                rpt.bindingSource1.DataSource = ds
+                Dim printTool As New DevExpress.XtraReports.UI.ReportPrintTool(rpt)
+                printTool.ShowPreviewDialog(DevExpress.LookAndFeel.UserLookAndFeel.Default)
+            Else
+                 Dim rpt As New xtraKeteranganPulang
 
-        '    xtraUpdate_Tanggal_Pulang.bindingSource.DataSource = ds
-        '    Dim printTool As New DevExpress.XtraReports.UI.ReportPrintTool(xtraUpdate_Tanggal_Pulang)
-        '    printTool.ShowPreviewDialog(DevExpress.LookAndFeel.UserLookAndFeel.Default)
-        'Catch oErr As Exception
-        '    MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-        'End Try
+                rpt.ShowPrintMarginsWarning = False
+                rpt.Watermark.Text = sWATERMARK
+                Dim ds = oUpdate_Tanggal_Pulang.GetData(grv.GetFocusedRowCellValue("KDUPDATE_TANGGAL_PULANG"))
+                rpt.bindingSource1.DataSource = ds
+                Dim printTool As New DevExpress.XtraReports.UI.ReportPrintTool(rpt)
+                printTool.ShowPreviewDialog(DevExpress.LookAndFeel.UserLookAndFeel.Default)
+            End If
+
+        Catch oErr As Exception
+            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+        End Try
     End Sub
     Private Sub picRefresh_Click() Handles picRefresh.Click
         fn_LoadSecurity()

@@ -365,9 +365,9 @@ Partial Class frmMain
         Me.xtraTab = New DevExpress.XtraTabbedMdi.XtraTabbedMdiManager(Me.components)
         Me.fileDialogSave = New System.Windows.Forms.SaveFileDialog()
         Me.fileDialogOpen = New System.Windows.Forms.OpenFileDialog()
-        CType(Me.barManager, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.xtraTab, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.SuspendLayout()
+        CType(Me.barManager,System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.xtraTab,System.ComponentModel.ISupportInitialize).BeginInit
+        Me.SuspendLayout
         '
         'barManager
         '
@@ -388,18 +388,18 @@ Partial Class frmMain
         Me.Bar2.DockCol = 0
         Me.Bar2.DockRow = 0
         Me.Bar2.DockStyle = DevExpress.XtraBars.BarDockStyle.Top
-        Me.Bar2.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFile), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReference), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmission), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuDokter), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuPerawat), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.mnuERM, False), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuBilling), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuRadiologi), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuLaboratorium), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuBillingIstalasiFarmasi), New DevExpress.XtraBars.LinkPersistInfo(Me.BDRSmnu), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuGizi), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuKasir), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuKlaim), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFinance), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.mnuJasa, False), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.mnuAccounting, False), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.mnuDigital, False), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSetting)})
-        Me.Bar2.OptionsBar.AllowQuickCustomization = False
-        Me.Bar2.OptionsBar.DrawDragBorder = False
-        Me.Bar2.OptionsBar.MultiLine = True
-        Me.Bar2.OptionsBar.UseWholeRow = True
+        Me.Bar2.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFile), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReference), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmission), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuDokter), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuPerawat), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.mnuERM, false), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuBilling), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuRadiologi), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuLaboratorium), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuBillingIstalasiFarmasi), New DevExpress.XtraBars.LinkPersistInfo(Me.BDRSmnu), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuGizi), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuKasir), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuKlaim), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFinance), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.mnuJasa, false), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.mnuAccounting, false), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.mnuDigital, false), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSetting)})
+        Me.Bar2.OptionsBar.AllowQuickCustomization = false
+        Me.Bar2.OptionsBar.DrawDragBorder = false
+        Me.Bar2.OptionsBar.MultiLine = true
+        Me.Bar2.OptionsBar.UseWholeRow = true
         Me.Bar2.Text = "Main menu"
         '
         'mnuFile
         '
         Me.mnuFile.Caption = "File"
         Me.mnuFile.Id = 0
-        Me.mnuFile.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.mnuFileLanguage, False), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFileChangePassword, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFileLogOut, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFileExit), New DevExpress.XtraBars.LinkPersistInfo(Me.SkinBarSubItem1)})
+        Me.mnuFile.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.mnuFileLanguage, false), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFileChangePassword, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFileLogOut, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFileExit), New DevExpress.XtraBars.LinkPersistInfo(Me.SkinBarSubItem1)})
         Me.mnuFile.Name = "mnuFile"
         '
         'mnuFileLanguage
@@ -449,14 +449,14 @@ Partial Class frmMain
         '
         Me.mnuReference.Caption = "Reference"
         Me.mnuReference.Id = 2
-        Me.mnuReference.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.BarSubItem2), New DevExpress.XtraBars.LinkPersistInfo(Me.BarButtonItem51, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceItem_1, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceItemJasa2), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceItem_2), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceItem_L1), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceItem_L2), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceItem_L3), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceItem_L4), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceItem_L5), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceItem_L6), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceItemSigna), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceItemCaraPakai), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceVendor, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceWarehouse), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceWarehouseDepartment), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceUOM), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceKesatuan, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferencePangkat), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceGolongan), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferencePendidikan), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferencePekerjaan), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceAgama), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceSuku), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceStatusKeluarga), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferencePerusahaan, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferencePenjamin), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferencePaymentType, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferencePropinsi), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceKabupaten), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceKecamatan), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceKelurahan), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceStaffBagian, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceStaffPangkat), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceStaffJabatan), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceStaffPendidikan), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceStaffAnggota), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferencePDF), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceProfesi), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceDiagnosaPerawat), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceBentukMakanan), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceJenisDiet), New DevExpress.XtraBars.LinkPersistInfo(Me.BarButtonItem59)})
+        Me.mnuReference.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.BarSubItem2), New DevExpress.XtraBars.LinkPersistInfo(Me.BarButtonItem51, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceItem_1, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceItemJasa2), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceItem_2), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceItem_L1), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceItem_L2), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceItem_L3), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceItem_L4), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceItem_L5), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceItem_L6), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceItemSigna), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceItemCaraPakai), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceVendor, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceWarehouse), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceWarehouseDepartment), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceUOM), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceKesatuan, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferencePangkat), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceGolongan), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferencePendidikan), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferencePekerjaan), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceAgama), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceSuku), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceStatusKeluarga), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferencePerusahaan, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferencePenjamin), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferencePaymentType, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferencePropinsi), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceKabupaten), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceKecamatan), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceKelurahan), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceStaffBagian, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceStaffPangkat), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceStaffJabatan), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceStaffPendidikan), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceStaffAnggota), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferencePDF), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceProfesi), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceDiagnosaPerawat), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceBentukMakanan), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceJenisDiet), New DevExpress.XtraBars.LinkPersistInfo(Me.BarButtonItem59)})
         Me.mnuReference.Name = "mnuReference"
         '
         'BarSubItem2
         '
         Me.BarSubItem2.Caption = "Admission"
         Me.BarSubItem2.Id = 143
-        Me.BarSubItem2.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceCustomer), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceUnit), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceSpesialistik), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceDokter), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceKelasRawat), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceDiagnosa), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceDiagnosaSnomedCT), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceLoincdanKfa), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceDiagnosaPRB), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceProsedur), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceCaraKeluar), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferencePascaPulang), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceCOB), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferencePPK), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceKelasrawatAplicare), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.mnuReferenceRuangRawat, False), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceAdmissionDaftar_1, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceAdmissionDaftar_2), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceAdmissionDaftar_3), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceAdmissionDaftar_4), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceAdmissionDaftar_5), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceAdmissionDaftar_6), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceAdmissionDiagnosaHarga, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceAdmissionJadwalDokter, True)})
+        Me.BarSubItem2.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceCustomer), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceUnit), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceSpesialistik), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceDokter), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceKelasRawat), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceDiagnosa), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceDiagnosaSnomedCT), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceLoincdanKfa), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceDiagnosaPRB), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceProsedur), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceCaraKeluar), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferencePascaPulang), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceCOB), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferencePPK), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceKelasrawatAplicare), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.mnuReferenceRuangRawat, false), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceAdmissionDaftar_1, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceAdmissionDaftar_2), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceAdmissionDaftar_3), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceAdmissionDaftar_4), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceAdmissionDaftar_5), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceAdmissionDaftar_6), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceAdmissionDiagnosaHarga, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceAdmissionJadwalDokter, true)})
         Me.BarSubItem2.Name = "BarSubItem2"
         '
         'mnuReferenceCustomer
@@ -859,14 +859,14 @@ Partial Class frmMain
         '
         Me.mnuAdmission.Caption = "Admission"
         Me.mnuAdmission.Id = 130
-        Me.mnuAdmission.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAntrian, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionPendaftaran, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionSKDP, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionApprovalPenajminSEP), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionUpdateTanggalPulang), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionRujukan), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionRujukanPRB), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionOperasi, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnusAdmissionMutasiPasien, True), New DevExpress.XtraBars.LinkPersistInfo(Me.BarSubItem10), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionLembarPengajuanKlaim, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionPendaftaranGabung, True), New DevExpress.XtraBars.LinkPersistInfo(Me.BarSubItem3, True)})
+        Me.mnuAdmission.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAntrian, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionPendaftaran, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionPendaftaranGabung), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionSKDP, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionApprovalPenajminSEP), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionUpdateTanggalPulang), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionRujukan), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionRujukanPRB), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionOperasi, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnusAdmissionMutasiPasien, true), New DevExpress.XtraBars.LinkPersistInfo(Me.BarSubItem10), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionLembarPengajuanKlaim, true), New DevExpress.XtraBars.LinkPersistInfo(Me.BarSubItem3, true)})
         Me.mnuAdmission.Name = "mnuAdmission"
         '
         'mnuAntrian
         '
         Me.mnuAntrian.Caption = "Antrian"
         Me.mnuAntrian.Id = 241
-        Me.mnuAntrian.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionAntrianLayarOperasi), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.BarButtonItem32, False), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionAntrianOnlineJKN, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionAntrianLayar, True), New DevExpress.XtraBars.LinkPersistInfo(Me.BarButtonItem34, True)})
+        Me.mnuAntrian.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionAntrianLayarOperasi), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.BarButtonItem32, false), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionAntrianOnlineJKN, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionAntrianLayar, true), New DevExpress.XtraBars.LinkPersistInfo(Me.BarButtonItem34, true)})
         Me.mnuAntrian.Name = "mnuAntrian"
         '
         'mnuAdmissionAntrianLayarOperasi
@@ -986,7 +986,7 @@ Partial Class frmMain
         '
         'mnuAdmissionPendaftaranGabung
         '
-        Me.mnuAdmissionPendaftaranGabung.Caption = "Pendaftaran Gabung"
+        Me.mnuAdmissionPendaftaranGabung.Caption = "Pendaftaran Gabung (Bayi)"
         Me.mnuAdmissionPendaftaranGabung.Id = 330
         Me.mnuAdmissionPendaftaranGabung.Name = "mnuAdmissionPendaftaranGabung"
         '
@@ -994,7 +994,7 @@ Partial Class frmMain
         '
         Me.BarSubItem3.Caption = "Laporan"
         Me.BarSubItem3.Id = 135
-        Me.BarSubItem3.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionReportPendaftaran), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionReportPendaftaranRI), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionReportDataKunjunganBPJS, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionReportPRB), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionReportDataRencanaKontrol), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionReportDataRujukanBPJS), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionReportDataLPK), New DevExpress.XtraBars.LinkPersistInfo(Me.BarButtonItem47, True), New DevExpress.XtraBars.LinkPersistInfo(Me.btnAdmissionLaporanKirimRME, True), New DevExpress.XtraBars.LinkPersistInfo(Me.BarButtonItem53)})
+        Me.BarSubItem3.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionReportPendaftaran), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionReportPendaftaranRI), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionReportDataKunjunganBPJS, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionReportPRB), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionReportDataRencanaKontrol), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionReportDataRujukanBPJS), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAdmissionReportDataLPK), New DevExpress.XtraBars.LinkPersistInfo(Me.BarButtonItem47, true), New DevExpress.XtraBars.LinkPersistInfo(Me.btnAdmissionLaporanKirimRME, true), New DevExpress.XtraBars.LinkPersistInfo(Me.BarButtonItem53)})
         Me.BarSubItem3.Name = "BarSubItem3"
         '
         'mnuAdmissionReportPendaftaran
@@ -1061,7 +1061,7 @@ Partial Class frmMain
         '
         Me.mnuDokter.Caption = "Dokter"
         Me.mnuDokter.Id = 312
-        Me.mnuDokter.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.btnRMERawatJalan_Dokter), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.btnRMEIGD_Dokter, True), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.btnRMERawatInap_Dokter, False)})
+        Me.mnuDokter.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.btnRMERawatJalan_Dokter), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.btnRMEIGD_Dokter, true), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.btnRMERawatInap_Dokter, false)})
         Me.mnuDokter.Name = "mnuDokter"
         '
         'btnRMERawatJalan_Dokter
@@ -1086,7 +1086,7 @@ Partial Class frmMain
         '
         Me.mnuPerawat.Caption = "Perawat"
         Me.mnuPerawat.Id = 310
-        Me.mnuPerawat.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.btnRMERawatJalan), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.btnRMEIGD, True), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.btnRMERawatInap, False), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.btnUpload, False)})
+        Me.mnuPerawat.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.btnRMERawatJalan), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.btnRMEIGD, true), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.btnRMERawatInap, false), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.btnUpload, false)})
         Me.mnuPerawat.Name = "mnuPerawat"
         '
         'btnRMERawatJalan
@@ -1123,7 +1123,7 @@ Partial Class frmMain
         '
         Me.mnuBilling.Caption = "Billing"
         Me.mnuBilling.Id = 157
-        Me.mnuBilling.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuBillingRawatJalan), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuBillingRawatInap), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuBillingTambahDeposit, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuBillingCostShare), New DevExpress.XtraBars.LinkPersistInfo(Me.BarSubItem8, True)})
+        Me.mnuBilling.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuBillingRawatJalan), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuBillingRawatInap), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuBillingTambahDeposit, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuBillingCostShare), New DevExpress.XtraBars.LinkPersistInfo(Me.BarSubItem8, true)})
         Me.mnuBilling.Name = "mnuBilling"
         '
         'mnuBillingRawatJalan
@@ -1167,7 +1167,7 @@ Partial Class frmMain
         '
         Me.mnuRadiologi.Caption = "Radiologi"
         Me.mnuRadiologi.Id = 294
-        Me.mnuRadiologi.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.BarButtonItem42), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuBillingRadiologi, True), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.BarSubItem17, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuRadiologiLaporan, True)})
+        Me.mnuRadiologi.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.BarButtonItem42), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuBillingRadiologi, true), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.BarSubItem17, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuRadiologiLaporan, true)})
         Me.mnuRadiologi.Name = "mnuRadiologi"
         '
         'BarButtonItem42
@@ -1186,7 +1186,7 @@ Partial Class frmMain
         '
         Me.BarSubItem17.Caption = "Billing"
         Me.BarSubItem17.Id = 295
-        Me.BarSubItem17.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.BarButtonItem41, True)})
+        Me.BarSubItem17.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.BarButtonItem41, true)})
         Me.BarSubItem17.Name = "BarSubItem17"
         '
         'BarButtonItem41
@@ -1205,7 +1205,7 @@ Partial Class frmMain
         '
         Me.mnuLaboratorium.Caption = "Laboratorium"
         Me.mnuLaboratorium.Id = 265
-        Me.mnuLaboratorium.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.BarButtonItem37, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuBillingLaboratorium), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuLaboratoriumReference, True), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.mnuBilingLaboratoriumHasilPCR, True), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.BarSubItem16, False), New DevExpress.XtraBars.LinkPersistInfo(Me.BarButtonItem46, True)})
+        Me.mnuLaboratorium.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.BarButtonItem37, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuBillingLaboratorium), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuLaboratoriumReference, true), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.mnuBilingLaboratoriumHasilPCR, true), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.BarSubItem16, false), New DevExpress.XtraBars.LinkPersistInfo(Me.BarButtonItem46, true)})
         Me.mnuLaboratorium.Name = "mnuLaboratorium"
         '
         'BarButtonItem37
@@ -1255,7 +1255,7 @@ Partial Class frmMain
         '
         Me.mnuIstalasiFarmasiResep.Caption = "Billing"
         Me.mnuIstalasiFarmasiResep.Id = 291
-        Me.mnuIstalasiFarmasiResep.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuBillingRequest), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuInstalasiFarmasiResep), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuInstalasiFarmasiTanpaResep), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuBillingReturResepObat), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.mnuBillingReturTanpaResep, False), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuBillingLaporanFarmasi, True)})
+        Me.mnuIstalasiFarmasiResep.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuBillingRequest), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuInstalasiFarmasiResep), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuInstalasiFarmasiTanpaResep), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuBillingReturResepObat), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.mnuBillingReturTanpaResep, false), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuBillingLaporanFarmasi, true)})
         Me.mnuIstalasiFarmasiResep.Name = "mnuIstalasiFarmasiResep"
         '
         'mnuBillingRequest
@@ -1298,7 +1298,7 @@ Partial Class frmMain
         '
         Me.mnuPurchasing.Caption = "Purchasing"
         Me.mnuPurchasing.Id = 29
-        Me.mnuPurchasing.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuPurchasingPurchaseOrder), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuPurchasingPurchaseInvoice), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuPurchasingPurchaseReturn), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuPurchasingReport, True)})
+        Me.mnuPurchasing.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuPurchasingPurchaseOrder), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuPurchasingPurchaseInvoice), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuPurchasingPurchaseReturn), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuPurchasingReport, true)})
         Me.mnuPurchasing.Name = "mnuPurchasing"
         '
         'mnuPurchasingPurchaseOrder
@@ -1348,7 +1348,7 @@ Partial Class frmMain
         '
         Me.mnuInventory.Caption = "Inventory"
         Me.mnuInventory.Id = 47
-        Me.mnuInventory.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuInventoryReportMonitoringItem), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuInventoryDefecta, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuInventoryPenerimaan), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuInventoryMutation), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuInventoryAdjusment), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuInventoryOpname), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuInventoryTransferBarang), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuInventoryReport, True)})
+        Me.mnuInventory.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuInventoryReportMonitoringItem), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuInventoryDefecta, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuInventoryPenerimaan), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuInventoryMutation), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuInventoryAdjusment), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuInventoryOpname), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuInventoryTransferBarang), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuInventoryReport, true)})
         Me.mnuInventory.Name = "mnuInventory"
         '
         'mnuInventoryReportMonitoringItem
@@ -1517,7 +1517,7 @@ Partial Class frmMain
         '
         Me.mnuFinance.Caption = "Finance"
         Me.mnuFinance.Id = 53
-        Me.mnuFinance.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFinanceCashIn, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuJasaUmpanBalikUploadPemabayaran), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFinanceCashOut), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFinanceKontraBon, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuJasaUmpanBalik), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFinanceReport, True), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.mnuFinanceCashBank, True), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.mnuKasirSetor, False), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.mnuFinanceReportSetoran, False)})
+        Me.mnuFinance.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFinanceCashIn, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuJasaUmpanBalikUploadPemabayaran), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFinanceCashOut), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFinanceKontraBon, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuJasaUmpanBalik), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFinanceReport, true), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.mnuFinanceCashBank, true), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.mnuKasirSetor, false), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.mnuFinanceReportSetoran, false)})
         Me.mnuFinance.Name = "mnuFinance"
         '
         'mnuFinanceCashIn
@@ -1567,7 +1567,7 @@ Partial Class frmMain
         '
         Me.mnuFinanceReport.Caption = "Report"
         Me.mnuFinanceReport.Id = 56
-        Me.mnuFinanceReport.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.mnuFinanceReportCashBank, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuKasirReportSetor, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuJasaUmpanBalikReport), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFinanceReportCashOut), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFinanceReportKontraBon), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFinanceReportKeuangan, True), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.mnuFinanceReportCashIn, True), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.mnuFinanceReportReceiveables, False), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.mnuFinanceReportPayables, False)})
+        Me.mnuFinanceReport.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.mnuFinanceReportCashBank, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuKasirReportSetor, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuJasaUmpanBalikReport), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFinanceReportCashOut), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFinanceReportKontraBon), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuFinanceReportKeuangan, true), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.mnuFinanceReportCashIn, true), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.mnuFinanceReportReceiveables, false), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.mnuFinanceReportPayables, false)})
         Me.mnuFinanceReport.Name = "mnuFinanceReport"
         '
         'mnuFinanceReportCashBank
@@ -1652,7 +1652,7 @@ Partial Class frmMain
         '
         Me.mnuAccounting.Caption = "Accounting"
         Me.mnuAccounting.Id = 35
-        Me.mnuAccounting.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceCOA), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAccountingJournal), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.mnuAccountingRecalculate, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAccountingReport, True)})
+        Me.mnuAccounting.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuReferenceCOA), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAccountingJournal), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.mnuAccountingRecalculate, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAccountingReport, true)})
         Me.mnuAccounting.Name = "mnuAccounting"
         '
         'mnuReferenceCOA
@@ -1677,7 +1677,7 @@ Partial Class frmMain
         '
         Me.mnuAccountingReport.Caption = "Report"
         Me.mnuAccountingReport.Id = 70
-        Me.mnuAccountingReport.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAccountingReportLedger, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAccountingReportBalanceSheet), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAccountingReportProfitLossStatement)})
+        Me.mnuAccountingReport.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAccountingReportLedger, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAccountingReportBalanceSheet), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuAccountingReportProfitLossStatement)})
         Me.mnuAccountingReport.Name = "mnuAccountingReport"
         '
         'mnuAccountingReportLedger
@@ -1702,7 +1702,7 @@ Partial Class frmMain
         '
         Me.mnuDigital.Caption = "Digital"
         Me.mnuDigital.Id = 185
-        Me.mnuDigital.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuDigitalInstlasiGawatDarurat), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuDigitalRawatJalan), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.BarSubItem1, True), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.BarButtonItem9, False), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.mnuPenjasaanTransaksi, False)})
+        Me.mnuDigital.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuDigitalInstlasiGawatDarurat), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuDigitalRawatJalan), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.BarSubItem1, true), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.BarButtonItem9, false), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.mnuPenjasaanTransaksi, false)})
         Me.mnuDigital.Name = "mnuDigital"
         '
         'mnuDigitalInstlasiGawatDarurat
@@ -1747,7 +1747,7 @@ Partial Class frmMain
         '
         Me.BarSubItem1.Caption = "Transaksi"
         Me.BarSubItem1.Id = 113
-        Me.BarSubItem1.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuPenjasaanTransaksiBPJS), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuPenjasaanTransaksiUmum), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuJasaTransaksiReport, True)})
+        Me.BarSubItem1.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuPenjasaanTransaksiBPJS), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuPenjasaanTransaksiUmum), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuJasaTransaksiReport, true)})
         Me.BarSubItem1.Name = "BarSubItem1"
         '
         'mnuPenjasaanTransaksiBPJS
@@ -1784,7 +1784,7 @@ Partial Class frmMain
         '
         Me.mnuSetting.Caption = "Setting"
         Me.mnuSetting.Id = 8
-        Me.mnuSetting.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSettingDatabase), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSettingUser), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.mnuSettingAbsensi, False), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.BarButtonItem5, False), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSettingImage)})
+        Me.mnuSetting.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSettingDatabase), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSettingUser), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.mnuSettingAbsensi, false), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.BarButtonItem5, false), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSettingImage)})
         Me.mnuSetting.Name = "mnuSetting"
         '
         'mnuSettingDatabase
@@ -1823,7 +1823,7 @@ Partial Class frmMain
         '
         Me.BarSubItem14.Caption = "Brigging"
         Me.BarSubItem14.Id = 326
-        Me.BarSubItem14.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSettingUserKoneksi), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSettingUserKoneksiSatuSehat, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSettingUserKoneksiSatuSehatToken), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSettingUserKoneksiSISRS, True)})
+        Me.BarSubItem14.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSettingUserKoneksi), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSettingUserKoneksiSatuSehat, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSettingUserKoneksiSatuSehatToken), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSettingUserKoneksiSISRS, true)})
         Me.BarSubItem14.Name = "BarSubItem14"
         '
         'mnuSettingUserKoneksi
@@ -1901,9 +1901,9 @@ Partial Class frmMain
         Me.Bar3.DockRow = 0
         Me.Bar3.DockStyle = DevExpress.XtraBars.BarDockStyle.Bottom
         Me.Bar3.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.statusKDUSER), New DevExpress.XtraBars.LinkPersistInfo(Me.statusLANGUAGE)})
-        Me.Bar3.OptionsBar.AllowQuickCustomization = False
-        Me.Bar3.OptionsBar.DrawDragBorder = False
-        Me.Bar3.OptionsBar.UseWholeRow = True
+        Me.Bar3.OptionsBar.AllowQuickCustomization = false
+        Me.Bar3.OptionsBar.DrawDragBorder = false
+        Me.Bar3.OptionsBar.UseWholeRow = true
         Me.Bar3.Text = "Status bar"
         '
         'statusKDUSER
@@ -1923,7 +1923,7 @@ Partial Class frmMain
         '
         'barDockControlTop
         '
-        Me.barDockControlTop.CausesValidation = False
+        Me.barDockControlTop.CausesValidation = false
         Me.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top
         Me.barDockControlTop.Location = New System.Drawing.Point(0, 0)
         Me.barDockControlTop.Margin = New System.Windows.Forms.Padding(4)
@@ -1931,7 +1931,7 @@ Partial Class frmMain
         '
         'barDockControlBottom
         '
-        Me.barDockControlBottom.CausesValidation = False
+        Me.barDockControlBottom.CausesValidation = false
         Me.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom
         Me.barDockControlBottom.Location = New System.Drawing.Point(0, 797)
         Me.barDockControlBottom.Margin = New System.Windows.Forms.Padding(4)
@@ -1939,7 +1939,7 @@ Partial Class frmMain
         '
         'barDockControlLeft
         '
-        Me.barDockControlLeft.CausesValidation = False
+        Me.barDockControlLeft.CausesValidation = false
         Me.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left
         Me.barDockControlLeft.Location = New System.Drawing.Point(0, 72)
         Me.barDockControlLeft.Margin = New System.Windows.Forms.Padding(4)
@@ -1947,7 +1947,7 @@ Partial Class frmMain
         '
         'barDockControlRight
         '
-        Me.barDockControlRight.CausesValidation = False
+        Me.barDockControlRight.CausesValidation = false
         Me.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right
         Me.barDockControlRight.Location = New System.Drawing.Point(1188, 72)
         Me.barDockControlRight.Margin = New System.Windows.Forms.Padding(4)
@@ -1993,7 +1993,7 @@ Partial Class frmMain
         '
         Me.mnuSalesReport.Caption = "Report"
         Me.mnuSalesReport.Id = 43
-        Me.mnuSalesReport.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSalesReportCetakLaporanHarian), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSalesReportSalesOrder, True), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSalesReportSalesInvoice), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSalesReportSalesReturn), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSalesReportTagihanCustomer, True)})
+        Me.mnuSalesReport.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSalesReportCetakLaporanHarian), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSalesReportSalesOrder, true), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSalesReportSalesInvoice), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSalesReportSalesReturn), New DevExpress.XtraBars.LinkPersistInfo(Me.mnuSalesReportTagihanCustomer, true)})
         Me.mnuSalesReport.Name = "mnuSalesReport"
         '
         'mnuSalesReportCetakLaporanHarian
@@ -2339,7 +2339,7 @@ Partial Class frmMain
         '
         Me.mnuKlaimGrouper.Caption = "Grouper"
         Me.mnuKlaimGrouper.Id = 252
-        Me.mnuKlaimGrouper.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuKlaimGrouperRJ), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, False, Me.mnuKlaimGrouperRI, False)})
+        Me.mnuKlaimGrouper.LinksPersistInfo.AddRange(New DevExpress.XtraBars.LinkPersistInfo() {New DevExpress.XtraBars.LinkPersistInfo(Me.mnuKlaimGrouperRJ), New DevExpress.XtraBars.LinkPersistInfo(DevExpress.XtraBars.BarLinkUserDefines.None, false, Me.mnuKlaimGrouperRI, false)})
         Me.mnuKlaimGrouper.Name = "mnuKlaimGrouper"
         '
         'mnuKlaimGrouperRJ
@@ -2509,25 +2509,25 @@ Partial Class frmMain
         '
         'frmMain
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 19.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9!, 19!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1188, 837)
         Me.Controls.Add(Me.barDockControlLeft)
         Me.Controls.Add(Me.barDockControlRight)
         Me.Controls.Add(Me.barDockControlBottom)
         Me.Controls.Add(Me.barDockControlTop)
-        Me.IsMdiContainer = True
-        Me.KeyPreview = True
+        Me.IsMdiContainer = true
+        Me.KeyPreview = true
         Me.Margin = New System.Windows.Forms.Padding(4)
         Me.Name = "frmMain"
-        Me.ShowIcon = False
+        Me.ShowIcon = false
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        CType(Me.barManager, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.xtraTab, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.ResumeLayout(False)
-        Me.PerformLayout()
+        CType(Me.barManager,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.xtraTab,System.ComponentModel.ISupportInitialize).EndInit
+        Me.ResumeLayout(false)
+        Me.PerformLayout
 
-    End Sub
+End Sub
     Friend WithEvents barManager As DevExpress.XtraBars.BarManager
     Friend WithEvents Bar2 As DevExpress.XtraBars.Bar
     Friend WithEvents Bar3 As DevExpress.XtraBars.Bar

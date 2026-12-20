@@ -10738,10 +10738,9 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= ",NAMAFORMULIR = A.JENIS_OPERASI "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",A.KDPENDAFTARAN "
-            SQL &= ",TUJUAN = '-' "
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
-            SQL &= "S_DIGITAL_OK_LAPORANOPERASI A "
+            SQL &= "S_DIGITAL_OK_LAPORANTINDAKAN A "
             SQL &= "WHERE A.KDCUSTOMER = '" & NoRM & "' "
             SQL &= "AND A.ISDELETE = 0 "
 

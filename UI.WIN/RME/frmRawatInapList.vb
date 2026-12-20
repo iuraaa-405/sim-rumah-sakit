@@ -1639,6 +1639,7 @@ Public Class frmRawatInapList
 
             SQL = "SELECT	"
             SQL &= "A.KDSOTRANSAKSI	"
+            SQL &= ",SEQ_SO = A.SEQ "
             SQL &= ",TANGGALSAMPLE = A.DATE	"
             SQL &= ",KDITEM = CONVERT(nvarchar(50),A.SEQ)	"
             SQL &= ",JUDUL = E.NMITEM2 	"
@@ -1687,6 +1688,8 @@ Public Class frmRawatInapList
             grvRadiologi.Columns("KDSOTRANSAKSI").OptionsColumn.ShowInCustomizationForm = False
             grvRadiologi.Columns("KDITEM").Visible = False
             grvRadiologi.Columns("KDITEM").OptionsColumn.ShowInCustomizationForm = False
+            grvRadiologi.Columns("SEQ_SO").Visible = False
+            grvRadiologi.Columns("SEQ_SO").OptionsColumn.ShowInCustomizationForm = False
             grvRadiologi.BestFitColumns()
 
             grvRadiologi.BestFitColumns()

@@ -504,14 +504,17 @@ Public Class frmCustomer
                 fn_Validate = False
                 Exit Function
             End If
-            If txtKTP.Text = String.Empty Then
-                txtKTP.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
-                txtKTP.ErrorText = Statement.ErrorRequired
+            If chkValidasiNIKdanBPJS.Checked = false
+                If txtKTP.Text = String.Empty Then
+                    txtKTP.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
+                    txtKTP.ErrorText = Statement.ErrorRequired
 
-                txtKTP.Focus()
-                fn_Validate = False
-                Exit Function
+                    txtKTP.Focus()
+                    fn_Validate = False
+                    Exit Function
+                End If
             End If
+           
             If grdKDKESATUAN.Text = String.Empty Then
                 grdKDKESATUAN.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
                 grdKDKESATUAN.ErrorText = Statement.ErrorRequired
@@ -707,29 +710,34 @@ Public Class frmCustomer
                     Exit Function
                 End If
 
-                If txtKARTUBPJS.Text <> "" Then
-                    Dim dsCekkartu = oCustomer.GetDataKARTUBPJS(txtKARTUBPJS.Text)
-                    If dsCekkartu IsNot Nothing Then
-                        MsgBox("Nomor Kartu BPJS Sudah ada untuk Pasien " & dsCekkartu.NAME_DISPLAY, MsgBoxStyle.Exclamation, Me.Text)
-                        txtKARTUBPJS.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
-                        txtKARTUBPJS.ErrorText = Statement.ErrorRequired
+                If chkValidasiNIKdanBPJS.Checked = False
+                    If txtKARTUBPJS.Text <> "" Then
+                        Dim dsCekkartu = oCustomer.GetDataKARTUBPJS(txtKARTUBPJS.Text)
+                        If dsCekkartu IsNot Nothing Then
+                            MsgBox("Nomor Kartu BPJS Sudah ada untuk Pasien " & dsCekkartu.NAME_DISPLAY, MsgBoxStyle.Exclamation, Me.Text)
+                            txtKARTUBPJS.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
+                            txtKARTUBPJS.ErrorText = Statement.ErrorRequired
 
-                        txtKARTUBPJS.Focus()
+                            txtKARTUBPJS.Focus()
+                            fn_Validate = False
+                            Exit Function
+                        End If
+                    End If
+                End If
+                
+                If chkValidasiNIKdanBPJS.Checked = False
+                    Dim dsCekNIK = oCustomer.GetDataKTP(txtKTP.Text)
+                    If dsCekNIK IsNot Nothing Then
+                        MsgBox("Nomor NIK Sudah ada untuk Pasien " & dsCekNIK.NAME_DISPLAY, MsgBoxStyle.Exclamation, Me.Text)
+                        txtKTP.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
+                        txtKTP.ErrorText = Statement.ErrorRequired
+
+                        txtKTP.Focus()
                         fn_Validate = False
                         Exit Function
                     End If
                 End If
 
-                Dim dsCekNIK = oCustomer.GetDataKTP(txtKTP.Text)
-                If dsCekNIK IsNot Nothing Then
-                    MsgBox("Nomor NIK Sudah ada untuk Pasien " & dsCekNIK.NAME_DISPLAY, MsgBoxStyle.Exclamation, Me.Text)
-                    txtKTP.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
-                    txtKTP.ErrorText = Statement.ErrorRequired
-
-                    txtKTP.Focus()
-                    fn_Validate = False
-                    Exit Function
-                End If
             End If
             'If oFormMode = FORM_MODE.FORM_MODE_ADD Then
             '    If oCustomer.IsExist(txtNAME_DISPLAY.Text.ToUpper.Trim) = True Then
