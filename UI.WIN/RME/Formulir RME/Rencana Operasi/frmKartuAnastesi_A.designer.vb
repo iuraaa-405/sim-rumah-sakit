@@ -764,6 +764,7 @@ Partial Class frmKartuAnastesi_A
         Me.TextEdit9 = New DevExpress.XtraEditors.ComboBoxEdit()
         Me.TextEdit10 = New DevExpress.XtraEditors.ComboBoxEdit()
         Me.PanelControl1 = New DevExpress.XtraEditors.PanelControl()
+        Me.deDATE = New DevExpress.XtraEditors.DateEdit()
         Me.LabelControl17 = New DevExpress.XtraEditors.LabelControl()
         Me.LabelControl18 = New DevExpress.XtraEditors.LabelControl()
         Me.grdDOKTERANESTESI = New DevExpress.XtraEditors.SearchLookUpEdit()
@@ -790,7 +791,9 @@ Partial Class frmKartuAnastesi_A
         Me.LabelControl6 = New DevExpress.XtraEditors.LabelControl()
         Me.LabelControl3 = New DevExpress.XtraEditors.LabelControl()
         Me.LabelControl4 = New DevExpress.XtraEditors.LabelControl()
+        Me.LabelControl56 = New DevExpress.XtraEditors.LabelControl()
         Me.LabelControl2 = New DevExpress.XtraEditors.LabelControl()
+        Me.LabelControl51 = New DevExpress.XtraEditors.LabelControl()
         Me.LabelControl1 = New DevExpress.XtraEditors.LabelControl()
         Me.TextEdit3 = New DevExpress.XtraEditors.TextEdit()
         Me.TextEdit2 = New DevExpress.XtraEditors.TextEdit()
@@ -1217,6 +1220,8 @@ Partial Class frmKartuAnastesi_A
         CType(Me.TextEdit10.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PanelControl1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.PanelControl1.SuspendLayout()
+        CType(Me.deDATE.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.deDATE.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.grdDOKTERANESTESI.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.grvDOKTERANESTESI, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.TextEdit5.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -1700,7 +1705,7 @@ Partial Class frmKartuAnastesi_A
         Me.GroupControl9.Controls.Add(Me.TimeEdit23)
         Me.GroupControl9.Controls.Add(Me.TimeEdit24)
         Me.GroupControl9.Dock = System.Windows.Forms.DockStyle.Top
-        Me.GroupControl9.Location = New System.Drawing.Point(0, 3402)
+        Me.GroupControl9.Location = New System.Drawing.Point(0, 3408)
         Me.GroupControl9.Name = "GroupControl9"
         Me.GroupControl9.Size = New System.Drawing.Size(1008, 1748)
         Me.GroupControl9.TabIndex = 13
@@ -4639,7 +4644,7 @@ Partial Class frmKartuAnastesi_A
         Me.GroupControl8.Controls.Add(Me.CheckEdit52)
         Me.GroupControl8.Controls.Add(Me.LabelControl185)
         Me.GroupControl8.Dock = System.Windows.Forms.DockStyle.Top
-        Me.GroupControl8.Location = New System.Drawing.Point(0, 2845)
+        Me.GroupControl8.Location = New System.Drawing.Point(0, 2851)
         Me.GroupControl8.Name = "GroupControl8"
         Me.GroupControl8.Size = New System.Drawing.Size(1008, 557)
         Me.GroupControl8.TabIndex = 12
@@ -5357,7 +5362,7 @@ Partial Class frmKartuAnastesi_A
         Me.GroupControl7.Controls.Add(Me.CheckEdit41)
         Me.GroupControl7.Controls.Add(Me.LabelControl145)
         Me.GroupControl7.Dock = System.Windows.Forms.DockStyle.Top
-        Me.GroupControl7.Location = New System.Drawing.Point(0, 2465)
+        Me.GroupControl7.Location = New System.Drawing.Point(0, 2471)
         Me.GroupControl7.Name = "GroupControl7"
         Me.GroupControl7.Size = New System.Drawing.Size(1008, 380)
         Me.GroupControl7.TabIndex = 11
@@ -6050,7 +6055,7 @@ Partial Class frmKartuAnastesi_A
         Me.GroupControl6.Controls.Add(Me.TimeEdit12)
         Me.GroupControl6.Controls.Add(Me.TimeEdit13)
         Me.GroupControl6.Dock = System.Windows.Forms.DockStyle.Top
-        Me.GroupControl6.Location = New System.Drawing.Point(0, 1276)
+        Me.GroupControl6.Location = New System.Drawing.Point(0, 1282)
         Me.GroupControl6.Name = "GroupControl6"
         Me.GroupControl6.Size = New System.Drawing.Size(1008, 1189)
         Me.GroupControl6.TabIndex = 9
@@ -7106,7 +7111,7 @@ Partial Class frmKartuAnastesi_A
         Me.GroupControl5.Controls.Add(Me.CheckEdit28)
         Me.GroupControl5.Controls.Add(Me.CheckEdit27)
         Me.GroupControl5.Dock = System.Windows.Forms.DockStyle.Top
-        Me.GroupControl5.Location = New System.Drawing.Point(0, 1219)
+        Me.GroupControl5.Location = New System.Drawing.Point(0, 1225)
         Me.GroupControl5.Name = "GroupControl5"
         Me.GroupControl5.Size = New System.Drawing.Size(1008, 57)
         Me.GroupControl5.TabIndex = 8
@@ -7169,7 +7174,7 @@ Partial Class frmKartuAnastesi_A
         Me.GroupControl4.Controls.Add(Me.CheckEdit23)
         Me.GroupControl4.Controls.Add(Me.LabelControl232)
         Me.GroupControl4.Dock = System.Windows.Forms.DockStyle.Top
-        Me.GroupControl4.Location = New System.Drawing.Point(0, 1081)
+        Me.GroupControl4.Location = New System.Drawing.Point(0, 1087)
         Me.GroupControl4.Name = "GroupControl4"
         Me.GroupControl4.Size = New System.Drawing.Size(1008, 138)
         Me.GroupControl4.TabIndex = 7
@@ -7333,7 +7338,7 @@ Partial Class frmKartuAnastesi_A
         Me.GroupControl3.Controls.Add(Me.CheckEdit18)
         Me.GroupControl3.Controls.Add(Me.CheckEdit17)
         Me.GroupControl3.Dock = System.Windows.Forms.DockStyle.Top
-        Me.GroupControl3.Location = New System.Drawing.Point(0, 1028)
+        Me.GroupControl3.Location = New System.Drawing.Point(0, 1034)
         Me.GroupControl3.Name = "GroupControl3"
         Me.GroupControl3.Size = New System.Drawing.Size(1008, 53)
         Me.GroupControl3.TabIndex = 4
@@ -7507,7 +7512,7 @@ Partial Class frmKartuAnastesi_A
         Me.GroupControl2.Controls.Add(Me.TextEdit9)
         Me.GroupControl2.Controls.Add(Me.TextEdit10)
         Me.GroupControl2.Dock = System.Windows.Forms.DockStyle.Top
-        Me.GroupControl2.Location = New System.Drawing.Point(0, 152)
+        Me.GroupControl2.Location = New System.Drawing.Point(0, 158)
         Me.GroupControl2.Name = "GroupControl2"
         Me.GroupControl2.Size = New System.Drawing.Size(1008, 876)
         Me.GroupControl2.TabIndex = 2
@@ -8431,6 +8436,7 @@ Partial Class frmKartuAnastesi_A
         '
         'PanelControl1
         '
+        Me.PanelControl1.Controls.Add(Me.deDATE)
         Me.PanelControl1.Controls.Add(Me.LabelControl17)
         Me.PanelControl1.Controls.Add(Me.LabelControl18)
         Me.PanelControl1.Controls.Add(Me.grdDOKTERANESTESI)
@@ -8455,7 +8461,9 @@ Partial Class frmKartuAnastesi_A
         Me.PanelControl1.Controls.Add(Me.LabelControl6)
         Me.PanelControl1.Controls.Add(Me.LabelControl3)
         Me.PanelControl1.Controls.Add(Me.LabelControl4)
+        Me.PanelControl1.Controls.Add(Me.LabelControl56)
         Me.PanelControl1.Controls.Add(Me.LabelControl2)
+        Me.PanelControl1.Controls.Add(Me.LabelControl51)
         Me.PanelControl1.Controls.Add(Me.LabelControl1)
         Me.PanelControl1.Controls.Add(Me.TextEdit3)
         Me.PanelControl1.Controls.Add(Me.TextEdit2)
@@ -8467,12 +8475,26 @@ Partial Class frmKartuAnastesi_A
         Me.PanelControl1.Dock = System.Windows.Forms.DockStyle.Top
         Me.PanelControl1.Location = New System.Drawing.Point(0, 0)
         Me.PanelControl1.Name = "PanelControl1"
-        Me.PanelControl1.Size = New System.Drawing.Size(1008, 152)
+        Me.PanelControl1.Size = New System.Drawing.Size(1008, 158)
         Me.PanelControl1.TabIndex = 1
+        '
+        'deDATE
+        '
+        Me.deDATE.EditValue = Nothing
+        Me.deDATE.EnterMoveNextControl = True
+        Me.deDATE.Location = New System.Drawing.Point(129, 6)
+        Me.deDATE.MenuManager = Me.barManager
+        Me.deDATE.Name = "deDATE"
+        Me.deDATE.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
+        Me.deDATE.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
+        Me.deDATE.Properties.Mask.EditMask = "dd/MM/yyyy HH:mm"
+        Me.deDATE.Properties.Mask.UseMaskAsDisplayFormat = True
+        Me.deDATE.Size = New System.Drawing.Size(250, 20)
+        Me.deDATE.TabIndex = 110
         '
         'LabelControl17
         '
-        Me.LabelControl17.Location = New System.Drawing.Point(517, 123)
+        Me.LabelControl17.Location = New System.Drawing.Point(517, 136)
         Me.LabelControl17.Name = "LabelControl17"
         Me.LabelControl17.Size = New System.Drawing.Size(4, 13)
         Me.LabelControl17.TabIndex = 109
@@ -8480,7 +8502,7 @@ Partial Class frmKartuAnastesi_A
         '
         'LabelControl18
         '
-        Me.LabelControl18.Location = New System.Drawing.Point(410, 123)
+        Me.LabelControl18.Location = New System.Drawing.Point(410, 136)
         Me.LabelControl18.Name = "LabelControl18"
         Me.LabelControl18.Size = New System.Drawing.Size(79, 13)
         Me.LabelControl18.TabIndex = 108
@@ -8488,7 +8510,7 @@ Partial Class frmKartuAnastesi_A
         '
         'grdDOKTERANESTESI
         '
-        Me.grdDOKTERANESTESI.Location = New System.Drawing.Point(527, 94)
+        Me.grdDOKTERANESTESI.Location = New System.Drawing.Point(527, 107)
         Me.grdDOKTERANESTESI.MenuManager = Me.barManager
         Me.grdDOKTERANESTESI.Name = "grdDOKTERANESTESI"
         Me.grdDOKTERANESTESI.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -8517,7 +8539,7 @@ Partial Class frmKartuAnastesi_A
         '
         'LabelControl19
         '
-        Me.LabelControl19.Location = New System.Drawing.Point(517, 97)
+        Me.LabelControl19.Location = New System.Drawing.Point(517, 110)
         Me.LabelControl19.Name = "LabelControl19"
         Me.LabelControl19.Size = New System.Drawing.Size(4, 13)
         Me.LabelControl19.TabIndex = 106
@@ -8525,7 +8547,7 @@ Partial Class frmKartuAnastesi_A
         '
         'LabelControl20
         '
-        Me.LabelControl20.Location = New System.Drawing.Point(410, 97)
+        Me.LabelControl20.Location = New System.Drawing.Point(410, 110)
         Me.LabelControl20.Name = "LabelControl20"
         Me.LabelControl20.Size = New System.Drawing.Size(76, 13)
         Me.LabelControl20.TabIndex = 105
@@ -8533,7 +8555,7 @@ Partial Class frmKartuAnastesi_A
         '
         'LabelControl15
         '
-        Me.LabelControl15.Location = New System.Drawing.Point(517, 71)
+        Me.LabelControl15.Location = New System.Drawing.Point(517, 84)
         Me.LabelControl15.Name = "LabelControl15"
         Me.LabelControl15.Size = New System.Drawing.Size(4, 13)
         Me.LabelControl15.TabIndex = 103
@@ -8541,7 +8563,7 @@ Partial Class frmKartuAnastesi_A
         '
         'LabelControl16
         '
-        Me.LabelControl16.Location = New System.Drawing.Point(410, 71)
+        Me.LabelControl16.Location = New System.Drawing.Point(410, 84)
         Me.LabelControl16.Name = "LabelControl16"
         Me.LabelControl16.Size = New System.Drawing.Size(87, 13)
         Me.LabelControl16.TabIndex = 102
@@ -8550,7 +8572,7 @@ Partial Class frmKartuAnastesi_A
         'TextEdit5
         '
         Me.TextEdit5.EditValue = "(+)"
-        Me.TextEdit5.Location = New System.Drawing.Point(527, 68)
+        Me.TextEdit5.Location = New System.Drawing.Point(527, 81)
         Me.TextEdit5.MenuManager = Me.barManager
         Me.TextEdit5.Name = "TextEdit5"
         Me.TextEdit5.Size = New System.Drawing.Size(198, 20)
@@ -8559,7 +8581,7 @@ Partial Class frmKartuAnastesi_A
         'CheckEdit89
         '
         Me.CheckEdit89.EditValue = True
-        Me.CheckEdit89.Location = New System.Drawing.Point(738, 69)
+        Me.CheckEdit89.Location = New System.Drawing.Point(738, 82)
         Me.CheckEdit89.Name = "CheckEdit89"
         Me.CheckEdit89.Properties.Caption = "(+)"
         Me.CheckEdit89.Size = New System.Drawing.Size(40, 19)
@@ -8567,7 +8589,7 @@ Partial Class frmKartuAnastesi_A
         '
         'CheckEdit2
         '
-        Me.CheckEdit2.Location = New System.Drawing.Point(726, 17)
+        Me.CheckEdit2.Location = New System.Drawing.Point(726, 30)
         Me.CheckEdit2.MenuManager = Me.barManager
         Me.CheckEdit2.Name = "CheckEdit2"
         Me.CheckEdit2.Properties.Caption = "Elektif"
@@ -8576,7 +8598,7 @@ Partial Class frmKartuAnastesi_A
         '
         'LabelControl13
         '
-        Me.LabelControl13.Location = New System.Drawing.Point(517, 45)
+        Me.LabelControl13.Location = New System.Drawing.Point(517, 58)
         Me.LabelControl13.Name = "LabelControl13"
         Me.LabelControl13.Size = New System.Drawing.Size(4, 13)
         Me.LabelControl13.TabIndex = 100
@@ -8584,7 +8606,7 @@ Partial Class frmKartuAnastesi_A
         '
         'CheckEdit1
         '
-        Me.CheckEdit1.Location = New System.Drawing.Point(672, 17)
+        Me.CheckEdit1.Location = New System.Drawing.Point(672, 30)
         Me.CheckEdit1.MenuManager = Me.barManager
         Me.CheckEdit1.Name = "CheckEdit1"
         Me.CheckEdit1.Properties.Caption = "Cito"
@@ -8593,7 +8615,7 @@ Partial Class frmKartuAnastesi_A
         '
         'LabelControl14
         '
-        Me.LabelControl14.Location = New System.Drawing.Point(410, 45)
+        Me.LabelControl14.Location = New System.Drawing.Point(410, 58)
         Me.LabelControl14.Name = "LabelControl14"
         Me.LabelControl14.Size = New System.Drawing.Size(73, 13)
         Me.LabelControl14.TabIndex = 99
@@ -8601,7 +8623,7 @@ Partial Class frmKartuAnastesi_A
         '
         'LabelControl11
         '
-        Me.LabelControl11.Location = New System.Drawing.Point(517, 19)
+        Me.LabelControl11.Location = New System.Drawing.Point(517, 32)
         Me.LabelControl11.Name = "LabelControl11"
         Me.LabelControl11.Size = New System.Drawing.Size(4, 13)
         Me.LabelControl11.TabIndex = 97
@@ -8609,7 +8631,7 @@ Partial Class frmKartuAnastesi_A
         '
         'LabelControl12
         '
-        Me.LabelControl12.Location = New System.Drawing.Point(410, 19)
+        Me.LabelControl12.Location = New System.Drawing.Point(410, 32)
         Me.LabelControl12.Name = "LabelControl12"
         Me.LabelControl12.Size = New System.Drawing.Size(30, 13)
         Me.LabelControl12.TabIndex = 96
@@ -8617,7 +8639,7 @@ Partial Class frmKartuAnastesi_A
         '
         'TextEdit4
         '
-        Me.TextEdit4.Location = New System.Drawing.Point(527, 16)
+        Me.TextEdit4.Location = New System.Drawing.Point(527, 29)
         Me.TextEdit4.MenuManager = Me.barManager
         Me.TextEdit4.Name = "TextEdit4"
         Me.TextEdit4.Size = New System.Drawing.Size(139, 20)
@@ -8625,7 +8647,7 @@ Partial Class frmKartuAnastesi_A
         '
         'LabelControl9
         '
-        Me.LabelControl9.Location = New System.Drawing.Point(119, 123)
+        Me.LabelControl9.Location = New System.Drawing.Point(119, 136)
         Me.LabelControl9.Name = "LabelControl9"
         Me.LabelControl9.Size = New System.Drawing.Size(4, 13)
         Me.LabelControl9.TabIndex = 94
@@ -8633,7 +8655,7 @@ Partial Class frmKartuAnastesi_A
         '
         'LabelControl10
         '
-        Me.LabelControl10.Location = New System.Drawing.Point(12, 123)
+        Me.LabelControl10.Location = New System.Drawing.Point(12, 136)
         Me.LabelControl10.Name = "LabelControl10"
         Me.LabelControl10.Size = New System.Drawing.Size(68, 13)
         Me.LabelControl10.TabIndex = 93
@@ -8641,7 +8663,7 @@ Partial Class frmKartuAnastesi_A
         '
         'LabelControl7
         '
-        Me.LabelControl7.Location = New System.Drawing.Point(119, 97)
+        Me.LabelControl7.Location = New System.Drawing.Point(119, 110)
         Me.LabelControl7.Name = "LabelControl7"
         Me.LabelControl7.Size = New System.Drawing.Size(4, 13)
         Me.LabelControl7.TabIndex = 91
@@ -8649,7 +8671,7 @@ Partial Class frmKartuAnastesi_A
         '
         'LabelControl8
         '
-        Me.LabelControl8.Location = New System.Drawing.Point(12, 97)
+        Me.LabelControl8.Location = New System.Drawing.Point(12, 110)
         Me.LabelControl8.Name = "LabelControl8"
         Me.LabelControl8.Size = New System.Drawing.Size(65, 13)
         Me.LabelControl8.TabIndex = 90
@@ -8657,7 +8679,7 @@ Partial Class frmKartuAnastesi_A
         '
         'LabelControl5
         '
-        Me.LabelControl5.Location = New System.Drawing.Point(119, 71)
+        Me.LabelControl5.Location = New System.Drawing.Point(119, 84)
         Me.LabelControl5.Name = "LabelControl5"
         Me.LabelControl5.Size = New System.Drawing.Size(4, 13)
         Me.LabelControl5.TabIndex = 8
@@ -8665,7 +8687,7 @@ Partial Class frmKartuAnastesi_A
         '
         'LabelControl6
         '
-        Me.LabelControl6.Location = New System.Drawing.Point(12, 71)
+        Me.LabelControl6.Location = New System.Drawing.Point(12, 84)
         Me.LabelControl6.Name = "LabelControl6"
         Me.LabelControl6.Size = New System.Drawing.Size(85, 13)
         Me.LabelControl6.TabIndex = 7
@@ -8673,7 +8695,7 @@ Partial Class frmKartuAnastesi_A
         '
         'LabelControl3
         '
-        Me.LabelControl3.Location = New System.Drawing.Point(119, 45)
+        Me.LabelControl3.Location = New System.Drawing.Point(119, 58)
         Me.LabelControl3.Name = "LabelControl3"
         Me.LabelControl3.Size = New System.Drawing.Size(4, 13)
         Me.LabelControl3.TabIndex = 6
@@ -8681,23 +8703,39 @@ Partial Class frmKartuAnastesi_A
         '
         'LabelControl4
         '
-        Me.LabelControl4.Location = New System.Drawing.Point(12, 45)
+        Me.LabelControl4.Location = New System.Drawing.Point(12, 58)
         Me.LabelControl4.Name = "LabelControl4"
         Me.LabelControl4.Size = New System.Drawing.Size(89, 13)
         Me.LabelControl4.TabIndex = 5
         Me.LabelControl4.Text = "Jenis Pembedahan"
         '
+        'LabelControl56
+        '
+        Me.LabelControl56.Location = New System.Drawing.Point(117, 9)
+        Me.LabelControl56.Name = "LabelControl56"
+        Me.LabelControl56.Size = New System.Drawing.Size(4, 13)
+        Me.LabelControl56.TabIndex = 4
+        Me.LabelControl56.Text = ":"
+        '
         'LabelControl2
         '
-        Me.LabelControl2.Location = New System.Drawing.Point(119, 19)
+        Me.LabelControl2.Location = New System.Drawing.Point(119, 32)
         Me.LabelControl2.Name = "LabelControl2"
         Me.LabelControl2.Size = New System.Drawing.Size(4, 13)
         Me.LabelControl2.TabIndex = 4
         Me.LabelControl2.Text = ":"
         '
+        'LabelControl51
+        '
+        Me.LabelControl51.Location = New System.Drawing.Point(10, 9)
+        Me.LabelControl51.Name = "LabelControl51"
+        Me.LabelControl51.Size = New System.Drawing.Size(80, 13)
+        Me.LabelControl51.TabIndex = 3
+        Me.LabelControl51.Text = "Tanggal Laporan"
+        '
         'LabelControl1
         '
-        Me.LabelControl1.Location = New System.Drawing.Point(12, 19)
+        Me.LabelControl1.Location = New System.Drawing.Point(12, 32)
         Me.LabelControl1.Name = "LabelControl1"
         Me.LabelControl1.Size = New System.Drawing.Size(80, 13)
         Me.LabelControl1.TabIndex = 3
@@ -8705,7 +8743,7 @@ Partial Class frmKartuAnastesi_A
         '
         'TextEdit3
         '
-        Me.TextEdit3.Location = New System.Drawing.Point(129, 68)
+        Me.TextEdit3.Location = New System.Drawing.Point(129, 81)
         Me.TextEdit3.MenuManager = Me.barManager
         Me.TextEdit3.Name = "TextEdit3"
         Me.TextEdit3.Size = New System.Drawing.Size(250, 20)
@@ -8713,7 +8751,7 @@ Partial Class frmKartuAnastesi_A
         '
         'TextEdit2
         '
-        Me.TextEdit2.Location = New System.Drawing.Point(129, 42)
+        Me.TextEdit2.Location = New System.Drawing.Point(129, 55)
         Me.TextEdit2.MenuManager = Me.barManager
         Me.TextEdit2.Name = "TextEdit2"
         Me.TextEdit2.Size = New System.Drawing.Size(250, 20)
@@ -8721,7 +8759,7 @@ Partial Class frmKartuAnastesi_A
         '
         'TextEdit1
         '
-        Me.TextEdit1.Location = New System.Drawing.Point(129, 16)
+        Me.TextEdit1.Location = New System.Drawing.Point(129, 29)
         Me.TextEdit1.MenuManager = Me.barManager
         Me.TextEdit1.Name = "TextEdit1"
         Me.TextEdit1.Size = New System.Drawing.Size(250, 20)
@@ -8729,7 +8767,7 @@ Partial Class frmKartuAnastesi_A
         '
         'grdDOKTERBEDAH
         '
-        Me.grdDOKTERBEDAH.Location = New System.Drawing.Point(129, 94)
+        Me.grdDOKTERBEDAH.Location = New System.Drawing.Point(129, 107)
         Me.grdDOKTERBEDAH.MenuManager = Me.barManager
         Me.grdDOKTERBEDAH.Name = "grdDOKTERBEDAH"
         Me.grdDOKTERBEDAH.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -8758,7 +8796,7 @@ Partial Class frmKartuAnastesi_A
         '
         'grdASISTENBEDAH
         '
-        Me.grdASISTENBEDAH.Location = New System.Drawing.Point(129, 120)
+        Me.grdASISTENBEDAH.Location = New System.Drawing.Point(129, 133)
         Me.grdASISTENBEDAH.MenuManager = Me.barManager
         Me.grdASISTENBEDAH.Name = "grdASISTENBEDAH"
         Me.grdASISTENBEDAH.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -8785,7 +8823,7 @@ Partial Class frmKartuAnastesi_A
         '
         'grdASISTENANESTESI
         '
-        Me.grdASISTENANESTESI.Location = New System.Drawing.Point(527, 120)
+        Me.grdASISTENANESTESI.Location = New System.Drawing.Point(527, 133)
         Me.grdASISTENANESTESI.MenuManager = Me.barManager
         Me.grdASISTENANESTESI.Name = "grdASISTENANESTESI"
         Me.grdASISTENANESTESI.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -8814,7 +8852,7 @@ Partial Class frmKartuAnastesi_A
         '
         'grdRuangan
         '
-        Me.grdRuangan.Location = New System.Drawing.Point(527, 42)
+        Me.grdRuangan.Location = New System.Drawing.Point(527, 55)
         Me.grdRuangan.MenuManager = Me.barManager
         Me.grdRuangan.Name = "grdRuangan"
         Me.grdRuangan.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -9285,6 +9323,8 @@ Partial Class frmKartuAnastesi_A
         CType(Me.PanelControl1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.PanelControl1.ResumeLayout(False)
         Me.PanelControl1.PerformLayout()
+        CType(Me.deDATE.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.deDATE.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.grdDOKTERANESTESI.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.grvDOKTERANESTESI, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.TextEdit5.Properties, System.ComponentModel.ISupportInitialize).EndInit()
@@ -10101,4 +10141,7 @@ Partial Class frmKartuAnastesi_A
     Friend WithEvents ContextMenuStrip3 As ContextMenuStrip
     Friend WithEvents ResetGambarToolStripMenuItem1 As ToolStripMenuItem
     Friend WithEvents LabelControl356 As DevExpress.XtraEditors.LabelControl
+    Friend WithEvents deDATE As DevExpress.XtraEditors.DateEdit
+    Friend WithEvents LabelControl56 As DevExpress.XtraEditors.LabelControl
+    Friend WithEvents LabelControl51 As DevExpress.XtraEditors.LabelControl
 End Class

@@ -39,6 +39,8 @@ Partial Class frmDokumenMaster
         Me.LayoutControlItem1 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.LayoutControlItem2 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.LayoutControlItem3 = New DevExpress.XtraLayout.LayoutControlItem()
+        Me.chkISDEFAULT = New DevExpress.XtraEditors.CheckEdit()
+        Me.LayoutControlItem4 = New DevExpress.XtraLayout.LayoutControlItem()
         CType(Me.layoutControl, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.layoutControl.SuspendLayout()
         CType(Me.barManager, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -50,10 +52,13 @@ Partial Class frmDokumenMaster
         CType(Me.LayoutControlItem1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.LayoutControlItem2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.chkISDEFAULT.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.LayoutControlItem4, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'layoutControl
         '
+        Me.layoutControl.Controls.Add(Me.chkISDEFAULT)
         Me.layoutControl.Controls.Add(Me.RichEditControl1)
         Me.layoutControl.Controls.Add(Me.txtKDDOKUMEN)
         Me.layoutControl.Controls.Add(Me.chkISACTIVE)
@@ -69,11 +74,11 @@ Partial Class frmDokumenMaster
         'RichEditControl1
         '
         Me.RichEditControl1.EnableToolTips = True
-        Me.RichEditControl1.Location = New System.Drawing.Point(12, 36)
+        Me.RichEditControl1.Location = New System.Drawing.Point(12, 58)
         Me.RichEditControl1.MenuManager = Me.barManager
         Me.RichEditControl1.Name = "RichEditControl1"
         Me.RichEditControl1.Options.Bookmarks.AllowNameResolution = False
-        Me.RichEditControl1.Size = New System.Drawing.Size(566, 353)
+        Me.RichEditControl1.Size = New System.Drawing.Size(566, 331)
         Me.RichEditControl1.TabIndex = 16
         Me.RichEditControl1.Text = "RichEditControl1"
         '
@@ -164,19 +169,19 @@ Partial Class frmDokumenMaster
         Me.txtKDDOKUMEN.Location = New System.Drawing.Point(117, 12)
         Me.txtKDDOKUMEN.MenuManager = Me.barManager
         Me.txtKDDOKUMEN.Name = "txtKDDOKUMEN"
-        Me.txtKDDOKUMEN.Size = New System.Drawing.Size(363, 20)
+        Me.txtKDDOKUMEN.Size = New System.Drawing.Size(359, 20)
         Me.txtKDDOKUMEN.StyleController = Me.layoutControl
         Me.txtKDDOKUMEN.TabIndex = 15
         '
         'chkISACTIVE
         '
         Me.chkISACTIVE.EnterMoveNextControl = True
-        Me.chkISACTIVE.Location = New System.Drawing.Point(484, 12)
+        Me.chkISACTIVE.Location = New System.Drawing.Point(480, 12)
         Me.chkISACTIVE.MenuManager = Me.barManager
         Me.chkISACTIVE.Name = "chkISACTIVE"
         Me.chkISACTIVE.Properties.Caption = "Tanpa Logo?"
         Me.chkISACTIVE.Properties.NullStyle = DevExpress.XtraEditors.Controls.StyleIndeterminate.Unchecked
-        Me.chkISACTIVE.Size = New System.Drawing.Size(94, 19)
+        Me.chkISACTIVE.Size = New System.Drawing.Size(98, 19)
         Me.chkISACTIVE.StyleController = Me.layoutControl
         Me.chkISACTIVE.TabIndex = 14
         Me.chkISACTIVE.TabStop = False
@@ -186,7 +191,7 @@ Partial Class frmDokumenMaster
         Me.LayoutControlGroup1.CustomizationFormText = "LayoutControlGroup1"
         Me.LayoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
         Me.LayoutControlGroup1.GroupBordersVisible = False
-        Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem1, Me.LayoutControlItem2, Me.LayoutControlItem3})
+        Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem1, Me.LayoutControlItem2, Me.LayoutControlItem3, Me.LayoutControlItem4})
         Me.LayoutControlGroup1.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup1.Name = "LayoutControlGroup1"
         Me.LayoutControlGroup1.Size = New System.Drawing.Size(590, 401)
@@ -196,9 +201,9 @@ Partial Class frmDokumenMaster
         '
         Me.LayoutControlItem1.Control = Me.chkISACTIVE
         Me.LayoutControlItem1.CustomizationFormText = "LayoutControlItem1"
-        Me.LayoutControlItem1.Location = New System.Drawing.Point(472, 0)
+        Me.LayoutControlItem1.Location = New System.Drawing.Point(468, 0)
         Me.LayoutControlItem1.Name = "LayoutControlItem1"
-        Me.LayoutControlItem1.Size = New System.Drawing.Size(98, 24)
+        Me.LayoutControlItem1.Size = New System.Drawing.Size(102, 23)
         Me.LayoutControlItem1.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem1.TextVisible = False
         '
@@ -209,7 +214,7 @@ Partial Class frmDokumenMaster
         Me.LayoutControlItem2.Control = Me.txtKDDOKUMEN
         Me.LayoutControlItem2.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlItem2.Name = "LayoutControlItem2"
-        Me.LayoutControlItem2.Size = New System.Drawing.Size(472, 24)
+        Me.LayoutControlItem2.Size = New System.Drawing.Size(468, 46)
         Me.LayoutControlItem2.Text = "Nama Dokumen * :"
         Me.LayoutControlItem2.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem2.TextSize = New System.Drawing.Size(100, 20)
@@ -218,11 +223,33 @@ Partial Class frmDokumenMaster
         'LayoutControlItem3
         '
         Me.LayoutControlItem3.Control = Me.RichEditControl1
-        Me.LayoutControlItem3.Location = New System.Drawing.Point(0, 24)
+        Me.LayoutControlItem3.Location = New System.Drawing.Point(0, 46)
         Me.LayoutControlItem3.Name = "LayoutControlItem3"
-        Me.LayoutControlItem3.Size = New System.Drawing.Size(570, 357)
+        Me.LayoutControlItem3.Size = New System.Drawing.Size(570, 335)
         Me.LayoutControlItem3.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem3.TextVisible = False
+        '
+        'chkISDEFAULT
+        '
+        Me.chkISDEFAULT.EnterMoveNextControl = True
+        Me.chkISDEFAULT.Location = New System.Drawing.Point(480, 35)
+        Me.chkISDEFAULT.MenuManager = Me.barManager
+        Me.chkISDEFAULT.Name = "chkISDEFAULT"
+        Me.chkISDEFAULT.Properties.Caption = "Muncul di Klaim?"
+        Me.chkISDEFAULT.Properties.NullStyle = DevExpress.XtraEditors.Controls.StyleIndeterminate.Unchecked
+        Me.chkISDEFAULT.Size = New System.Drawing.Size(98, 19)
+        Me.chkISDEFAULT.StyleController = Me.layoutControl
+        Me.chkISDEFAULT.TabIndex = 15
+        Me.chkISDEFAULT.TabStop = False
+        '
+        'LayoutControlItem4
+        '
+        Me.LayoutControlItem4.Control = Me.chkISDEFAULT
+        Me.LayoutControlItem4.Location = New System.Drawing.Point(468, 23)
+        Me.LayoutControlItem4.Name = "LayoutControlItem4"
+        Me.LayoutControlItem4.Size = New System.Drawing.Size(102, 23)
+        Me.LayoutControlItem4.TextSize = New System.Drawing.Size(0, 0)
+        Me.LayoutControlItem4.TextVisible = False
         '
         'frmDokumenMaster
         '
@@ -252,6 +279,8 @@ Partial Class frmDokumenMaster
         CType(Me.LayoutControlItem1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.LayoutControlItem2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.chkISDEFAULT.Properties, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.LayoutControlItem4, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -275,4 +304,6 @@ Partial Class frmDokumenMaster
     Friend WithEvents txtKDDOKUMEN As DevExpress.XtraEditors.TextEdit
     Friend WithEvents LayoutControlItem2 As DevExpress.XtraLayout.LayoutControlItem
     Friend WithEvents LayoutControlItem3 As DevExpress.XtraLayout.LayoutControlItem
+    Friend WithEvents chkISDEFAULT As DevExpress.XtraEditors.CheckEdit
+    Friend WithEvents LayoutControlItem4 As DevExpress.XtraLayout.LayoutControlItem
 End Class

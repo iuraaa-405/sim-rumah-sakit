@@ -556,11 +556,25 @@ Public Class frmSalesOrderTransaksi
                     End If
 
                     If dsKunjungan.S_PENDAFTARAN_H.CATEGORY = 1 Then
-                        If dsKunjungan.S_PENDAFTARAN_H.NAIKRANAP <> "" Then
-                            Dim oKelas As New Reference.clsKelasRawat
-                            Dim dsKelasByName = oKelas.GetDataByMemo(dsKunjungan.S_PENDAFTARAN_H.NAIKRANAP)
-                            If dsKelasByName IsNot Nothing Then
-                                grdKDKELASRAWAT.Text = dsKelasByName.KDKELASRAWAT
+                        Dim oKelasAplicareBed As New Reference.clsKelasAplicareBed
+                        Dim dsKelasBed As String = oKelasAplicareBed.GetDatadefaultKelasAplicareRawat(dsKunjungan.S_PENDAFTARAN_H.KDUPDATE_APLICARE)
+                        If dsKelasBed <> "" Then
+                            grdKDKELASRAWAT.Text = dsKelasBed
+                        Else
+                            If dsKunjungan.S_PENDAFTARAN_H.NAIKRANAP <> "" Then
+                                Dim oKelas As New Reference.clsKelasRawat
+                                Dim dsKelasByName = oKelas.GetDataByMemo(dsKunjungan.S_PENDAFTARAN_H.NAIKRANAP)
+                                If dsKelasByName IsNot Nothing Then
+                                    grdKDKELASRAWAT.Text = dsKelasByName.KDKELASRAWAT
+                                Else
+                                    If dsKunjungan.M_DEPARTMENT.M_KELASRAWAT.KELOMPOKKELAS = "Non Kelas" Then
+                                        grdKDKELASRAWAT.Text = dsKunjungan.S_PENDAFTARAN_H.KDKELASRAWAT
+                                    ElseIf dsKunjungan.M_DEPARTMENT.M_KELASRAWAT.KELOMPOKKELAS = ""
+                                        grdKDKELASRAWAT.Text = dsKunjungan.S_PENDAFTARAN_H.KDKELASRAWAT
+                                    Else
+                                        grdKDKELASRAWAT.Text = dsKunjungan.M_DEPARTMENT.KDKELASRAWAT
+                                    End If
+                                End If
                             Else
                                 If dsKunjungan.M_DEPARTMENT.M_KELASRAWAT.KELOMPOKKELAS = "Non Kelas" Then
                                     grdKDKELASRAWAT.Text = dsKunjungan.S_PENDAFTARAN_H.KDKELASRAWAT
@@ -569,14 +583,6 @@ Public Class frmSalesOrderTransaksi
                                 Else
                                     grdKDKELASRAWAT.Text = dsKunjungan.M_DEPARTMENT.KDKELASRAWAT
                                 End If
-                            End If
-                        Else
-                            If dsKunjungan.M_DEPARTMENT.M_KELASRAWAT.KELOMPOKKELAS = "Non Kelas" Then
-                                grdKDKELASRAWAT.Text = dsKunjungan.S_PENDAFTARAN_H.KDKELASRAWAT
-                            ElseIf dsKunjungan.M_DEPARTMENT.M_KELASRAWAT.KELOMPOKKELAS = ""
-                                grdKDKELASRAWAT.Text = dsKunjungan.S_PENDAFTARAN_H.KDKELASRAWAT
-                            Else
-                                grdKDKELASRAWAT.Text = dsKunjungan.M_DEPARTMENT.KDKELASRAWAT
                             End If
                         End If
                     Else
@@ -2947,11 +2953,25 @@ Public Class frmSalesOrderTransaksi
             End If
 
             If dsKunjungan.S_PENDAFTARAN_H.CATEGORY = 1 Then
-                If dsKunjungan.S_PENDAFTARAN_H.NAIKRANAP <> "" Then
-                    Dim oKelas As New Reference.clsKelasRawat
-                    Dim dsKelasByName = oKelas.GetDataByMemo(dsKunjungan.S_PENDAFTARAN_H.NAIKRANAP)
-                    If dsKelasByName IsNot Nothing Then
-                        grdKDKELASRAWAT.Text = dsKelasByName.KDKELASRAWAT
+                Dim oKelasAplicareBed As New Reference.clsKelasAplicareBed
+                Dim dsKelasBed As String = oKelasAplicareBed.GetDatadefaultKelasAplicareRawat(dsKunjungan.S_PENDAFTARAN_H.KDUPDATE_APLICARE)
+                If dsKelasBed <> "" Then
+                    grdKDKELASRAWAT.Text = dsKelasBed
+                Else
+                    If dsKunjungan.S_PENDAFTARAN_H.NAIKRANAP <> "" Then
+                        Dim oKelas As New Reference.clsKelasRawat
+                        Dim dsKelasByName = oKelas.GetDataByMemo(dsKunjungan.S_PENDAFTARAN_H.NAIKRANAP)
+                        If dsKelasByName IsNot Nothing Then
+                            grdKDKELASRAWAT.Text = dsKelasByName.KDKELASRAWAT
+                        Else
+                            If dsKunjungan.M_DEPARTMENT.M_KELASRAWAT.KELOMPOKKELAS = "Non Kelas" Then
+                                grdKDKELASRAWAT.Text = dsKunjungan.S_PENDAFTARAN_H.KDKELASRAWAT
+                            ElseIf dsKunjungan.M_DEPARTMENT.M_KELASRAWAT.KELOMPOKKELAS = ""
+                                grdKDKELASRAWAT.Text = dsKunjungan.S_PENDAFTARAN_H.KDKELASRAWAT
+                            Else
+                                grdKDKELASRAWAT.Text = dsKunjungan.M_DEPARTMENT.KDKELASRAWAT
+                            End If
+                        End If
                     Else
                         If dsKunjungan.M_DEPARTMENT.M_KELASRAWAT.KELOMPOKKELAS = "Non Kelas" Then
                             grdKDKELASRAWAT.Text = dsKunjungan.S_PENDAFTARAN_H.KDKELASRAWAT
@@ -2960,14 +2980,6 @@ Public Class frmSalesOrderTransaksi
                         Else
                             grdKDKELASRAWAT.Text = dsKunjungan.M_DEPARTMENT.KDKELASRAWAT
                         End If
-                    End If
-                Else
-                    If dsKunjungan.M_DEPARTMENT.M_KELASRAWAT.KELOMPOKKELAS = "Non Kelas" Then
-                        grdKDKELASRAWAT.Text = dsKunjungan.S_PENDAFTARAN_H.KDKELASRAWAT
-                    ElseIf dsKunjungan.M_DEPARTMENT.M_KELASRAWAT.KELOMPOKKELAS = ""
-                        grdKDKELASRAWAT.Text = dsKunjungan.S_PENDAFTARAN_H.KDKELASRAWAT
-                    Else
-                        grdKDKELASRAWAT.Text = dsKunjungan.M_DEPARTMENT.KDKELASRAWAT
                     End If
                 End If
             Else

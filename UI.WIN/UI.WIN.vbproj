@@ -73,10 +73,10 @@
     <OptionInfer>On</OptionInfer>
   </PropertyGroup>
   <PropertyGroup>
-    <ManifestCertificateThumbprint>C6A1506610F5C7E50FAC8F459768651DC0815637</ManifestCertificateThumbprint>
+    <ManifestCertificateThumbprint>ED971ACCA63DD3999F2ABAB08FA20D62F936D556</ManifestCertificateThumbprint>
   </PropertyGroup>
   <PropertyGroup>
-    <ManifestKeyFile>UI.WIN_1_TemporaryKey.pfx</ManifestKeyFile>
+    <ManifestKeyFile>UI.WIN_TemporaryKey.pfx</ManifestKeyFile>
   </PropertyGroup>
   <PropertyGroup>
     <GenerateManifests>true</GenerateManifests>
@@ -112,11 +112,11 @@
     <Reference Include="DevExpress.XtraTreeList.v15.1, Version=15.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="DPCtlUruNet, Version=1.0.0.1, Culture=neutral, PublicKeyToken=7f32ef930fec5e5f, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Windows\assembly\GAC_MSIL\DPCtlUruNet\1.0.0.1__7f32ef930fec5e5f\DPCtlUruNet.dll</HintPath>
+      <HintPath>..\..\..\..\..\Source\DPCtlUruNet.dll</HintPath>
     </Reference>
     <Reference Include="DPUruNet, Version=1.0.0.1, Culture=neutral, PublicKeyToken=7f32ef930fec5e5f, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Windows\assembly\GAC_MSIL\DPUruNet\1.0.0.1__7f32ef930fec5e5f\DPUruNet.dll</HintPath>
+      <HintPath>..\..\..\..\..\Source\DPUruNet.dll</HintPath>
     </Reference>
     <Reference Include="itextsharp, Version=5.2.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
       <HintPath>..\packages\iTextSharp.5.2.0\lib\itextsharp.dll</HintPath>
@@ -133,10 +133,10 @@
     </Reference>
     <Reference Include="Microsoft.VisualBasic.PowerPacks.Vs, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Source\dll\Microsoft.VisualBasic.PowerPacks.Vs.dll</HintPath>
+      <HintPath>..\..\..\..\..\Source\Microsoft.VisualBasic.PowerPacks.Vs.dll</HintPath>
     </Reference>
     <Reference Include="MySql.Data">
-      <HintPath>..\..\..\Source\dll\MySql.Data.dll</HintPath>
+      <HintPath>..\..\..\..\..\Source\MySql.Data.dll</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
@@ -147,7 +147,7 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="QRCoder">
-      <HintPath>..\..\..\Source\dll\QRCoder.dll</HintPath>
+      <HintPath>..\..\..\..\..\Source\QRCoder.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
@@ -329,6 +329,12 @@
     <Compile Include="Admission\frmUpdate_Tanggal_PulangList.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Antrian\Antrian Onsite\Admission\frmMIDIAntrianAPM.Designer.vb">
+      <DependentUpon>frmMIDIAntrianAPM.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Antrian\Antrian Onsite\Admission\frmMIDIAntrianAPM.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Antrian\Antrian Onsite\Admission\frmPerbaikanJenisKelamin.Designer.vb">
       <DependentUpon>frmPerbaikanJenisKelamin.vb</DependentUpon>
     </Compile>
@@ -406,12 +412,6 @@
       <DependentUpon>frmIdentifikasiPasienNew.vb</DependentUpon>
     </Compile>
     <Compile Include="Antrian\bak\Antrian New\frmIdentifikasiPasienNew.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Antrian\Antrian Onsite\Admission\frmMIDIAntrianDustira.Designer.vb">
-      <DependentUpon>frmMIDIAntrianDustira.vb</DependentUpon>
-    </Compile>
-    <Compile Include="Antrian\Antrian Onsite\Admission\frmMIDIAntrianDustira.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Antrian\bak\Antrian New\xtraAntrianManualOnline.designer.vb">
@@ -642,6 +642,18 @@
       <DependentUpon>frmReferensiApotekOnline.vb</DependentUpon>
     </Compile>
     <Compile Include="Reference\ERM\frmReferensiApotekOnline.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reference\frmEstimasiAPM.designer.vb">
+      <DependentUpon>frmEstimasiAPM.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reference\frmEstimasiAPM.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reference\frmEstimasiAPMList.designer.vb">
+      <DependentUpon>frmEstimasiAPMList.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reference\frmEstimasiAPMList.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Reference\frmSetCounter.designer.vb">
@@ -4676,6 +4688,9 @@
     <EmbeddedResource Include="Admission\frmUpdate_Tanggal_PulangList.resx">
       <DependentUpon>frmUpdate_Tanggal_PulangList.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Antrian\Antrian Onsite\Admission\frmMIDIAntrianAPM.resx">
+      <DependentUpon>frmMIDIAntrianAPM.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Antrian\Antrian Onsite\Admission\frmPerbaikanJenisKelamin.resx">
       <DependentUpon>frmPerbaikanJenisKelamin.vb</DependentUpon>
     </EmbeddedResource>
@@ -4714,9 +4729,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Antrian\bak\Antrian New\frmIdentifikasiPasienNew.resx">
       <DependentUpon>frmIdentifikasiPasienNew.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Antrian\Antrian Onsite\Admission\frmMIDIAntrianDustira.resx">
-      <DependentUpon>frmMIDIAntrianDustira.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Antrian\bak\Antrian New\xtraAntrianManualOnline.resx">
       <DependentUpon>xtraAntrianManualOnline.vb</DependentUpon>
@@ -4846,6 +4858,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Reference\ERM\frmReferensiApotekOnline.resx">
       <DependentUpon>frmReferensiApotekOnline.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reference\frmEstimasiAPM.resx">
+      <DependentUpon>frmEstimasiAPM.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reference\frmEstimasiAPMList.resx">
+      <DependentUpon>frmEstimasiAPMList.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reference\frmSetCounter.resx">
       <DependentUpon>frmSetCounter.vb</DependentUpon>
@@ -7408,7 +7426,7 @@
     <None Include="My Project\DataSources\DataAccess.S_SO_TRANSAKSI_H1.datasource" />
     <None Include="My Project\DataSources\DataAccess.T_UPDATE_TANGGAL_PULANG.datasource" />
     <None Include="packages.config" />
-    <None Include="UI.WIN_1_TemporaryKey.pfx" />
+    <None Include="UI.WIN_TemporaryKey.pfx" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />

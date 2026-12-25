@@ -101,7 +101,7 @@ Public Class frmRingkasanKeluar
                     carapulang = 4
                 End If
                 frmUpdate_Tanggal_Pulang.LoadMe(FORM_MODE.FORM_MODE_ADD)
-                frmUpdate_Tanggal_Pulang.LoadMeOtomatis(True, sNoId, deTANGGALPULANG.DateTime, carapulang)
+                frmUpdate_Tanggal_Pulang.LoadMeOtomatis(sNoId, deTANGGALPULANG.DateTime, carapulang)
                 frmUpdate_Tanggal_Pulang.ShowDialog(Me)
             Catch oErr As Exception
                 MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)

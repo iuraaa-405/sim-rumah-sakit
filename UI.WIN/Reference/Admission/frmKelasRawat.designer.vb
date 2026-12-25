@@ -21,6 +21,8 @@ Partial Class frmKelasRawat
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
         Me.layoutControl = New DevExpress.XtraLayout.LayoutControl()
+        Me.SimpleButton1 = New DevExpress.XtraEditors.SimpleButton()
+        Me.grdKDKELASRAWATAPLICARE = New DevExpress.XtraEditors.GridLookUpEdit()
         Me.barManager = New DevExpress.XtraBars.BarManager(Me.components)
         Me.barTop = New DevExpress.XtraBars.Bar()
         Me.btnSaveNew = New DevExpress.XtraBars.BarButtonItem()
@@ -32,6 +34,9 @@ Partial Class frmKelasRawat
         Me.barDockControlRight = New DevExpress.XtraBars.BarDockControl()
         Me.progressBarSave = New DevExpress.XtraEditors.Repository.RepositoryItemMarqueeProgressBar()
         Me.progressSave = New DevExpress.XtraEditors.Repository.RepositoryItemMarqueeProgressBar()
+        Me.GridView2 = New DevExpress.XtraGrid.Views.Grid.GridView()
+        Me.GridColumn24 = New DevExpress.XtraGrid.Columns.GridColumn()
+        Me.cboKELOMPOK = New DevExpress.XtraEditors.ComboBoxEdit()
         Me.cboKODEPENDAFTARAN = New DevExpress.XtraEditors.ComboBoxEdit()
         Me.btnCARI = New DevExpress.XtraEditors.SimpleButton()
         Me.chkAplicare = New DevExpress.XtraEditors.CheckEdit()
@@ -52,13 +57,17 @@ Partial Class frmKelasRawat
         Me.LayoutControlItem3 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.LayoutControlItem4 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.lKODEPENDAFTARAN = New DevExpress.XtraLayout.LayoutControlItem()
-        Me.cboKELOMPOK = New DevExpress.XtraEditors.ComboBoxEdit()
         Me.LayoutControlItem5 = New DevExpress.XtraLayout.LayoutControlItem()
+        Me.LayoutControlItem6 = New DevExpress.XtraLayout.LayoutControlItem()
+        Me.LayoutControlItem7 = New DevExpress.XtraLayout.LayoutControlItem()
         CType(Me.layoutControl, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.layoutControl.SuspendLayout()
+        CType(Me.grdKDKELASRAWATAPLICARE.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.barManager, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.progressBarSave, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.progressSave, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.GridView2, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.cboKELOMPOK.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.cboKODEPENDAFTARAN.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.chkAplicare.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.grdCARI.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -78,12 +87,15 @@ Partial Class frmKelasRawat
         CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.LayoutControlItem4, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.lKODEPENDAFTARAN, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.cboKELOMPOK.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.LayoutControlItem5, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.LayoutControlItem6, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.LayoutControlItem7, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'layoutControl
         '
+        Me.layoutControl.Controls.Add(Me.SimpleButton1)
+        Me.layoutControl.Controls.Add(Me.grdKDKELASRAWATAPLICARE)
         Me.layoutControl.Controls.Add(Me.cboKELOMPOK)
         Me.layoutControl.Controls.Add(Me.cboKODEPENDAFTARAN)
         Me.layoutControl.Controls.Add(Me.btnCARI)
@@ -102,6 +114,29 @@ Partial Class frmKelasRawat
         Me.layoutControl.Size = New System.Drawing.Size(590, 401)
         Me.layoutControl.TabIndex = 0
         Me.layoutControl.Text = "LayoutControl1"
+        '
+        'SimpleButton1
+        '
+        Me.SimpleButton1.Location = New System.Drawing.Point(359, 134)
+        Me.SimpleButton1.Name = "SimpleButton1"
+        Me.SimpleButton1.Size = New System.Drawing.Size(65, 22)
+        Me.SimpleButton1.StyleController = Me.layoutControl
+        Me.SimpleButton1.TabIndex = 48
+        Me.SimpleButton1.Text = "Reset"
+        '
+        'grdKDKELASRAWATAPLICARE
+        '
+        Me.grdKDKELASRAWATAPLICARE.EnterMoveNextControl = True
+        Me.grdKDKELASRAWATAPLICARE.Location = New System.Drawing.Point(137, 134)
+        Me.grdKDKELASRAWATAPLICARE.MenuManager = Me.barManager
+        Me.grdKDKELASRAWATAPLICARE.Name = "grdKDKELASRAWATAPLICARE"
+        Me.grdKDKELASRAWATAPLICARE.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
+        Me.grdKDKELASRAWATAPLICARE.Properties.NullText = ""
+        Me.grdKDKELASRAWATAPLICARE.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
+        Me.grdKDKELASRAWATAPLICARE.Properties.View = Me.GridView2
+        Me.grdKDKELASRAWATAPLICARE.Size = New System.Drawing.Size(218, 20)
+        Me.grdKDKELASRAWATAPLICARE.StyleController = Me.layoutControl
+        Me.grdKDKELASRAWATAPLICARE.TabIndex = 43
         '
         'barManager
         '
@@ -184,6 +219,36 @@ Partial Class frmKelasRawat
         '
         Me.progressSave.Name = "progressSave"
         Me.progressSave.Paused = True
+        '
+        'GridView2
+        '
+        Me.GridView2.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn24})
+        Me.GridView2.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
+        Me.GridView2.Name = "GridView2"
+        Me.GridView2.OptionsSelection.EnableAppearanceFocusedCell = False
+        Me.GridView2.OptionsView.ShowAutoFilterRow = True
+        Me.GridView2.OptionsView.ShowGroupPanel = False
+        '
+        'GridColumn24
+        '
+        Me.GridColumn24.Caption = "Name Display"
+        Me.GridColumn24.FieldName = "MEMO"
+        Me.GridColumn24.Name = "GridColumn24"
+        Me.GridColumn24.Visible = True
+        Me.GridColumn24.VisibleIndex = 0
+        '
+        'cboKELOMPOK
+        '
+        Me.cboKELOMPOK.EditValue = "-"
+        Me.cboKELOMPOK.Location = New System.Drawing.Point(137, 110)
+        Me.cboKELOMPOK.MenuManager = Me.barManager
+        Me.cboKELOMPOK.Name = "cboKELOMPOK"
+        Me.cboKELOMPOK.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
+        Me.cboKELOMPOK.Properties.Items.AddRange(New Object() {"-", "KELAS I", "KELAS II", "KELAS III", "HCU", "ICU", "VIP", "VVIP"})
+        Me.cboKELOMPOK.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor
+        Me.cboKELOMPOK.Size = New System.Drawing.Size(287, 20)
+        Me.cboKELOMPOK.StyleController = Me.layoutControl
+        Me.cboKELOMPOK.TabIndex = 47
         '
         'cboKODEPENDAFTARAN
         '
@@ -286,9 +351,9 @@ Partial Class frmKelasRawat
         'txtMEMO
         '
         Me.txtMEMO.EditValue = ""
-        Me.txtMEMO.Location = New System.Drawing.Point(137, 134)
+        Me.txtMEMO.Location = New System.Drawing.Point(137, 160)
         Me.txtMEMO.Name = "txtMEMO"
-        Me.txtMEMO.Size = New System.Drawing.Size(287, 255)
+        Me.txtMEMO.Size = New System.Drawing.Size(287, 229)
         Me.txtMEMO.StyleController = Me.layoutControl
         Me.txtMEMO.TabIndex = 9
         '
@@ -297,7 +362,7 @@ Partial Class frmKelasRawat
         Me.LayoutControlGroup1.CustomizationFormText = "LayoutControlGroup1"
         Me.LayoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
         Me.LayoutControlGroup1.GroupBordersVisible = False
-        Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.lMEMO, Me.LayoutControlItem1, Me.LayoutControlItem2, Me.lKODEVCLAIM, Me.lKODEAPLICARE, Me.lCARI, Me.LayoutControlItem3, Me.LayoutControlItem4, Me.lKODEPENDAFTARAN, Me.LayoutControlItem5})
+        Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.lMEMO, Me.LayoutControlItem1, Me.LayoutControlItem2, Me.lKODEVCLAIM, Me.lKODEAPLICARE, Me.lCARI, Me.LayoutControlItem3, Me.LayoutControlItem4, Me.lKODEPENDAFTARAN, Me.LayoutControlItem5, Me.LayoutControlItem6, Me.LayoutControlItem7})
         Me.LayoutControlGroup1.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup1.Name = "LayoutControlGroup1"
         Me.LayoutControlGroup1.Size = New System.Drawing.Size(590, 401)
@@ -310,9 +375,9 @@ Partial Class frmKelasRawat
         Me.lMEMO.AppearanceItemCaption.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Top
         Me.lMEMO.Control = Me.txtMEMO
         Me.lMEMO.CustomizationFormText = "Display Name * :"
-        Me.lMEMO.Location = New System.Drawing.Point(0, 122)
+        Me.lMEMO.Location = New System.Drawing.Point(0, 148)
         Me.lMEMO.Name = "lMEMO"
-        Me.lMEMO.Size = New System.Drawing.Size(416, 259)
+        Me.lMEMO.Size = New System.Drawing.Size(416, 233)
         Me.lMEMO.Text = "Description * :"
         Me.lMEMO.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lMEMO.TextSize = New System.Drawing.Size(120, 20)
@@ -405,19 +470,6 @@ Partial Class frmKelasRawat
         Me.lKODEPENDAFTARAN.TextSize = New System.Drawing.Size(120, 20)
         Me.lKODEPENDAFTARAN.TextToControlDistance = 5
         '
-        'cboKELOMPOK
-        '
-        Me.cboKELOMPOK.EditValue = "-"
-        Me.cboKELOMPOK.Location = New System.Drawing.Point(137, 110)
-        Me.cboKELOMPOK.MenuManager = Me.barManager
-        Me.cboKELOMPOK.Name = "cboKELOMPOK"
-        Me.cboKELOMPOK.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
-        Me.cboKELOMPOK.Properties.Items.AddRange(New Object() {"-", "KELAS I", "KELAS II", "KELAS III", "HCU", "ICU", "VIP", "VVIP"})
-        Me.cboKELOMPOK.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor
-        Me.cboKELOMPOK.Size = New System.Drawing.Size(287, 20)
-        Me.cboKELOMPOK.StyleController = Me.layoutControl
-        Me.cboKELOMPOK.TabIndex = 47
-        '
         'LayoutControlItem5
         '
         Me.LayoutControlItem5.AppearanceItemCaption.Options.UseTextOptions = True
@@ -430,6 +482,28 @@ Partial Class frmKelasRawat
         Me.LayoutControlItem5.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem5.TextSize = New System.Drawing.Size(120, 20)
         Me.LayoutControlItem5.TextToControlDistance = 5
+        '
+        'LayoutControlItem6
+        '
+        Me.LayoutControlItem6.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem6.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
+        Me.LayoutControlItem6.Control = Me.grdKDKELASRAWATAPLICARE
+        Me.LayoutControlItem6.Location = New System.Drawing.Point(0, 122)
+        Me.LayoutControlItem6.Name = "LayoutControlItem6"
+        Me.LayoutControlItem6.Size = New System.Drawing.Size(347, 26)
+        Me.LayoutControlItem6.Text = "Bed Aplicare :"
+        Me.LayoutControlItem6.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
+        Me.LayoutControlItem6.TextSize = New System.Drawing.Size(120, 20)
+        Me.LayoutControlItem6.TextToControlDistance = 5
+        '
+        'LayoutControlItem7
+        '
+        Me.LayoutControlItem7.Control = Me.SimpleButton1
+        Me.LayoutControlItem7.Location = New System.Drawing.Point(347, 122)
+        Me.LayoutControlItem7.Name = "LayoutControlItem7"
+        Me.LayoutControlItem7.Size = New System.Drawing.Size(69, 26)
+        Me.LayoutControlItem7.TextSize = New System.Drawing.Size(0, 0)
+        Me.LayoutControlItem7.TextVisible = False
         '
         'frmKelasRawat
         '
@@ -450,9 +524,12 @@ Partial Class frmKelasRawat
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         CType(Me.layoutControl, System.ComponentModel.ISupportInitialize).EndInit()
         Me.layoutControl.ResumeLayout(False)
+        CType(Me.grdKDKELASRAWATAPLICARE.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.barManager, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.progressBarSave, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.progressSave, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.GridView2, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.cboKELOMPOK.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.cboKODEPENDAFTARAN.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.chkAplicare.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.grdCARI.Properties, System.ComponentModel.ISupportInitialize).EndInit()
@@ -472,8 +549,9 @@ Partial Class frmKelasRawat
         CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.LayoutControlItem4, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.lKODEPENDAFTARAN, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.cboKELOMPOK.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.LayoutControlItem5, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.LayoutControlItem6, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.LayoutControlItem7, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -512,4 +590,10 @@ Partial Class frmKelasRawat
     Friend WithEvents lKODEPENDAFTARAN As DevExpress.XtraLayout.LayoutControlItem
     Friend WithEvents cboKELOMPOK As DevExpress.XtraEditors.ComboBoxEdit
     Friend WithEvents LayoutControlItem5 As DevExpress.XtraLayout.LayoutControlItem
+    Friend WithEvents SimpleButton1 As DevExpress.XtraEditors.SimpleButton
+    Friend WithEvents grdKDKELASRAWATAPLICARE As DevExpress.XtraEditors.GridLookUpEdit
+    Friend WithEvents GridView2 As DevExpress.XtraGrid.Views.Grid.GridView
+    Friend WithEvents GridColumn24 As DevExpress.XtraGrid.Columns.GridColumn
+    Friend WithEvents LayoutControlItem6 As DevExpress.XtraLayout.LayoutControlItem
+    Friend WithEvents LayoutControlItem7 As DevExpress.XtraLayout.LayoutControlItem
 End Class

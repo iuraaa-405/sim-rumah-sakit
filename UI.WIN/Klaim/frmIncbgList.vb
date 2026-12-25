@@ -1148,6 +1148,10 @@ Public Class frmIncbgList
                 Dim listKDKUNJUNGAN_1 As New List(Of String)
                 Dim listKDKUNJUNGAN_2 As New List(Of String)
 
+                Dim ListKDPENDAFTARANGABUNG As New List(Of String)
+                Dim ListKDKUNJUNGANGABUNG As New List(Of String)
+                Dim listKDIDENTITASKODE_GABUNG As New List(Of Integer)
+
                 If isKronis = False Then
                     Try
                         SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
@@ -1170,6 +1174,21 @@ Public Class frmIncbgList
                                 End If
                             Next
                         End If
+
+                        'Gabung Master
+
+                        For Each xloop In oPendaftaranGgabung.GetDataList(dsPendaftaran.KDPENDAFTARAN)
+                            ListKDPENDAFTARANGABUNG.Add(xloop.SEQ)
+
+                            For Each yloop In oKunjungan.GetDataListByKodePendaftaran(xloop.SEQ)
+                                ListKDKUNJUNGANGABUNG.Add(yloop.KDKUNJUNGAN)
+
+                                Dim dsIdentitas = oGrouperRawatJalan.GetDataByKodeKunjungan(yloop.KDKUNJUNGAN)
+                                If dsIdentitas IsNot Nothing Then
+                                    listKDIDENTITASKODE_GABUNG.Add(dsIdentitas.KDIDENTITAS)
+                                End If
+                            Next
+                        Next
 
                         SplashScreenManager.CloseForm(False)
                     Catch ex As Exception
@@ -1448,8 +1467,45 @@ Public Class frmIncbgList
                         End If
                     Next
 
-                    For Each xyloop In oPendaftaranGgabung.GetDataList(dsPendaftaran.KDPENDAFTARAN)
-                        For Each xloop In oGrouperRawatJalan.GetDataGrouperPDFByKdPendaftaaranList(xyloop.SEQ)
+
+                    'Gabung
+                    For Each xloop In listKDIDENTITASKODE_GABUNG
+                        For Each yloop In oDigitalLaporanPersalinan.GetDataDetailbykdidentitasList(xloop)
+                            Dim alamatasesmenLaporanPersalinan1 As String = xtraReportLaporanPersalinan(yloop.KDLAPROANPERSALINAN, FolderSimpan & "7G" & yloop.KDLAPROANPERSALINAN & Now.ToString("yyyyMMdd HHmmss") & ".pdf")
+                            If FileIO.FileSystem.FileExists(alamatasesmenLaporanPersalinan1) Then
+                                dataList.Add(File.ReadAllBytes(alamatasesmenLaporanPersalinan1))
+                            End If
+                        Next
+                    Next
+
+                    'Gabung
+                    For Each xxloop In ListKDPENDAFTARANGABUNG
+                        For Each xloop In oDigitalAsesmenMedisIGD.GetDataDetailbynorec(xxloop)
+                            Dim alamatasesmen As String = xtraReportAsesmenAwalMedisIGD(xloop.KODE, FolderSimpan & "5G" & xloop.KODE & Now.ToString("yyyyMMdd HHmmss") & ".pdf")
+
+                            If FileIO.FileSystem.FileExists(alamatasesmen) Then
+                                dataList.Add(File.ReadAllBytes(alamatasesmen))
+                            End If
+                        Next
+
+                        Dim alamatasesmenDischarge2 As String = xtraReportDischaregPlanning(xxloop, FolderSimpan & "6G" & xxloop & Now.ToString("yyyyMMdd HHmmss") & ".pdf")
+
+                        If FileIO.FileSystem.FileExists(alamatasesmenDischarge2) Then
+                            dataList.Add(File.ReadAllBytes(alamatasesmenDischarge2))
+                        End If
+
+                        For Each xloop In oDigitalLaporanOperasi.GetDataByKodePendaftaranList(xxloop)
+                            Dim alamatDigital As String = xtraReportLaporanOperasi(xloop.KDLAPORANOPERASI, FolderSimpan & "8G" & xloop.KDLAPORANOPERASI & Now.ToString("yyyyMMdd HHmmss") & ".pdf")
+                            If FileIO.FileSystem.FileExists(alamatDigital) Then
+                                dataList.Add(File.ReadAllBytes(alamatDigital))
+                            End If
+                        Next
+                    Next
+
+                    'Gabung
+
+                    For Each xyloop In ListKDPENDAFTARANGABUNG
+                        For Each xloop In oGrouperRawatJalan.GetDataGrouperPDFByKdPendaftaaranList(xyloop)
                             If xloop.ISCHEKED = True Then
                                 If xloop.ALAMAT_UPLOAD <> "" Then
                                     If xloop.TYPEFILE.Contains(".pdf") Then
@@ -1755,51 +1811,6 @@ Public Class frmIncbgList
                             End If
                         End If
 
-                        'Dim dsHasil = From x In oHasilLab.GetDataDetailTransaksi(yloop.KDSOTRANSAKSI)
-                        '              Group x By x.KDSOTRANSAKSI Into seq = Sum(x.SEQ)
-
-                        'For Each xloop In dsHasil
-                        '    'Dim ds = oADokumen.GetData(xloop.KDSOTRANSAKSI & xloop.KDITEM)
-                        '    'If ds IsNot Nothing Then
-                        '    '    Dim dsHasilItem = oHasilLab.GetDataDetailTransaksikditem(xloop.KDSOTRANSAKSI, xloop.KDITEM)
-                        '    '    If dsHasilItem IsNot Nothing Then
-                        '    '        Dim alamatlab As String = FolderSimpan & "ZLAB" & xloop.KDSOTRANSAKSI & xloop.KDITEM & Now.ToString("yyyyMMdd HHmmss") & ".pdf"
-
-                        '    '        sUSIA = oRME.GetUmurPasien(dsHasilItem.FirstOrDefault.S_SO_TRANSAKSI_H.DATE, dsHasilItem.FirstOrDefault.S_SO_TRANSAKSI_H.S_PENDAFTARAN_KUNJUNGAN.S_PENDAFTARAN_H.M_CUSTOMER.TANGGALLAHIR)
-
-                        '    '        Dim rpt As New xtraHasilLabAkhir
-
-                        '    '        rpt.ShowPrintMarginsWarning = False
-                        '    '        rpt.Watermark.Text = sWATERMARK
-                        '    '        rpt.bindingSource.DataSource = dsHasilItem
-
-                        '    '        rpt.ExportToPdf(alamatlab)
-
-                        '    '        If FileIO.FileSystem.FileExists(alamatlab) Then
-                        '    '            dataList.Add(File.ReadAllBytes(alamatlab))
-                        '    '        End If
-                        '    '    End If
-                        '    'Else
-                        '    '    Dim dsHasilItem = oHasilLab.GetDataDetailTransaksikditem(xloop.KDSOTRANSAKSI, xloop.KDITEM)
-                        '    '    If dsHasilItem IsNot Nothing Then
-                        '    '        Dim alamatlab As String = FolderSimpan & "ZLAB" & xloop.KDSOTRANSAKSI & xloop.KDITEM & Now.ToString("yyyyMMdd HHmmss") & ".pdf"
-
-                        '    '        sUSIA = oRME.GetUmurPasien(dsHasilItem.FirstOrDefault.S_SO_TRANSAKSI_H.DATE, dsHasilItem.FirstOrDefault.S_SO_TRANSAKSI_H.S_PENDAFTARAN_KUNJUNGAN.S_PENDAFTARAN_H.M_CUSTOMER.TANGGALLAHIR)
-
-                        '    '        Dim rpt As New xtraHasilLabSementara
-
-                        '    '        rpt.ShowPrintMarginsWarning = False
-                        '    '        rpt.Watermark.Text = sWATERMARK
-                        '    '        rpt.bindingSource.DataSource = dsHasilItem
-
-                        '    '        rpt.ExportToPdf(alamatlab)
-
-                        '    '        If FileIO.FileSystem.FileExists(alamatlab) Then
-                        '    '            dataList.Add(File.ReadAllBytes(alamatlab))
-                        '    '        End If
-                        '    '    End If
-                        '    'End If
-                        'Next
                     Next
                 Next
 
@@ -1861,53 +1872,66 @@ Public Class frmIncbgList
                             End If
                         End If
 
-                        'Dim dsHasil = From x In oHasilLab.GetDataDetailTransaksi(yloop.KDSOTRANSAKSI)
-                        '              Group x By x.KDSOTRANSAKSI Into seq = Sum(x.SEQ)
+                    Next
+                Next
 
-                        'For Each xloop In dsHasil
+                'Gabung Alboratorium
+                For Each zloop In ListKDKUNJUNGANGABUNG
 
+                    For Each yloop In oSalesOrderTransaksi.GetDataByKDkunjunganLabList(zloop)
+                        Dim ds = oSalesOrder.GetData(yloop.KDSOTRANSAKSI)
+                        If ds IsNot Nothing Then
+                            If sHargaApotik = False Then
+                                Dim alamatlab As String = FolderSimpan & "ZLABG" & ds.KDSOTRANSAKSI & Now.ToString("yyyyMMddHHmmss") & ".pdf"
 
-                        '    'Dim ds = oADokumen.GetData(xloop.KDSOTRANSAKSI & xloop.KDITEM)
-                        '    'If ds IsNot Nothing Then
-                        '    '    Dim dsHasilItem = oHasilLab.GetDataDetailTransaksikditem(xloop.KDSOTRANSAKSI, xloop.KDITEM)
-                        '    '    If dsHasilItem IsNot Nothing Then
-                        '    '        Dim alamatlab As String = FolderSimpan & "ZLAB" & xloop.KDSOTRANSAKSI & xloop.KDITEM & Now.ToString("yyyyMMdd HHmmss") & ".pdf"
+                                Dim rpt As New xtraHasilLabSementara
+                                Try
+                                    sSIPNIP = ds.S_SO_TRANSAKSI_D_HASIL_LABORATORIUMs.FirstOrDefault.M_DOCTOR.SIP
 
-                        '    '        sUSIA = oRME.GetUmurPasien(dsHasilItem.FirstOrDefault.S_SO_TRANSAKSI_H.DATE, dsHasilItem.FirstOrDefault.S_SO_TRANSAKSI_H.S_PENDAFTARAN_KUNJUNGAN.S_PENDAFTARAN_H.M_CUSTOMER.TANGGALLAHIR)
+                                Catch ex As Exception
+                                    sSIPNIP = "KOSONG"
 
-                        '    '        Dim rpt As New xtraHasilLabAkhir
+                                End Try
+                                sUSIA = oRME.GetUmurPasien(ds.DATE, ds.S_PENDAFTARAN_KUNJUNGAN.S_PENDAFTARAN_H.M_CUSTOMER.TANGGALLAHIR)
 
-                        '    '        rpt.ShowPrintMarginsWarning = False
-                        '    '        rpt.Watermark.Text = sWATERMARK
-                        '    '        rpt.bindingSource.DataSource = dsHasilItem
+                                rpt.ShowPrintMarginsWarning = False
+                                rpt.Watermark.Text = sWATERMARK
+                                rpt.bindingSource.DataSource = ds
+                                rpt.ExportToPdf(alamatlab)
 
-                        '    '        rpt.ExportToPdf(alamatlab)
+                                If sSIPNIP <> "KOSONG" Then
+                                    If FileIO.FileSystem.FileExists(alamatlab) Then
+                                        dataList.Add(File.ReadAllBytes(alamatlab))
+                                    End If
+                                End If
 
-                        '    '        If FileIO.FileSystem.FileExists(alamatlab) Then
-                        '    '            dataList.Add(File.ReadAllBytes(alamatlab))
-                        '    '        End If
-                        '    '    End If
-                        '    'Else
-                        '    '    Dim dsHasilItem = oHasilLab.GetDataDetailTransaksikditem(xloop.KDSOTRANSAKSI, xloop.KDITEM)
-                        '    '    If dsHasilItem IsNot Nothing Then
-                        '    '        Dim alamatlab As String = FolderSimpan & "ZLAB" & xloop.KDSOTRANSAKSI & xloop.KDITEM & Now.ToString("yyyyMMdd HHmmss") & ".pdf"
+                            Else
+                                Dim alamatlab As String = FolderSimpan & "ZLABG" & ds.KDSOTRANSAKSI & Now.ToString("yyyyMMddHHmmss") & ".pdf"
 
-                        '    '        sUSIA = oRME.GetUmurPasien(dsHasilItem.FirstOrDefault.S_SO_TRANSAKSI_H.DATE, dsHasilItem.FirstOrDefault.S_SO_TRANSAKSI_H.S_PENDAFTARAN_KUNJUNGAN.S_PENDAFTARAN_H.M_CUSTOMER.TANGGALLAHIR)
+                                Dim rpt As New xtraHasilLabSementaraVersi2
+                                Try
+                                    sSIPNIP = ds.S_SO_TRANSAKSI_D_HASIL_LABORATORIUMs.FirstOrDefault.M_DOCTOR.SIP
 
-                        '    '        Dim rpt As New xtraHasilLabSementara
+                                Catch ex As Exception
+                                    sSIPNIP = "KOSONG"
 
-                        '    '        rpt.ShowPrintMarginsWarning = False
-                        '    '        rpt.Watermark.Text = sWATERMARK
-                        '    '        rpt.bindingSource.DataSource = dsHasilItem
+                                End Try
+                                sUSIA = oRME.GetUmurPasien(ds.DATE, ds.S_PENDAFTARAN_KUNJUNGAN.S_PENDAFTARAN_H.M_CUSTOMER.TANGGALLAHIR)
 
-                        '    '        rpt.ExportToPdf(alamatlab)
+                                rpt.ShowPrintMarginsWarning = False
+                                rpt.Watermark.Text = sWATERMARK
+                                rpt.bindingSource.DataSource = ds
+                                rpt.ExportToPdf(alamatlab)
 
-                        '    '        If FileIO.FileSystem.FileExists(alamatlab) Then
-                        '    '            dataList.Add(File.ReadAllBytes(alamatlab))
-                        '    '        End If
-                        '    '    End If
-                        '    'End If
-                        'Next
+                                If sSIPNIP <> "KOSONG" Then
+                                    If FileIO.FileSystem.FileExists(alamatlab) Then
+                                        dataList.Add(File.ReadAllBytes(alamatlab))
+                                    End If
+                                End If
+
+                            End If
+                        End If
+
                     Next
                 Next
 
@@ -1960,30 +1984,85 @@ Public Class frmIncbgList
                     Next
                 Next
 
+                'Gabung Radiologi
+                For Each zloop In ListKDKUNJUNGANGABUNG
+                    For Each xloop In oSalesOrderTransaksi.GetDataByKDkunjunganDetailRadiologiList(zloop)
+                        Dim dsRadiologi = oExpertise.GetData(xloop.KDSOTRANSAKSI, xloop.SEQ)
+
+                        If dsRadiologi IsNot Nothing Then
+                            Dim alamatRad As String = FolderSimpan & "ZRADG" & xloop.KDSOTRANSAKSI & xloop.KDITEM & Now.ToString("yyyyMMdd HHmmss") & ".pdf"
+
+                            sUSIA = oRME.GetUmurPasien(dsRadiologi.DATE, dsRadiologi.S_SO_TRANSAKSI_H.S_PENDAFTARAN_KUNJUNGAN.S_PENDAFTARAN_H.M_CUSTOMER.TANGGALLAHIR)
+
+                            Dim rpt As New xtraExpertise
+
+                            rpt.ShowPrintMarginsWarning = False
+                            rpt.Watermark.Text = sWATERMARK
+
+                            rpt.bindingSource.DataSource = dsRadiologi
+                            rpt.ExportToPdf(alamatRad)
+
+                            If FileIO.FileSystem.FileExists(alamatRad) Then
+                                dataList.Add(File.ReadAllBytes(alamatRad))
+                            End If
+                        End If
+                    Next
+                Next
+
+
+                'Dokumen
+
                 For Each zloop In listKDKUNJUNGAN_1
-                    For Each dokumen In oADokumen.GetDataByKunjungan(zloop)
-                        Dim alamatDokumen As String = FolderSimpan & "Dokumen" & dokumen.KDDKUMEN & Now.ToString("yyyyMMdd HHmmss") & ".pdf"
+                    For Each dokumen In oADokumen.GetDataByKunjunganTidakDelete(zloop)
+                        Dim dsCekDokumen = oADokumen.GetDataByNamaDokumen(dokumen.NAMADOKUMEN)
+                        If dsCekDokumen IsNot Nothing Then
+                            If dsCekDokumen.ISDEFAULT = True Then
+                                Dim alamatDokumen As String = FolderSimpan & "Dokumen" & dokumen.KDDKUMEN & Now.ToString("yyyyMMdd HHmmss") & ".pdf"
 
-                        xtraReportDokumen(dokumen.KDDKUMEN, alamatDokumen)
+                                xtraReportDokumen(dokumen.KDDKUMEN, alamatDokumen)
 
-                        If FileIO.FileSystem.FileExists(alamatDokumen) Then
-                            dataList.Add(File.ReadAllBytes(alamatDokumen))
+                                If FileIO.FileSystem.FileExists(alamatDokumen) Then
+                                    dataList.Add(File.ReadAllBytes(alamatDokumen))
+                                End If
+                            End If
                         End If
                     Next
                 Next
 
                 For Each zloop In listKDKUNJUNGAN_2
-                    For Each dokumen In oADokumen.GetDataByKunjungan(zloop)
-                        Dim alamatDokumen As String = FolderSimpan & "Dokumen" & dokumen.KDDKUMEN & Now.ToString("yyyyMMdd HHmmss") & ".pdf"
+                    For Each dokumen In oADokumen.GetDataByKunjunganTidakDelete(zloop)
+                        Dim dsCekDokumen = oADokumen.GetDataByNamaDokumen(dokumen.NAMADOKUMEN)
+                        If dsCekDokumen IsNot Nothing Then
+                            If dsCekDokumen.ISDEFAULT = True Then
+                                Dim alamatDokumen As String = FolderSimpan & "Dokumen" & dokumen.KDDKUMEN & Now.ToString("yyyyMMdd HHmmss") & ".pdf"
 
-                        xtraReportDokumen(dokumen.KDDKUMEN, alamatDokumen)
+                                xtraReportDokumen(dokumen.KDDKUMEN, alamatDokumen)
 
-                        If FileIO.FileSystem.FileExists(alamatDokumen) Then
-                            dataList.Add(File.ReadAllBytes(alamatDokumen))
+                                If FileIO.FileSystem.FileExists(alamatDokumen) Then
+                                    dataList.Add(File.ReadAllBytes(alamatDokumen))
+                                End If
+                            End If
                         End If
                     Next
                 Next
 
+                'Gabung Dokumen
+                For Each zloop In ListKDKUNJUNGANGABUNG
+                    For Each dokumen In oADokumen.GetDataByKunjunganTidakDelete(zloop)
+                        Dim dsCekDokumen = oADokumen.GetDataByNamaDokumen(dokumen.NAMADOKUMEN)
+                        If dsCekDokumen IsNot Nothing Then
+                            If dsCekDokumen.ISDEFAULT = True Then
+                                Dim alamatDokumen As String = FolderSimpan & "DokumenG" & dokumen.KDDKUMEN & Now.ToString("yyyyMMdd HHmmss") & ".pdf"
+
+                                xtraReportDokumen(dokumen.KDDKUMEN, alamatDokumen)
+
+                                If FileIO.FileSystem.FileExists(alamatDokumen) Then
+                                    dataList.Add(File.ReadAllBytes(alamatDokumen))
+                                End If
+                            End If
+                        End If
+                    Next
+                Next
 
                 If dataList.Count > 0 Then
                     dsLoad = MergeFilesByte(dataList)

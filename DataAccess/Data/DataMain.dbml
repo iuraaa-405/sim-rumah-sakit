@@ -1280,23 +1280,6 @@
       <Association Name="M_DEPARTMENT_M_KELASAPLICARE_UPDATE" Member="M_DEPARTMENT" ThisKey="KDDEPARTMENT" OtherKey="KDDEPARTMENT" Type="M_DEPARTMENT" IsForeignKey="true" />
     </Type>
   </Table>
-  <Table Name="dbo.M_KELASRAWAT" Member="M_KELASRAWATs">
-    <Type Name="M_KELASRAWAT">
-      <Column Name="DATECREATED" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
-      <Column Name="DATEUPDATED" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
-      <Column Name="KDKELASRAWAT" Type="System.String" DbType="NVarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
-      <Column Name="KODE_VCLAIM" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="KODE_APLICARE" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="MEMO" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
-      <Column Name="ISDEFAULT" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="ISACTIVE" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="KODEPENDAFTARAN" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="KELOMPOKKELAS" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Association Name="M_KELASRAWAT_M_DEPARTMENT" Member="M_DEPARTMENTs" ThisKey="KDKELASRAWAT" OtherKey="KDKELASRAWAT" Type="M_DEPARTMENT" />
-      <Association Name="M_KELASRAWAT_S_PENDAFTARAN_H" Member="S_PENDAFTARAN_Hs" ThisKey="KDKELASRAWAT" OtherKey="KDKELASRAWAT" Type="S_PENDAFTARAN_H" />
-      <Association Name="M_KELASRAWAT_S_PENDAFTARAN_LPK" Member="S_PENDAFTARAN_LPKs" ThisKey="KDKELASRAWAT" OtherKey="KDKELASRAWAT" Type="S_PENDAFTARAN_LPK" />
-    </Type>
-  </Table>
   <Table Name="dbo.M_KELURAHAN" Member="M_KELURAHANs">
     <Type Name="M_KELURAHAN">
       <Column Name="DATECREATED" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
@@ -2911,11 +2894,11 @@
       <Association Name="M_DAFTAR_L6_S_PENDAFTARAN_H" Member="M_DAFTAR_L6" ThisKey="KDDAFTAR_L6" OtherKey="KDDAFTAR_L6" Type="M_DAFTAR_L6" IsForeignKey="true" />
       <Association Name="M_DEPARTMENT_S_PENDAFTARAN_H" Member="M_DEPARTMENT" ThisKey="KDDEPARTMENT" OtherKey="KDDEPARTMENT" Type="M_DEPARTMENT" IsForeignKey="true" />
       <Association Name="M_DIAGNOSA_S_PENDAFTARAN_H" Member="M_DIAGNOSA" ThisKey="KDDIAGNOSA" OtherKey="KDDIAGNOSA" Type="M_DIAGNOSA" IsForeignKey="true" />
-      <Association Name="M_KELASRAWAT_S_PENDAFTARAN_H" Member="M_KELASRAWAT" ThisKey="KDKELASRAWAT" OtherKey="KDKELASRAWAT" Type="M_KELASRAWAT" IsForeignKey="true" />
       <Association Name="M_PPK_S_PENDAFTARAN_H" Member="M_PPK" ThisKey="KDPPK" OtherKey="KDPPK" Type="M_PPK" IsForeignKey="true" />
       <Association Name="M_CUSTOMER_S_PENDAFTARAN_H" Member="M_CUSTOMER" ThisKey="KDCUSTOMER" OtherKey="KDCUSTOMER" Type="M_CUSTOMER" IsForeignKey="true" />
       <Association Name="M_DOCTOR_S_PENDAFTARAN_H" Member="M_DOCTOR" ThisKey="KDDOCTOR" OtherKey="KDDOCTOR" Type="M_DOCTOR" IsForeignKey="true" />
       <Association Name="M_DOCTOR_S_PENDAFTARAN_H1" Member="M_DOCTOR1" ThisKey="KDDOCTOR_SKD" OtherKey="KDDOCTOR" Type="M_DOCTOR" IsForeignKey="true" />
+      <Association Name="M_KELASRAWAT_S_PENDAFTARAN_H" Member="M_KELASRAWAT" ThisKey="KDKELASRAWAT" OtherKey="KDKELASRAWAT" Type="M_KELASRAWAT" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.S_PENDAFTARAN_KLAIM" Member="S_PENDAFTARAN_KLAIMs">
@@ -3060,12 +3043,12 @@
       <Association Name="M_CARAKELUAR_S_PENDAFTARAN_LPK" Member="M_CARAKELUAR" ThisKey="KDCARAKELUAR" OtherKey="KDCARAKELUAR" Type="M_CARAKELUAR" IsForeignKey="true" />
       <Association Name="M_DEPARTMENT_S_PENDAFTARAN_LPK" Member="M_DEPARTMENT" ThisKey="KDDEPARTMENT_KONTROL" OtherKey="KDDEPARTMENT" Type="M_DEPARTMENT" IsForeignKey="true" />
       <Association Name="M_DEPARTMENT_S_PENDAFTARAN_LPK1" Member="M_DEPARTMENT1" ThisKey="KDDEPARTMENT" OtherKey="KDDEPARTMENT" Type="M_DEPARTMENT" IsForeignKey="true" />
-      <Association Name="M_KELASRAWAT_S_PENDAFTARAN_LPK" Member="M_KELASRAWAT" ThisKey="KDKELASRAWAT" OtherKey="KDKELASRAWAT" Type="M_KELASRAWAT" IsForeignKey="true" />
       <Association Name="M_PASCAPULANG_S_PENDAFTARAN_LPK" Member="M_PASCAPULANG" ThisKey="KDPASCAPULANG" OtherKey="KDPASCAPULANG" Type="M_PASCAPULANG" IsForeignKey="true" />
       <Association Name="M_PPK_S_PENDAFTARAN_LPK" Member="M_PPK" ThisKey="KDPPK" OtherKey="KDPPK" Type="M_PPK" IsForeignKey="true" />
       <Association Name="M_SPESIALISTIK_S_PENDAFTARAN_LPK" Member="M_SPESIALISTIK" ThisKey="KDSPESIALISTIK" OtherKey="KDSPESIALISTIK" Type="M_SPESIALISTIK" IsForeignKey="true" />
       <Association Name="S_PENDAFTARAN_H_S_PENDAFTARAN_LPK" Member="S_PENDAFTARAN_H" ThisKey="KDPENDAFTARAN" OtherKey="KDPENDAFTARAN" Type="S_PENDAFTARAN_H" IsForeignKey="true" />
       <Association Name="M_DOCTOR_S_PENDAFTARAN_LPK" Member="M_DOCTOR" ThisKey="KDDOCTOR" OtherKey="KDDOCTOR" Type="M_DOCTOR" IsForeignKey="true" />
+      <Association Name="M_KELASRAWAT_S_PENDAFTARAN_LPK" Member="M_KELASRAWAT" ThisKey="KDKELASRAWAT" OtherKey="KDKELASRAWAT" Type="M_KELASRAWAT" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.S_PENDAFTARAN_LPK_D1" Member="S_PENDAFTARAN_LPK_D1s">
@@ -4618,6 +4601,35 @@
       <Column Name="OBAT_KRONIS" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
       <Column Name="OBAT_KEMO" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
       <Column Name="KDUSER" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.M_KELASRAWAT" Member="M_KELASRAWATs">
+    <Type Name="M_KELASRAWAT">
+      <Column Name="DATECREATED" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
+      <Column Name="DATEUPDATED" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
+      <Column Name="KDKELASRAWAT" Type="System.String" DbType="NVarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="KODE_VCLAIM" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="KODE_APLICARE" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="MEMO" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="ISDEFAULT" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="ISACTIVE" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="KODEPENDAFTARAN" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="KELOMPOKKELAS" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="KDKELASAPLICARE" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Association Name="M_KELASRAWAT_M_DEPARTMENT" Member="M_DEPARTMENTs" ThisKey="KDKELASRAWAT" OtherKey="KDKELASRAWAT" Type="M_DEPARTMENT" />
+      <Association Name="M_KELASRAWAT_S_PENDAFTARAN_H" Member="S_PENDAFTARAN_Hs" ThisKey="KDKELASRAWAT" OtherKey="KDKELASRAWAT" Type="S_PENDAFTARAN_H" />
+      <Association Name="M_KELASRAWAT_S_PENDAFTARAN_LPK" Member="S_PENDAFTARAN_LPKs" ThisKey="KDKELASRAWAT" OtherKey="KDKELASRAWAT" Type="S_PENDAFTARAN_LPK" />
+    </Type>
+  </Table>
+  <Table Name="dbo.M_ESTIMASIAPM" Member="M_ESTIMASIAPMs">
+    <Type Name="M_ESTIMASIAPM">
+      <Column Name="DATECREATED" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
+      <Column Name="DATEUPDATED" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
+      <Column Name="KDESTIMASIAPM" Type="System.String" DbType="NVarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="MEMO" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="ISDEFAULT" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="ISACTIVE" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="WAKTUESTIMASIMENIT" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </Type>
   </Table>
 </Database>

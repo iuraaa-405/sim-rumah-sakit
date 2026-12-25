@@ -45,6 +45,25 @@ Namespace Reference
             End If
             GetDatadefaultKelasAplicare = oConnection.db.M_KELASAPLICARE_DEPARTMENT_BEDs.FirstOrDefault(Function(x) x.KDUPDATE_APLICARE = sKDUPDATE_APLICARE)
         End Function
+        Public Function GetDatadefaultKelasAplicareRawat(ByVal sKDUPDATE_APLICARE As String) As String
+            If Not oConnection.GetConnection() Then
+                GetDatadefaultKelasAplicareRawat = ""
+                Exit Function
+            End If
+
+            Dim ds = oConnection.db.M_KELASAPLICARE_DEPARTMENT_BEDs.FirstOrDefault(Function(x) x.KDUPDATE_APLICARE = sKDUPDATE_APLICARE)
+            If ds IsNot Nothing Then
+                Dim dsKelas = oConnection.db.M_KELASRAWATs.FirstOrDefault(Function(x) x.KDKELASAPLICARE = ds.KDKELASAPLICARE)
+                If dsKelas IsNot Nothing Then
+                    GetDatadefaultKelasAplicareRawat = dsKelas.KDKELASRAWAT
+                Else
+                    GetDatadefaultKelasAplicareRawat = ""
+                End If
+            Else
+                GetDatadefaultKelasAplicareRawat = ""
+            End If
+            'GetDatadefaultKelasAplicare = oConnection.db.M_KELASAPLICARE_DEPARTMENT_BEDs.FirstOrDefault(Function(x) x.KDUPDATE_APLICARE = sKDUPDATE_APLICARE)
+        End Function
         Public Function GetDataAda() As M_KELASAPLICARE_DEPARTMENT_BED
             If Not oConnection.GetConnection() Then
                 GetDataAda = Nothing

@@ -26,7 +26,7 @@
         <elementListCompartment Id="df302fdd-7c73-4c59-ba05-2625cae61f6b" absoluteBounds="0.765, 4.46, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(5.75 : 1.73159912109375); (6.3125 : 1.73159912109375); (6.3125 : 6)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(5.75 : 0.84375); (6.125 : 0.84375); (6.125 : 6)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/DataUserDataContext/SET_COMPANY/SET_COMPANY_SET_USER" />
       <nodes>
         <classShapeMoniker Id="31b7c23f-c68a-41ff-b004-e2c833d1d1d9" />
@@ -77,12 +77,18 @@
         <elementListCompartment Id="5f4ff86f-3830-462e-ac00-1ca1a5a0e94a" absoluteBounds="11.015, 6.835, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(10.375 : 7.10659912109375); (11 : 7.10659912109375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(10.375 : 7.10659912109375); (11 : 7.10659912109375)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/DataUserDataContext/SET_SATUSEHAT_KONEKSI/SET_SATUSEHAT_KONEKSI_SET_SATUSEHAT_KONEKSI_TOKEN" />
       <nodes>
         <classShapeMoniker Id="c05f41cb-d1b2-4b81-9cce-3a6450274b8c" />
         <classShapeMoniker Id="ce90e741-a860-42a4-b4c9-fb8807ef704b" />
       </nodes>
     </associationConnector>
+    <classShape Id="779de473-c152-4384-906c-910fd116b46a" absoluteBounds="6.5, 1, 2, 2.3478011067708335">
+      <DataClassMoniker Name="/DataUserDataContext/SatusehatToken" />
+      <nestedChildShapes>
+        <elementListCompartment Id="10886c47-e1b2-4ffa-a393-8b6899c2148a" absoluteBounds="6.515, 1.46, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
   </nestedChildShapes>
 </ordesignerObjectsDiagram>

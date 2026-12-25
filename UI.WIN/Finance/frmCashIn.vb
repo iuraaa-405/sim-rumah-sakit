@@ -512,7 +512,7 @@ Public Class frmCashIn
 
                         Dim frmUpdate_Tanggal_Pulang As New frmUpdate_Tanggal_Pulang
                         frmUpdate_Tanggal_Pulang.LoadMe(FORM_MODE.FORM_MODE_ADD)
-                        frmUpdate_Tanggal_Pulang.LoadMeOtomatis(True, dsDaftar.KDPENDAFTARAN, Now, 0)
+                        frmUpdate_Tanggal_Pulang.LoadMeOtomatis(dsDaftar.KDPENDAFTARAN, Now, 0)
                         frmUpdate_Tanggal_Pulang.ShowDialog(Me)
 
                     Else

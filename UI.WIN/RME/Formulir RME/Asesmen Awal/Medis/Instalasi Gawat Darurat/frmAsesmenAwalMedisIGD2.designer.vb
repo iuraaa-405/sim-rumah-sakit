@@ -1445,7 +1445,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'SimpleButton7
         '
-        Me.SimpleButton7.Location = New System.Drawing.Point(590, 1074)
+        Me.SimpleButton7.Location = New System.Drawing.Point(590, 435)
         Me.SimpleButton7.Name = "SimpleButton7"
         Me.SimpleButton7.Size = New System.Drawing.Size(80, 22)
         Me.SimpleButton7.StyleController = Me.LayoutControl1
@@ -1454,7 +1454,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'SimpleButton6
         '
-        Me.SimpleButton6.Location = New System.Drawing.Point(408, 1074)
+        Me.SimpleButton6.Location = New System.Drawing.Point(408, 435)
         Me.SimpleButton6.Name = "SimpleButton6"
         Me.SimpleButton6.Size = New System.Drawing.Size(178, 22)
         Me.SimpleButton6.StyleController = Me.LayoutControl1
@@ -1463,7 +1463,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl101
         '
-        Me.LabelControl101.Location = New System.Drawing.Point(674, 1363)
+        Me.LabelControl101.Location = New System.Drawing.Point(674, 724)
         Me.LabelControl101.Name = "LabelControl101"
         Me.LabelControl101.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl101.StyleController = Me.LayoutControl1
@@ -1471,7 +1471,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl100
         '
-        Me.LabelControl100.Location = New System.Drawing.Point(674, 1227)
+        Me.LabelControl100.Location = New System.Drawing.Point(674, 588)
         Me.LabelControl100.Name = "LabelControl100"
         Me.LabelControl100.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl100.StyleController = Me.LayoutControl1
@@ -1482,7 +1482,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         Me.grdKDTEMPLATESELMAIGD.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.grdKDTEMPLATESELMAIGD.EnterMoveNextControl = True
-        Me.grdKDTEMPLATESELMAIGD.Location = New System.Drawing.Point(157, 1176)
+        Me.grdKDTEMPLATESELMAIGD.Location = New System.Drawing.Point(157, 537)
         Me.grdKDTEMPLATESELMAIGD.Name = "grdKDTEMPLATESELMAIGD"
         Me.grdKDTEMPLATESELMAIGD.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDTEMPLATESELMAIGD.Properties.NullText = ""
@@ -1514,7 +1514,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         Me.grdKDTEMPLATERANAP.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.grdKDTEMPLATERANAP.EnterMoveNextControl = True
-        Me.grdKDTEMPLATERANAP.Location = New System.Drawing.Point(157, 1295)
+        Me.grdKDTEMPLATERANAP.Location = New System.Drawing.Point(157, 656)
         Me.grdKDTEMPLATERANAP.Name = "grdKDTEMPLATERANAP"
         Me.grdKDTEMPLATERANAP.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDTEMPLATERANAP.Properties.NullText = ""
@@ -1543,7 +1543,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'btnOrderRadiologi
         '
-        Me.btnOrderRadiologi.Location = New System.Drawing.Point(181, 1074)
+        Me.btnOrderRadiologi.Location = New System.Drawing.Point(181, 435)
         Me.btnOrderRadiologi.Name = "btnOrderRadiologi"
         Me.btnOrderRadiologi.Size = New System.Drawing.Size(223, 22)
         Me.btnOrderRadiologi.StyleController = Me.LayoutControl1
@@ -1552,7 +1552,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'btnOrderLaboratorium
         '
-        Me.btnOrderLaboratorium.Location = New System.Drawing.Point(2, 1074)
+        Me.btnOrderLaboratorium.Location = New System.Drawing.Point(2, 435)
         Me.btnOrderLaboratorium.Name = "btnOrderLaboratorium"
         Me.btnOrderLaboratorium.Size = New System.Drawing.Size(175, 22)
         Me.btnOrderLaboratorium.StyleController = Me.LayoutControl1
@@ -1564,7 +1564,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         Me.grdPenunjang.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.grdPenunjang.ContextMenuStrip = Me.ContextMenuStrip2
-        Me.grdPenunjang.Location = New System.Drawing.Point(2, 1100)
+        Me.grdPenunjang.Location = New System.Drawing.Point(2, 461)
         Me.grdPenunjang.MainView = Me.grvPenunjang
         Me.grdPenunjang.Name = "grdPenunjang"
         Me.grdPenunjang.RepositoryItems.AddRange(New DevExpress.XtraEditors.Repository.RepositoryItem() {Me.RepositoryItemSearchLookUpEdit25, Me.RepositoryItemGridLookUpEdit9, Me.RepositoryItemCheckEdit10, Me.RepositoryItemSearchLookUpEdit26, Me.RepositoryItemMemoEdit10, Me.RepositoryItemSearchLookUpEdit27, Me.RepositoryItemComboBox10})
@@ -1758,7 +1758,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'SimpleButton5
         '
-        Me.SimpleButton5.Location = New System.Drawing.Point(553, 1954)
+        Me.SimpleButton5.Location = New System.Drawing.Point(553, 1315)
         Me.SimpleButton5.Name = "SimpleButton5"
         Me.SimpleButton5.Size = New System.Drawing.Size(105, 22)
         Me.SimpleButton5.StyleController = Me.LayoutControl1
@@ -1767,7 +1767,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'SimpleButton3
         '
-        Me.SimpleButton3.Location = New System.Drawing.Point(553, 1988)
+        Me.SimpleButton3.Location = New System.Drawing.Point(553, 1349)
         Me.SimpleButton3.Name = "SimpleButton3"
         Me.SimpleButton3.Size = New System.Drawing.Size(105, 22)
         Me.SimpleButton3.StyleController = Me.LayoutControl1
@@ -1776,7 +1776,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl99
         '
-        Me.LabelControl99.Location = New System.Drawing.Point(662, 2005)
+        Me.LabelControl99.Location = New System.Drawing.Point(662, 1366)
         Me.LabelControl99.Name = "LabelControl99"
         Me.LabelControl99.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl99.StyleController = Me.LayoutControl1
@@ -1787,7 +1787,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         Me.grdCPPT_Tindakan.ContextMenuStrip = Me.mnuStripTindakan
         Me.grdCPPT_Tindakan.DataSource = Me.BindingSourceTindakan
-        Me.grdCPPT_Tindakan.Location = New System.Drawing.Point(2, 972)
+        Me.grdCPPT_Tindakan.Location = New System.Drawing.Point(2, 333)
         Me.grdCPPT_Tindakan.MainView = Me.grvCPPT_Tindakan
         Me.grdCPPT_Tindakan.Name = "grdCPPT_Tindakan"
         Me.grdCPPT_Tindakan.RepositoryItems.AddRange(New DevExpress.XtraEditors.Repository.RepositoryItem() {Me.grdCPPT_KDITEMTINDAKAN, Me.grdCPPT_KDUOMTINDAKAN, Me.RepositoryItemMemoExEdit1, Me.grdTindakanHariIni})
@@ -1967,7 +1967,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl98
         '
-        Me.LabelControl98.Location = New System.Drawing.Point(14, 1937)
+        Me.LabelControl98.Location = New System.Drawing.Point(14, 1298)
         Me.LabelControl98.Name = "LabelControl98"
         Me.LabelControl98.Size = New System.Drawing.Size(71, 13)
         Me.LabelControl98.StyleController = Me.LayoutControl1
@@ -1977,7 +1977,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl97
         '
-        Me.LabelControl97.Location = New System.Drawing.Point(674, 1125)
+        Me.LabelControl97.Location = New System.Drawing.Point(674, 486)
         Me.LabelControl97.Name = "LabelControl97"
         Me.LabelControl97.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl97.StyleController = Me.LayoutControl1
@@ -1986,7 +1986,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl96
         '
-        Me.LabelControl96.Location = New System.Drawing.Point(674, 1108)
+        Me.LabelControl96.Location = New System.Drawing.Point(674, 469)
         Me.LabelControl96.Name = "LabelControl96"
         Me.LabelControl96.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl96.StyleController = Me.LayoutControl1
@@ -1995,7 +1995,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl95
         '
-        Me.LabelControl95.Location = New System.Drawing.Point(674, 1091)
+        Me.LabelControl95.Location = New System.Drawing.Point(674, 452)
         Me.LabelControl95.Name = "LabelControl95"
         Me.LabelControl95.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl95.StyleController = Me.LayoutControl1
@@ -2004,7 +2004,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl94
         '
-        Me.LabelControl94.Location = New System.Drawing.Point(674, 1142)
+        Me.LabelControl94.Location = New System.Drawing.Point(674, 503)
         Me.LabelControl94.Name = "LabelControl94"
         Me.LabelControl94.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl94.StyleController = Me.LayoutControl1
@@ -2013,7 +2013,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl93
         '
-        Me.LabelControl93.Location = New System.Drawing.Point(674, 1159)
+        Me.LabelControl93.Location = New System.Drawing.Point(674, 520)
         Me.LabelControl93.Name = "LabelControl93"
         Me.LabelControl93.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl93.StyleController = Me.LayoutControl1
@@ -2022,7 +2022,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl92
         '
-        Me.LabelControl92.Location = New System.Drawing.Point(674, 1074)
+        Me.LabelControl92.Location = New System.Drawing.Point(674, 435)
         Me.LabelControl92.Name = "LabelControl92"
         Me.LabelControl92.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl92.StyleController = Me.LayoutControl1
@@ -2033,7 +2033,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         Me.txtKDDIAGNOSA.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.txtKDDIAGNOSA.Location = New System.Drawing.Point(68, 1913)
+        Me.txtKDDIAGNOSA.Location = New System.Drawing.Point(68, 1274)
         Me.txtKDDIAGNOSA.Name = "txtKDDIAGNOSA"
         Me.txtKDDIAGNOSA.Size = New System.Drawing.Size(597, 20)
         Me.txtKDDIAGNOSA.StyleController = Me.LayoutControl1
@@ -2042,7 +2042,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl86
         '
-        Me.LabelControl86.Location = New System.Drawing.Point(662, 1971)
+        Me.LabelControl86.Location = New System.Drawing.Point(662, 1332)
         Me.LabelControl86.Name = "LabelControl86"
         Me.LabelControl86.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl86.StyleController = Me.LayoutControl1
@@ -2051,7 +2051,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl84
         '
-        Me.LabelControl84.Location = New System.Drawing.Point(662, 1988)
+        Me.LabelControl84.Location = New System.Drawing.Point(662, 1349)
         Me.LabelControl84.Name = "LabelControl84"
         Me.LabelControl84.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl84.StyleController = Me.LayoutControl1
@@ -2060,7 +2060,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl83
         '
-        Me.LabelControl83.Location = New System.Drawing.Point(662, 1954)
+        Me.LabelControl83.Location = New System.Drawing.Point(662, 1315)
         Me.LabelControl83.Name = "LabelControl83"
         Me.LabelControl83.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl83.StyleController = Me.LayoutControl1
@@ -2072,7 +2072,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         Me.txtTINDAKLANJUT.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtTINDAKLANJUT.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(128, Byte), Integer))
-        Me.txtTINDAKLANJUT.Location = New System.Drawing.Point(14, 1954)
+        Me.txtTINDAKLANJUT.Location = New System.Drawing.Point(14, 1315)
         Me.txtTINDAKLANJUT.Name = "txtTINDAKLANJUT"
         Me.txtTINDAKLANJUT.Size = New System.Drawing.Size(535, 64)
         Me.txtTINDAKLANJUT.TabIndex = 306
@@ -2082,7 +2082,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         Me.txtWAKTU.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.txtWAKTU.Location = New System.Drawing.Point(169, 1889)
+        Me.txtWAKTU.Location = New System.Drawing.Point(169, 1250)
         Me.txtWAKTU.MenuManager = Me.barManager
         Me.txtWAKTU.Name = "txtWAKTU"
         Me.txtWAKTU.Size = New System.Drawing.Size(496, 20)
@@ -2091,7 +2091,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'txtSAATPULANG_GCS
         '
-        Me.txtSAATPULANG_GCS.Location = New System.Drawing.Point(169, 1752)
+        Me.txtSAATPULANG_GCS.Location = New System.Drawing.Point(169, 1113)
         Me.txtSAATPULANG_GCS.MenuManager = Me.barManager
         Me.txtSAATPULANG_GCS.Name = "txtSAATPULANG_GCS"
         Me.txtSAATPULANG_GCS.Size = New System.Drawing.Size(95, 20)
@@ -2101,7 +2101,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         'txtGRANDTOTAL
         '
         Me.txtGRANDTOTAL.EditValue = "0"
-        Me.txtGRANDTOTAL.Location = New System.Drawing.Point(594, 1540)
+        Me.txtGRANDTOTAL.Location = New System.Drawing.Point(594, 901)
         Me.txtGRANDTOTAL.Name = "txtGRANDTOTAL"
         Me.txtGRANDTOTAL.Properties.Appearance.Options.UseTextOptions = True
         Me.txtGRANDTOTAL.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
@@ -2117,7 +2117,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         Me.txtLOKASI.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.txtLOKASI.Location = New System.Drawing.Point(169, 1865)
+        Me.txtLOKASI.Location = New System.Drawing.Point(169, 1226)
         Me.txtLOKASI.MenuManager = Me.barManager
         Me.txtLOKASI.Name = "txtLOKASI"
         Me.txtLOKASI.Size = New System.Drawing.Size(496, 20)
@@ -2126,7 +2126,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'txtSAATPULANG_RR
         '
-        Me.txtSAATPULANG_RR.Location = New System.Drawing.Point(169, 1800)
+        Me.txtSAATPULANG_RR.Location = New System.Drawing.Point(169, 1161)
         Me.txtSAATPULANG_RR.MenuManager = Me.barManager
         Me.txtSAATPULANG_RR.Name = "txtSAATPULANG_RR"
         Me.txtSAATPULANG_RR.Properties.Appearance.Options.UseTextOptions = True
@@ -2137,7 +2137,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'txtSAATPULANG_SPO2
         '
-        Me.txtSAATPULANG_SPO2.Location = New System.Drawing.Point(284, 1800)
+        Me.txtSAATPULANG_SPO2.Location = New System.Drawing.Point(284, 1161)
         Me.txtSAATPULANG_SPO2.MenuManager = Me.barManager
         Me.txtSAATPULANG_SPO2.Name = "txtSAATPULANG_SPO2"
         Me.txtSAATPULANG_SPO2.Properties.Appearance.Options.UseTextOptions = True
@@ -2148,7 +2148,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl91
         '
-        Me.LabelControl91.Location = New System.Drawing.Point(674, 1438)
+        Me.LabelControl91.Location = New System.Drawing.Point(674, 799)
         Me.LabelControl91.Name = "LabelControl91"
         Me.LabelControl91.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl91.StyleController = Me.LayoutControl1
@@ -2157,7 +2157,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl90
         '
-        Me.LabelControl90.Location = New System.Drawing.Point(674, 1455)
+        Me.LabelControl90.Location = New System.Drawing.Point(674, 816)
         Me.LabelControl90.Name = "LabelControl90"
         Me.LabelControl90.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl90.StyleController = Me.LayoutControl1
@@ -2166,7 +2166,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl89
         '
-        Me.LabelControl89.Location = New System.Drawing.Point(674, 1472)
+        Me.LabelControl89.Location = New System.Drawing.Point(674, 833)
         Me.LabelControl89.Name = "LabelControl89"
         Me.LabelControl89.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl89.StyleController = Me.LayoutControl1
@@ -2175,7 +2175,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'txtSAATPULANG_T
         '
-        Me.txtSAATPULANG_T.Location = New System.Drawing.Point(169, 1824)
+        Me.txtSAATPULANG_T.Location = New System.Drawing.Point(169, 1185)
         Me.txtSAATPULANG_T.MenuManager = Me.barManager
         Me.txtSAATPULANG_T.Name = "txtSAATPULANG_T"
         Me.txtSAATPULANG_T.Properties.Appearance.Options.UseTextOptions = True
@@ -2188,7 +2188,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         Me.txtINSTRUKSILANJUTAN.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.txtINSTRUKSILANJUTAN.Location = New System.Drawing.Point(169, 1704)
+        Me.txtINSTRUKSILANJUTAN.Location = New System.Drawing.Point(169, 1065)
         Me.txtINSTRUKSILANJUTAN.MenuManager = Me.barManager
         Me.txtINSTRUKSILANJUTAN.Name = "txtINSTRUKSILANJUTAN"
         Me.txtINSTRUKSILANJUTAN.Size = New System.Drawing.Size(496, 20)
@@ -2197,7 +2197,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl88
         '
-        Me.LabelControl88.Location = New System.Drawing.Point(674, 1489)
+        Me.LabelControl88.Location = New System.Drawing.Point(674, 850)
         Me.LabelControl88.Name = "LabelControl88"
         Me.LabelControl88.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl88.StyleController = Me.LayoutControl1
@@ -2206,7 +2206,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl87
         '
-        Me.LabelControl87.Location = New System.Drawing.Point(674, 1506)
+        Me.LabelControl87.Location = New System.Drawing.Point(674, 867)
         Me.LabelControl87.Name = "LabelControl87"
         Me.LabelControl87.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl87.StyleController = Me.LayoutControl1
@@ -2217,7 +2217,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         Me.txtSAATPASIENPULANG_TEXT.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.txtSAATPASIENPULANG_TEXT.Location = New System.Drawing.Point(169, 1680)
+        Me.txtSAATPASIENPULANG_TEXT.Location = New System.Drawing.Point(169, 1041)
         Me.txtSAATPASIENPULANG_TEXT.MenuManager = Me.barManager
         Me.txtSAATPASIENPULANG_TEXT.Name = "txtSAATPASIENPULANG_TEXT"
         Me.txtSAATPASIENPULANG_TEXT.Size = New System.Drawing.Size(496, 20)
@@ -2230,7 +2230,7 @@ Partial Class frmAsesmenAwalMedisIGD2
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.grdDetailResep.ContextMenuStrip = Me.mnuStripObatPulang
         Me.grdDetailResep.DataSource = Me.BindingSourceObatPulang
-        Me.grdDetailResep.Location = New System.Drawing.Point(2, 1438)
+        Me.grdDetailResep.Location = New System.Drawing.Point(2, 799)
         Me.grdDetailResep.MainView = Me.grvDetailResep
         Me.grdDetailResep.Name = "grdDetailResep"
         Me.grdDetailResep.RepositoryItems.AddRange(New DevExpress.XtraEditors.Repository.RepositoryItem() {Me.grdCARAPAKAI, Me.grdUOM, Me.chk, Me.grdKDSIGNA, Me.txtREMARKS, Me.grdKDITEM})
@@ -2475,7 +2475,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl78
         '
-        Me.LabelControl78.Location = New System.Drawing.Point(674, 1523)
+        Me.LabelControl78.Location = New System.Drawing.Point(674, 884)
         Me.LabelControl78.Name = "LabelControl78"
         Me.LabelControl78.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl78.StyleController = Me.LayoutControl1
@@ -2484,7 +2484,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'txtSAATPULANG_HR
         '
-        Me.txtSAATPULANG_HR.Location = New System.Drawing.Point(284, 1776)
+        Me.txtSAATPULANG_HR.Location = New System.Drawing.Point(284, 1137)
         Me.txtSAATPULANG_HR.MenuManager = Me.barManager
         Me.txtSAATPULANG_HR.Name = "txtSAATPULANG_HR"
         Me.txtSAATPULANG_HR.Properties.Appearance.Options.UseTextOptions = True
@@ -2495,7 +2495,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl104
         '
-        Me.LabelControl104.Location = New System.Drawing.Point(14, 1848)
+        Me.LabelControl104.Location = New System.Drawing.Point(14, 1209)
         Me.LabelControl104.Name = "LabelControl104"
         Me.LabelControl104.Size = New System.Drawing.Size(104, 13)
         Me.LabelControl104.StyleController = Me.LayoutControl1
@@ -2505,7 +2505,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl85
         '
-        Me.LabelControl85.Location = New System.Drawing.Point(674, 1380)
+        Me.LabelControl85.Location = New System.Drawing.Point(674, 741)
         Me.LabelControl85.Name = "LabelControl85"
         Me.LabelControl85.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl85.StyleController = Me.LayoutControl1
@@ -2517,7 +2517,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         Me.grdTEMPLATE.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.grdTEMPLATE.EnterMoveNextControl = True
-        Me.grdTEMPLATE.Location = New System.Drawing.Point(157, 1414)
+        Me.grdTEMPLATE.Location = New System.Drawing.Point(157, 775)
         Me.grdTEMPLATE.Name = "grdTEMPLATE"
         Me.grdTEMPLATE.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdTEMPLATE.Properties.NullText = ""
@@ -2546,7 +2546,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl82
         '
-        Me.LabelControl82.Location = New System.Drawing.Point(674, 1312)
+        Me.LabelControl82.Location = New System.Drawing.Point(674, 673)
         Me.LabelControl82.Name = "LabelControl82"
         Me.LabelControl82.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl82.StyleController = Me.LayoutControl1
@@ -2555,7 +2555,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl81
         '
-        Me.LabelControl81.Location = New System.Drawing.Point(674, 1329)
+        Me.LabelControl81.Location = New System.Drawing.Point(674, 690)
         Me.LabelControl81.Name = "LabelControl81"
         Me.LabelControl81.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl81.StyleController = Me.LayoutControl1
@@ -2564,7 +2564,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl80
         '
-        Me.LabelControl80.Location = New System.Drawing.Point(674, 1346)
+        Me.LabelControl80.Location = New System.Drawing.Point(674, 707)
         Me.LabelControl80.Name = "LabelControl80"
         Me.LabelControl80.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl80.StyleController = Me.LayoutControl1
@@ -2572,7 +2572,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl79
         '
-        Me.LabelControl79.Location = New System.Drawing.Point(674, 1397)
+        Me.LabelControl79.Location = New System.Drawing.Point(674, 758)
         Me.LabelControl79.Name = "LabelControl79"
         Me.LabelControl79.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl79.StyleController = Me.LayoutControl1
@@ -2585,7 +2585,7 @@ Partial Class frmAsesmenAwalMedisIGD2
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.grdObatRanap.ContextMenuStrip = Me.mnuStripObatRanap
         Me.grdObatRanap.DataSource = Me.BindingSourceObatRanap
-        Me.grdObatRanap.Location = New System.Drawing.Point(2, 1319)
+        Me.grdObatRanap.Location = New System.Drawing.Point(2, 680)
         Me.grdObatRanap.MainView = Me.grvObatRanap
         Me.grdObatRanap.Name = "grdObatRanap"
         Me.grdObatRanap.RepositoryItems.AddRange(New DevExpress.XtraEditors.Repository.RepositoryItem() {Me.grdKDCARAPAKAI_ObatRanap, Me.grdKDUOM_ObatRanap, Me.RepositoryItemCheckEdit4, Me.grdKDSIGNA_ObatRanap, Me.RepositoryItemMemoEdit4, Me.grdKDITEM_ObatRanap})
@@ -2832,7 +2832,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl77
         '
-        Me.LabelControl77.Location = New System.Drawing.Point(674, 1295)
+        Me.LabelControl77.Location = New System.Drawing.Point(674, 656)
         Me.LabelControl77.Name = "LabelControl77"
         Me.LabelControl77.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl77.StyleController = Me.LayoutControl1
@@ -2841,7 +2841,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl76
         '
-        Me.LabelControl76.Location = New System.Drawing.Point(674, 1193)
+        Me.LabelControl76.Location = New System.Drawing.Point(674, 554)
         Me.LabelControl76.Name = "LabelControl76"
         Me.LabelControl76.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl76.StyleController = Me.LayoutControl1
@@ -2850,7 +2850,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl75
         '
-        Me.LabelControl75.Location = New System.Drawing.Point(674, 1210)
+        Me.LabelControl75.Location = New System.Drawing.Point(674, 571)
         Me.LabelControl75.Name = "LabelControl75"
         Me.LabelControl75.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl75.StyleController = Me.LayoutControl1
@@ -2859,7 +2859,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl74
         '
-        Me.LabelControl74.Location = New System.Drawing.Point(674, 1244)
+        Me.LabelControl74.Location = New System.Drawing.Point(674, 605)
         Me.LabelControl74.Name = "LabelControl74"
         Me.LabelControl74.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl74.StyleController = Me.LayoutControl1
@@ -2867,7 +2867,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl73
         '
-        Me.LabelControl73.Location = New System.Drawing.Point(674, 1261)
+        Me.LabelControl73.Location = New System.Drawing.Point(674, 622)
         Me.LabelControl73.Name = "LabelControl73"
         Me.LabelControl73.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl73.StyleController = Me.LayoutControl1
@@ -2876,7 +2876,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'txtSAATPULANG_BP
         '
-        Me.txtSAATPULANG_BP.Location = New System.Drawing.Point(169, 1776)
+        Me.txtSAATPULANG_BP.Location = New System.Drawing.Point(169, 1137)
         Me.txtSAATPULANG_BP.MenuManager = Me.barManager
         Me.txtSAATPULANG_BP.Name = "txtSAATPULANG_BP"
         Me.txtSAATPULANG_BP.Properties.Appearance.Options.UseTextOptions = True
@@ -2891,7 +2891,7 @@ Partial Class frmAsesmenAwalMedisIGD2
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.grdObatIGD.ContextMenuStrip = Me.mnuStripObatIgd
         Me.grdObatIGD.DataSource = Me.BindingSourceObatIGD
-        Me.grdObatIGD.Location = New System.Drawing.Point(2, 1200)
+        Me.grdObatIGD.Location = New System.Drawing.Point(2, 561)
         Me.grdObatIGD.MainView = Me.grvObatIGD
         Me.grdObatIGD.Name = "grdObatIGD"
         Me.grdObatIGD.RepositoryItems.AddRange(New DevExpress.XtraEditors.Repository.RepositoryItem() {Me.grdCARAPAKAI_ObatIGD, Me.grdKDUOM_ObatIGD, Me.RepositoryItemCheckEdit1, Me.grdKDSIGNA_ObatIGD, Me.RepositoryItemMemoEdit1, Me.grdKDITEM_ObatIGD})
@@ -3134,7 +3134,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl72
         '
-        Me.LabelControl72.Location = New System.Drawing.Point(674, 1278)
+        Me.LabelControl72.Location = New System.Drawing.Point(674, 639)
         Me.LabelControl72.Name = "LabelControl72"
         Me.LabelControl72.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl72.StyleController = Me.LayoutControl1
@@ -3143,7 +3143,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl71
         '
-        Me.LabelControl71.Location = New System.Drawing.Point(674, 1176)
+        Me.LabelControl71.Location = New System.Drawing.Point(674, 537)
         Me.LabelControl71.Name = "LabelControl71"
         Me.LabelControl71.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl71.StyleController = Me.LayoutControl1
@@ -3152,7 +3152,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl70
         '
-        Me.LabelControl70.Location = New System.Drawing.Point(674, 1057)
+        Me.LabelControl70.Location = New System.Drawing.Point(674, 418)
         Me.LabelControl70.Name = "LabelControl70"
         Me.LabelControl70.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl70.StyleController = Me.LayoutControl1
@@ -3161,7 +3161,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'chkKESIMPULAN_PERBAIKAN
         '
-        Me.chkKESIMPULAN_PERBAIKAN.Location = New System.Drawing.Point(14, 1611)
+        Me.chkKESIMPULAN_PERBAIKAN.Location = New System.Drawing.Point(14, 972)
         Me.chkKESIMPULAN_PERBAIKAN.MenuManager = Me.barManager
         Me.chkKESIMPULAN_PERBAIKAN.Name = "chkKESIMPULAN_PERBAIKAN"
         Me.chkKESIMPULAN_PERBAIKAN.Properties.Caption = "Perbaikan"
@@ -3173,7 +3173,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         Me.cboSAATPULANG_TINGKATKESDARAN.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.cboSAATPULANG_TINGKATKESDARAN.Location = New System.Drawing.Point(169, 1728)
+        Me.cboSAATPULANG_TINGKATKESDARAN.Location = New System.Drawing.Point(169, 1089)
         Me.cboSAATPULANG_TINGKATKESDARAN.MenuManager = Me.barManager
         Me.cboSAATPULANG_TINGKATKESDARAN.Name = "cboSAATPULANG_TINGKATKESDARAN"
         Me.cboSAATPULANG_TINGKATKESDARAN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -3185,7 +3185,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'cboSAATPULANG_M
         '
-        Me.cboSAATPULANG_M.Location = New System.Drawing.Point(403, 1752)
+        Me.cboSAATPULANG_M.Location = New System.Drawing.Point(403, 1113)
         Me.cboSAATPULANG_M.MenuManager = Me.barManager
         Me.cboSAATPULANG_M.Name = "cboSAATPULANG_M"
         Me.cboSAATPULANG_M.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -3197,7 +3197,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl114
         '
-        Me.LabelControl114.Location = New System.Drawing.Point(14, 1594)
+        Me.LabelControl114.Location = New System.Drawing.Point(14, 955)
         Me.LabelControl114.Name = "LabelControl114"
         Me.LabelControl114.Size = New System.Drawing.Size(40, 13)
         Me.LabelControl114.StyleController = Me.LayoutControl1
@@ -3207,7 +3207,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'cboSAATPULANG_V
         '
-        Me.cboSAATPULANG_V.Location = New System.Drawing.Point(546, 1752)
+        Me.cboSAATPULANG_V.Location = New System.Drawing.Point(546, 1113)
         Me.cboSAATPULANG_V.MenuManager = Me.barManager
         Me.cboSAATPULANG_V.Name = "cboSAATPULANG_V"
         Me.cboSAATPULANG_V.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -3219,7 +3219,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl69
         '
-        Me.LabelControl69.Location = New System.Drawing.Point(674, 1040)
+        Me.LabelControl69.Location = New System.Drawing.Point(674, 401)
         Me.LabelControl69.Name = "LabelControl69"
         Me.LabelControl69.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl69.StyleController = Me.LayoutControl1
@@ -3228,7 +3228,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'cboSAATPULANG_E
         '
-        Me.cboSAATPULANG_E.Location = New System.Drawing.Point(293, 1752)
+        Me.cboSAATPULANG_E.Location = New System.Drawing.Point(293, 1113)
         Me.cboSAATPULANG_E.MenuManager = Me.barManager
         Me.cboSAATPULANG_E.Name = "cboSAATPULANG_E"
         Me.cboSAATPULANG_E.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -3240,7 +3240,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl68
         '
-        Me.LabelControl68.Location = New System.Drawing.Point(674, 989)
+        Me.LabelControl68.Location = New System.Drawing.Point(674, 350)
         Me.LabelControl68.Name = "LabelControl68"
         Me.LabelControl68.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl68.StyleController = Me.LayoutControl1
@@ -3249,7 +3249,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl67
         '
-        Me.LabelControl67.Location = New System.Drawing.Point(674, 1006)
+        Me.LabelControl67.Location = New System.Drawing.Point(674, 367)
         Me.LabelControl67.Name = "LabelControl67"
         Me.LabelControl67.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl67.StyleController = Me.LayoutControl1
@@ -3258,7 +3258,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl66
         '
-        Me.LabelControl66.Location = New System.Drawing.Point(674, 1023)
+        Me.LabelControl66.Location = New System.Drawing.Point(674, 384)
         Me.LabelControl66.Name = "LabelControl66"
         Me.LabelControl66.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl66.StyleController = Me.LayoutControl1
@@ -3267,7 +3267,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl65
         '
-        Me.LabelControl65.Location = New System.Drawing.Point(674, 972)
+        Me.LabelControl65.Location = New System.Drawing.Point(674, 333)
         Me.LabelControl65.Name = "LabelControl65"
         Me.LabelControl65.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl65.StyleController = Me.LayoutControl1
@@ -3276,7 +3276,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl64
         '
-        Me.LabelControl64.Location = New System.Drawing.Point(674, 904)
+        Me.LabelControl64.Location = New System.Drawing.Point(674, 265)
         Me.LabelControl64.Name = "LabelControl64"
         Me.LabelControl64.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl64.StyleController = Me.LayoutControl1
@@ -3285,7 +3285,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'chkKESIMPULAN_STABIL
         '
-        Me.chkKESIMPULAN_STABIL.Location = New System.Drawing.Point(14, 1657)
+        Me.chkKESIMPULAN_STABIL.Location = New System.Drawing.Point(14, 1018)
         Me.chkKESIMPULAN_STABIL.MenuManager = Me.barManager
         Me.chkKESIMPULAN_STABIL.Name = "chkKESIMPULAN_STABIL"
         Me.chkKESIMPULAN_STABIL.Properties.Caption = "Stabil"
@@ -3295,7 +3295,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl63
         '
-        Me.LabelControl63.Location = New System.Drawing.Point(674, 921)
+        Me.LabelControl63.Location = New System.Drawing.Point(674, 282)
         Me.LabelControl63.Name = "LabelControl63"
         Me.LabelControl63.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl63.StyleController = Me.LayoutControl1
@@ -3308,7 +3308,7 @@ Partial Class frmAsesmenAwalMedisIGD2
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.grdDIAGNOSA_CPPT.ContextMenuStrip = Me.mnuStripDiagnosa
         Me.grdDIAGNOSA_CPPT.DataSource = Me.BindingSourceDiagnosa
-        Me.grdDIAGNOSA_CPPT.Location = New System.Drawing.Point(2, 870)
+        Me.grdDIAGNOSA_CPPT.Location = New System.Drawing.Point(2, 231)
         Me.grdDIAGNOSA_CPPT.MainView = Me.grvDIAGNOSA_CPPT
         Me.grdDIAGNOSA_CPPT.Name = "grdDIAGNOSA_CPPT"
         Me.grdDIAGNOSA_CPPT.RepositoryItems.AddRange(New DevExpress.XtraEditors.Repository.RepositoryItem() {Me.RepositoryItemSearchLookUpEdit1, Me.RepositoryItemGridLookUpEdit1, Me.RepositoryItemCheckEdit5, Me.RepositoryItemSearchLookUpEdit2, Me.RepositoryItemMemoEdit5, Me.RepositoryItemSearchLookUpEdit3, Me.RepositoryItemComboBox2})
@@ -3494,7 +3494,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl62
         '
-        Me.LabelControl62.Location = New System.Drawing.Point(674, 887)
+        Me.LabelControl62.Location = New System.Drawing.Point(674, 248)
         Me.LabelControl62.Name = "LabelControl62"
         Me.LabelControl62.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl62.StyleController = Me.LayoutControl1
@@ -3503,7 +3503,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl61
         '
-        Me.LabelControl61.Location = New System.Drawing.Point(674, 955)
+        Me.LabelControl61.Location = New System.Drawing.Point(674, 316)
         Me.LabelControl61.Name = "LabelControl61"
         Me.LabelControl61.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl61.StyleController = Me.LayoutControl1
@@ -3512,7 +3512,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl60
         '
-        Me.LabelControl60.Location = New System.Drawing.Point(674, 938)
+        Me.LabelControl60.Location = New System.Drawing.Point(674, 299)
         Me.LabelControl60.Name = "LabelControl60"
         Me.LabelControl60.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl60.StyleController = Me.LayoutControl1
@@ -3521,7 +3521,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl59
         '
-        Me.LabelControl59.Location = New System.Drawing.Point(674, 870)
+        Me.LabelControl59.Location = New System.Drawing.Point(674, 231)
         Me.LabelControl59.Name = "LabelControl59"
         Me.LabelControl59.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl59.StyleController = Me.LayoutControl1
@@ -3530,7 +3530,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl58
         '
-        Me.LabelControl58.Location = New System.Drawing.Point(674, 654)
+        Me.LabelControl58.Location = New System.Drawing.Point(674, 15)
         Me.LabelControl58.Name = "LabelControl58"
         Me.LabelControl58.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl58.StyleController = Me.LayoutControl1
@@ -3539,7 +3539,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl57
         '
-        Me.LabelControl57.Location = New System.Drawing.Point(674, 705)
+        Me.LabelControl57.Location = New System.Drawing.Point(674, 66)
         Me.LabelControl57.Name = "LabelControl57"
         Me.LabelControl57.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl57.StyleController = Me.LayoutControl1
@@ -3548,7 +3548,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl56
         '
-        Me.LabelControl56.Location = New System.Drawing.Point(674, 688)
+        Me.LabelControl56.Location = New System.Drawing.Point(674, 49)
         Me.LabelControl56.Name = "LabelControl56"
         Me.LabelControl56.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl56.StyleController = Me.LayoutControl1
@@ -3557,7 +3557,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'chkKESIMPULAN_PERBURUKAN
         '
-        Me.chkKESIMPULAN_PERBURUKAN.Location = New System.Drawing.Point(14, 1634)
+        Me.chkKESIMPULAN_PERBURUKAN.Location = New System.Drawing.Point(14, 995)
         Me.chkKESIMPULAN_PERBURUKAN.MenuManager = Me.barManager
         Me.chkKESIMPULAN_PERBURUKAN.Name = "chkKESIMPULAN_PERBURUKAN"
         Me.chkKESIMPULAN_PERBURUKAN.Properties.Caption = "Perburukan"
@@ -3569,7 +3569,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         Me.grdKDDOCTOR.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.grdKDDOCTOR.Location = New System.Drawing.Point(169, 810)
+        Me.grdKDDOCTOR.Location = New System.Drawing.Point(169, 171)
         Me.grdKDDOCTOR.MenuManager = Me.barManager
         Me.grdKDDOCTOR.Name = "grdKDDOCTOR"
         Me.grdKDDOCTOR.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -3599,7 +3599,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl55
         '
-        Me.LabelControl55.Location = New System.Drawing.Point(674, 722)
+        Me.LabelControl55.Location = New System.Drawing.Point(674, 83)
         Me.LabelControl55.Name = "LabelControl55"
         Me.LabelControl55.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl55.StyleController = Me.LayoutControl1
@@ -3610,7 +3610,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         Me.txtPERAWAT.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.txtPERAWAT.Location = New System.Drawing.Point(169, 786)
+        Me.txtPERAWAT.Location = New System.Drawing.Point(169, 147)
         Me.txtPERAWAT.MenuManager = Me.barManager
         Me.txtPERAWAT.Name = "txtPERAWAT"
         Me.txtPERAWAT.Size = New System.Drawing.Size(496, 20)
@@ -3622,7 +3622,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         Me.PanelControl7.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.PanelControl7.Controls.Add(Me.TableLayoutPanel1)
-        Me.PanelControl7.Location = New System.Drawing.Point(2, 535)
+        Me.PanelControl7.Location = New System.Drawing.Point(2, -104)
         Me.PanelControl7.Name = "PanelControl7"
         Me.PanelControl7.Size = New System.Drawing.Size(668, 217)
         Me.PanelControl7.TabIndex = 63
@@ -4010,7 +4010,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl54
         '
-        Me.LabelControl54.Location = New System.Drawing.Point(674, 620)
+        Me.LabelControl54.Location = New System.Drawing.Point(674, -19)
         Me.LabelControl54.Name = "LabelControl54"
         Me.LabelControl54.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl54.StyleController = Me.LayoutControl1
@@ -4019,7 +4019,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl53
         '
-        Me.LabelControl53.Location = New System.Drawing.Point(674, 637)
+        Me.LabelControl53.Location = New System.Drawing.Point(674, -2)
         Me.LabelControl53.Name = "LabelControl53"
         Me.LabelControl53.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl53.StyleController = Me.LayoutControl1
@@ -4028,7 +4028,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl52
         '
-        Me.LabelControl52.Location = New System.Drawing.Point(674, 739)
+        Me.LabelControl52.Location = New System.Drawing.Point(674, 100)
         Me.LabelControl52.Name = "LabelControl52"
         Me.LabelControl52.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl52.StyleController = Me.LayoutControl1
@@ -4037,7 +4037,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl51
         '
-        Me.LabelControl51.Location = New System.Drawing.Point(674, 603)
+        Me.LabelControl51.Location = New System.Drawing.Point(674, -36)
         Me.LabelControl51.Name = "LabelControl51"
         Me.LabelControl51.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl51.StyleController = Me.LayoutControl1
@@ -4046,7 +4046,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl50
         '
-        Me.LabelControl50.Location = New System.Drawing.Point(674, 552)
+        Me.LabelControl50.Location = New System.Drawing.Point(674, -87)
         Me.LabelControl50.Name = "LabelControl50"
         Me.LabelControl50.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl50.StyleController = Me.LayoutControl1
@@ -4055,7 +4055,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl49
         '
-        Me.LabelControl49.Location = New System.Drawing.Point(674, 569)
+        Me.LabelControl49.Location = New System.Drawing.Point(674, -70)
         Me.LabelControl49.Name = "LabelControl49"
         Me.LabelControl49.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl49.StyleController = Me.LayoutControl1
@@ -4064,7 +4064,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl48
         '
-        Me.LabelControl48.Location = New System.Drawing.Point(674, 586)
+        Me.LabelControl48.Location = New System.Drawing.Point(674, -53)
         Me.LabelControl48.Name = "LabelControl48"
         Me.LabelControl48.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl48.StyleController = Me.LayoutControl1
@@ -4073,7 +4073,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl47
         '
-        Me.LabelControl47.Location = New System.Drawing.Point(674, 671)
+        Me.LabelControl47.Location = New System.Drawing.Point(674, 32)
         Me.LabelControl47.Name = "LabelControl47"
         Me.LabelControl47.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl47.StyleController = Me.LayoutControl1
@@ -4082,7 +4082,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl46
         '
-        Me.LabelControl46.Location = New System.Drawing.Point(674, 535)
+        Me.LabelControl46.Location = New System.Drawing.Point(674, -104)
         Me.LabelControl46.Name = "LabelControl46"
         Me.LabelControl46.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl46.StyleController = Me.LayoutControl1
@@ -4091,7 +4091,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'txtFUNGSIONAL_3
         '
-        Me.txtFUNGSIONAL_3.Location = New System.Drawing.Point(171, 511)
+        Me.txtFUNGSIONAL_3.Location = New System.Drawing.Point(171, -128)
         Me.txtFUNGSIONAL_3.MenuManager = Me.barManager
         Me.txtFUNGSIONAL_3.Name = "txtFUNGSIONAL_3"
         Me.txtFUNGSIONAL_3.Size = New System.Drawing.Size(506, 20)
@@ -4101,7 +4101,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'chkFUNGSIONAL_3
         '
-        Me.chkFUNGSIONAL_3.Location = New System.Drawing.Point(2, 511)
+        Me.chkFUNGSIONAL_3.Location = New System.Drawing.Point(2, -128)
         Me.chkFUNGSIONAL_3.MenuManager = Me.barManager
         Me.chkFUNGSIONAL_3.Name = "chkFUNGSIONAL_3"
         Me.chkFUNGSIONAL_3.Properties.Caption = "Alat bantu jalan, sebutkan :"
@@ -4113,7 +4113,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         'txtFUNGSIONAL_2
         '
         Me.txtFUNGSIONAL_2.EditValue = ""
-        Me.txtFUNGSIONAL_2.Location = New System.Drawing.Point(162, 487)
+        Me.txtFUNGSIONAL_2.Location = New System.Drawing.Point(162, -152)
         Me.txtFUNGSIONAL_2.MenuManager = Me.barManager
         Me.txtFUNGSIONAL_2.Name = "txtFUNGSIONAL_2"
         Me.txtFUNGSIONAL_2.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -4126,7 +4126,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl35
         '
-        Me.LabelControl35.Location = New System.Drawing.Point(674, 316)
+        Me.LabelControl35.Location = New System.Drawing.Point(674, -323)
         Me.LabelControl35.Name = "LabelControl35"
         Me.LabelControl35.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl35.StyleController = Me.LayoutControl1
@@ -4135,7 +4135,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl34
         '
-        Me.LabelControl34.Location = New System.Drawing.Point(674, 299)
+        Me.LabelControl34.Location = New System.Drawing.Point(674, -340)
         Me.LabelControl34.Name = "LabelControl34"
         Me.LabelControl34.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl34.StyleController = Me.LayoutControl1
@@ -4144,7 +4144,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'chkFUNGSIONAL_2
         '
-        Me.chkFUNGSIONAL_2.Location = New System.Drawing.Point(2, 487)
+        Me.chkFUNGSIONAL_2.Location = New System.Drawing.Point(2, -152)
         Me.chkFUNGSIONAL_2.MenuManager = Me.barManager
         Me.chkFUNGSIONAL_2.Name = "chkFUNGSIONAL_2"
         Me.chkFUNGSIONAL_2.Properties.Caption = "Perlu bantuan, sebutkan :"
@@ -4155,7 +4155,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl33
         '
-        Me.LabelControl33.Location = New System.Drawing.Point(674, 282)
+        Me.LabelControl33.Location = New System.Drawing.Point(674, -357)
         Me.LabelControl33.Name = "LabelControl33"
         Me.LabelControl33.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl33.StyleController = Me.LayoutControl1
@@ -4164,7 +4164,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'chkFUNGSIONAL_1
         '
-        Me.chkFUNGSIONAL_1.Location = New System.Drawing.Point(2, 464)
+        Me.chkFUNGSIONAL_1.Location = New System.Drawing.Point(2, -175)
         Me.chkFUNGSIONAL_1.MenuManager = Me.barManager
         Me.chkFUNGSIONAL_1.Name = "chkFUNGSIONAL_1"
         Me.chkFUNGSIONAL_1.Properties.Caption = "Mandiri"
@@ -4175,7 +4175,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl32
         '
-        Me.LabelControl32.Location = New System.Drawing.Point(674, 350)
+        Me.LabelControl32.Location = New System.Drawing.Point(674, -289)
         Me.LabelControl32.Name = "LabelControl32"
         Me.LabelControl32.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl32.StyleController = Me.LayoutControl1
@@ -4184,7 +4184,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl37
         '
-        Me.LabelControl37.Location = New System.Drawing.Point(2, 447)
+        Me.LabelControl37.Location = New System.Drawing.Point(2, -192)
         Me.LabelControl37.Name = "LabelControl37"
         Me.LabelControl37.Size = New System.Drawing.Size(209, 13)
         Me.LabelControl37.StyleController = Me.LayoutControl1
@@ -4194,7 +4194,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl31
         '
-        Me.LabelControl31.Location = New System.Drawing.Point(674, 333)
+        Me.LabelControl31.Location = New System.Drawing.Point(674, -306)
         Me.LabelControl31.Name = "LabelControl31"
         Me.LabelControl31.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl31.StyleController = Me.LayoutControl1
@@ -4203,7 +4203,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl36
         '
-        Me.LabelControl36.Location = New System.Drawing.Point(2, 384)
+        Me.LabelControl36.Location = New System.Drawing.Point(2, -255)
         Me.LabelControl36.Name = "LabelControl36"
         Me.LabelControl36.Size = New System.Drawing.Size(138, 13)
         Me.LabelControl36.StyleController = Me.LayoutControl1
@@ -4213,7 +4213,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'chkRESIKO_2
         '
-        Me.chkRESIKO_2.Location = New System.Drawing.Point(2, 424)
+        Me.chkRESIKO_2.Location = New System.Drawing.Point(2, -215)
         Me.chkRESIKO_2.MenuManager = Me.barManager
         Me.chkRESIKO_2.Name = "chkRESIKO_2"
         Me.chkRESIKO_2.Properties.Caption = "Ya, bila ya, isi form monitoring  pencegahan pasien jatuh, dan pasang gelang  kun" &
@@ -4225,7 +4225,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl30
         '
-        Me.LabelControl30.Location = New System.Drawing.Point(674, 265)
+        Me.LabelControl30.Location = New System.Drawing.Point(674, -374)
         Me.LabelControl30.Name = "LabelControl30"
         Me.LabelControl30.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl30.StyleController = Me.LayoutControl1
@@ -4234,7 +4234,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl29
         '
-        Me.LabelControl29.Location = New System.Drawing.Point(674, 248)
+        Me.LabelControl29.Location = New System.Drawing.Point(674, -391)
         Me.LabelControl29.Name = "LabelControl29"
         Me.LabelControl29.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl29.StyleController = Me.LayoutControl1
@@ -4243,7 +4243,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'chkRESIKO_1
         '
-        Me.chkRESIKO_1.Location = New System.Drawing.Point(2, 401)
+        Me.chkRESIKO_1.Location = New System.Drawing.Point(2, -238)
         Me.chkRESIKO_1.MenuManager = Me.barManager
         Me.chkRESIKO_1.Name = "chkRESIKO_1"
         Me.chkRESIKO_1.Properties.Caption = "Tidak"
@@ -4254,7 +4254,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl28
         '
-        Me.LabelControl28.Location = New System.Drawing.Point(674, 231)
+        Me.LabelControl28.Location = New System.Drawing.Point(674, -408)
         Me.LabelControl28.Name = "LabelControl28"
         Me.LabelControl28.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl28.StyleController = Me.LayoutControl1
@@ -4263,7 +4263,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl20
         '
-        Me.LabelControl20.Location = New System.Drawing.Point(674, 214)
+        Me.LabelControl20.Location = New System.Drawing.Point(674, -425)
         Me.LabelControl20.Name = "LabelControl20"
         Me.LabelControl20.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl20.StyleController = Me.LayoutControl1
@@ -4272,7 +4272,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl19
         '
-        Me.LabelControl19.Location = New System.Drawing.Point(674, 197)
+        Me.LabelControl19.Location = New System.Drawing.Point(674, -442)
         Me.LabelControl19.Name = "LabelControl19"
         Me.LabelControl19.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl19.StyleController = Me.LayoutControl1
@@ -4281,7 +4281,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl18
         '
-        Me.LabelControl18.Location = New System.Drawing.Point(674, 95)
+        Me.LabelControl18.Location = New System.Drawing.Point(674, -544)
         Me.LabelControl18.Name = "LabelControl18"
         Me.LabelControl18.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl18.StyleController = Me.LayoutControl1
@@ -4290,7 +4290,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl15
         '
-        Me.LabelControl15.Location = New System.Drawing.Point(674, 180)
+        Me.LabelControl15.Location = New System.Drawing.Point(674, -459)
         Me.LabelControl15.Name = "LabelControl15"
         Me.LabelControl15.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl15.StyleController = Me.LayoutControl1
@@ -4299,7 +4299,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl14
         '
-        Me.LabelControl14.Location = New System.Drawing.Point(674, 163)
+        Me.LabelControl14.Location = New System.Drawing.Point(674, -476)
         Me.LabelControl14.Name = "LabelControl14"
         Me.LabelControl14.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl14.StyleController = Me.LayoutControl1
@@ -4323,7 +4323,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         Me.Panel2.Controls.Add(Me.chkSKALANYERI_03)
         Me.Panel2.Controls.Add(Me.chkSKALANYERI_07)
         Me.Panel2.Controls.Add(Me.chkSKALANYERI_02)
-        Me.Panel2.Location = New System.Drawing.Point(2, 78)
+        Me.Panel2.Location = New System.Drawing.Point(2, -561)
         Me.Panel2.Name = "Panel2"
         Me.Panel2.Size = New System.Drawing.Size(668, 302)
         Me.Panel2.TabIndex = 111
@@ -4462,7 +4462,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl13
         '
-        Me.LabelControl13.Location = New System.Drawing.Point(674, 367)
+        Me.LabelControl13.Location = New System.Drawing.Point(674, -272)
         Me.LabelControl13.Name = "LabelControl13"
         Me.LabelControl13.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl13.StyleController = Me.LayoutControl1
@@ -4471,7 +4471,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl12
         '
-        Me.LabelControl12.Location = New System.Drawing.Point(674, 112)
+        Me.LabelControl12.Location = New System.Drawing.Point(674, -527)
         Me.LabelControl12.Name = "LabelControl12"
         Me.LabelControl12.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl12.StyleController = Me.LayoutControl1
@@ -4480,7 +4480,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl11
         '
-        Me.LabelControl11.Location = New System.Drawing.Point(674, 129)
+        Me.LabelControl11.Location = New System.Drawing.Point(674, -510)
         Me.LabelControl11.Name = "LabelControl11"
         Me.LabelControl11.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl11.StyleController = Me.LayoutControl1
@@ -4489,7 +4489,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl10
         '
-        Me.LabelControl10.Location = New System.Drawing.Point(674, 146)
+        Me.LabelControl10.Location = New System.Drawing.Point(674, -493)
         Me.LabelControl10.Name = "LabelControl10"
         Me.LabelControl10.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl10.StyleController = Me.LayoutControl1
@@ -4498,7 +4498,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl9
         '
-        Me.LabelControl9.Location = New System.Drawing.Point(674, 78)
+        Me.LabelControl9.Location = New System.Drawing.Point(674, -561)
         Me.LabelControl9.Name = "LabelControl9"
         Me.LabelControl9.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl9.StyleController = Me.LayoutControl1
@@ -4507,7 +4507,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl27
         '
-        Me.LabelControl27.Location = New System.Drawing.Point(181, 54)
+        Me.LabelControl27.Location = New System.Drawing.Point(181, -585)
         Me.LabelControl27.Name = "LabelControl27"
         Me.LabelControl27.Size = New System.Drawing.Size(11, 13)
         Me.LabelControl27.StyleController = Me.LayoutControl1
@@ -4516,7 +4516,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'txtSPO2
         '
-        Me.txtSPO2.Location = New System.Drawing.Point(107, 54)
+        Me.txtSPO2.Location = New System.Drawing.Point(107, -585)
         Me.txtSPO2.MenuManager = Me.barManager
         Me.txtSPO2.Name = "txtSPO2"
         Me.txtSPO2.Properties.Appearance.Options.UseTextOptions = True
@@ -4527,7 +4527,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl25
         '
-        Me.LabelControl25.Location = New System.Drawing.Point(359, 30)
+        Me.LabelControl25.Location = New System.Drawing.Point(359, -609)
         Me.LabelControl25.Name = "LabelControl25"
         Me.LabelControl25.Size = New System.Drawing.Size(36, 13)
         Me.LabelControl25.StyleController = Me.LayoutControl1
@@ -4536,7 +4536,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl8
         '
-        Me.LabelControl8.Location = New System.Drawing.Point(674, -107)
+        Me.LabelControl8.Location = New System.Drawing.Point(674, -746)
         Me.LabelControl8.Name = "LabelControl8"
         Me.LabelControl8.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl8.StyleController = Me.LayoutControl1
@@ -4545,7 +4545,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl7
         '
-        Me.LabelControl7.Location = New System.Drawing.Point(674, -124)
+        Me.LabelControl7.Location = New System.Drawing.Point(674, -763)
         Me.LabelControl7.Name = "LabelControl7"
         Me.LabelControl7.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl7.StyleController = Me.LayoutControl1
@@ -4554,7 +4554,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl6
         '
-        Me.LabelControl6.Location = New System.Drawing.Point(674, -141)
+        Me.LabelControl6.Location = New System.Drawing.Point(674, -780)
         Me.LabelControl6.Name = "LabelControl6"
         Me.LabelControl6.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl6.StyleController = Me.LayoutControl1
@@ -4563,7 +4563,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'txtRR
         '
-        Me.txtRR.Location = New System.Drawing.Point(305, 30)
+        Me.txtRR.Location = New System.Drawing.Point(305, -609)
         Me.txtRR.MenuManager = Me.barManager
         Me.txtRR.Name = "txtRR"
         Me.txtRR.Properties.Appearance.Options.UseTextOptions = True
@@ -4574,7 +4574,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl5
         '
-        Me.LabelControl5.Location = New System.Drawing.Point(674, -158)
+        Me.LabelControl5.Location = New System.Drawing.Point(674, -797)
         Me.LabelControl5.Name = "LabelControl5"
         Me.LabelControl5.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl5.StyleController = Me.LayoutControl1
@@ -4583,7 +4583,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl24
         '
-        Me.LabelControl24.Location = New System.Drawing.Point(359, 6)
+        Me.LabelControl24.Location = New System.Drawing.Point(359, -633)
         Me.LabelControl24.Name = "LabelControl24"
         Me.LabelControl24.Size = New System.Drawing.Size(36, 13)
         Me.LabelControl24.StyleController = Me.LayoutControl1
@@ -4592,7 +4592,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl4
         '
-        Me.LabelControl4.Location = New System.Drawing.Point(674, -175)
+        Me.LabelControl4.Location = New System.Drawing.Point(674, -814)
         Me.LabelControl4.Name = "LabelControl4"
         Me.LabelControl4.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl4.StyleController = Me.LayoutControl1
@@ -4601,7 +4601,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl17
         '
-        Me.LabelControl17.Location = New System.Drawing.Point(181, 30)
+        Me.LabelControl17.Location = New System.Drawing.Point(181, -609)
         Me.LabelControl17.Name = "LabelControl17"
         Me.LabelControl17.Size = New System.Drawing.Size(15, 13)
         Me.LabelControl17.StyleController = Me.LayoutControl1
@@ -4610,7 +4610,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl3
         '
-        Me.LabelControl3.Location = New System.Drawing.Point(674, -192)
+        Me.LabelControl3.Location = New System.Drawing.Point(674, -831)
         Me.LabelControl3.Name = "LabelControl3"
         Me.LabelControl3.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl3.StyleController = Me.LayoutControl1
@@ -4619,7 +4619,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'txtTINGGIBADAN
         '
-        Me.txtTINGGIBADAN.Location = New System.Drawing.Point(107, 30)
+        Me.txtTINGGIBADAN.Location = New System.Drawing.Point(107, -609)
         Me.txtTINGGIBADAN.MenuManager = Me.barManager
         Me.txtTINGGIBADAN.Name = "txtTINGGIBADAN"
         Me.txtTINGGIBADAN.Properties.Appearance.Options.UseTextOptions = True
@@ -4630,7 +4630,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl2
         '
-        Me.LabelControl2.Location = New System.Drawing.Point(674, -209)
+        Me.LabelControl2.Location = New System.Drawing.Point(674, -848)
         Me.LabelControl2.Name = "LabelControl2"
         Me.LabelControl2.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl2.StyleController = Me.LayoutControl1
@@ -4639,7 +4639,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl1
         '
-        Me.LabelControl1.Location = New System.Drawing.Point(674, -226)
+        Me.LabelControl1.Location = New System.Drawing.Point(674, -865)
         Me.LabelControl1.Name = "LabelControl1"
         Me.LabelControl1.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl1.StyleController = Me.LayoutControl1
@@ -4650,7 +4650,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         Me.txtKELUHANUTAMA.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.txtKELUHANUTAMA.Location = New System.Drawing.Point(107, -192)
+        Me.txtKELUHANUTAMA.Location = New System.Drawing.Point(107, -831)
         Me.txtKELUHANUTAMA.MenuManager = Me.barManager
         Me.txtKELUHANUTAMA.Name = "txtKELUHANUTAMA"
         Me.txtKELUHANUTAMA.Size = New System.Drawing.Size(563, 30)
@@ -4659,7 +4659,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'CheckEdit6
         '
-        Me.CheckEdit6.Location = New System.Drawing.Point(107, -284)
+        Me.CheckEdit6.Location = New System.Drawing.Point(107, -923)
         Me.CheckEdit6.MenuManager = Me.barManager
         Me.CheckEdit6.Name = "CheckEdit6"
         Me.CheckEdit6.Properties.Caption = "Tidak Ada Kegawat Daruratan"
@@ -4669,7 +4669,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'txtHR
         '
-        Me.txtHR.Location = New System.Drawing.Point(305, 6)
+        Me.txtHR.Location = New System.Drawing.Point(305, -633)
         Me.txtHR.MenuManager = Me.barManager
         Me.txtHR.Name = "txtHR"
         Me.txtHR.Properties.Appearance.Options.UseTextOptions = True
@@ -4680,7 +4680,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'CheckEdit2
         '
-        Me.CheckEdit2.Location = New System.Drawing.Point(107, -308)
+        Me.CheckEdit2.Location = New System.Drawing.Point(107, -947)
         Me.CheckEdit2.MenuManager = Me.barManager
         Me.CheckEdit2.Name = "CheckEdit2"
         Me.CheckEdit2.Properties.Caption = "Adanya gangguan pada jalan nafas, pernafasan dan sirkulasi"
@@ -4690,7 +4690,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'CheckEdit5
         '
-        Me.CheckEdit5.Location = New System.Drawing.Point(107, -332)
+        Me.CheckEdit5.Location = New System.Drawing.Point(107, -971)
         Me.CheckEdit5.MenuManager = Me.barManager
         Me.CheckEdit5.Name = "CheckEdit5"
         Me.CheckEdit5.Properties.Caption = "Memerlukan tindakan segera"
@@ -4702,7 +4702,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         Me.txtRELOAD.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.txtRELOAD.Location = New System.Drawing.Point(244, -428)
+        Me.txtRELOAD.Location = New System.Drawing.Point(244, -1067)
         Me.txtRELOAD.MenuManager = Me.barManager
         Me.txtRELOAD.Name = "txtRELOAD"
         Me.txtRELOAD.Properties.ReadOnly = True
@@ -4712,7 +4712,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'grdReloadIGD
         '
-        Me.grdReloadIGD.Location = New System.Drawing.Point(2, -428)
+        Me.grdReloadIGD.Location = New System.Drawing.Point(2, -1067)
         Me.grdReloadIGD.MenuManager = Me.barManager
         Me.grdReloadIGD.Name = "grdReloadIGD"
         Me.grdReloadIGD.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -4760,7 +4760,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl22
         '
-        Me.LabelControl22.Location = New System.Drawing.Point(674, -243)
+        Me.LabelControl22.Location = New System.Drawing.Point(674, -882)
         Me.LabelControl22.Name = "LabelControl22"
         Me.LabelControl22.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl22.StyleController = Me.LayoutControl1
@@ -4769,7 +4769,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl16
         '
-        Me.LabelControl16.Location = New System.Drawing.Point(181, 6)
+        Me.LabelControl16.Location = New System.Drawing.Point(181, -633)
         Me.LabelControl16.Name = "LabelControl16"
         Me.LabelControl16.Size = New System.Drawing.Size(12, 13)
         Me.LabelControl16.StyleController = Me.LayoutControl1
@@ -4778,7 +4778,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'CheckEdit4
         '
-        Me.CheckEdit4.Location = New System.Drawing.Point(107, -356)
+        Me.CheckEdit4.Location = New System.Drawing.Point(107, -995)
         Me.CheckEdit4.MenuManager = Me.barManager
         Me.CheckEdit4.Name = "CheckEdit4"
         Me.CheckEdit4.Properties.Caption = "Adanya gangguan hemodiamik"
@@ -4788,7 +4788,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl21
         '
-        Me.LabelControl21.Location = New System.Drawing.Point(674, -260)
+        Me.LabelControl21.Location = New System.Drawing.Point(674, -899)
         Me.LabelControl21.Name = "LabelControl21"
         Me.LabelControl21.Size = New System.Drawing.Size(3, 13)
         Me.LabelControl21.StyleController = Me.LayoutControl1
@@ -4797,7 +4797,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'SimpleButton4
         '
-        Me.SimpleButton4.Location = New System.Drawing.Point(2, -454)
+        Me.SimpleButton4.Location = New System.Drawing.Point(2, -1093)
         Me.SimpleButton4.Name = "SimpleButton4"
         Me.SimpleButton4.Size = New System.Drawing.Size(136, 22)
         Me.SimpleButton4.StyleController = Me.LayoutControl1
@@ -4806,7 +4806,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'CheckEdit3
         '
-        Me.CheckEdit3.Location = New System.Drawing.Point(107, -380)
+        Me.CheckEdit3.Location = New System.Drawing.Point(107, -1019)
         Me.CheckEdit3.MenuManager = Me.barManager
         Me.CheckEdit3.Name = "CheckEdit3"
         Me.CheckEdit3.Properties.Caption = "Adanya penurunan kesadaran"
@@ -4818,7 +4818,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         Me.txtRIWAYAT_PENYAKITDAHULU.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.txtRIWAYAT_PENYAKITDAHULU.Location = New System.Drawing.Point(107, -124)
+        Me.txtRIWAYAT_PENYAKITDAHULU.Location = New System.Drawing.Point(107, -763)
         Me.txtRIWAYAT_PENYAKITDAHULU.MenuManager = Me.barManager
         Me.txtRIWAYAT_PENYAKITDAHULU.Name = "txtRIWAYAT_PENYAKITDAHULU"
         Me.txtRIWAYAT_PENYAKITDAHULU.Size = New System.Drawing.Size(563, 30)
@@ -4827,7 +4827,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl23
         '
-        Me.LabelControl23.Location = New System.Drawing.Point(161, -18)
+        Me.LabelControl23.Location = New System.Drawing.Point(161, -657)
         Me.LabelControl23.Name = "LabelControl23"
         Me.LabelControl23.Size = New System.Drawing.Size(35, 13)
         Me.LabelControl23.StyleController = Me.LayoutControl1
@@ -4836,7 +4836,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'SimpleButton1
         '
-        Me.SimpleButton1.Location = New System.Drawing.Point(242, -454)
+        Me.SimpleButton1.Location = New System.Drawing.Point(242, -1093)
         Me.SimpleButton1.Name = "SimpleButton1"
         Me.SimpleButton1.Size = New System.Drawing.Size(201, 22)
         Me.SimpleButton1.StyleController = Me.LayoutControl1
@@ -4845,7 +4845,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'txtBERATBADAN
         '
-        Me.txtBERATBADAN.Location = New System.Drawing.Point(107, 6)
+        Me.txtBERATBADAN.Location = New System.Drawing.Point(107, -633)
         Me.txtBERATBADAN.MenuManager = Me.barManager
         Me.txtBERATBADAN.Name = "txtBERATBADAN"
         Me.txtBERATBADAN.Properties.Appearance.Options.UseTextOptions = True
@@ -4856,7 +4856,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'CheckEdit1
         '
-        Me.CheckEdit1.Location = New System.Drawing.Point(107, -404)
+        Me.CheckEdit1.Location = New System.Drawing.Point(107, -1043)
         Me.CheckEdit1.MenuManager = Me.barManager
         Me.CheckEdit1.Name = "CheckEdit1"
         Me.CheckEdit1.Properties.Caption = "Mengancam nyawa, membahayakan diri dan orang lain/lingkungan"
@@ -4868,7 +4868,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         Me.txtSURVEY_MATA_1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.txtSURVEY_MATA_1.Location = New System.Drawing.Point(107, -260)
+        Me.txtSURVEY_MATA_1.Location = New System.Drawing.Point(107, -899)
         Me.txtSURVEY_MATA_1.MenuManager = Me.barManager
         Me.txtSURVEY_MATA_1.Name = "txtSURVEY_MATA_1"
         Me.txtSURVEY_MATA_1.Size = New System.Drawing.Size(563, 30)
@@ -4877,7 +4877,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'LabelControl26
         '
-        Me.LabelControl26.Location = New System.Drawing.Point(359, -18)
+        Me.LabelControl26.Location = New System.Drawing.Point(359, -657)
         Me.LabelControl26.Name = "LabelControl26"
         Me.LabelControl26.Size = New System.Drawing.Size(12, 13)
         Me.LabelControl26.StyleController = Me.LayoutControl1
@@ -4888,7 +4888,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         Me.txtRIWAYAT_ALERGI.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.txtRIWAYAT_ALERGI.Location = New System.Drawing.Point(107, -158)
+        Me.txtRIWAYAT_ALERGI.Location = New System.Drawing.Point(107, -797)
         Me.txtRIWAYAT_ALERGI.MenuManager = Me.barManager
         Me.txtRIWAYAT_ALERGI.Name = "txtRIWAYAT_ALERGI"
         Me.txtRIWAYAT_ALERGI.Size = New System.Drawing.Size(563, 30)
@@ -4897,7 +4897,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'txtT
         '
-        Me.txtT.Location = New System.Drawing.Point(305, -18)
+        Me.txtT.Location = New System.Drawing.Point(305, -657)
         Me.txtT.MenuManager = Me.barManager
         Me.txtT.Name = "txtT"
         Me.txtT.Properties.Appearance.Options.UseTextOptions = True
@@ -4908,7 +4908,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'SimpleButton2
         '
-        Me.SimpleButton2.Location = New System.Drawing.Point(142, -454)
+        Me.SimpleButton2.Location = New System.Drawing.Point(142, -1093)
         Me.SimpleButton2.Name = "SimpleButton2"
         Me.SimpleButton2.Size = New System.Drawing.Size(96, 22)
         Me.SimpleButton2.StyleController = Me.LayoutControl1
@@ -4919,7 +4919,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         Me.txtRIWAYAT.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.txtRIWAYAT.Location = New System.Drawing.Point(107, -226)
+        Me.txtRIWAYAT.Location = New System.Drawing.Point(107, -865)
         Me.txtRIWAYAT.MenuManager = Me.barManager
         Me.txtRIWAYAT.Name = "txtRIWAYAT"
         Me.txtRIWAYAT.Size = New System.Drawing.Size(563, 30)
@@ -4928,7 +4928,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'txtBP
         '
-        Me.txtBP.Location = New System.Drawing.Point(107, -18)
+        Me.txtBP.Location = New System.Drawing.Point(107, -657)
         Me.txtBP.MenuManager = Me.barManager
         Me.txtBP.Name = "txtBP"
         Me.txtBP.Properties.Appearance.Options.UseTextOptions = True
@@ -4942,7 +4942,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         Me.deDATEPUKULPERIKSA.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.deDATEPUKULPERIKSA.EditValue = New Date(2021, 6, 20, 0, 0, 0, 0)
-        Me.deDATEPUKULPERIKSA.Location = New System.Drawing.Point(337, -502)
+        Me.deDATEPUKULPERIKSA.Location = New System.Drawing.Point(337, -1141)
         Me.deDATEPUKULPERIKSA.MenuManager = Me.barManager
         Me.deDATEPUKULPERIKSA.Name = "deDATEPUKULPERIKSA"
         Me.deDATEPUKULPERIKSA.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -4953,7 +4953,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'chkAUTOANAMNESA
         '
-        Me.chkAUTOANAMNESA.Location = New System.Drawing.Point(107, -526)
+        Me.chkAUTOANAMNESA.Location = New System.Drawing.Point(107, -1165)
         Me.chkAUTOANAMNESA.MenuManager = Me.barManager
         Me.chkAUTOANAMNESA.Name = "chkAUTOANAMNESA"
         Me.chkAUTOANAMNESA.Properties.Caption = "Auto Anamnesa"
@@ -4966,7 +4966,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         Me.deDATEPUKULRAWAT.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.deDATEPUKULRAWAT.EditValue = New Date(2021, 6, 20, 0, 0, 0, 0)
-        Me.deDATEPUKULRAWAT.Location = New System.Drawing.Point(337, -526)
+        Me.deDATEPUKULRAWAT.Location = New System.Drawing.Point(337, -1165)
         Me.deDATEPUKULRAWAT.MenuManager = Me.barManager
         Me.deDATEPUKULRAWAT.Name = "deDATEPUKULRAWAT"
         Me.deDATEPUKULRAWAT.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -4977,7 +4977,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'cboV
         '
-        Me.cboV.Location = New System.Drawing.Point(550, -42)
+        Me.cboV.Location = New System.Drawing.Point(550, -681)
         Me.cboV.MenuManager = Me.barManager
         Me.cboV.Name = "cboV"
         Me.cboV.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -4989,7 +4989,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'chkALLOANAMNESA
         '
-        Me.chkALLOANAMNESA.Location = New System.Drawing.Point(107, -502)
+        Me.chkALLOANAMNESA.Location = New System.Drawing.Point(107, -1141)
         Me.chkALLOANAMNESA.MenuManager = Me.barManager
         Me.chkALLOANAMNESA.Name = "chkALLOANAMNESA"
         Me.chkALLOANAMNESA.Properties.Caption = "Allo Anamnesa"
@@ -4999,7 +4999,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'cboM
         '
-        Me.cboM.Location = New System.Drawing.Point(411, -42)
+        Me.cboM.Location = New System.Drawing.Point(411, -681)
         Me.cboM.MenuManager = Me.barManager
         Me.cboM.Name = "cboM"
         Me.cboM.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -5011,7 +5011,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'txtGCS
         '
-        Me.txtGCS.Location = New System.Drawing.Point(107, -42)
+        Me.txtGCS.Location = New System.Drawing.Point(107, -681)
         Me.txtGCS.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.txtGCS.MenuManager = Me.barManager
         Me.txtGCS.Name = "txtGCS"
@@ -5022,7 +5022,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'cboE
         '
-        Me.cboE.Location = New System.Drawing.Point(222, -42)
+        Me.cboE.Location = New System.Drawing.Point(222, -681)
         Me.cboE.MenuManager = Me.barManager
         Me.cboE.Name = "cboE"
         Me.cboE.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -5037,7 +5037,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         Me.cboTRIAGE_DIANTAR.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.cboTRIAGE_DIANTAR.EditValue = "-"
-        Me.cboTRIAGE_DIANTAR.Location = New System.Drawing.Point(499, -550)
+        Me.cboTRIAGE_DIANTAR.Location = New System.Drawing.Point(499, -1189)
         Me.cboTRIAGE_DIANTAR.MenuManager = Me.barManager
         Me.cboTRIAGE_DIANTAR.Name = "cboTRIAGE_DIANTAR"
         Me.cboTRIAGE_DIANTAR.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -5049,7 +5049,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'chkTRIAGE_DIANTAR
         '
-        Me.chkTRIAGE_DIANTAR.Location = New System.Drawing.Point(388, -550)
+        Me.chkTRIAGE_DIANTAR.Location = New System.Drawing.Point(388, -1189)
         Me.chkTRIAGE_DIANTAR.MenuManager = Me.barManager
         Me.chkTRIAGE_DIANTAR.Name = "chkTRIAGE_DIANTAR"
         Me.chkTRIAGE_DIANTAR.Properties.Caption = "Diantar Oleh :"
@@ -5059,7 +5059,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'chkTRIAGE_DATANGSENDIRI
         '
-        Me.chkTRIAGE_DATANGSENDIRI.Location = New System.Drawing.Point(388, -574)
+        Me.chkTRIAGE_DATANGSENDIRI.Location = New System.Drawing.Point(388, -1213)
         Me.chkTRIAGE_DATANGSENDIRI.MenuManager = Me.barManager
         Me.chkTRIAGE_DATANGSENDIRI.Name = "chkTRIAGE_DATANGSENDIRI"
         Me.chkTRIAGE_DATANGSENDIRI.Properties.Caption = "Sendiri"
@@ -5070,7 +5070,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         'cboTRIAGE_BREATHING
         '
         Me.cboTRIAGE_BREATHING.EditValue = "-"
-        Me.cboTRIAGE_BREATHING.Location = New System.Drawing.Point(388, -598)
+        Me.cboTRIAGE_BREATHING.Location = New System.Drawing.Point(388, -1237)
         Me.cboTRIAGE_BREATHING.MenuManager = Me.barManager
         Me.cboTRIAGE_BREATHING.Name = "cboTRIAGE_BREATHING"
         Me.cboTRIAGE_BREATHING.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -5083,7 +5083,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         'cboTRIAGE_CIRCULATION
         '
         Me.cboTRIAGE_CIRCULATION.EditValue = "-"
-        Me.cboTRIAGE_CIRCULATION.Location = New System.Drawing.Point(388, -622)
+        Me.cboTRIAGE_CIRCULATION.Location = New System.Drawing.Point(388, -1261)
         Me.cboTRIAGE_CIRCULATION.MenuManager = Me.barManager
         Me.cboTRIAGE_CIRCULATION.Name = "cboTRIAGE_CIRCULATION"
         Me.cboTRIAGE_CIRCULATION.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -5096,7 +5096,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         'cboTRIAGE_AIRWAY
         '
         Me.cboTRIAGE_AIRWAY.EditValue = "-"
-        Me.cboTRIAGE_AIRWAY.Location = New System.Drawing.Point(388, -646)
+        Me.cboTRIAGE_AIRWAY.Location = New System.Drawing.Point(388, -1285)
         Me.cboTRIAGE_AIRWAY.MenuManager = Me.barManager
         Me.cboTRIAGE_AIRWAY.Name = "cboTRIAGE_AIRWAY"
         Me.cboTRIAGE_AIRWAY.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -5108,7 +5108,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'cboTINGKATKESADARAN
         '
-        Me.cboTINGKATKESADARAN.Location = New System.Drawing.Point(107, -90)
+        Me.cboTINGKATKESADARAN.Location = New System.Drawing.Point(107, -729)
         Me.cboTINGKATKESADARAN.MenuManager = Me.barManager
         Me.cboTINGKATKESADARAN.Name = "cboTINGKATKESADARAN"
         Me.cboTINGKATKESADARAN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -5120,7 +5120,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'txtKEADAANUMUM
         '
-        Me.txtKEADAANUMUM.Location = New System.Drawing.Point(107, -66)
+        Me.txtKEADAANUMUM.Location = New System.Drawing.Point(107, -705)
         Me.txtKEADAANUMUM.MenuManager = Me.barManager
         Me.txtKEADAANUMUM.Name = "txtKEADAANUMUM"
         Me.txtKEADAANUMUM.Size = New System.Drawing.Size(570, 20)
@@ -5129,7 +5129,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'chkTRIAGE_RED
         '
-        Me.chkTRIAGE_RED.Location = New System.Drawing.Point(213, -646)
+        Me.chkTRIAGE_RED.Location = New System.Drawing.Point(213, -1285)
         Me.chkTRIAGE_RED.MenuManager = Me.barManager
         Me.chkTRIAGE_RED.Name = "chkTRIAGE_RED"
         Me.chkTRIAGE_RED.Properties.Appearance.BackColor = System.Drawing.Color.Red
@@ -5143,7 +5143,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'chkTRIAGE_GREEN
         '
-        Me.chkTRIAGE_GREEN.Location = New System.Drawing.Point(213, -577)
+        Me.chkTRIAGE_GREEN.Location = New System.Drawing.Point(213, -1216)
         Me.chkTRIAGE_GREEN.MenuManager = Me.barManager
         Me.chkTRIAGE_GREEN.Name = "chkTRIAGE_GREEN"
         Me.chkTRIAGE_GREEN.Properties.Appearance.BackColor = System.Drawing.Color.Green
@@ -5157,7 +5157,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'chkTRIAGE_BLACK
         '
-        Me.chkTRIAGE_BLACK.Location = New System.Drawing.Point(213, -623)
+        Me.chkTRIAGE_BLACK.Location = New System.Drawing.Point(213, -1262)
         Me.chkTRIAGE_BLACK.MenuManager = Me.barManager
         Me.chkTRIAGE_BLACK.Name = "chkTRIAGE_BLACK"
         Me.chkTRIAGE_BLACK.Properties.Appearance.BackColor = System.Drawing.Color.Black
@@ -5171,7 +5171,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'chkTRIAGE_YELLOW
         '
-        Me.chkTRIAGE_YELLOW.Location = New System.Drawing.Point(213, -600)
+        Me.chkTRIAGE_YELLOW.Location = New System.Drawing.Point(213, -1239)
         Me.chkTRIAGE_YELLOW.MenuManager = Me.barManager
         Me.chkTRIAGE_YELLOW.Name = "chkTRIAGE_YELLOW"
         Me.chkTRIAGE_YELLOW.Properties.Appearance.BackColor = System.Drawing.Color.Yellow
@@ -5185,7 +5185,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'chkTRIAGE_NONTRAUMA
         '
-        Me.chkTRIAGE_NONTRAUMA.Location = New System.Drawing.Point(107, -598)
+        Me.chkTRIAGE_NONTRAUMA.Location = New System.Drawing.Point(107, -1237)
         Me.chkTRIAGE_NONTRAUMA.MenuManager = Me.barManager
         Me.chkTRIAGE_NONTRAUMA.Name = "chkTRIAGE_NONTRAUMA"
         Me.chkTRIAGE_NONTRAUMA.Properties.Caption = "Non Trauma"
@@ -5195,7 +5195,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'txtNoRegister
         '
-        Me.txtNoRegister.Location = New System.Drawing.Point(107, -694)
+        Me.txtNoRegister.Location = New System.Drawing.Point(107, -1333)
         Me.txtNoRegister.MenuManager = Me.barManager
         Me.txtNoRegister.Name = "txtNoRegister"
         Me.txtNoRegister.Properties.ReadOnly = True
@@ -5205,7 +5205,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'chkTRIAGE_MATERNITY
         '
-        Me.chkTRIAGE_MATERNITY.Location = New System.Drawing.Point(107, -622)
+        Me.chkTRIAGE_MATERNITY.Location = New System.Drawing.Point(107, -1261)
         Me.chkTRIAGE_MATERNITY.MenuManager = Me.barManager
         Me.chkTRIAGE_MATERNITY.Name = "chkTRIAGE_MATERNITY"
         Me.chkTRIAGE_MATERNITY.Properties.Caption = "Maternity"
@@ -5215,7 +5215,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'txtCODE
         '
-        Me.txtCODE.Location = New System.Drawing.Point(107, -718)
+        Me.txtCODE.Location = New System.Drawing.Point(107, -1357)
         Me.txtCODE.MenuManager = Me.barManager
         Me.txtCODE.Name = "txtCODE"
         Me.txtCODE.Properties.ReadOnly = True
@@ -5225,7 +5225,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         'chkTRIAGE_TRAUMA
         '
-        Me.chkTRIAGE_TRAUMA.Location = New System.Drawing.Point(107, -646)
+        Me.chkTRIAGE_TRAUMA.Location = New System.Drawing.Point(107, -1285)
         Me.chkTRIAGE_TRAUMA.MenuManager = Me.barManager
         Me.chkTRIAGE_TRAUMA.Name = "chkTRIAGE_TRAUMA"
         Me.chkTRIAGE_TRAUMA.Properties.Caption = "Trauma"
@@ -5236,7 +5236,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         'deDATE
         '
         Me.deDATE.EditValue = Nothing
-        Me.deDATE.Location = New System.Drawing.Point(107, -670)
+        Me.deDATE.Location = New System.Drawing.Point(107, -1309)
         Me.deDATE.MenuManager = Me.barManager
         Me.deDATE.Name = "deDATE"
         Me.deDATE.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
@@ -5251,7 +5251,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         '
         Me.grdPETUGASTRIAGE.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.grdPETUGASTRIAGE.Location = New System.Drawing.Point(337, -478)
+        Me.grdPETUGASTRIAGE.Location = New System.Drawing.Point(337, -1117)
         Me.grdPETUGASTRIAGE.Name = "grdPETUGASTRIAGE"
         Me.grdPETUGASTRIAGE.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdPETUGASTRIAGE.Properties.NullText = ""
@@ -5283,7 +5283,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         Me.grdCARIDIAGNOSA_CPPT.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.grdCARIDIAGNOSA_CPPT.EditValue = ""
-        Me.grdCARIDIAGNOSA_CPPT.Location = New System.Drawing.Point(102, 846)
+        Me.grdCARIDIAGNOSA_CPPT.Location = New System.Drawing.Point(102, 207)
         Me.grdCARIDIAGNOSA_CPPT.Name = "grdCARIDIAGNOSA_CPPT"
         Me.grdCARIDIAGNOSA_CPPT.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdCARIDIAGNOSA_CPPT.Properties.NullText = ""
@@ -5325,7 +5325,7 @@ Partial Class frmAsesmenAwalMedisIGD2
         Me.LayoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
         Me.LayoutControlGroup1.GroupBordersVisible = False
         Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem1, Me.LayoutControlItem3, Me.LayoutControlItem4, Me.LayoutControlItem2, Me.EmptySpaceItem1, Me.LayoutControlItem5, Me.LayoutControlItem6, Me.LayoutControlItem7, Me.EmptySpaceItem2, Me.LayoutControlItem8, Me.LayoutControlItem9, Me.LayoutControlItem10, Me.LayoutControlItem11, Me.LayoutControlItem12, Me.LayoutControlItem13, Me.LayoutControlItem14, Me.LayoutControlItem15, Me.LayoutControlItem16, Me.LayoutControlItem18, Me.EmptySpaceItem3, Me.LayoutControlItem19, Me.LayoutControlItem20, Me.LayoutControlItem21, Me.LayoutControlItem22, Me.LayoutControlItem23, Me.LayoutControlItem24, Me.EmptySpaceItem4, Me.LayoutControlItem25, Me.LayoutControlItem26, Me.LayoutControlItem27, Me.LayoutControlItem28, Me.LayoutControlItem29, Me.LayoutControlItem30, Me.LayoutControlItem31, Me.LayoutControlItem32, Me.LayoutControlItem33, Me.LayoutControlItem34, Me.LayoutControlItem35, Me.LayoutControlItem36, Me.LayoutControlItem37, Me.LayoutControlItem38, Me.LayoutControlItem39, Me.LayoutControlItem40, Me.LayoutControlItem41, Me.LayoutControlItem42, Me.LayoutControlItem43, Me.LayoutControlItem44, Me.LayoutControlItem45, Me.LayoutControlItem46, Me.LayoutControlItem47, Me.LayoutControlItem49, Me.LayoutControlItem51, Me.LayoutControlItem52, Me.LayoutControlItem53, Me.LayoutControlItem54, Me.LayoutControlItem55, Me.LayoutControlItem57, Me.LayoutControlItem58, Me.EmptySpaceItem6, Me.LayoutControlItem59, Me.LayoutControlItem61, Me.LayoutControlItem50, Me.LayoutControlItem48, Me.LayoutControlItem56, Me.LayoutControlItem60, Me.LayoutControlItem62, Me.LayoutControlItem63, Me.LayoutControlItem64, Me.LayoutControlItem65, Me.LayoutControlItem66, Me.LayoutControlItem67, Me.LayoutControlItem69, Me.LayoutControlItem68, Me.LayoutControlItem73, Me.LayoutControlItem72, Me.LayoutControlItem71, Me.LayoutControlItem70, Me.LayoutControlItem74, Me.LayoutControlItem75, Me.LayoutControlItem76, Me.LayoutControlItem77, Me.LayoutControlItem78, Me.LayoutControlItem79, Me.LayoutControlItem80, Me.LayoutControlItem81, Me.LayoutControlItem82, Me.LayoutControlItem83, Me.LayoutControlItem84, Me.LayoutControlItem85, Me.LayoutControlItem86, Me.LayoutControlItem87, Me.LayoutControlItem88, Me.LayoutControlItem89, Me.LayoutControlItem90, Me.LayoutControlItem91, Me.LayoutControlItem92, Me.LayoutControlItem93, Me.LayoutControlItem94, Me.LayoutControlItem95, Me.LayoutControlItem96, Me.LayoutControlItem97, Me.LayoutControlItem98, Me.LayoutControlItem99, Me.LayoutControlItem100, Me.LayoutControlItem101, Me.LayoutControlItem102, Me.LayoutControlItem103, Me.LayoutControlItem104, Me.LayoutControlItem105, Me.LayoutControlItem106, Me.LayoutControlItem107, Me.LayoutControlItem108, Me.LayoutControlItem109, Me.LayoutControlGroup2, Me.LayoutControlItem114, Me.LayoutControlItem116, Me.LayoutControlItem117, Me.LayoutControlItem118, Me.LayoutControlItem115, Me.LayoutControlItem113, Me.LayoutControlItem119, Me.LayoutControlItem120, Me.LayoutControlItem121, Me.LayoutControlItem125, Me.LayoutControlItem124, Me.LayoutControlItem123, Me.LayoutControlItem122, Me.LayoutControlItem127, Me.LayoutControlItem128, Me.LayoutControlItem130, Me.LayoutControlItem129, Me.LayoutControlItem131, Me.LayoutControlItem132, Me.LayoutControlItem133, Me.LayoutControlItem134, Me.LayoutControlItem135, Me.LayoutControlItem136, Me.LayoutControlItem140, Me.LayoutControlItem141, Me.LayoutControlItem139, Me.LayoutControlItem138, Me.LayoutControlItem143, Me.LayoutControlItem142, Me.LayoutControlItem145, Me.LayoutControlItem137, Me.LayoutControlItem146, Me.LayoutControlItem147, Me.LayoutControlItem148, Me.LayoutControlItem149, Me.LayoutControlItem150, Me.LayoutControlItem144, Me.EmptySpaceItem5, Me.LayoutControlGroup3, Me.LayoutControlItem176, Me.LayoutControlItem178, Me.LayoutControlItem179, Me.LayoutControlItem180, Me.LayoutControlItem181, Me.LayoutControlItem182, Me.LayoutControlItem17, Me.LayoutControlItem112, Me.LayoutControlItem184, Me.LayoutControlItem185, Me.LayoutControlItem186, Me.LayoutControlItem187, Me.LayoutControlItem188, Me.LayoutControlItem189, Me.LayoutControlItem190, Me.lOrderResep, Me.LayoutControlItem191})
-        Me.LayoutControlGroup1.Location = New System.Drawing.Point(0, -720)
+        Me.LayoutControlGroup1.Location = New System.Drawing.Point(0, -1359)
         Me.LayoutControlGroup1.Name = "Root"
         Me.LayoutControlGroup1.Padding = New DevExpress.XtraLayout.Utils.Padding(0, 0, 0, 0)
         Me.LayoutControlGroup1.Size = New System.Drawing.Size(679, 2752)

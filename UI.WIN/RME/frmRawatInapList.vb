@@ -3361,22 +3361,61 @@ Public Class frmRawatInapList
         'If MsgBox("Save?", MsgBoxStyle.Exclamation + MsgBoxStyle.YesNo, Me.Text) = MsgBoxResult.No Then Exit Sub
 
         Try
+            If fn_SaveRINGKASANKELUAR() = False Then
+                MsgBox("Save gagal! Tolong kontak admin anda!", MsgBoxStyle.Exclamation, Me.Text)
+            Else
+                fn_SaveVerifikasi()
+
+                tabbedControlGroup1.SelectedTabPageIndex = 2
+                tabbedControlGroup1_SelectedPageChanged()
+
+                'fn_LoadUpdateSudah(lblRegister.Text, "1", "FINISH RESUME")
+                fn_AksiGoruper(False, False)
+
+            End If
+
             Dim carapulang As Integer = 0
-            If CheckEdit26.Checked = True Then
-                carapulang = 0
+
+            If chkKEADAANSAATKELUAR_3.Checked = True Then
+                'Meninggal <48 Jam
+                carapulang = 6
+            Else
+                If chkKEADAANSAATKELUAR_5.Checked = True Then
+                    'Meninggal > 48 Jam
+                    carapulang = 7
+                Else
+                    If CheckEdit26.Checked = True Then
+                        'Atas Persetujuan Dokter
+                        carapulang = 1
+                    End If
+                    If CheckEdit27.Checked = True Then
+                        'Dirujuk
+                        carapulang = 2
+                    End If
+                    If CheckEdit28.Checked = True Then
+                        'Atas Permintaan Sendiri
+                        carapulang = 0
+                    End If
+                    If CheckEdit29.Checked = True Then
+                        'Lain-lain
+                        carapulang = 3
+                    End If
+                    If CheckEdit30.Checked = True Then
+                        'Dirujuk
+                        carapulang = 2
+                    End If
+                End If
             End If
-            If CheckEdit27.Checked = True Then
-                carapulang = 1
-            End If
-            If CheckEdit28.Checked = True Then
-                carapulang = 2
-            End If
-            If CheckEdit29.Checked = True Then
-                carapulang = 3
-            End If
-            If CheckEdit30.Checked = True Then
-                carapulang = 4
-            End If
+
+            'Atas Permintaan Sendiri
+            'Atas Persetujuan Dokter
+            'Dirujuk
+            'Lain-lain
+            'Meninggal
+            '-
+            'Meninggal <48 Jam
+            'Meninggal > 48 Jam
+
 
             Dim oCarapulang As New Admission.clsUpdate_Tanggal_Pulang
 
@@ -3407,26 +3446,13 @@ Public Class frmRawatInapList
                 Dim frmUpdate_Tanggal_Pulang As New frmUpdate_Tanggal_Pulang
 
                 frmUpdate_Tanggal_Pulang.LoadMe(FORM_MODE.FORM_MODE_ADD)
-                frmUpdate_Tanggal_Pulang.LoadMeOtomatis(True, lblRegister.Text, deTANGGALPULANG.DateTime, carapulang)
+                frmUpdate_Tanggal_Pulang.LoadMeOtomatis(lblRegister.Text, deTANGGALPULANG.DateTime, carapulang)
                 frmUpdate_Tanggal_Pulang.ShowDialog(Me)
 
             End If
 
         Catch oErr As Exception
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-        Finally
-            If fn_SaveRINGKASANKELUAR() = False Then
-                MsgBox("Save gagal! Tolong kontak admin anda!", MsgBoxStyle.Exclamation, Me.Text)
-            Else
-                fn_SaveVerifikasi()
-
-                tabbedControlGroup1.SelectedTabPageIndex = 2
-                tabbedControlGroup1_SelectedPageChanged()
-
-                'fn_LoadUpdateSudah(lblRegister.Text, "1", "FINISH RESUME")
-                fn_AksiGoruper(False, False)
-
-            End If
         End Try
     End Sub
     Private Sub fn_SaveVerifikasi()
@@ -6816,7 +6842,7 @@ Public Class frmRawatInapList
     '    btnCariDiagnosaAsesmen_Click()
     'End Sub
     'Private Sub btnCariDiagnosaAsesmen_Click()
-    '    If txtCariDiagnosaAsesmen.Text.Length < 3 Then
+    '    If txtCariDiagnosaAsesmen.Text.Length <3 Then
     '        MsgBox("Minimal 3 Huruf !!!", MsgBoxStyle.Exclamation, Me.Text)
     '        Exit Sub
     '    End If
@@ -16792,8 +16818,6 @@ Public Class frmRawatInapList
             Else
                 Dim frmSKD As New frmSKD
                 Try
-                    'frmSKD.fn_LoadNoPendaftaran(txtKDKUNJUNGAN.Text, txtKDCUSTOMER.Text, grdKDDEPARTMENT.EditValue, grdDPJP.EditValue, txtNOMORSEP.Text, txtPenjamin.Text, txtNAMAPASIEN.Text, txtDIAGNOOSA.Text)
-                    'frmSKD.fn_LoadKategori(0)
                     frmSKD.fn_LoadNoPendaftaranPolidanDokter(0, dsCekDaftarPasien.KDDEPARTMENT, dsCekDaftarPasien.KDDOCTOR, dsCekDaftarPasien.KDCUSTOMER, dsCekDaftarPasien.KDPENDAFTARAN, "KONTROL")
                     frmSKD.LoadMe(FORM_MODE.FORM_MODE_ADD)
                     frmSKD.ShowDialog(Me)
@@ -16804,68 +16828,6 @@ Public Class frmRawatInapList
         Else
             MsgBox("Register Tidak Ada", MsgBoxStyle.Exclamation, Me.Text)
         End If
-
-        'Dim Kode As String = fn_LoadTindakLanjutAlasanCek(lblRegister.Text, "KONTROL")
-        'If Kode <> "" Then
-        '    Dim frmSKD As New frmSKD
-        '    Try
-        '        frmSKD.fn_LoadNoPendaftaranPolidanDokter(0, grdKDDEPARTMENT.EditValue, grdDPJP.EditValue, txtKDCUSTOMER.Text, lblRegister.Text, "KONTROL")
-        '        frmSKD.LoadMe(FORM_MODE.FORM_MODE_EDIT, Kode)
-        '        frmSKD.ShowDialog(Me)
-        '    Catch ex As Exception
-        '        MsgBox("Load Form Detail : " & vbCrLf & ex.Message, MsgBoxStyle.Exclamation, Me.Text)
-        '    Finally
-        '        If Not frmSKD Is Nothing Then frmSKD.Dispose()
-        '        frmSKD = Nothing
-        '    End Try
-        'Else
-        '    Dim frmSKD As New frmSKD
-        '    Try
-        '        'frmSKD.fn_LoadNoPendaftaran(txtKDKUNJUNGAN.Text, txtKDCUSTOMER.Text, grdKDDEPARTMENT.EditValue, grdDPJP.EditValue, txtNOMORSEP.Text, txtPenjamin.Text, txtNAMAPASIEN.Text, txtDIAGNOOSA.Text)
-        '        'frmSKD.fn_LoadKategori(0)
-        '        frmSKD.fn_LoadNoPendaftaranPolidanDokter(0, grdKDDEPARTMENT.EditValue, grdDPJP.EditValue, txtKDCUSTOMER.Text, lblRegister.Text, "KONTROL")
-        '        frmSKD.LoadMe(FORM_MODE.FORM_MODE_ADD)
-        '        frmSKD.ShowDialog(Me)
-        '    Catch ex As Exception
-        '        MsgBox("Load Form Detail : " & vbCrLf & ex.Message, MsgBoxStyle.Exclamation, Me.Text)
-        '    End Try
-        'End If
-
-        'Dim oSKD As New Admission.clsSKD
-        'Dim ds = oSKD.GetDataPendaftaranalasan(lblRegister.Text, "KONTROL")
-
-        'Dim listdiagnosa As New List(Of String)
-        'For i As Integer = 0 To grvDIAGNOSA.RowCount - 2
-        '    If grvDIAGNOSA.GetRowCellValue(i, colKATEGORI) = "Primer" Then
-        '        listdiagnosa.Add(grvDIAGNOSA.GetRowCellValue(i, colNAMADIAGNOSA))
-        '    End If
-        'Next
-
-        'If ds IsNot Nothing Then
-        '    Dim frmSKD As New frmSKD
-        '    Try
-        '        frmSKD.fn_LoadNoPendaftaran(lblRegister.Text, lblNoRM.Text, "", sKDDOCTOR_INPUT, lblNOMORSEP.Text, lblPenjamin.Text, lblNamaPasien.Text, String.Join(", ", listdiagnosa.ToArray))
-        '        frmSKD.fn_LoadKategori(0)
-        '        frmSKD.LoadMe(FORM_MODE.FORM_MODE_EDIT, ds.KDSKD)
-        '        frmSKD.ShowDialog(Me)
-        '    Catch ex As Exception
-        '        MsgBox("Load Form Detail : " & vbCrLf & ex.Message, MsgBoxStyle.Exclamation, Me.Text)
-        '    Finally
-        '        If Not frmSKD Is Nothing Then frmSKD.Dispose()
-        '        frmSKD = Nothing
-        '    End Try
-        'Else
-        '    Dim frmSKD As New frmSKD
-        '    Try
-        '        frmSKD.fn_LoadNoPendaftaran(lblRegister.Text, lblNoRM.Text, "", sKDDOCTOR_INPUT, lblNOMORSEP.Text, lblPenjamin.Text, lblNamaPasien.Text, String.Join(", ", listdiagnosa.ToArray))
-        '        frmSKD.fn_LoadKategori(0)
-        '        frmSKD.LoadMe(FORM_MODE.FORM_MODE_ADD)
-        '        frmSKD.ShowDialog(Me)
-        '    Catch ex As Exception
-        '        MsgBox("Load Form Detail : " & vbCrLf & ex.Message, MsgBoxStyle.Exclamation, Me.Text)
-        '    End Try
-        'End If
-
     End Sub
     Private Function fn_LoadTindakLanjutAlasanCek(ByVal KDREG As String, ByVal ALASAN As String) As String
         fn_LoadTindakLanjutAlasanCek = ""
@@ -18138,6 +18100,57 @@ Public Class frmRawatInapList
         Finally
             If Not frmBrowseOrderPenunjang Is Nothing Then frmBrowseOrderPenunjang.Dispose()
             frmBrowseOrderPenunjang = Nothing
+        End Try
+    End Sub
+    Private Sub btnPulangPasien_Click(sender As Object, e As EventArgs) Handles btnPulangPasien.Click
+        Try
+            Dim carapulang As Integer = 0
+
+            If chkKEADAANSAATKELUAR_3.Checked = True Then
+                'Meninggal <48 Jam
+                carapulang = 6
+            Else
+                If chkKEADAANSAATKELUAR_5.Checked = True Then
+                    'Meninggal > 48 Jam
+                    carapulang = 7
+                Else
+                    If CheckEdit26.Checked = True Then
+                        'Atas Persetujuan Dokter
+                        carapulang = 1
+                    End If
+                    If CheckEdit27.Checked = True Then
+                        'Dirujuk
+                        carapulang = 2
+                    End If
+                    If CheckEdit28.Checked = True Then
+                        'Atas Permintaan Sendiri
+                        carapulang = 0
+                    End If
+                    If CheckEdit29.Checked = True Then
+                        'Lain-lain
+                        carapulang = 3
+                    End If
+                    If CheckEdit30.Checked = True Then
+                        'Dirujuk
+                        carapulang = 2
+                    End If
+                End If
+            End If
+
+            Dim oCarapulang As New Admission.clsUpdate_Tanggal_Pulang
+
+            Dim dsCek = oCarapulang.GetDatabyKD(lblRegister.Text)
+            If dsCek IsNot Nothing Then
+                MsgBox("Pasien Atas Nama : " & dsCek.S_PENDAFTARAN_H.M_CUSTOMER.NAME_DISPLAY & " Sudah Ada Transaksi Pulang", MsgBoxStyle.Exclamation, Me.Text)
+            Else
+                Dim frmUpdate_Tanggal_Pulang As New frmUpdate_Tanggal_Pulang
+
+                frmUpdate_Tanggal_Pulang.LoadMe(FORM_MODE.FORM_MODE_ADD)
+                frmUpdate_Tanggal_Pulang.LoadMeOtomatis(lblRegister.Text, deTANGGALPULANG.DateTime, carapulang)
+                frmUpdate_Tanggal_Pulang.ShowDialog(Me)
+            End If
+        Catch oErr As Exception
+            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
         End Try
     End Sub
 #End Region

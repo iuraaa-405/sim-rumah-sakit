@@ -209,6 +209,7 @@ Public Class frmPendaftaran
 
     End Sub
     Private Sub fn_EmptyMe()
+        chkGabung.Checked = True
         txtKDPENDAFTARAN.Text = "<--- AUTO --->"
         txtNOMORSEP.Text = "<--- AUTO --->"
         txtANTRIANPOLI.Text = "<--- AUTO --->"
@@ -1109,14 +1110,19 @@ Public Class frmPendaftaran
                 fn_Validate = False
                 Exit Function
             End If
-            If txtKDPENDAFTARAN_AWAL.Text = String.Empty And rbCATEGORY.SelectedIndex = 1 Then
-                If cboASALRUJUKAN.SelectedIndex = 0 Then
-                    txtKDPENDAFTARAN_AWAL.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
-                    txtKDPENDAFTARAN_AWAL.ErrorText = Statement.ErrorRequired
 
-                    txtKDPENDAFTARAN_AWAL.Focus()
-                    fn_Validate = False
-                    Exit Function
+            If oFormMode = FORM_MODE.FORM_MODE_ADD Then
+                If chkGabung.Checked = True Then
+                    If txtKDPENDAFTARAN_AWAL.Text = String.Empty And rbCATEGORY.SelectedIndex = 1 Then
+                        If cboASALRUJUKAN.SelectedIndex = 0 Then
+                            txtKDPENDAFTARAN_AWAL.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
+                            txtKDPENDAFTARAN_AWAL.ErrorText = Statement.ErrorRequired
+
+                            txtKDPENDAFTARAN_AWAL.Focus()
+                            fn_Validate = False
+                            Exit Function
+                        End If
+                    End If
                 End If
             End If
 
@@ -4706,8 +4712,10 @@ Public Class frmPendaftaran
         grdKDDOCTOR.Properties.DataSource = Nothing
         If rbCATEGORY.SelectedIndex = 0 Then
             lPEMETAAN.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never
+            lGabungRegister.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never
         Else
             lPEMETAAN.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Always
+            lGabungRegister.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Always
         End If
         If oFormMode = FORM_MODE.FORM_MODE_ADD Then
             rbCATEGORY.Properties.ReadOnly = False

@@ -1,5 +1,5 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
-Partial Class frmMIDIAntrianDustira
+Partial Class frmMIDIAntrianAPM
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
@@ -23,7 +23,7 @@ Partial Class frmMIDIAntrianDustira
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
-        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmMIDIAntrianDustira))
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmMIDIAntrianAPM))
         Me.Timer1 = New System.Windows.Forms.Timer(Me.components)
         Me.EmptySpaceItem1 = New DevExpress.XtraLayout.EmptySpaceItem()
         Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
@@ -96,7 +96,7 @@ Partial Class frmMIDIAntrianDustira
         Me.SimpleButton1.TabIndex = 5
         Me.SimpleButton1.Text = "x"
         '
-        'frmMIDIAntrianDustira
+        'frmMIDIAntrianAPM
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
@@ -109,7 +109,7 @@ Partial Class frmMIDIAntrianDustira
         Me.KeyPreview = True
         Me.MaximizeBox = False
         Me.MinimizeBox = False
-        Me.Name = "frmMIDIAntrianDustira"
+        Me.Name = "frmMIDIAntrianAPM"
         Me.ShowIcon = False
         Me.WindowState = System.Windows.Forms.FormWindowState.Maximized
         CType(Me.EmptySpaceItem1, System.ComponentModel.ISupportInitialize).EndInit()

@@ -85,6 +85,12 @@ Partial Public Class DataUserDataContext
     End Sub
   Partial Private Sub DeleteSET_SATUSEHAT_KONEKSI_TOKEN(instance As SET_SATUSEHAT_KONEKSI_TOKEN)
     End Sub
+  Partial Private Sub InsertSatusehatToken(instance As SatusehatToken)
+    End Sub
+  Partial Private Sub UpdateSatusehatToken(instance As SatusehatToken)
+    End Sub
+  Partial Private Sub DeleteSatusehatToken(instance As SatusehatToken)
+    End Sub
   #End Region
 	
 	Public Sub New()
@@ -163,6 +169,12 @@ Partial Public Class DataUserDataContext
 	Public ReadOnly Property SET_SATUSEHAT_KONEKSI_TOKENs() As System.Data.Linq.Table(Of SET_SATUSEHAT_KONEKSI_TOKEN)
 		Get
 			Return Me.GetTable(Of SET_SATUSEHAT_KONEKSI_TOKEN)
+		End Get
+	End Property
+	
+	Public ReadOnly Property SatusehatTokens() As System.Data.Linq.Table(Of SatusehatToken)
+		Get
+			Return Me.GetTable(Of SatusehatToken)
 		End Get
 	End Property
 End Class
@@ -2147,6 +2159,227 @@ Partial Public Class SET_SATUSEHAT_KONEKSI_TOKEN
 					Me._KDKONEKSI = CType(Nothing, String)
 				End If
 				Me.SendPropertyChanged("SET_SATUSEHAT_KONEKSI")
+			End If
+		End Set
+	End Property
+	
+	Public Event PropertyChanging As PropertyChangingEventHandler Implements System.ComponentModel.INotifyPropertyChanging.PropertyChanging
+	
+	Public Event PropertyChanged As PropertyChangedEventHandler Implements System.ComponentModel.INotifyPropertyChanged.PropertyChanged
+	
+	Protected Overridable Sub SendPropertyChanging()
+		If ((Me.PropertyChangingEvent Is Nothing)  _
+					= false) Then
+			RaiseEvent PropertyChanging(Me, emptyChangingEventArgs)
+		End If
+	End Sub
+	
+	Protected Overridable Sub SendPropertyChanged(ByVal propertyName As [String])
+		If ((Me.PropertyChangedEvent Is Nothing)  _
+					= false) Then
+			RaiseEvent PropertyChanged(Me, New PropertyChangedEventArgs(propertyName))
+		End If
+	End Sub
+End Class
+
+<Global.System.Data.Linq.Mapping.TableAttribute(Name:="dbo.SatusehatToken")>  _
+Partial Public Class SatusehatToken
+	Implements System.ComponentModel.INotifyPropertyChanging, System.ComponentModel.INotifyPropertyChanged
+	
+	Private Shared emptyChangingEventArgs As PropertyChangingEventArgs = New PropertyChangingEventArgs(String.Empty)
+	
+	Private _Id As Long
+	
+	Private _AccessToken As String
+	
+	Private _TokenType As String
+	
+	Private _ExpiresAt As Date
+	
+	Private _IssuedAt As Date
+	
+	Private _IsRevoked As Boolean
+	
+	Private _CreatedAt As Date
+	
+	Private _UpdatedAt As Date
+	
+    #Region "Extensibility Method Definitions"
+    Partial Private Sub OnLoaded()
+    End Sub
+    Partial Private Sub OnValidate(action As System.Data.Linq.ChangeAction)
+    End Sub
+    Partial Private Sub OnCreated()
+    End Sub
+    Partial Private Sub OnIdChanging(value As Long)
+    End Sub
+    Partial Private Sub OnIdChanged()
+    End Sub
+    Partial Private Sub OnAccessTokenChanging(value As String)
+    End Sub
+    Partial Private Sub OnAccessTokenChanged()
+    End Sub
+    Partial Private Sub OnTokenTypeChanging(value As String)
+    End Sub
+    Partial Private Sub OnTokenTypeChanged()
+    End Sub
+    Partial Private Sub OnExpiresAtChanging(value As Date)
+    End Sub
+    Partial Private Sub OnExpiresAtChanged()
+    End Sub
+    Partial Private Sub OnIssuedAtChanging(value As Date)
+    End Sub
+    Partial Private Sub OnIssuedAtChanged()
+    End Sub
+    Partial Private Sub OnIsRevokedChanging(value As Boolean)
+    End Sub
+    Partial Private Sub OnIsRevokedChanged()
+    End Sub
+    Partial Private Sub OnCreatedAtChanging(value As Date)
+    End Sub
+    Partial Private Sub OnCreatedAtChanged()
+    End Sub
+    Partial Private Sub OnUpdatedAtChanging(value As Date)
+    End Sub
+    Partial Private Sub OnUpdatedAtChanged()
+    End Sub
+    #End Region
+	
+	Public Sub New()
+		MyBase.New
+		OnCreated
+	End Sub
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Id", AutoSync:=AutoSync.OnInsert, DbType:="BigInt NOT NULL IDENTITY", IsPrimaryKey:=true, IsDbGenerated:=true)>  _
+	Public Property Id() As Long
+		Get
+			Return Me._Id
+		End Get
+		Set
+			If ((Me._Id = value)  _
+						= false) Then
+				Me.OnIdChanging(value)
+				Me.SendPropertyChanging
+				Me._Id = value
+				Me.SendPropertyChanged("Id")
+				Me.OnIdChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AccessToken", DbType:="NVarChar(MAX) NOT NULL", CanBeNull:=false)>  _
+	Public Property AccessToken() As String
+		Get
+			Return Me._AccessToken
+		End Get
+		Set
+			If (String.Equals(Me._AccessToken, value) = false) Then
+				Me.OnAccessTokenChanging(value)
+				Me.SendPropertyChanging
+				Me._AccessToken = value
+				Me.SendPropertyChanged("AccessToken")
+				Me.OnAccessTokenChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_TokenType", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property TokenType() As String
+		Get
+			Return Me._TokenType
+		End Get
+		Set
+			If (String.Equals(Me._TokenType, value) = false) Then
+				Me.OnTokenTypeChanging(value)
+				Me.SendPropertyChanging
+				Me._TokenType = value
+				Me.SendPropertyChanged("TokenType")
+				Me.OnTokenTypeChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ExpiresAt", DbType:="DateTime2 NOT NULL")>  _
+	Public Property ExpiresAt() As Date
+		Get
+			Return Me._ExpiresAt
+		End Get
+		Set
+			If ((Me._ExpiresAt = value)  _
+						= false) Then
+				Me.OnExpiresAtChanging(value)
+				Me.SendPropertyChanging
+				Me._ExpiresAt = value
+				Me.SendPropertyChanged("ExpiresAt")
+				Me.OnExpiresAtChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IssuedAt", DbType:="DateTime2 NOT NULL")>  _
+	Public Property IssuedAt() As Date
+		Get
+			Return Me._IssuedAt
+		End Get
+		Set
+			If ((Me._IssuedAt = value)  _
+						= false) Then
+				Me.OnIssuedAtChanging(value)
+				Me.SendPropertyChanging
+				Me._IssuedAt = value
+				Me.SendPropertyChanged("IssuedAt")
+				Me.OnIssuedAtChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsRevoked", DbType:="Bit NOT NULL")>  _
+	Public Property IsRevoked() As Boolean
+		Get
+			Return Me._IsRevoked
+		End Get
+		Set
+			If ((Me._IsRevoked = value)  _
+						= false) Then
+				Me.OnIsRevokedChanging(value)
+				Me.SendPropertyChanging
+				Me._IsRevoked = value
+				Me.SendPropertyChanged("IsRevoked")
+				Me.OnIsRevokedChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CreatedAt", DbType:="DateTime2 NOT NULL")>  _
+	Public Property CreatedAt() As Date
+		Get
+			Return Me._CreatedAt
+		End Get
+		Set
+			If ((Me._CreatedAt = value)  _
+						= false) Then
+				Me.OnCreatedAtChanging(value)
+				Me.SendPropertyChanging
+				Me._CreatedAt = value
+				Me.SendPropertyChanged("CreatedAt")
+				Me.OnCreatedAtChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UpdatedAt", DbType:="DateTime2 NOT NULL")>  _
+	Public Property UpdatedAt() As Date
+		Get
+			Return Me._UpdatedAt
+		End Get
+		Set
+			If ((Me._UpdatedAt = value)  _
+						= false) Then
+				Me.OnUpdatedAtChanging(value)
+				Me.SendPropertyChanging
+				Me._UpdatedAt = value
+				Me.SendPropertyChanged("UpdatedAt")
+				Me.OnUpdatedAtChanged
 			End If
 		End Set
 	End Property

@@ -700,36 +700,36 @@ Public Class frmAsesmenAwalMedisIGD2
                 fn_Validate = False
                 Exit Function
             End If
-            If txtBP.Text = String.Empty Then
-                MsgBox("Dibutuhkan Tensi", MsgBoxStyle.Exclamation, Me.Text)
-                txtBP.Focus()
-                fn_Validate = False
-                Exit Function
-            End If
-            If txtHR.Text = String.Empty Then
-                MsgBox("Dibutuhkan Nadi", MsgBoxStyle.Exclamation, Me.Text)
-                txtHR.Focus()
-                fn_Validate = False
-                Exit Function
-            End If
-            If txtRR.Text = String.Empty Then
-                MsgBox("Dibutuhkan Respirasi", MsgBoxStyle.Exclamation, Me.Text)
-                txtRR.Focus()
-                fn_Validate = False
-                Exit Function
-            End If
-            If txtT.Text = String.Empty Then
-                MsgBox("Dibutuhkan Suhu", MsgBoxStyle.Exclamation, Me.Text)
-                txtT.Focus()
-                fn_Validate = False
-                Exit Function
-            End If
-            If txtSPO2.Text = String.Empty Then
-                MsgBox("Dibutuhkan SPO2", MsgBoxStyle.Exclamation, Me.Text)
-                txtSPO2.Focus()
-                fn_Validate = False
-                Exit Function
-            End If
+            'If txtBP.Text = String.Empty Then
+            '    MsgBox("Dibutuhkan Tensi", MsgBoxStyle.Exclamation, Me.Text)
+            '    txtBP.Focus()
+            '    fn_Validate = False
+            '    Exit Function
+            'End If
+            'If txtHR.Text = String.Empty Then
+            '    MsgBox("Dibutuhkan Nadi", MsgBoxStyle.Exclamation, Me.Text)
+            '    txtHR.Focus()
+            '    fn_Validate = False
+            '    Exit Function
+            'End If
+            'If txtRR.Text = String.Empty Then
+            '    MsgBox("Dibutuhkan Respirasi", MsgBoxStyle.Exclamation, Me.Text)
+            '    txtRR.Focus()
+            '    fn_Validate = False
+            '    Exit Function
+            'End If
+            'If txtT.Text = String.Empty Then
+            '    MsgBox("Dibutuhkan Suhu", MsgBoxStyle.Exclamation, Me.Text)
+            '    txtT.Focus()
+            '    fn_Validate = False
+            '    Exit Function
+            'End If
+            'If txtSPO2.Text = String.Empty Then
+            '    MsgBox("Dibutuhkan SPO2", MsgBoxStyle.Exclamation, Me.Text)
+            '    txtSPO2.Focus()
+            '    fn_Validate = False
+            '    Exit Function
+            'End If
             'If txtKDDIAGNOSA.Text = String.Empty Then
             '    MsgBox("Dibutuhkan Diagnosa", MsgBoxStyle.Exclamation, Me.Text)
             '    txtKDDIAGNOSA.Focus()

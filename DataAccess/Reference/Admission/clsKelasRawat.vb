@@ -53,6 +53,13 @@ Namespace Reference
             End If
             GetDataByKode = oConnection.db.M_KELASRAWATs.FirstOrDefault(Function(x) x.KODEPENDAFTARAN = sKDKELASRAWAT)
         End Function
+        Public Function GetDataByKodeKelasAplicare(ByVal sKDKELASAPLICARE As String) As M_KELASRAWAT
+            If Not oConnection.GetConnection() Then
+                GetDataByKodeKelasAplicare = Nothing
+                Exit Function
+            End If
+            GetDataByKodeKelasAplicare = oConnection.db.M_KELASRAWATs.FirstOrDefault(Function(x) x.KDKELASAPLICARE = sKDKELASAPLICARE)
+        End Function
         Public Function GetDataByMemo(ByVal sMEMO As String) As M_KELASRAWAT
             If Not oConnection.GetConnection() Then
                 GetDataByMemo = Nothing

@@ -220,7 +220,6 @@ Public Class frmSKD
 
         fn_LoadKDDOCTOR(grdKDDEPARTMENT.EditValue)
 
-
     End Sub
     Private Sub fn_LoadData()
         Try
@@ -530,6 +529,34 @@ Public Class frmSKD
                     End If
                 End If
             End If
+
+            If oFormMode = FORM_MODE.FORM_MODE_ADD Then
+                If sAlasan = "KONTROL" Then
+                    If grdKDPENDAFTARAN.EditValue.ToString.Contains("RI") Then
+                        Dim oRingkasanKeluar As New Transaksi.clsRingkasanKeluarRawatInap
+                        Dim dsResume = oRingkasanKeluar.GetData(grdKDPENDAFTARAN.EditValue)
+                        If dsResume Is Nothing Then
+                            MsgBox("Ringkasan Keluar Belum disimpan!", MsgBoxStyle.Exclamation, Me.Text)
+                            grdKDPENDAFTARAN.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
+                            grdKDPENDAFTARAN.ErrorText = Statement.ErrorRequired
+
+                            grdKDPENDAFTARAN.Focus()
+                            fn_Validate = False
+                            Exit Function
+                            'Else
+                            '    If dsResume.TANGGALPULANG.ToString("yyyyMMdd") <> deDATE.DateTime.ToString("yyyyMMdd") Then
+                            '        MsgBox("Tanggal Pulang Tidak sama dengan Tanggal di Ringkasan Keluar!", MsgBoxStyle.Exclamation, Me.Text)
+                            '        grdKDPENDAFTARAN.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
+                            '        grdKDPENDAFTARAN.ErrorText = Statement.ErrorRequired
+
+                            '        grdKDPENDAFTARAN.Focus()
+                            '        fn_Validate = False
+                            '        Exit Function
+                            '    End If
+                        End If
+                    End If
+                End If
+            End If
         Catch oErr As Exception
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
         End Try
@@ -771,13 +798,16 @@ Public Class frmSKD
     End Function
     Private Function fn_Save() As Boolean
         Try
+            Dim Penjamin As String = String.Empty
             ' ******** Insert BPJS
             Dim jsonRequest As String = String.Empty
             Dim jsonResponse As String = String.Empty
+            Dim jsonResponse_DataDecrypt As String = String.Empty
             Dim oSetKoneksi As New Brigging.clsSetKoneksi
             Dim sPenjaminBPJS As Boolean = False
             Dim dsPendaftaran = oPendaftaran.GetData(grdKDPENDAFTARAN.EditValue)
             If dsPendaftaran IsNot Nothing Then
+                Penjamin = dsPendaftaran.M_DAFTAR_L1.MEMO
                 sPenjaminBPJS = IIf(dsPendaftaran.M_DAFTAR_L1.MEMO.ToString.Contains("BPJS"), True, False)
             Else
                 MsgBox("Silahkan Pilih Registrasi Terlebih dahulu", MsgBoxStyle.Exclamation, Me.Text)
@@ -805,6 +835,7 @@ Public Class frmSKD
                                     If jsonResponse <> "" Then
                                         Dim DataDecrypt = JObject.Parse(oSetKoneksi.Decrypt(jsonResponse, sVclaim_ConsId & sVclaim_SecreatKey & uTime))
                                         txtCODE.Text = DataDecrypt.Item("noSuratKontrol").ToString()
+                                        jsonResponse_DataDecrypt = DataDecrypt.ToString()
                                     Else
                                         fn_Save = False
                                         Exit Function
@@ -819,7 +850,7 @@ Public Class frmSKD
                                     jsonResponse = fn_UpdateRencanaKontrol(jsonRequest, uTime)
                                     If jsonResponse <> "" Then
                                         Dim DataDecrypt = JObject.Parse(oSetKoneksi.Decrypt(jsonResponse, sVclaim_ConsId & sVclaim_SecreatKey & uTime))
-
+                                        jsonResponse_DataDecrypt = DataDecrypt.ToString()
                                         MsgBox(DataDecrypt.Item("noSuratKontrol").ToString(), MsgBoxStyle.Information, Me.Text)
                                     Else
                                         fn_Save = False
@@ -840,6 +871,7 @@ Public Class frmSKD
                                     jsonResponse = fn_InsertSPRI(jsonRequest, uTime)
                                     If jsonResponse <> "" Then
                                         Dim DataDecrypt = JObject.Parse(oSetKoneksi.Decrypt(jsonResponse, sVclaim_ConsId & sVclaim_SecreatKey & uTime))
+                                        jsonResponse_DataDecrypt = DataDecrypt.ToString()
                                         txtCODE.Text = DataDecrypt.Item("noSPRI").ToString()
                                     Else
                                         fn_Save = False
@@ -855,9 +887,8 @@ Public Class frmSKD
                                     jsonResponse = fn_UpdateSPRI(jsonRequest, uTime)
                                     If jsonResponse <> "" Then
                                         Dim DataDecrypt = JObject.Parse(oSetKoneksi.Decrypt(jsonResponse, sVclaim_ConsId & sVclaim_SecreatKey & uTime))
-
+                                        jsonResponse_DataDecrypt = DataDecrypt.ToString()
                                         MsgBox(DataDecrypt.Item("noSPRI").ToString(), MsgBoxStyle.Information, Me.Text)
-
                                     Else
                                         fn_Save = False
                                         Exit Function
@@ -879,6 +910,21 @@ Public Class frmSKD
             Else
                 If oFormMode = FORM_MODE.FORM_MODE_ADD Then
                     txtCODE.ResetText()
+                End If
+            End If
+
+            If sAlasan = "KONTROL" Then
+                If Penjamin.Contains("BPJS") Then
+                    If txtCODE.Text = "<--- AUTO --->" Then
+                        MsgBox("Brigging SKD Ke BPJS Tidak Berhasil!", MsgBoxStyle.Exclamation, Me.Text)
+                        fn_Save = False
+                        Exit Function
+                    End If
+                    If txtCODE.Text = "" Then
+                        MsgBox("Brigging SKD Ke BPJS Tidak Berhasil!", MsgBoxStyle.Exclamation, Me.Text)
+                        fn_Save = False
+                        Exit Function
+                    End If
                 End If
             End If
 
@@ -913,7 +959,7 @@ Public Class frmSKD
                 .KDJADWALDOKTER = ""
                 .SEQ = 0
                 .REQUEST = jsonRequest
-                .RESPONSE = jsonResponse
+                .RESPONSE = jsonResponse_DataDecrypt
                 .NOMORSEP = txtNomorSepaAtauKartu.Text
                 If txtCODE.Text <> "" Then
                     Try
@@ -1452,6 +1498,37 @@ Public Class frmSKD
                 Else
                     MsgBox("Silahkan Pilih Type", MsgBoxStyle.Exclamation, Me.Text)
                     cboSKDSPRI.Focus()
+                End If
+
+                If dsPendaftaran.CATEGORY = 1 Then
+                    deDATEKONTROL.Properties.ReadOnly = True
+
+                    Dim oRingkasanKeluar As New Transaksi.clsRingkasanKeluarRawatInap
+                    Dim dsResume = oRingkasanKeluar.GetData(grdKDPENDAFTARAN.EditValue)
+                    If dsResume Is Nothing Then
+                        MsgBox("Ringkasan Keluar Belum disimpan!", MsgBoxStyle.Exclamation, Me.Text)
+                    Else
+                        'CheckEdit22 hari
+                        'ComboBoxEdit1
+                        'CheckEdit21 3 hari
+                        'CheckEdit23 1 minggu
+                        If dsResume.KONTROL_HARI > 0 Then
+                            deDATEKONTROL.DateTime = dsResume.TANGGALPULANG.AddDays(dsResume.KONTROL_HARI)
+                        Else
+                            If dsResume.KONTROL_1 = True Then
+                                deDATEKONTROL.DateTime = dsResume.TANGGALPULANG.AddDays(3)
+                            Else
+                                If dsResume.KONTROL_3 = True Then
+                                    deDATEKONTROL.DateTime = dsResume.TANGGALPULANG.AddDays(7)
+                                Else
+                                    MsgBox("Tanggal Kontrol tidak di ceklis atau di isi pada resume!", MsgBoxStyle.Exclamation, Me.Text)
+                                    deDATEKONTROL.DateTime = deDATE.DateTime
+                                End If
+                            End If
+                        End If
+                    End If
+                Else
+                    deDATEKONTROL.Properties.ReadOnly = False 
                 End If
             End If
         End If

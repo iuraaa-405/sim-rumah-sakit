@@ -98,6 +98,7 @@
     <Compile Include="Admission\clsSKD.vb" />
     <Compile Include="Admission\clsPendaftaran.vb" />
     <Compile Include="Antrian\clsAntrian_Checkin.vb" />
+    <Compile Include="Reference\clsEstimasiAPM.vb" />
     <Compile Include="Antrian\clsSuaraKeFarmasi.vb" />
     <Compile Include="Antrian\clsSetPanggilAntrian.vb" />
     <Compile Include="Antrian\clsSet_Antrian.vb" />
@@ -364,6 +365,7 @@
     <Compile Include="Sales\clsUpdateAplicare.vb" />
     <Compile Include="Sales\clsSalesOrderTanpaResep.vb" />
     <Compile Include="Sales\clsSalesOrderTransaksi.vb" />
+    <Compile Include="Satu Sehat\ClsSatusehatToken.vb" />
     <Compile Include="Setting\clsConnectionMain.vb" />
     <Compile Include="Setting\clsCounter.vb" />
     <Compile Include="Setting\clsDelete.vb" />

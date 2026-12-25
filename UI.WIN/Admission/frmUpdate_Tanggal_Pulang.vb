@@ -13,14 +13,14 @@ Public Class frmUpdate_Tanggal_Pulang
     Private REQUEST As String = String.Empty
     Private RESPONSE As String = String.Empty
     Private sPopUP As Boolean = False
-    Private sAutomatis As Boolean = False
+    Private sLOADCARAPULANGRELOAD As Integer = 0
+    Private sLOADTANGGALPULANGPULANGRELOAD As DateTime = Now
 
 #End Region
 #Region "Function"
-    Public Sub LoadMeOtomatis(ByVal Automatis As Boolean, ByVal KDPENDAFTARAN As String, ByVal TANGGALPULANG As DateTime, ByVal carapulang As String)
-        sAutomatis = Automatis
-        sTANGGALPULANG = TANGGALPULANG
-        sCaraPulang = carapulang
+    Public Sub LoadMeOtomatis(ByVal KDPENDAFTARAN As String, ByVal TANGGALPULANG As DateTime, ByVal carapulang As String)
+        sLOADTANGGALPULANGPULANGRELOAD = TANGGALPULANG
+        sLOADCARAPULANGRELOAD = carapulang
         fn_LoadKDKUNJUNGANAUTO(KDPENDAFTARAN)
         Kode()
     End Sub
@@ -83,7 +83,7 @@ Public Class frmUpdate_Tanggal_Pulang
         btnSaveNew.Enabled = Not Status
         btnSaveClose.Enabled = Not Status
 
-        txtNOMORSEP.Properties.ReadOnly = Status
+        txtNOMORSEP.Properties.ReadOnly = True
         deDATE.Properties.ReadOnly = Status
         grdKDPENDAFTARAN.Properties.ReadOnly = Status
         cboCARAPULANG.Properties.ReadOnly = Status
@@ -94,17 +94,17 @@ Public Class frmUpdate_Tanggal_Pulang
     Private Sub fn_EmptyMe()
         txtCODE.Text = "<--- AUTO --->"
         deDATE.DateTime = Now
-        cboCARAPULANG.SelectedIndex = 1
+        cboCARAPULANG.SelectedIndex = sLOADCARAPULANGRELOAD
         txtNOSURATMENINGGAL.ResetText()
-        deDATEMENINGGAL.DateTime = Now
+        deDATEMENINGGAL.DateTime = sLOADTANGGALPULANGPULANGRELOAD
         txtNOSURATMENINGGAL.ResetText()
 
-        If sAutomatis = False Then
-            txtNOMORSEP.ResetText()
-            grdKDPENDAFTARAN.ResetText()
-        End If
+        'If sAutomatis = False Then
+        '    txtNOMORSEP.ResetText()
+        '    grdKDPENDAFTARAN.ResetText()
+        'End If
 
-        deDATE.DateTime = sTANGGALPULANG
+        deDATE.DateTime = sLOADTANGGALPULANGPULANGRELOAD
 
 
         '        Atas Permintaan Sendiri
@@ -177,6 +177,30 @@ Public Class frmUpdate_Tanggal_Pulang
                 grdKDPENDAFTARAN.Focus()
                 fn_Validate = False
                 Exit Function
+            End If
+
+            If oFormMode = FORM_MODE.FORM_MODE_ADD Then
+                Dim oRingkasanKeluar As New Transaksi.clsRingkasanKeluarRawatInap
+                Dim dsResume = oRingkasanKeluar.GetData(grdKDPENDAFTARAN.EditValue)
+                If dsResume Is Nothing Then
+                    MsgBox("Ringkasan Keluar Belum disimpan!", MsgBoxStyle.Exclamation, Me.Text)
+                    grdKDPENDAFTARAN.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
+                    grdKDPENDAFTARAN.ErrorText = Statement.ErrorRequired
+
+                    grdKDPENDAFTARAN.Focus()
+                    fn_Validate = False
+                    Exit Function
+                Else
+                    If dsResume.TANGGALPULANG.ToString("yyyyMMdd") <> deDATE.DateTime.ToString("yyyyMMdd") Then
+                        MsgBox("Tanggal Pulang Tidak sama dengan Tanggal di Ringkasan Keluar!", MsgBoxStyle.Exclamation, Me.Text)
+                        grdKDPENDAFTARAN.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
+                        grdKDPENDAFTARAN.ErrorText = Statement.ErrorRequired
+
+                        grdKDPENDAFTARAN.Focus()
+                        fn_Validate = False
+                        Exit Function
+                    End If
+                End If
             End If
 
         Catch oErr As Exception
@@ -358,14 +382,18 @@ Public Class frmUpdate_Tanggal_Pulang
     End Function
     Private Function fn_Save() As Boolean
         Try
-            Dim sgagal As Boolean =False
-
-            If fn_UpdateTanggalPulangv2() = False Then
-                sgagal= False 
-            Else
-                sgagal=True 
+            If txtNOMORSEP.Text.Trim.ToUpper <> "" Then
+                If fn_UpdateTanggalPulangv2() = False Then
+                    MsgBox("Data Tersimpan dan Gagal Update ke Vclaim", MsgBoxStyle.Exclamation, Me.Text)
+                    If oFormMode = FORM_MODE.FORM_MODE_ADD Then
+                        fn_Save = False
+                        Exit Function
+                    End If
+                Else
+                    MsgBox("Data Tersimpan dan Berhasil Update ke Vclaim", MsgBoxStyle.Information, Me.Text)
+                End If
             End If
-           
+
             ' ***** HEADER *****
             Dim ds = oUpdate_Tanggal_Pulang.GetStructureHeader
             With ds
@@ -399,14 +427,8 @@ Public Class frmUpdate_Tanggal_Pulang
             End If
 
             If fn_Save = True Then
-                sTanggalPulang  = deDATE.DateTime
-                sCaraPulang= cboCARAPULANG.Text
-
-                If sgagal = False Then
-                    MsgBox("Data Tersimpan dan Gagal Update ke Vclaim", MsgBoxStyle.Exclamation, Me.Text)
-                Else
-                    MsgBox("Data Tersimpan dan Berhasil Update ke Vclaim", MsgBoxStyle.Information, Me.Text)
-                End If
+                sTanggalPulang = deDATE.DateTime
+                sCaraPulang = cboCARAPULANG.Text
             End If
         Catch oErr As Exception
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)

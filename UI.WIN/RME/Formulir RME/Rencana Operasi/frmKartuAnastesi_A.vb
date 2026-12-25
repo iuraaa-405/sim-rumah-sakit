@@ -83,7 +83,7 @@ Public Class frmKartuAnastesi_A
         btnSaveNew.Enabled = Not Status
         btnSaveClose.Enabled = Not Status
 
-        'txtPERAWAT_3.Properties.ReadOnly = False
+        deDATE.Properties.ReadOnly = False
         TextEdit1.Properties.ReadOnly = False
         TextEdit2.Properties.ReadOnly = False
         TextEdit3.Properties.ReadOnly = False
@@ -418,9 +418,10 @@ Public Class frmKartuAnastesi_A
         TextEdit1.Properties.ReadOnly = False
     End Sub
     Private Sub fn_EmptyMe()
+        deDATE.DateTime = sDATEMASUK
         'txtCODE.Text = "<--- AUTO --->"
 
-        'chkDIAGNOSA_1.Checked = False
+       'chkDIAGNOSA_1.Checked = False
         TextEdit1.ResetText()
         TextEdit2.ResetText()
         TextEdit3.ResetText()
@@ -799,6 +800,7 @@ Public Class frmKartuAnastesi_A
             '' ***** HEADER *****
             Dim ds = oS_DIGITAL_OK_KARTU_ANESTESI_A.GetData(sNoId)
             With ds
+                deDATE.DateTime = .DATE
                 TextEdit1.Text = .SKARTUANASTESIA1
                 TextEdit2.Text = .SKARTUANASTESIA2
                 TextEdit3.Text = .SKARTUANASTESIA3
@@ -1266,7 +1268,7 @@ Public Class frmKartuAnastesi_A
                     .DATECREATED = Now
                 End Try
                 .DATEUPDATED = Now
-                .DATE = sDATEMASUK
+                .DATE = deDATE.DateTime
                 .DOKTER_KODE = sKODEDOKTER
                 .DOKTER_NAMEDISPLAY = sNAMADOKTER
 

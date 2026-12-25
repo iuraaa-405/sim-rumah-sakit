@@ -1,10 +1,19 @@
 ﻿Imports DataAccess
-Imports System.Linq
-Imports Newtonsoft.Json.Linq
+'Imports System.Linq
+'Imports Newtonsoft.Json.Linq
+Imports System.Globalization
 
 Public Class frmAntrianOnline
+    Private sMenit As Integer = 60
+    Private oEstimasiAPM As New Reference.clsEstimasiAPM
+
     Private Sub Form_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         txtSEARCH.Focus()
+
+        Dim dsEstimasiAPM = oEstimasiAPM.GetDataByIsActive()
+        If dsEstimasiAPM IsNot Nothing Then
+            sMenit = dsEstimasiAPM.WAKTUESTIMASIMENIT
+        End If
     End Sub
     Private Sub Form_Closing(ByVal sender As Object, ByVal e As System.Windows.Forms.FormClosingEventArgs) Handles Me.FormClosing
         Dispose()
@@ -47,6 +56,43 @@ Public Class frmAntrianOnline
             MsgBox("fn_CariKartuBPJS" & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
         End Try
     End Function
+    Private Function ValidasiKedatanganPasien(input As String, ByVal JADWAL_TARGET As DateTime, ByVal Menit As Integer) As Boolean
+        Dim pesanError As String = ""
+
+        Dim jadwal As DateTime
+
+        ' 1. Validasi format
+        If Not DateTime.TryParseExact(input,
+                                       "yyyy-MM-dd HH:mm",
+                                       CultureInfo.InvariantCulture,
+                                       DateTimeStyles.None,
+                                       jadwal) Then
+            pesanError = "Format salah! Gunakan: yyyy-MM-dd HH:mm (contoh: 2027-02-01 11:00)"
+            MsgBox(pesanError, MsgBoxStyle.Exclamation, Me.Text)
+            Return False
+        End If
+
+        ' 2. Tentukan rentang valid: 1 jam sebelum target
+        Dim batasAwal As DateTime = JADWAL_TARGET.AddMinutes(-Menit)  ' 2027-02-01 11:00
+        Dim batasAkhir As DateTime = JADWAL_TARGET               ' 2027-02-01 12:00
+
+        ' 3. Cek apakah dalam rentang
+        If jadwal < batasAwal Then
+            pesanError = $"Terlalu awal! Minimal {batasAwal:HH:mm} " &
+                         $"({Menit} {"Menit"} sebelum jadwal {JADWAL_TARGET:HH:mm})"
+            MsgBox(pesanError, MsgBoxStyle.Exclamation, Me.Text)
+            Return False
+        End If
+
+        If jadwal > batasAkhir Then
+            pesanError = $"Estimasi terlambat! Maksimal {batasAkhir:HH:mm}"
+            MsgBox(pesanError, MsgBoxStyle.Exclamation, Me.Text)
+            Return True
+        End If
+
+        ' 4. ✅ Lolos
+        Return True
+    End Function
     Private Sub fn_CariBookingAntrian(ByVal Parameter As String)
         Try
             If Parameter = "" Then Exit Sub
@@ -56,6 +102,10 @@ Public Class frmAntrianOnline
 
             Dim dsAntrian = oAntrian.GetData(Parameter)
             If dsAntrian IsNot Nothing Then
+                If ValidasiKedatanganPasien(Now.ToString("yyyy-MM-dd HH:mm"), dsAntrian.ESTIMASIDILAYANI, sMenit) = False Then
+                    Exit Sub
+                End If
+
                 If fn_CariKartuBPJS(dsAntrian.NOMORKARTU) = True Then
                     If dsAntrian.ISONLINE = True Then
                         If dsAntrian.TANGGALPERIKSA.ToString("ddMMyyyy") = Now.ToString("ddMMyyyy") Then
@@ -78,11 +128,14 @@ Public Class frmAntrianOnline
                         MsgBox("Nomor Kode Booking " & dsAntrian.KODEBOOKING & " Merupakan Antrian Onsite" & vbCrLf & Parameter, MsgBoxStyle.Exclamation, Me.Text)
                     End If
                 End If
-
             Else
                 Dim dsAntrianKartuBPJS = oAntrian.GetDataByKartuBPJSTanggal(Parameter, Now)
 
                 If dsAntrianKartuBPJS IsNot Nothing Then
+                    If ValidasiKedatanganPasien(Now.ToString("yyyy-MM-dd HH:mm"), dsAntrianKartuBPJS.ESTIMASIDILAYANI, sMenit) = False Then
+                        Exit Sub
+                    End If
+
                     If fn_CariKartuBPJS(dsAntrianKartuBPJS.NOMORKARTU) = True Then
                         If dsAntrianKartuBPJS.ISONLINE = True Then
                             If dsAntrianKartuBPJS.TANGGALPERIKSA.ToString("ddMMyyyy") = Now.ToString("ddMMyyyy") Then
@@ -109,6 +162,10 @@ Public Class frmAntrianOnline
                 Else
                     Dim dsAntrianNoRM = oAntrian.GetDataByRMTanggalContains(Parameter, Now)
                     If dsAntrianNoRM IsNot Nothing Then
+                        If ValidasiKedatanganPasien(Now.ToString("yyyy-MM-dd HH:mm"), dsAntrianNoRM.ESTIMASIDILAYANI, sMenit) = False Then
+                            Exit Sub
+                        End If
+
                         If fn_CariKartuBPJS(dsAntrianNoRM.NOMORKARTU) = True Then
                             If dsAntrianNoRM.ISONLINE = True Then
                                 If dsAntrianNoRM.TANGGALPERIKSA.ToString("ddMMyyyy") = Now.ToString("ddMMyyyy") Then
@@ -135,6 +192,10 @@ Public Class frmAntrianOnline
                     Else
                         Dim dsAntrianKTP = oAntrian.GetDataByKTPTanggal(Parameter, Now)
                         If dsAntrianKTP IsNot Nothing Then
+                            If ValidasiKedatanganPasien(Now.ToString("yyyy-MM-dd HH:mm"), dsAntrianKTP.ESTIMASIDILAYANI, sMenit) = False Then
+                                Exit Sub
+                            End If
+
                             If fn_CariKartuBPJS(dsAntrianKTP.NOMORKARTU) = True Then
                                 If dsAntrianKTP.ISONLINE = True Then
                                     If dsAntrianKTP.TANGGALPERIKSA.ToString("ddMMyyyy") = Now.ToString("ddMMyyyy") Then

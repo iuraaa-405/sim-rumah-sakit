@@ -1,4 +1,4 @@
-﻿Public Class frmMIDIAntrianDustira
+﻿Public Class frmMIDIAntrianAPM
 #Region "Declaration"
 
 #End Region

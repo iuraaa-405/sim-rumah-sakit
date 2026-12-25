@@ -2,6 +2,7 @@
 Imports UI.WIN.MAIN.My.Resources
 Imports System.Linq
 Imports System.Data.SqlClient
+Imports System.Globalization
 
 Public Class frmMain
 #Region "Declaration"
@@ -251,10 +252,10 @@ Public Class frmMain
             mnuFileChangePassword.Visibility = DevExpress.XtraBars.BarItemVisibility.Never
             mnuFileLanguage.Visibility = DevExpress.XtraBars.BarItemVisibility.Never
 
-            Dim frmMIDIAntrianDustira As New frmMIDIAntrianDustira
-            frmMIDIAntrianDustira.fn_LoadMeAuto(True)
-            frmMIDIAntrianDustira.WindowState = FormWindowState.Maximized
-            frmMIDIAntrianDustira.ShowDialog()
+            Dim frmMIDIAntrianAPM As New frmMIDIAntrianAPM
+            frmMIDIAntrianAPM.fn_LoadMeAuto(True)
+            frmMIDIAntrianAPM.WindowState = FormWindowState.Maximized
+            frmMIDIAntrianAPM.ShowDialog()
         Else
             mnuDokter.Visibility = DevExpress.XtraBars.BarItemVisibility.Always
             mnuPerawat.Visibility = DevExpress.XtraBars.BarItemVisibility.Always
@@ -2288,10 +2289,10 @@ Public Class frmMain
         frmJadwalDokterList.Show()
     End Sub
     Private Sub mnuAdmissionAntrianLayar_ItemClick(sender As Object, e As DevExpress.XtraBars.ItemClickEventArgs) Handles mnuAdmissionAntrianLayar.ItemClick
-        Dim frmMIDIAntrianDustira As New frmMIDIAntrianDustira
-        frmMIDIAntrianDustira.fn_LoadMeAuto(True)
-        frmMIDIAntrianDustira.WindowState = FormWindowState.Maximized
-        frmMIDIAntrianDustira.ShowDialog()
+        Dim frmMIDIAntrianAPM As New frmMIDIAntrianAPM
+        frmMIDIAntrianAPM.fn_LoadMeAuto(True)
+        frmMIDIAntrianAPM.WindowState = FormWindowState.Maximized
+        frmMIDIAntrianAPM.ShowDialog()
     End Sub
     Private Sub BarButtonItem32_ItemClick(sender As Object, e As DevExpress.XtraBars.ItemClickEventArgs) Handles BarButtonItem32.ItemClick
         Dim frmLayarAntrian As New frmLayarAntrian
@@ -2359,10 +2360,10 @@ Public Class frmMain
         frmReportDataLembarPengajuanKlaim.Show()
     End Sub
     Private Sub BarButtonItem34_ItemClick(sender As Object, e As DevExpress.XtraBars.ItemClickEventArgs) Handles BarButtonItem34.ItemClick
-        Dim frmMIDIAntrianDustira As New frmMIDIAntrianDustira
-        frmMIDIAntrianDustira.fn_LoadMeAuto(False)
-        frmMIDIAntrianDustira.WindowState = FormWindowState.Maximized
-        frmMIDIAntrianDustira.ShowDialog()
+        Dim frmMIDIAntrianAPM As New frmMIDIAntrianAPM
+        frmMIDIAntrianAPM.fn_LoadMeAuto(False)
+        frmMIDIAntrianAPM.WindowState = FormWindowState.Maximized
+        frmMIDIAntrianAPM.ShowDialog()
     End Sub
     Private Sub mnuKlaimGrouperInacbg_ItemClick(sender As Object, e As DevExpress.XtraBars.ItemClickEventArgs) Handles mnuKlaimGrouperInacbg.ItemClick
         For Each iLoop In Me.MdiChildren
@@ -2906,5 +2907,56 @@ Public Class frmMain
         frmSetCounterList.MdiParent = Me
         frmSetCounterList.Show()
     End Sub
+
+    Private Sub BarButtonItem60_ItemClick(sender As Object, e As DevExpress.XtraBars.ItemClickEventArgs) Handles BarButtonItem60.ItemClick
+        'ValidasiKedatanganPasien(Now.ToString("yyyy-MM-dd HH:mm"), "2026-12-25 07:15")
+
+        For Each iLoop In Me.MdiChildren
+            If iLoop.Name = frmEstimasiAPMList.Name Then
+                iLoop.Activate()
+                Exit Sub
+            End If
+        Next
+
+        frmEstimasiAPMList.MdiParent = Me
+        frmEstimasiAPMList.Show()
+    End Sub
+    Private Function ValidasiKedatanganPasien(input As String, ByVal JADWAL_TARGET As DateTime) As Boolean
+        Dim pesanError As String = ""
+
+        Dim jadwal As DateTime
+
+        ' 1. Validasi format
+        If Not DateTime.TryParseExact(input,
+                                       "yyyy-MM-dd HH:mm",
+                                       CultureInfo.InvariantCulture,
+                                       DateTimeStyles.None,
+                                       jadwal) Then
+            pesanError = "Format salah! Gunakan: yyyy-MM-dd HH:mm (contoh: 2027-02-01 11:00)"
+            MsgBox(pesanError, MsgBoxStyle.Exclamation, Me.Text)
+            Return False
+        End If
+
+        ' 2. Tentukan rentang valid: 1 jam sebelum target
+        Dim batasAwal As DateTime = JADWAL_TARGET.AddMinutes(-60)  ' 2027-02-01 11:00
+        Dim batasAkhir As DateTime = JADWAL_TARGET               ' 2027-02-01 12:00
+
+        ' 3. Cek apakah dalam rentang
+        If jadwal < batasAwal Then
+            pesanError = $"Terlalu awal! Minimal {batasAwal:HH:mm} " &
+                         $"(1 jam sebelum jadwal {JADWAL_TARGET:HH:mm})"
+            MsgBox(pesanError, MsgBoxStyle.Exclamation, Me.Text)
+            Return False
+        End If
+
+        If jadwal > batasAkhir Then
+            pesanError = $"Terlalu lambat! Maksimal {batasAkhir:HH:mm}"
+            MsgBox(pesanError, MsgBoxStyle.Exclamation, Me.Text)
+            Return True
+        End If
+
+        ' 4. ✅ Lolos
+        Return True
+    End Function
 #End Region
 End Class

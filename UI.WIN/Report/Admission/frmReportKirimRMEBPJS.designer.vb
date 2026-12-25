@@ -193,13 +193,11 @@ Partial Class frmReportKirimRMEBPJS
         'grd
         '
         Me.grd.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.grd.EmbeddedNavigator.Margin = New System.Windows.Forms.Padding(4)
-        Me.grd.Location = New System.Drawing.Point(3, 30)
+        Me.grd.Location = New System.Drawing.Point(2, 20)
         Me.grd.MainView = Me.grv
-        Me.grd.Margin = New System.Windows.Forms.Padding(4)
         Me.grd.Name = "grd"
         Me.grd.ShowOnlyPredefinedDetails = True
-        Me.grd.Size = New System.Drawing.Size(960, 501)
+        Me.grd.Size = New System.Drawing.Size(640, 343)
         Me.grd.TabIndex = 3
         Me.grd.ViewCollection.AddRange(New DevExpress.XtraGrid.Views.Base.BaseView() {Me.grv, Me.grv1})
         '
@@ -285,116 +283,116 @@ Partial Class frmReportKirimRMEBPJS
         Me.ContextMenuStrip3.ImageScalingSize = New System.Drawing.Size(24, 24)
         Me.ContextMenuStrip3.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.SatuSehatToolStripMenuItem})
         Me.ContextMenuStrip3.Name = "ContextMenuStrip1"
-        Me.ContextMenuStrip3.Size = New System.Drawing.Size(169, 34)
+        Me.ContextMenuStrip3.Size = New System.Drawing.Size(130, 26)
         '
         'SatuSehatToolStripMenuItem
         '
         Me.SatuSehatToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CekPasienToolStripMenuItem, Me.UpdateIdToolStripMenuItem1, Me.EncounterToolStripMenuItem1, Me.ConditionDiagnosisToolStripMenuItem, Me.ConditionMeninggalkanFaskesToolStripMenuItem, Me.ConditionKeluhanUtamaToolStripMenuItem, Me.ObservationSistolikToolStripMenuItem, Me.ObservationDiastolikToolStripMenuItem, Me.ObservationSuhuTubuhToolStripMenuItem, Me.ObservationDenyutJantungToolStripMenuItem, Me.ObservationPernapasanToolStripMenuItem, Me.ObservationTingkatKesadaranToolStripMenuItem, Me.ObservationTinggiBadanToolStripMenuItem, Me.ObservationBeratBadanToolStripMenuItem, Me.ProcedureToolStripMenuItem})
         Me.SatuSehatToolStripMenuItem.Name = "SatuSehatToolStripMenuItem"
-        Me.SatuSehatToolStripMenuItem.Size = New System.Drawing.Size(168, 30)
+        Me.SatuSehatToolStripMenuItem.Size = New System.Drawing.Size(129, 22)
         Me.SatuSehatToolStripMenuItem.Text = "Satu Sehat"
         '
         'CekPasienToolStripMenuItem
         '
         Me.CekPasienToolStripMenuItem.Name = "CekPasienToolStripMenuItem"
-        Me.CekPasienToolStripMenuItem.Size = New System.Drawing.Size(359, 30)
+        Me.CekPasienToolStripMenuItem.Size = New System.Drawing.Size(251, 22)
         Me.CekPasienToolStripMenuItem.Text = "Cek Pasien"
         '
         'UpdateIdToolStripMenuItem1
         '
         Me.UpdateIdToolStripMenuItem1.Name = "UpdateIdToolStripMenuItem1"
-        Me.UpdateIdToolStripMenuItem1.Size = New System.Drawing.Size(359, 30)
+        Me.UpdateIdToolStripMenuItem1.Size = New System.Drawing.Size(251, 22)
         Me.UpdateIdToolStripMenuItem1.Text = "Update Id"
         '
         'EncounterToolStripMenuItem1
         '
         Me.EncounterToolStripMenuItem1.Name = "EncounterToolStripMenuItem1"
-        Me.EncounterToolStripMenuItem1.Size = New System.Drawing.Size(359, 30)
+        Me.EncounterToolStripMenuItem1.Size = New System.Drawing.Size(251, 22)
         Me.EncounterToolStripMenuItem1.Text = "Encounter"
         '
         'ConditionDiagnosisToolStripMenuItem
         '
         Me.ConditionDiagnosisToolStripMenuItem.Name = "ConditionDiagnosisToolStripMenuItem"
-        Me.ConditionDiagnosisToolStripMenuItem.Size = New System.Drawing.Size(359, 30)
+        Me.ConditionDiagnosisToolStripMenuItem.Size = New System.Drawing.Size(251, 22)
         Me.ConditionDiagnosisToolStripMenuItem.Text = "Condition - Diagnosis"
         '
         'ConditionMeninggalkanFaskesToolStripMenuItem
         '
         Me.ConditionMeninggalkanFaskesToolStripMenuItem.Name = "ConditionMeninggalkanFaskesToolStripMenuItem"
-        Me.ConditionMeninggalkanFaskesToolStripMenuItem.Size = New System.Drawing.Size(359, 30)
+        Me.ConditionMeninggalkanFaskesToolStripMenuItem.Size = New System.Drawing.Size(251, 22)
         Me.ConditionMeninggalkanFaskesToolStripMenuItem.Text = "Condition - Meninggalkan Faskes"
         '
         'ConditionKeluhanUtamaToolStripMenuItem
         '
         Me.ConditionKeluhanUtamaToolStripMenuItem.Name = "ConditionKeluhanUtamaToolStripMenuItem"
-        Me.ConditionKeluhanUtamaToolStripMenuItem.Size = New System.Drawing.Size(359, 30)
+        Me.ConditionKeluhanUtamaToolStripMenuItem.Size = New System.Drawing.Size(251, 22)
         Me.ConditionKeluhanUtamaToolStripMenuItem.Text = "Condition - Keluhan Utama"
         '
         'ObservationSistolikToolStripMenuItem
         '
         Me.ObservationSistolikToolStripMenuItem.Name = "ObservationSistolikToolStripMenuItem"
-        Me.ObservationSistolikToolStripMenuItem.Size = New System.Drawing.Size(359, 30)
+        Me.ObservationSistolikToolStripMenuItem.Size = New System.Drawing.Size(251, 22)
         Me.ObservationSistolikToolStripMenuItem.Text = "Observation - Sistolik"
         '
         'ObservationDiastolikToolStripMenuItem
         '
         Me.ObservationDiastolikToolStripMenuItem.Name = "ObservationDiastolikToolStripMenuItem"
-        Me.ObservationDiastolikToolStripMenuItem.Size = New System.Drawing.Size(359, 30)
+        Me.ObservationDiastolikToolStripMenuItem.Size = New System.Drawing.Size(251, 22)
         Me.ObservationDiastolikToolStripMenuItem.Text = "Observation - Diastolik"
         '
         'ObservationSuhuTubuhToolStripMenuItem
         '
         Me.ObservationSuhuTubuhToolStripMenuItem.Name = "ObservationSuhuTubuhToolStripMenuItem"
-        Me.ObservationSuhuTubuhToolStripMenuItem.Size = New System.Drawing.Size(359, 30)
+        Me.ObservationSuhuTubuhToolStripMenuItem.Size = New System.Drawing.Size(251, 22)
         Me.ObservationSuhuTubuhToolStripMenuItem.Text = "Observation - Suhu Tubuh"
         '
         'ObservationDenyutJantungToolStripMenuItem
         '
         Me.ObservationDenyutJantungToolStripMenuItem.Name = "ObservationDenyutJantungToolStripMenuItem"
-        Me.ObservationDenyutJantungToolStripMenuItem.Size = New System.Drawing.Size(359, 30)
+        Me.ObservationDenyutJantungToolStripMenuItem.Size = New System.Drawing.Size(251, 22)
         Me.ObservationDenyutJantungToolStripMenuItem.Text = "Observation - Denyut Jantung"
         '
         'ObservationPernapasanToolStripMenuItem
         '
         Me.ObservationPernapasanToolStripMenuItem.Name = "ObservationPernapasanToolStripMenuItem"
-        Me.ObservationPernapasanToolStripMenuItem.Size = New System.Drawing.Size(359, 30)
+        Me.ObservationPernapasanToolStripMenuItem.Size = New System.Drawing.Size(251, 22)
         Me.ObservationPernapasanToolStripMenuItem.Text = "Observation - Pernapasan"
         '
         'ObservationTingkatKesadaranToolStripMenuItem
         '
         Me.ObservationTingkatKesadaranToolStripMenuItem.Name = "ObservationTingkatKesadaranToolStripMenuItem"
-        Me.ObservationTingkatKesadaranToolStripMenuItem.Size = New System.Drawing.Size(359, 30)
+        Me.ObservationTingkatKesadaranToolStripMenuItem.Size = New System.Drawing.Size(251, 22)
         Me.ObservationTingkatKesadaranToolStripMenuItem.Text = "Observation - Tingkat Kesadaran"
         '
         'ObservationTinggiBadanToolStripMenuItem
         '
         Me.ObservationTinggiBadanToolStripMenuItem.Name = "ObservationTinggiBadanToolStripMenuItem"
-        Me.ObservationTinggiBadanToolStripMenuItem.Size = New System.Drawing.Size(359, 30)
+        Me.ObservationTinggiBadanToolStripMenuItem.Size = New System.Drawing.Size(251, 22)
         Me.ObservationTinggiBadanToolStripMenuItem.Text = "Observation - Tinggi Badan"
         '
         'ObservationBeratBadanToolStripMenuItem
         '
         Me.ObservationBeratBadanToolStripMenuItem.Name = "ObservationBeratBadanToolStripMenuItem"
-        Me.ObservationBeratBadanToolStripMenuItem.Size = New System.Drawing.Size(359, 30)
+        Me.ObservationBeratBadanToolStripMenuItem.Size = New System.Drawing.Size(251, 22)
         Me.ObservationBeratBadanToolStripMenuItem.Text = "Observation - Berat Badan"
         '
         'ProcedureToolStripMenuItem
         '
         Me.ProcedureToolStripMenuItem.Name = "ProcedureToolStripMenuItem"
-        Me.ProcedureToolStripMenuItem.Size = New System.Drawing.Size(359, 30)
+        Me.ProcedureToolStripMenuItem.Size = New System.Drawing.Size(251, 22)
         Me.ProcedureToolStripMenuItem.Text = "Procedure"
         '
         'deDATEFrom
         '
         Me.deDATEFrom.EditValue = Nothing
         Me.deDATEFrom.EnterMoveNextControl = True
-        Me.deDATEFrom.Location = New System.Drawing.Point(123, 50)
+        Me.deDATEFrom.Location = New System.Drawing.Point(117, 36)
         Me.deDATEFrom.Name = "deDATEFrom"
         Me.deDATEFrom.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.deDATEFrom.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.deDATEFrom.Properties.Mask.EditMask = "dd/MM/yyyy"
         Me.deDATEFrom.Properties.Mask.UseMaskAsDisplayFormat = True
-        Me.deDATEFrom.Size = New System.Drawing.Size(222, 26)
+        Me.deDATEFrom.Size = New System.Drawing.Size(113, 20)
         Me.deDATEFrom.StyleController = Me.LayoutControl1
         Me.deDATEFrom.TabIndex = 0
         '
@@ -405,40 +403,39 @@ Partial Class frmReportKirimRMEBPJS
         Me.LayoutControl1.Controls.Add(Me.deDATEFrom)
         Me.LayoutControl1.Controls.Add(Me.deDATETo)
         Me.LayoutControl1.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.LayoutControl1.Location = New System.Drawing.Point(3, 30)
-        Me.LayoutControl1.Margin = New System.Windows.Forms.Padding(4)
+        Me.LayoutControl1.Location = New System.Drawing.Point(2, 20)
         Me.LayoutControl1.Name = "LayoutControl1"
         Me.LayoutControl1.Root = Me.LayoutControlGroup1
-        Me.LayoutControl1.Size = New System.Drawing.Size(960, 139)
+        Me.LayoutControl1.Size = New System.Drawing.Size(640, 96)
         Me.LayoutControl1.TabIndex = 2
         Me.LayoutControl1.Text = "LayoutControl1"
         '
         'cboTYPE
         '
-        Me.cboTYPE.Location = New System.Drawing.Point(123, 18)
+        Me.cboTYPE.Location = New System.Drawing.Point(117, 12)
         Me.cboTYPE.Name = "cboTYPE"
         Me.cboTYPE.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.cboTYPE.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor
-        Me.cboTYPE.Size = New System.Drawing.Size(222, 26)
+        Me.cboTYPE.Size = New System.Drawing.Size(113, 20)
         Me.cboTYPE.StyleController = Me.LayoutControl1
         Me.cboTYPE.TabIndex = 5
         '
         'LayoutControl2
         '
         Me.LayoutControl2.Controls.Add(Me.chkRawat)
-        Me.LayoutControl2.Location = New System.Drawing.Point(351, 18)
+        Me.LayoutControl2.Location = New System.Drawing.Point(234, 12)
         Me.LayoutControl2.Name = "LayoutControl2"
         Me.LayoutControl2.Root = Me.Root
-        Me.LayoutControl2.Size = New System.Drawing.Size(591, 103)
+        Me.LayoutControl2.Size = New System.Drawing.Size(394, 72)
         Me.LayoutControl2.TabIndex = 4
         Me.LayoutControl2.Text = "LayoutControl2"
         '
         'chkRawat
         '
-        Me.chkRawat.Location = New System.Drawing.Point(18, 18)
+        Me.chkRawat.Location = New System.Drawing.Point(12, 12)
         Me.chkRawat.Name = "chkRawat"
         Me.chkRawat.Properties.Caption = "Rawat Inap ?"
-        Me.chkRawat.Size = New System.Drawing.Size(555, 23)
+        Me.chkRawat.Size = New System.Drawing.Size(370, 19)
         Me.chkRawat.StyleController = Me.LayoutControl2
         Me.chkRawat.TabIndex = 4
         '
@@ -450,7 +447,7 @@ Partial Class frmReportKirimRMEBPJS
         Me.Root.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem1})
         Me.Root.Location = New System.Drawing.Point(0, 0)
         Me.Root.Name = "Root"
-        Me.Root.Size = New System.Drawing.Size(591, 103)
+        Me.Root.Size = New System.Drawing.Size(394, 72)
         Me.Root.TextVisible = False
         '
         'LayoutControlItem1
@@ -458,7 +455,7 @@ Partial Class frmReportKirimRMEBPJS
         Me.LayoutControlItem1.Control = Me.chkRawat
         Me.LayoutControlItem1.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlItem1.Name = "LayoutControlItem1"
-        Me.LayoutControlItem1.Size = New System.Drawing.Size(561, 73)
+        Me.LayoutControlItem1.Size = New System.Drawing.Size(374, 52)
         Me.LayoutControlItem1.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem1.TextVisible = False
         '
@@ -466,13 +463,13 @@ Partial Class frmReportKirimRMEBPJS
         '
         Me.deDATETo.EditValue = Nothing
         Me.deDATETo.EnterMoveNextControl = True
-        Me.deDATETo.Location = New System.Drawing.Point(123, 82)
+        Me.deDATETo.Location = New System.Drawing.Point(117, 60)
         Me.deDATETo.Name = "deDATETo"
         Me.deDATETo.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.deDATETo.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.deDATETo.Properties.Mask.EditMask = "dd/MM/yyyy"
         Me.deDATETo.Properties.Mask.UseMaskAsDisplayFormat = True
-        Me.deDATETo.Size = New System.Drawing.Size(222, 26)
+        Me.deDATETo.Size = New System.Drawing.Size(113, 20)
         Me.deDATETo.StyleController = Me.LayoutControl1
         Me.deDATETo.TabIndex = 1
         '
@@ -484,7 +481,7 @@ Partial Class frmReportKirimRMEBPJS
         Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.lDATEFROM, Me.lDATETO, Me.LayoutControlItem3, Me.lTYPE})
         Me.LayoutControlGroup1.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup1.Name = "LayoutControlGroup1"
-        Me.LayoutControlGroup1.Size = New System.Drawing.Size(960, 139)
+        Me.LayoutControlGroup1.Size = New System.Drawing.Size(640, 96)
         Me.LayoutControlGroup1.TextVisible = False
         '
         'lDATEFROM
@@ -493,9 +490,9 @@ Partial Class frmReportKirimRMEBPJS
         Me.lDATEFROM.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lDATEFROM.Control = Me.deDATEFrom
         Me.lDATEFROM.CustomizationFormText = "From Date :"
-        Me.lDATEFROM.Location = New System.Drawing.Point(0, 32)
+        Me.lDATEFROM.Location = New System.Drawing.Point(0, 24)
         Me.lDATEFROM.Name = "lDATEFROM"
-        Me.lDATEFROM.Size = New System.Drawing.Size(333, 32)
+        Me.lDATEFROM.Size = New System.Drawing.Size(222, 24)
         Me.lDATEFROM.Text = "From Date :"
         Me.lDATEFROM.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lDATEFROM.TextSize = New System.Drawing.Size(100, 20)
@@ -507,9 +504,9 @@ Partial Class frmReportKirimRMEBPJS
         Me.lDATETO.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lDATETO.Control = Me.deDATETo
         Me.lDATETO.CustomizationFormText = "To Date :"
-        Me.lDATETO.Location = New System.Drawing.Point(0, 64)
+        Me.lDATETO.Location = New System.Drawing.Point(0, 48)
         Me.lDATETO.Name = "lDATETO"
-        Me.lDATETO.Size = New System.Drawing.Size(333, 45)
+        Me.lDATETO.Size = New System.Drawing.Size(222, 28)
         Me.lDATETO.Text = "To Date :"
         Me.lDATETO.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lDATETO.TextSize = New System.Drawing.Size(100, 20)
@@ -519,9 +516,9 @@ Partial Class frmReportKirimRMEBPJS
         '
         Me.LayoutControlItem3.Control = Me.LayoutControl2
         Me.LayoutControlItem3.CustomizationFormText = "LayoutControlItem3"
-        Me.LayoutControlItem3.Location = New System.Drawing.Point(333, 0)
+        Me.LayoutControlItem3.Location = New System.Drawing.Point(222, 0)
         Me.LayoutControlItem3.Name = "LayoutControlItem3"
-        Me.LayoutControlItem3.Size = New System.Drawing.Size(597, 109)
+        Me.LayoutControlItem3.Size = New System.Drawing.Size(398, 76)
         Me.LayoutControlItem3.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem3.TextVisible = False
         '
@@ -533,7 +530,7 @@ Partial Class frmReportKirimRMEBPJS
         Me.lTYPE.CustomizationFormText = "Type :"
         Me.lTYPE.Location = New System.Drawing.Point(0, 0)
         Me.lTYPE.Name = "lTYPE"
-        Me.lTYPE.Size = New System.Drawing.Size(333, 32)
+        Me.lTYPE.Size = New System.Drawing.Size(222, 24)
         Me.lTYPE.Text = "Type :"
         Me.lTYPE.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lTYPE.TextSize = New System.Drawing.Size(100, 20)
@@ -543,10 +540,9 @@ Partial Class frmReportKirimRMEBPJS
         '
         Me.GroupControl1.Controls.Add(Me.grd)
         Me.GroupControl1.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.GroupControl1.Location = New System.Drawing.Point(0, 302)
-        Me.GroupControl1.Margin = New System.Windows.Forms.Padding(4)
+        Me.GroupControl1.Location = New System.Drawing.Point(0, 207)
         Me.GroupControl1.Name = "GroupControl1"
-        Me.GroupControl1.Size = New System.Drawing.Size(966, 534)
+        Me.GroupControl1.Size = New System.Drawing.Size(644, 365)
         Me.GroupControl1.TabIndex = 4
         Me.GroupControl1.Text = "Preview"
         '
@@ -571,60 +567,53 @@ Partial Class frmReportKirimRMEBPJS
         Me.panelMenu.Controls.Add(Me.picPrint)
         Me.panelMenu.Dock = System.Windows.Forms.DockStyle.Top
         Me.panelMenu.Location = New System.Drawing.Point(0, 0)
-        Me.panelMenu.Margin = New System.Windows.Forms.Padding(4)
         Me.panelMenu.Name = "panelMenu"
-        Me.panelMenu.Size = New System.Drawing.Size(966, 130)
+        Me.panelMenu.Size = New System.Drawing.Size(644, 89)
         Me.panelMenu.TabIndex = 7
         '
         'txtJenisKunjungan
         '
-        Me.txtJenisKunjungan.Location = New System.Drawing.Point(303, 94)
-        Me.txtJenisKunjungan.Margin = New System.Windows.Forms.Padding(4)
+        Me.txtJenisKunjungan.Location = New System.Drawing.Point(202, 64)
         Me.txtJenisKunjungan.Name = "txtJenisKunjungan"
-        Me.txtJenisKunjungan.Size = New System.Drawing.Size(150, 26)
+        Me.txtJenisKunjungan.Size = New System.Drawing.Size(100, 20)
         Me.txtJenisKunjungan.TabIndex = 24
         '
         'LabelControl5
         '
-        Me.LabelControl5.Location = New System.Drawing.Point(218, 98)
-        Me.LabelControl5.Margin = New System.Windows.Forms.Padding(4)
+        Me.LabelControl5.Location = New System.Drawing.Point(145, 67)
         Me.LabelControl5.Name = "LabelControl5"
-        Me.LabelControl5.Size = New System.Drawing.Size(76, 19)
+        Me.LabelControl5.Size = New System.Drawing.Size(51, 13)
         Me.LabelControl5.TabIndex = 23
         Me.LabelControl5.Text = "Kunjungan"
         '
         'LabelControl4
         '
-        Me.LabelControl4.Location = New System.Drawing.Point(218, 60)
-        Me.LabelControl4.Margin = New System.Windows.Forms.Padding(4)
+        Me.LabelControl4.Location = New System.Drawing.Point(145, 41)
         Me.LabelControl4.Name = "LabelControl4"
-        Me.LabelControl4.Size = New System.Drawing.Size(45, 19)
+        Me.LabelControl4.Size = New System.Drawing.Size(30, 13)
         Me.LabelControl4.TabIndex = 23
         Me.LabelControl4.Text = "Tahun"
         '
         'LabelControl3
         '
-        Me.LabelControl3.Location = New System.Drawing.Point(218, 22)
-        Me.LabelControl3.Margin = New System.Windows.Forms.Padding(4)
+        Me.LabelControl3.Location = New System.Drawing.Point(145, 15)
         Me.LabelControl3.Name = "LabelControl3"
-        Me.LabelControl3.Size = New System.Drawing.Size(39, 19)
+        Me.LabelControl3.Size = New System.Drawing.Size(26, 13)
         Me.LabelControl3.TabIndex = 23
         Me.LabelControl3.Text = "Bulan"
         '
         'txtTahun
         '
-        Me.txtTahun.Location = New System.Drawing.Point(303, 56)
-        Me.txtTahun.Margin = New System.Windows.Forms.Padding(4)
+        Me.txtTahun.Location = New System.Drawing.Point(202, 38)
         Me.txtTahun.Name = "txtTahun"
-        Me.txtTahun.Size = New System.Drawing.Size(150, 26)
+        Me.txtTahun.Size = New System.Drawing.Size(100, 20)
         Me.txtTahun.TabIndex = 22
         '
         'txtBulan
         '
-        Me.txtBulan.Location = New System.Drawing.Point(303, 18)
-        Me.txtBulan.Margin = New System.Windows.Forms.Padding(4)
+        Me.txtBulan.Location = New System.Drawing.Point(202, 12)
         Me.txtBulan.Name = "txtBulan"
-        Me.txtBulan.Size = New System.Drawing.Size(150, 26)
+        Me.txtBulan.Size = New System.Drawing.Size(100, 20)
         Me.txtBulan.TabIndex = 22
         '
         'lblSatuSehat
@@ -632,10 +621,9 @@ Partial Class frmReportKirimRMEBPJS
         Me.lblSatuSehat.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblSatuSehat.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
         Me.lblSatuSehat.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center
-        Me.lblSatuSehat.Location = New System.Drawing.Point(846, 91)
-        Me.lblSatuSehat.Margin = New System.Windows.Forms.Padding(4)
+        Me.lblSatuSehat.Location = New System.Drawing.Point(564, 62)
         Me.lblSatuSehat.Name = "lblSatuSehat"
-        Me.lblSatuSehat.Size = New System.Drawing.Size(93, 42)
+        Me.lblSatuSehat.Size = New System.Drawing.Size(62, 26)
         Me.lblSatuSehat.TabIndex = 21
         Me.lblSatuSehat.Text = "Kirim" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Satu Sehat"
         Me.lblSatuSehat.Visible = False
@@ -644,14 +632,13 @@ Partial Class frmReportKirimRMEBPJS
         '
         Me.picKirimSatuSehat.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.picKirimSatuSehat.EditValue = CType(resources.GetObject("picKirimSatuSehat.EditValue"), Object)
-        Me.picKirimSatuSehat.Location = New System.Drawing.Point(854, 18)
-        Me.picKirimSatuSehat.Margin = New System.Windows.Forms.Padding(4)
+        Me.picKirimSatuSehat.Location = New System.Drawing.Point(569, 12)
         Me.picKirimSatuSehat.Name = "picKirimSatuSehat"
         Me.picKirimSatuSehat.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
         Me.picKirimSatuSehat.Properties.Appearance.Options.UseBackColor = True
         Me.picKirimSatuSehat.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picKirimSatuSehat.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
-        Me.picKirimSatuSehat.Size = New System.Drawing.Size(72, 70)
+        Me.picKirimSatuSehat.Size = New System.Drawing.Size(48, 48)
         Me.picKirimSatuSehat.TabIndex = 20
         Me.picKirimSatuSehat.Visible = False
         '
@@ -660,10 +647,9 @@ Partial Class frmReportKirimRMEBPJS
         Me.lblBPJS.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblBPJS.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
         Me.lblBPJS.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center
-        Me.lblBPJS.Location = New System.Drawing.Point(867, 91)
-        Me.lblBPJS.Margin = New System.Windows.Forms.Padding(4)
+        Me.lblBPJS.Location = New System.Drawing.Point(578, 62)
         Me.lblBPJS.Name = "lblBPJS"
-        Me.lblBPJS.Size = New System.Drawing.Size(45, 42)
+        Me.lblBPJS.Size = New System.Drawing.Size(29, 26)
         Me.lblBPJS.TabIndex = 19
         Me.lblBPJS.Text = "Kirim" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "BPJS"
         '
@@ -671,70 +657,64 @@ Partial Class frmReportKirimRMEBPJS
         '
         Me.picKirimBPJS.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.picKirimBPJS.EditValue = CType(resources.GetObject("picKirimBPJS.EditValue"), Object)
-        Me.picKirimBPJS.Location = New System.Drawing.Point(852, 18)
-        Me.picKirimBPJS.Margin = New System.Windows.Forms.Padding(4)
+        Me.picKirimBPJS.Location = New System.Drawing.Point(568, 12)
         Me.picKirimBPJS.Name = "picKirimBPJS"
         Me.picKirimBPJS.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
         Me.picKirimBPJS.Properties.Appearance.Options.UseBackColor = True
         Me.picKirimBPJS.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picKirimBPJS.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
-        Me.picKirimBPJS.Size = New System.Drawing.Size(72, 70)
+        Me.picKirimBPJS.Size = New System.Drawing.Size(48, 48)
         Me.picKirimBPJS.TabIndex = 18
         '
         'LabelControl6
         '
         Me.LabelControl6.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
-        Me.LabelControl6.Location = New System.Drawing.Point(102, 91)
-        Me.LabelControl6.Margin = New System.Windows.Forms.Padding(4)
+        Me.LabelControl6.Location = New System.Drawing.Point(68, 62)
         Me.LabelControl6.Name = "LabelControl6"
-        Me.LabelControl6.Size = New System.Drawing.Size(66, 21)
+        Me.LabelControl6.Size = New System.Drawing.Size(44, 13)
         Me.LabelControl6.TabIndex = 17
         Me.LabelControl6.Text = "&Refresh"
         '
         'LabelControl7
         '
         Me.LabelControl7.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
-        Me.LabelControl7.Location = New System.Drawing.Point(34, 91)
-        Me.LabelControl7.Margin = New System.Windows.Forms.Padding(4)
+        Me.LabelControl7.Location = New System.Drawing.Point(23, 62)
         Me.LabelControl7.Name = "LabelControl7"
-        Me.LabelControl7.Size = New System.Drawing.Size(41, 21)
+        Me.LabelControl7.Size = New System.Drawing.Size(27, 13)
         Me.LabelControl7.TabIndex = 15
         Me.LabelControl7.Text = "&Print"
         '
         'picRefresh
         '
         Me.picRefresh.EditValue = CType(resources.GetObject("picRefresh.EditValue"), Object)
-        Me.picRefresh.Location = New System.Drawing.Point(99, 18)
-        Me.picRefresh.Margin = New System.Windows.Forms.Padding(4)
+        Me.picRefresh.Location = New System.Drawing.Point(66, 12)
         Me.picRefresh.Name = "picRefresh"
         Me.picRefresh.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
         Me.picRefresh.Properties.Appearance.Options.UseBackColor = True
         Me.picRefresh.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picRefresh.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
-        Me.picRefresh.Size = New System.Drawing.Size(72, 70)
+        Me.picRefresh.Size = New System.Drawing.Size(48, 48)
         Me.picRefresh.TabIndex = 16
         '
         'picPrint
         '
         Me.picPrint.EditValue = CType(resources.GetObject("picPrint.EditValue"), Object)
-        Me.picPrint.Location = New System.Drawing.Point(18, 18)
-        Me.picPrint.Margin = New System.Windows.Forms.Padding(4)
+        Me.picPrint.Location = New System.Drawing.Point(12, 12)
         Me.picPrint.Name = "picPrint"
         Me.picPrint.Properties.Appearance.BackColor = System.Drawing.Color.Transparent
         Me.picPrint.Properties.Appearance.Options.UseBackColor = True
         Me.picPrint.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
         Me.picPrint.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom
-        Me.picPrint.Size = New System.Drawing.Size(72, 70)
+        Me.picPrint.Size = New System.Drawing.Size(48, 48)
         Me.picPrint.TabIndex = 14
         '
         'GroupControl2
         '
         Me.GroupControl2.Controls.Add(Me.LayoutControl1)
         Me.GroupControl2.Dock = System.Windows.Forms.DockStyle.Top
-        Me.GroupControl2.Location = New System.Drawing.Point(0, 130)
-        Me.GroupControl2.Margin = New System.Windows.Forms.Padding(4)
+        Me.GroupControl2.Location = New System.Drawing.Point(0, 89)
         Me.GroupControl2.Name = "GroupControl2"
-        Me.GroupControl2.Size = New System.Drawing.Size(966, 172)
+        Me.GroupControl2.Size = New System.Drawing.Size(644, 118)
         Me.GroupControl2.TabIndex = 4
         Me.GroupControl2.Text = "Filter"
         '
@@ -753,12 +733,12 @@ Partial Class frmReportKirimRMEBPJS
         Me.ContextMenuStrip1.ImageScalingSize = New System.Drawing.Size(24, 24)
         Me.ContextMenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.BundleToolStripMenuItem})
         Me.ContextMenuStrip1.Name = "ContextMenuStrip1"
-        Me.ContextMenuStrip1.Size = New System.Drawing.Size(139, 34)
+        Me.ContextMenuStrip1.Size = New System.Drawing.Size(112, 26)
         '
         'BundleToolStripMenuItem
         '
         Me.BundleToolStripMenuItem.Name = "BundleToolStripMenuItem"
-        Me.BundleToolStripMenuItem.Size = New System.Drawing.Size(138, 30)
+        Me.BundleToolStripMenuItem.Size = New System.Drawing.Size(111, 22)
         Me.BundleToolStripMenuItem.Text = "Bundle"
         '
         'ContextMenuStrip2
@@ -766,31 +746,30 @@ Partial Class frmReportKirimRMEBPJS
         Me.ContextMenuStrip2.ImageScalingSize = New System.Drawing.Size(24, 24)
         Me.ContextMenuStrip2.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.PasienToolStripMenuItem, Me.SendToolStripMenuItem})
         Me.ContextMenuStrip2.Name = "ContextMenuStrip1"
-        Me.ContextMenuStrip2.Size = New System.Drawing.Size(134, 64)
+        Me.ContextMenuStrip2.Size = New System.Drawing.Size(153, 70)
         '
         'PasienToolStripMenuItem
         '
         Me.PasienToolStripMenuItem.Name = "PasienToolStripMenuItem"
-        Me.PasienToolStripMenuItem.Size = New System.Drawing.Size(133, 30)
+        Me.PasienToolStripMenuItem.Size = New System.Drawing.Size(152, 22)
         Me.PasienToolStripMenuItem.Text = "Pasien"
         '
         'SendToolStripMenuItem
         '
         Me.SendToolStripMenuItem.Name = "SendToolStripMenuItem"
-        Me.SendToolStripMenuItem.Size = New System.Drawing.Size(133, 30)
+        Me.SendToolStripMenuItem.Size = New System.Drawing.Size(152, 22)
         Me.SendToolStripMenuItem.Text = "Send"
         '
         'frmReportKirimRMEBPJS
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 19.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(966, 836)
+        Me.ClientSize = New System.Drawing.Size(644, 572)
         Me.Controls.Add(Me.GroupControl1)
         Me.Controls.Add(Me.GroupControl2)
         Me.Controls.Add(Me.panelMenu)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D
         Me.KeyPreview = True
-        Me.Margin = New System.Windows.Forms.Padding(4)
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "frmReportKirimRMEBPJS"

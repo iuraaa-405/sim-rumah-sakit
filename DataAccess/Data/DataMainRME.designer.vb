@@ -655,12 +655,6 @@ Partial Public Class DataMainRMEDataContext
     End Sub
   Partial Private Sub DeleteS_DIGITAL_ASESMENMEDISRAWATJALAN(instance As S_DIGITAL_ASESMENMEDISRAWATJALAN)
     End Sub
-  Partial Private Sub InsertA_DOKUMEN(instance As A_DOKUMEN)
-    End Sub
-  Partial Private Sub UpdateA_DOKUMEN(instance As A_DOKUMEN)
-    End Sub
-  Partial Private Sub DeleteA_DOKUMEN(instance As A_DOKUMEN)
-    End Sub
   Partial Private Sub InsertR_CPPT_RACIKAN_TEMPLATE(instance As R_CPPT_RACIKAN_TEMPLATE)
     End Sub
   Partial Private Sub UpdateR_CPPT_RACIKAN_TEMPLATE(instance As R_CPPT_RACIKAN_TEMPLATE)
@@ -1219,10 +1213,16 @@ Partial Public Class DataMainRMEDataContext
     End Sub
   Partial Private Sub DeleteS_DIGITAL_KETERANGANKEMATIAN(instance As S_DIGITAL_KETERANGANKEMATIAN)
     End Sub
+  Partial Private Sub InsertA_DOKUMEN(instance As A_DOKUMEN)
+    End Sub
+  Partial Private Sub UpdateA_DOKUMEN(instance As A_DOKUMEN)
+    End Sub
+  Partial Private Sub DeleteA_DOKUMEN(instance As A_DOKUMEN)
+    End Sub
   #End Region
 	
 	Public Sub New()
-		MyBase.New(Global.DataAccess.My.MySettings.Default.DATABASERMEConnectionString1, mappingSource)
+		MyBase.New(Global.DataAccess.My.MySettings.Default.DATABASERMEConnectionString, mappingSource)
 		OnCreated
 	End Sub
 	
@@ -1870,12 +1870,6 @@ Partial Public Class DataMainRMEDataContext
 		End Get
 	End Property
 	
-	Public ReadOnly Property A_DOKUMENs() As System.Data.Linq.Table(Of A_DOKUMEN)
-		Get
-			Return Me.GetTable(Of A_DOKUMEN)
-		End Get
-	End Property
-	
 	Public ReadOnly Property R_CPPT_RACIKAN_TEMPLATEs() As System.Data.Linq.Table(Of R_CPPT_RACIKAN_TEMPLATE)
 		Get
 			Return Me.GetTable(Of R_CPPT_RACIKAN_TEMPLATE)
@@ -2433,6 +2427,12 @@ Partial Public Class DataMainRMEDataContext
 			Return Me.GetTable(Of S_DIGITAL_KETERANGANKEMATIAN)
 		End Get
 	End Property
+	
+	Public ReadOnly Property A_DOKUMENs() As System.Data.Linq.Table(Of A_DOKUMEN)
+		Get
+			Return Me.GetTable(Of A_DOKUMEN)
+		End Get
+	End Property
 End Class
 
 <Global.System.Data.Linq.Mapping.TableAttribute(Name:="dbo.A_IDENTITASPASIEN_LIST")>  _
@@ -2565,8 +2565,6 @@ Partial Public Class A_IDENTITASPASIEN_LIST
 	
 	Private _S_DIGITAL_ASESMENMEDISRAWATJALANs As EntitySet(Of S_DIGITAL_ASESMENMEDISRAWATJALAN)
 	
-	Private _A_DOKUMENs As EntitySet(Of A_DOKUMEN)
-	
 	Private _R_ORDER_TERJADWALs As EntitySet(Of R_ORDER_TERJADWAL)
 	
 	Private _S_DIGITAL_TRIAGEPONEKs As EntitySet(Of S_DIGITAL_TRIAGEPONEK)
@@ -2584,6 +2582,8 @@ Partial Public Class A_IDENTITASPASIEN_LIST
 	Private _R_CPPTs As EntitySet(Of R_CPPT)
 	
 	Private _S_DIGITAL_KETERANGANKEMATIANs As EntitySet(Of S_DIGITAL_KETERANGANKEMATIAN)
+	
+	Private _A_DOKUMENs As EntitySet(Of A_DOKUMEN)
 	
     #Region "Extensibility Method Definitions"
     Partial Private Sub OnLoaded()
@@ -2739,7 +2739,6 @@ Partial Public Class A_IDENTITASPASIEN_LIST
 		Me._S_DIGITAL_TRIAGEs = New EntitySet(Of S_DIGITAL_TRIAGE)(AddressOf Me.attach_S_DIGITAL_TRIAGEs, AddressOf Me.detach_S_DIGITAL_TRIAGEs)
 		Me._R_ORDERs = New EntitySet(Of R_ORDER)(AddressOf Me.attach_R_ORDERs, AddressOf Me.detach_R_ORDERs)
 		Me._S_DIGITAL_ASESMENMEDISRAWATJALANs = New EntitySet(Of S_DIGITAL_ASESMENMEDISRAWATJALAN)(AddressOf Me.attach_S_DIGITAL_ASESMENMEDISRAWATJALANs, AddressOf Me.detach_S_DIGITAL_ASESMENMEDISRAWATJALANs)
-		Me._A_DOKUMENs = New EntitySet(Of A_DOKUMEN)(AddressOf Me.attach_A_DOKUMENs, AddressOf Me.detach_A_DOKUMENs)
 		Me._R_ORDER_TERJADWALs = New EntitySet(Of R_ORDER_TERJADWAL)(AddressOf Me.attach_R_ORDER_TERJADWALs, AddressOf Me.detach_R_ORDER_TERJADWALs)
 		Me._S_DIGITAL_TRIAGEPONEKs = New EntitySet(Of S_DIGITAL_TRIAGEPONEK)(AddressOf Me.attach_S_DIGITAL_TRIAGEPONEKs, AddressOf Me.detach_S_DIGITAL_TRIAGEPONEKs)
 		Me._S_GENERALICU_Hs = New EntitySet(Of S_GENERALICU_H)(AddressOf Me.attach_S_GENERALICU_Hs, AddressOf Me.detach_S_GENERALICU_Hs)
@@ -2749,6 +2748,7 @@ Partial Public Class A_IDENTITASPASIEN_LIST
 		Me._R_CROSSMATCHes = New EntitySet(Of R_CROSSMATCH)(AddressOf Me.attach_R_CROSSMATCHes, AddressOf Me.detach_R_CROSSMATCHes)
 		Me._R_CPPTs = New EntitySet(Of R_CPPT)(AddressOf Me.attach_R_CPPTs, AddressOf Me.detach_R_CPPTs)
 		Me._S_DIGITAL_KETERANGANKEMATIANs = New EntitySet(Of S_DIGITAL_KETERANGANKEMATIAN)(AddressOf Me.attach_S_DIGITAL_KETERANGANKEMATIANs, AddressOf Me.detach_S_DIGITAL_KETERANGANKEMATIANs)
+		Me._A_DOKUMENs = New EntitySet(Of A_DOKUMEN)(AddressOf Me.attach_A_DOKUMENs, AddressOf Me.detach_A_DOKUMENs)
 		OnCreated
 	End Sub
 	
@@ -3538,16 +3538,6 @@ Partial Public Class A_IDENTITASPASIEN_LIST
 		End Set
 	End Property
 	
-	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="A_IDENTITASPASIEN_LIST_A_DOKUMEN", Storage:="_A_DOKUMENs", ThisKey:="KDIDENTITAS", OtherKey:="KDIDENTITAS")>  _
-	Public Property A_DOKUMENs() As EntitySet(Of A_DOKUMEN)
-		Get
-			Return Me._A_DOKUMENs
-		End Get
-		Set
-			Me._A_DOKUMENs.Assign(value)
-		End Set
-	End Property
-	
 	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="A_IDENTITASPASIEN_LIST_R_ORDER_TERJADWAL", Storage:="_R_ORDER_TERJADWALs", ThisKey:="KDIDENTITAS", OtherKey:="KDIDENTITAS")>  _
 	Public Property R_ORDER_TERJADWALs() As EntitySet(Of R_ORDER_TERJADWAL)
 		Get
@@ -3635,6 +3625,16 @@ Partial Public Class A_IDENTITASPASIEN_LIST
 		End Get
 		Set
 			Me._S_DIGITAL_KETERANGANKEMATIANs.Assign(value)
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="A_IDENTITASPASIEN_LIST_A_DOKUMEN", Storage:="_A_DOKUMENs", ThisKey:="KDIDENTITAS", OtherKey:="KDIDENTITAS")>  _
+	Public Property A_DOKUMENs() As EntitySet(Of A_DOKUMEN)
+		Get
+			Return Me._A_DOKUMENs
+		End Get
+		Set
+			Me._A_DOKUMENs.Assign(value)
 		End Set
 	End Property
 	
@@ -4006,16 +4006,6 @@ Partial Public Class A_IDENTITASPASIEN_LIST
 		entity.A_IDENTITASPASIEN_LIST = Nothing
 	End Sub
 	
-	Private Sub attach_A_DOKUMENs(ByVal entity As A_DOKUMEN)
-		Me.SendPropertyChanging
-		entity.A_IDENTITASPASIEN_LIST = Me
-	End Sub
-	
-	Private Sub detach_A_DOKUMENs(ByVal entity As A_DOKUMEN)
-		Me.SendPropertyChanging
-		entity.A_IDENTITASPASIEN_LIST = Nothing
-	End Sub
-	
 	Private Sub attach_R_ORDER_TERJADWALs(ByVal entity As R_ORDER_TERJADWAL)
 		Me.SendPropertyChanging
 		entity.A_IDENTITASPASIEN_LIST = Me
@@ -4102,6 +4092,16 @@ Partial Public Class A_IDENTITASPASIEN_LIST
 	End Sub
 	
 	Private Sub detach_S_DIGITAL_KETERANGANKEMATIANs(ByVal entity As S_DIGITAL_KETERANGANKEMATIAN)
+		Me.SendPropertyChanging
+		entity.A_IDENTITASPASIEN_LIST = Nothing
+	End Sub
+	
+	Private Sub attach_A_DOKUMENs(ByVal entity As A_DOKUMEN)
+		Me.SendPropertyChanging
+		entity.A_IDENTITASPASIEN_LIST = Me
+	End Sub
+	
+	Private Sub detach_A_DOKUMENs(ByVal entity As A_DOKUMEN)
 		Me.SendPropertyChanging
 		entity.A_IDENTITASPASIEN_LIST = Nothing
 	End Sub
@@ -183489,259 +183489,6 @@ Partial Public Class S_DIGITAL_ASESMENMEDISRAWATJALAN
 	End Sub
 End Class
 
-<Global.System.Data.Linq.Mapping.TableAttribute(Name:="dbo.A_DOKUMEN")>  _
-Partial Public Class A_DOKUMEN
-	Implements System.ComponentModel.INotifyPropertyChanging, System.ComponentModel.INotifyPropertyChanged
-	
-	Private Shared emptyChangingEventArgs As PropertyChangingEventArgs = New PropertyChangingEventArgs(String.Empty)
-	
-	Private _DATECREATED As Date
-	
-	Private _DATEUPDATED As Date
-	
-	Private _KDIDENTITAS As Integer
-	
-	Private _KDDKUMEN As String
-	
-	Private _NAMADOKUMEN As String
-	
-	Private _MEMO As String
-	
-	Private _ISCHEKED As Boolean
-	
-	Private _KDUSER As String
-	
-	Private _A_IDENTITASPASIEN_LIST As EntityRef(Of A_IDENTITASPASIEN_LIST)
-	
-    #Region "Extensibility Method Definitions"
-    Partial Private Sub OnLoaded()
-    End Sub
-    Partial Private Sub OnValidate(action As System.Data.Linq.ChangeAction)
-    End Sub
-    Partial Private Sub OnCreated()
-    End Sub
-    Partial Private Sub OnDATECREATEDChanging(value As Date)
-    End Sub
-    Partial Private Sub OnDATECREATEDChanged()
-    End Sub
-    Partial Private Sub OnDATEUPDATEDChanging(value As Date)
-    End Sub
-    Partial Private Sub OnDATEUPDATEDChanged()
-    End Sub
-    Partial Private Sub OnKDIDENTITASChanging(value As Integer)
-    End Sub
-    Partial Private Sub OnKDIDENTITASChanged()
-    End Sub
-    Partial Private Sub OnKDDKUMENChanging(value As String)
-    End Sub
-    Partial Private Sub OnKDDKUMENChanged()
-    End Sub
-    Partial Private Sub OnNAMADOKUMENChanging(value As String)
-    End Sub
-    Partial Private Sub OnNAMADOKUMENChanged()
-    End Sub
-    Partial Private Sub OnMEMOChanging(value As String)
-    End Sub
-    Partial Private Sub OnMEMOChanged()
-    End Sub
-    Partial Private Sub OnISCHEKEDChanging(value As Boolean)
-    End Sub
-    Partial Private Sub OnISCHEKEDChanged()
-    End Sub
-    Partial Private Sub OnKDUSERChanging(value As String)
-    End Sub
-    Partial Private Sub OnKDUSERChanged()
-    End Sub
-    #End Region
-	
-	Public Sub New()
-		MyBase.New
-		Me._A_IDENTITASPASIEN_LIST = CType(Nothing, EntityRef(Of A_IDENTITASPASIEN_LIST))
-		OnCreated
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DATECREATED", DbType:="SmallDateTime NOT NULL")>  _
-	Public Property DATECREATED() As Date
-		Get
-			Return Me._DATECREATED
-		End Get
-		Set
-			If ((Me._DATECREATED = value)  _
-						= false) Then
-				Me.OnDATECREATEDChanging(value)
-				Me.SendPropertyChanging
-				Me._DATECREATED = value
-				Me.SendPropertyChanged("DATECREATED")
-				Me.OnDATECREATEDChanged
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DATEUPDATED", DbType:="SmallDateTime NOT NULL")>  _
-	Public Property DATEUPDATED() As Date
-		Get
-			Return Me._DATEUPDATED
-		End Get
-		Set
-			If ((Me._DATEUPDATED = value)  _
-						= false) Then
-				Me.OnDATEUPDATEDChanging(value)
-				Me.SendPropertyChanging
-				Me._DATEUPDATED = value
-				Me.SendPropertyChanged("DATEUPDATED")
-				Me.OnDATEUPDATEDChanged
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDIDENTITAS", DbType:="Int NOT NULL")>  _
-	Public Property KDIDENTITAS() As Integer
-		Get
-			Return Me._KDIDENTITAS
-		End Get
-		Set
-			If ((Me._KDIDENTITAS = value)  _
-						= false) Then
-				If Me._A_IDENTITASPASIEN_LIST.HasLoadedOrAssignedValue Then
-					Throw New System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException()
-				End If
-				Me.OnKDIDENTITASChanging(value)
-				Me.SendPropertyChanging
-				Me._KDIDENTITAS = value
-				Me.SendPropertyChanged("KDIDENTITAS")
-				Me.OnKDIDENTITASChanged
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDDKUMEN", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false, IsPrimaryKey:=true)>  _
-	Public Property KDDKUMEN() As String
-		Get
-			Return Me._KDDKUMEN
-		End Get
-		Set
-			If (String.Equals(Me._KDDKUMEN, value) = false) Then
-				Me.OnKDDKUMENChanging(value)
-				Me.SendPropertyChanging
-				Me._KDDKUMEN = value
-				Me.SendPropertyChanged("KDDKUMEN")
-				Me.OnKDDKUMENChanged
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NAMADOKUMEN", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
-	Public Property NAMADOKUMEN() As String
-		Get
-			Return Me._NAMADOKUMEN
-		End Get
-		Set
-			If (String.Equals(Me._NAMADOKUMEN, value) = false) Then
-				Me.OnNAMADOKUMENChanging(value)
-				Me.SendPropertyChanging
-				Me._NAMADOKUMEN = value
-				Me.SendPropertyChanged("NAMADOKUMEN")
-				Me.OnNAMADOKUMENChanged
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_MEMO", DbType:="NVarChar(MAX) NOT NULL", CanBeNull:=false)>  _
-	Public Property MEMO() As String
-		Get
-			Return Me._MEMO
-		End Get
-		Set
-			If (String.Equals(Me._MEMO, value) = false) Then
-				Me.OnMEMOChanging(value)
-				Me.SendPropertyChanging
-				Me._MEMO = value
-				Me.SendPropertyChanged("MEMO")
-				Me.OnMEMOChanged
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ISCHEKED", DbType:="Bit NOT NULL")>  _
-	Public Property ISCHEKED() As Boolean
-		Get
-			Return Me._ISCHEKED
-		End Get
-		Set
-			If ((Me._ISCHEKED = value)  _
-						= false) Then
-				Me.OnISCHEKEDChanging(value)
-				Me.SendPropertyChanging
-				Me._ISCHEKED = value
-				Me.SendPropertyChanged("ISCHEKED")
-				Me.OnISCHEKEDChanged
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDUSER", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
-	Public Property KDUSER() As String
-		Get
-			Return Me._KDUSER
-		End Get
-		Set
-			If (String.Equals(Me._KDUSER, value) = false) Then
-				Me.OnKDUSERChanging(value)
-				Me.SendPropertyChanging
-				Me._KDUSER = value
-				Me.SendPropertyChanged("KDUSER")
-				Me.OnKDUSERChanged
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="A_IDENTITASPASIEN_LIST_A_DOKUMEN", Storage:="_A_IDENTITASPASIEN_LIST", ThisKey:="KDIDENTITAS", OtherKey:="KDIDENTITAS", IsForeignKey:=true)>  _
-	Public Property A_IDENTITASPASIEN_LIST() As A_IDENTITASPASIEN_LIST
-		Get
-			Return Me._A_IDENTITASPASIEN_LIST.Entity
-		End Get
-		Set
-			Dim previousValue As A_IDENTITASPASIEN_LIST = Me._A_IDENTITASPASIEN_LIST.Entity
-			If ((Object.Equals(previousValue, value) = false)  _
-						OrElse (Me._A_IDENTITASPASIEN_LIST.HasLoadedOrAssignedValue = false)) Then
-				Me.SendPropertyChanging
-				If ((previousValue Is Nothing)  _
-							= false) Then
-					Me._A_IDENTITASPASIEN_LIST.Entity = Nothing
-					previousValue.A_DOKUMENs.Remove(Me)
-				End If
-				Me._A_IDENTITASPASIEN_LIST.Entity = value
-				If ((value Is Nothing)  _
-							= false) Then
-					value.A_DOKUMENs.Add(Me)
-					Me._KDIDENTITAS = value.KDIDENTITAS
-				Else
-					Me._KDIDENTITAS = CType(Nothing, Integer)
-				End If
-				Me.SendPropertyChanged("A_IDENTITASPASIEN_LIST")
-			End If
-		End Set
-	End Property
-	
-	Public Event PropertyChanging As PropertyChangingEventHandler Implements System.ComponentModel.INotifyPropertyChanging.PropertyChanging
-	
-	Public Event PropertyChanged As PropertyChangedEventHandler Implements System.ComponentModel.INotifyPropertyChanged.PropertyChanged
-	
-	Protected Overridable Sub SendPropertyChanging()
-		If ((Me.PropertyChangingEvent Is Nothing)  _
-					= false) Then
-			RaiseEvent PropertyChanging(Me, emptyChangingEventArgs)
-		End If
-	End Sub
-	
-	Protected Overridable Sub SendPropertyChanged(ByVal propertyName As [String])
-		If ((Me.PropertyChangedEvent Is Nothing)  _
-					= false) Then
-			RaiseEvent PropertyChanged(Me, New PropertyChangedEventArgs(propertyName))
-		End If
-	End Sub
-End Class
-
 <Global.System.Data.Linq.Mapping.TableAttribute(Name:="dbo.R_CPPT_RACIKAN_TEMPLATE")>  _
 Partial Public Class R_CPPT_RACIKAN_TEMPLATE
 	Implements System.ComponentModel.INotifyPropertyChanging, System.ComponentModel.INotifyPropertyChanged
@@ -271693,6 +271440,282 @@ Partial Public Class S_DIGITAL_KETERANGANKEMATIAN
 				If ((value Is Nothing)  _
 							= false) Then
 					value.S_DIGITAL_KETERANGANKEMATIANs.Add(Me)
+					Me._KDIDENTITAS = value.KDIDENTITAS
+				Else
+					Me._KDIDENTITAS = CType(Nothing, Integer)
+				End If
+				Me.SendPropertyChanged("A_IDENTITASPASIEN_LIST")
+			End If
+		End Set
+	End Property
+	
+	Public Event PropertyChanging As PropertyChangingEventHandler Implements System.ComponentModel.INotifyPropertyChanging.PropertyChanging
+	
+	Public Event PropertyChanged As PropertyChangedEventHandler Implements System.ComponentModel.INotifyPropertyChanged.PropertyChanged
+	
+	Protected Overridable Sub SendPropertyChanging()
+		If ((Me.PropertyChangingEvent Is Nothing)  _
+					= false) Then
+			RaiseEvent PropertyChanging(Me, emptyChangingEventArgs)
+		End If
+	End Sub
+	
+	Protected Overridable Sub SendPropertyChanged(ByVal propertyName As [String])
+		If ((Me.PropertyChangedEvent Is Nothing)  _
+					= false) Then
+			RaiseEvent PropertyChanged(Me, New PropertyChangedEventArgs(propertyName))
+		End If
+	End Sub
+End Class
+
+<Global.System.Data.Linq.Mapping.TableAttribute(Name:="dbo.A_DOKUMEN")>  _
+Partial Public Class A_DOKUMEN
+	Implements System.ComponentModel.INotifyPropertyChanging, System.ComponentModel.INotifyPropertyChanged
+	
+	Private Shared emptyChangingEventArgs As PropertyChangingEventArgs = New PropertyChangingEventArgs(String.Empty)
+	
+	Private _DATECREATED As Date
+	
+	Private _DATEUPDATED As Date
+	
+	Private _KDIDENTITAS As Integer
+	
+	Private _KDDKUMEN As String
+	
+	Private _NAMADOKUMEN As String
+	
+	Private _MEMO As String
+	
+	Private _ISCHEKED As Boolean
+	
+	Private _KDUSER As String
+	
+	Private _ISDELETE As Boolean
+	
+	Private _A_IDENTITASPASIEN_LIST As EntityRef(Of A_IDENTITASPASIEN_LIST)
+	
+    #Region "Extensibility Method Definitions"
+    Partial Private Sub OnLoaded()
+    End Sub
+    Partial Private Sub OnValidate(action As System.Data.Linq.ChangeAction)
+    End Sub
+    Partial Private Sub OnCreated()
+    End Sub
+    Partial Private Sub OnDATECREATEDChanging(value As Date)
+    End Sub
+    Partial Private Sub OnDATECREATEDChanged()
+    End Sub
+    Partial Private Sub OnDATEUPDATEDChanging(value As Date)
+    End Sub
+    Partial Private Sub OnDATEUPDATEDChanged()
+    End Sub
+    Partial Private Sub OnKDIDENTITASChanging(value As Integer)
+    End Sub
+    Partial Private Sub OnKDIDENTITASChanged()
+    End Sub
+    Partial Private Sub OnKDDKUMENChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDDKUMENChanged()
+    End Sub
+    Partial Private Sub OnNAMADOKUMENChanging(value As String)
+    End Sub
+    Partial Private Sub OnNAMADOKUMENChanged()
+    End Sub
+    Partial Private Sub OnMEMOChanging(value As String)
+    End Sub
+    Partial Private Sub OnMEMOChanged()
+    End Sub
+    Partial Private Sub OnISCHEKEDChanging(value As Boolean)
+    End Sub
+    Partial Private Sub OnISCHEKEDChanged()
+    End Sub
+    Partial Private Sub OnKDUSERChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDUSERChanged()
+    End Sub
+    Partial Private Sub OnISDELETEChanging(value As Boolean)
+    End Sub
+    Partial Private Sub OnISDELETEChanged()
+    End Sub
+    #End Region
+	
+	Public Sub New()
+		MyBase.New
+		Me._A_IDENTITASPASIEN_LIST = CType(Nothing, EntityRef(Of A_IDENTITASPASIEN_LIST))
+		OnCreated
+	End Sub
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DATECREATED", DbType:="SmallDateTime NOT NULL")>  _
+	Public Property DATECREATED() As Date
+		Get
+			Return Me._DATECREATED
+		End Get
+		Set
+			If ((Me._DATECREATED = value)  _
+						= false) Then
+				Me.OnDATECREATEDChanging(value)
+				Me.SendPropertyChanging
+				Me._DATECREATED = value
+				Me.SendPropertyChanged("DATECREATED")
+				Me.OnDATECREATEDChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DATEUPDATED", DbType:="SmallDateTime NOT NULL")>  _
+	Public Property DATEUPDATED() As Date
+		Get
+			Return Me._DATEUPDATED
+		End Get
+		Set
+			If ((Me._DATEUPDATED = value)  _
+						= false) Then
+				Me.OnDATEUPDATEDChanging(value)
+				Me.SendPropertyChanging
+				Me._DATEUPDATED = value
+				Me.SendPropertyChanged("DATEUPDATED")
+				Me.OnDATEUPDATEDChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDIDENTITAS", DbType:="Int NOT NULL")>  _
+	Public Property KDIDENTITAS() As Integer
+		Get
+			Return Me._KDIDENTITAS
+		End Get
+		Set
+			If ((Me._KDIDENTITAS = value)  _
+						= false) Then
+				If Me._A_IDENTITASPASIEN_LIST.HasLoadedOrAssignedValue Then
+					Throw New System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException()
+				End If
+				Me.OnKDIDENTITASChanging(value)
+				Me.SendPropertyChanging
+				Me._KDIDENTITAS = value
+				Me.SendPropertyChanged("KDIDENTITAS")
+				Me.OnKDIDENTITASChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDDKUMEN", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false, IsPrimaryKey:=true)>  _
+	Public Property KDDKUMEN() As String
+		Get
+			Return Me._KDDKUMEN
+		End Get
+		Set
+			If (String.Equals(Me._KDDKUMEN, value) = false) Then
+				Me.OnKDDKUMENChanging(value)
+				Me.SendPropertyChanging
+				Me._KDDKUMEN = value
+				Me.SendPropertyChanged("KDDKUMEN")
+				Me.OnKDDKUMENChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NAMADOKUMEN", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property NAMADOKUMEN() As String
+		Get
+			Return Me._NAMADOKUMEN
+		End Get
+		Set
+			If (String.Equals(Me._NAMADOKUMEN, value) = false) Then
+				Me.OnNAMADOKUMENChanging(value)
+				Me.SendPropertyChanging
+				Me._NAMADOKUMEN = value
+				Me.SendPropertyChanged("NAMADOKUMEN")
+				Me.OnNAMADOKUMENChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_MEMO", DbType:="NVarChar(MAX) NOT NULL", CanBeNull:=false)>  _
+	Public Property MEMO() As String
+		Get
+			Return Me._MEMO
+		End Get
+		Set
+			If (String.Equals(Me._MEMO, value) = false) Then
+				Me.OnMEMOChanging(value)
+				Me.SendPropertyChanging
+				Me._MEMO = value
+				Me.SendPropertyChanged("MEMO")
+				Me.OnMEMOChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ISCHEKED", DbType:="Bit NOT NULL")>  _
+	Public Property ISCHEKED() As Boolean
+		Get
+			Return Me._ISCHEKED
+		End Get
+		Set
+			If ((Me._ISCHEKED = value)  _
+						= false) Then
+				Me.OnISCHEKEDChanging(value)
+				Me.SendPropertyChanging
+				Me._ISCHEKED = value
+				Me.SendPropertyChanged("ISCHEKED")
+				Me.OnISCHEKEDChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDUSER", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property KDUSER() As String
+		Get
+			Return Me._KDUSER
+		End Get
+		Set
+			If (String.Equals(Me._KDUSER, value) = false) Then
+				Me.OnKDUSERChanging(value)
+				Me.SendPropertyChanging
+				Me._KDUSER = value
+				Me.SendPropertyChanged("KDUSER")
+				Me.OnKDUSERChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ISDELETE", DbType:="Bit NOT NULL")>  _
+	Public Property ISDELETE() As Boolean
+		Get
+			Return Me._ISDELETE
+		End Get
+		Set
+			If ((Me._ISDELETE = value)  _
+						= false) Then
+				Me.OnISDELETEChanging(value)
+				Me.SendPropertyChanging
+				Me._ISDELETE = value
+				Me.SendPropertyChanged("ISDELETE")
+				Me.OnISDELETEChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="A_IDENTITASPASIEN_LIST_A_DOKUMEN", Storage:="_A_IDENTITASPASIEN_LIST", ThisKey:="KDIDENTITAS", OtherKey:="KDIDENTITAS", IsForeignKey:=true)>  _
+	Public Property A_IDENTITASPASIEN_LIST() As A_IDENTITASPASIEN_LIST
+		Get
+			Return Me._A_IDENTITASPASIEN_LIST.Entity
+		End Get
+		Set
+			Dim previousValue As A_IDENTITASPASIEN_LIST = Me._A_IDENTITASPASIEN_LIST.Entity
+			If ((Object.Equals(previousValue, value) = false)  _
+						OrElse (Me._A_IDENTITASPASIEN_LIST.HasLoadedOrAssignedValue = false)) Then
+				Me.SendPropertyChanging
+				If ((previousValue Is Nothing)  _
+							= false) Then
+					Me._A_IDENTITASPASIEN_LIST.Entity = Nothing
+					previousValue.A_DOKUMENs.Remove(Me)
+				End If
+				Me._A_IDENTITASPASIEN_LIST.Entity = value
+				If ((value Is Nothing)  _
+							= false) Then
+					value.A_DOKUMENs.Add(Me)
 					Me._KDIDENTITAS = value.KDIDENTITAS
 				Else
 					Me._KDIDENTITAS = CType(Nothing, Integer)

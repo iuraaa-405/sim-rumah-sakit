@@ -814,6 +814,7 @@ Public Class frmMedrekRawatNew2JalanList
                     SQL &= ",CekSudahAdaCPPT = A.MEMO "
                     'SQL &= ",CekCPPTDokter = ISNULL((SELECT TOP 1 'YA' FROM DATABASERME..S_REQ_CPPT WHERE KDCUSTOMER =  ISNULL((Z.KDCUSTOMER), '') AND FORMAT(DATE, 'yyyyMMdd') = FORMAT(GETDATE(), 'yyyyMMdd') AND PROFESI = 'DOKTER'), 'NO') "
                     'SQL &= ",CekCPPTPerawat = ISNULL((SELECT TOP 1 'YA' FROM DATABASERME..S_REQ_CPPT WHERE KDCUSTOMER =  ISNULL((Z.KDCUSTOMER), '') AND FORMAT(DATE, 'yyyyMMdd') = FORMAT(GETDATE(), 'yyyyMMdd') AND PROFESI <> 'DOKTER'), 'NO')      "
+                    SQL &= ",STATUSBED = CASE A.STATUS WHEN 'BOOKING' THEN CASE A.MEMO WHEN '' THEN A.STATUS ELSE A.MEMO END ELSE '' END "
                     SQL &= "FROM	"
                     SQL &= "M_KELASAPLICARE_DEPARTMENT_BED A	"
                     SQL &= "INNER JOIN M_DEPARTMENT BBB	"
@@ -944,6 +945,7 @@ Public Class frmMedrekRawatNew2JalanList
                     'SQL &= ",KodeDPJPKeLima = ISNULL((SELECT AA.KDDOCTOR_KEPADA FROM I_TRACKING_KDDOCTOR AA WHERE A.KDPENDAFTARAN = AA.KDREG AND AA.SEQ = 5), '') "
                     'SQL &= ",CekCPPTDokter = ISNULL((SELECT TOP 1 'YA' FROM DATABASERME..S_REQ_CPPT WHERE KDCUSTOMER = B.KDCUSTOMER AND FORMAT(DATE, 'yyyyMMdd') = FORMAT(GETDATE(), 'yyyyMMdd') AND PROFESI = 'DOKTER'), 'NO') "
                     'SQL &= ",CekCPPTPerawat = ISNULL((SELECT TOP 1 'YA' FROM DATABASERME..S_REQ_CPPT WHERE KDCUSTOMER = B.KDCUSTOMER AND FORMAT(DATE, 'yyyyMMdd') = FORMAT(GETDATE(), 'yyyyMMdd') AND PROFESI <> 'DOKTER'), 'NO') "
+                    SQL &= ",STATUSBED = '' "
                     SQL &= "FROM "
                     SQL &= "S_PENDAFTARAN_KUNJUNGAN A "
                     SQL &= "INNER JOIN S_PENDAFTARAN_H B "
@@ -1289,6 +1291,12 @@ Public Class frmMedrekRawatNew2JalanList
                 grvListPasien.Columns("KDPENDAFTARAN").VisibleIndex = -1
                 grvListPasien.Columns("KDKELASRAWAT").VisibleIndex = -1
                 grvListPasien.Columns("CATEGORY").VisibleIndex = -1
+
+                Try
+                    grvListPasien.Columns("STATUSBED").VisibleIndex = -1
+                Catch ex As Exception
+
+                End Try
             End If
         Catch ex As Exception
             SplashScreenManager.CloseForm(False)
@@ -3824,18 +3832,22 @@ Public Class frmMedrekRawatNew2JalanList
                     End If
                 End If
             Else
-                If grvListPasien.GetRowCellValue(e.RowHandle, "Keterangan") <> "TERISI" Then
-
+                '
+                If grvListPasien.GetRowCellValue(e.RowHandle, "STATUSBED") <> "" Then
+                    e.Appearance.BackColor = Color.Aqua
                 Else
-                    If grvListPasien.GetRowCellValue(e.RowHandle, "CekSudahAdaCPPT") = "DOKTER" & Now.ToString("yyyyMMdd") Then
-                        e.Appearance.BackColor = Color.LawnGreen
+                    If grvListPasien.GetRowCellValue(e.RowHandle, "Keterangan") <> "TERISI" Then
+
                     Else
-                        If grvListPasien.GetRowCellValue(e.RowHandle, "CekSudahAdaCPPT") = "PERAWAT" & Now.ToString("yyyyMMdd") Then
-                            e.Appearance.BackColor = Color.Orange
+                        If grvListPasien.GetRowCellValue(e.RowHandle, "CekSudahAdaCPPT") = "DOKTER" & Now.ToString("yyyyMMdd") Then
+                            e.Appearance.BackColor = Color.LawnGreen
+                        Else
+                            If grvListPasien.GetRowCellValue(e.RowHandle, "CekSudahAdaCPPT") = "PERAWAT" & Now.ToString("yyyyMMdd") Then
+                                e.Appearance.BackColor = Color.Orange
+                            End If
                         End If
                     End If
                 End If
-
             End If
         End If
     End Sub
@@ -8187,9 +8199,14 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= ",NAMADOKUMEN = 'ASESMEN AWAL KEPERAWATAN IGD' "
             SQL &= ",KODE = A.KDASESMEN "
             SQL &= ",TANGGAL = A.DATE "
+            SQL &= ",TUJUAN = C.NAME_DISPLAY "
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
             SQL &= "S_DIGITAL_IGD_02_NEW A "
+            SQL &= "INNER JOIN DATABASERS..S_PENDAFTARAN_H B "
+            SQL &= "ON A.KDPENDAFTARAN = B.KDPENDAFTARAN "
+            SQL &= "INNER JOIN DATABASERS..M_DEPARTMENT C "
+            SQL &= "ON B.KDDEPARTMENT = C.KDDEPARTMENT "
             SQL &= "WHERE A.KDCUSTOMER = '" & NoRM & "' "
             SQL &= "AND A.ISDELETE = 0 "
 
@@ -8200,6 +8217,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= ",NAMADOKUMEN = 'ASESMEN KEBIDANAN PONEK' "
             SQL &= ",KODE = A.KDASESMEN "
             SQL &= ",TANGGAL = A.DATE "
+            SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
             SQL &= "S_DIGITAL_IGD_03 A "
@@ -8215,6 +8233,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= ",NAMADOKUMEN = 'LAPORAN PERSALINAN' "
             SQL &= ",KODE = A.KDLAPROANPERSALINAN "
             SQL &= ",TANGGAL = A.DATE "
+            SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
             SQL &= "S_DIGITAL_LAPORANPERSALINAN A "
@@ -8230,6 +8249,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= ",NAMADOKUMEN = 'SKRINNING DAN EDUKASI GIZI' "
             SQL &= ",KODE = A.KDASESMEN "
             SQL &= ",TANGGAL = A.DATE "
+            SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
             SQL &= "S_DIGITAL_RI_20 A "
@@ -8245,9 +8265,14 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= ",NAMADOKUMEN = 'ASESMEN AWAL KEPERAWATAN RAWAT INAP' "
             SQL &= ",KODE = A.KDKUNJUNGAN "
             SQL &= ",TANGGAL = A.DATECREATED "
+            SQL &= ",TUJUAN =  C.NAME_DISPLAY "
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
             SQL &= "S_DIGITAL_RI_38 A "
+            SQL &= "INNER JOIN DATABASERS..S_PENDAFTARAN_H B "
+            SQL &= "ON A.KDKUNJUNGAN = B.KDPENDAFTARAN "
+            SQL &= "INNER JOIN DATABASERS..M_DEPARTMENT C "
+            SQL &= "ON B.KDDEPARTMENT = C.KDDEPARTMENT "
             SQL &= "WHERE A.KDCUSTOMER = '" & NoRM & "' "
             'SQL &= "AND A.ISDELETE = 0 "
 
@@ -8258,6 +8283,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= ",NAMADOKUMEN = 'ASESMEN AWAL KEPERAWATAN RAWAT JALAN' "
             SQL &= ",KODE = A.KDKUNJUNGAN "
             SQL &= ",TANGGAL = A.DATECREATED "
+            SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
             SQL &= "S_DIGITAL_ASKEP_RAWATJALAN A "
@@ -8272,6 +8298,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= ",NAMADOKUMEN = 'PROTOKOL HEMODIALISA' "
             SQL &= ",KODE = A.KDKUNJUNGAN "
             SQL &= ",TANGGAL = A.DATE "
+            SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
             SQL &= "S_DIGITAL_PROTOKOLHD A "
@@ -8286,6 +8313,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= ",NAMADOKUMEN = 'SURAT KETERANGAN HEMODIALISA' "
             SQL &= ",KODE = A.KDKUNJUNGAN "
             SQL &= ",TANGGAL = A.DATE "
+            SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
             SQL &= "S_DIGITAL_SUKET_HD A "
@@ -8300,9 +8328,14 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= ",NAMADOKUMEN = 'ASESMEN KEPERAWATAN PASIEN HEMODIALISA' "
             SQL &= ",KODE = A.KDKUNJUNGAN "
             SQL &= ",TANGGAL = A.DATE "
+            SQL &= ",TUJUAN = C.NAME_DISPLAY "
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
             SQL &= "S_DIGITAL_RJ_38 A "
+            SQL &= "INNER JOIN DATABASERS..S_PENDAFTARAN_H B "
+            SQL &= "ON A.KDKUNJUNGAN = B.KDPENDAFTARAN "
+            SQL &= "INNER JOIN DATABASERS..M_DEPARTMENT C "
+            SQL &= "ON B.KDDEPARTMENT = C.KDDEPARTMENT "
             SQL &= "WHERE A.KDUSER_SIGNATURE = '" & NoRM & "' "
 
             SQL &= "UNION "
@@ -8312,6 +8345,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= ",NAMADOKUMEN = 'LEMBAR TRIAGE' "
             SQL &= ",KODE = A.KDKUNJUNGAN "
             SQL &= ",TANGGAL = A.DATE "
+            SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
             SQL &= "S_DIGITAL_TRIAGE A "
@@ -8326,13 +8360,13 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= ",NAMADOKUMEN = 'GENERAL ICU' "
             SQL &= ",KODE = A.KDGENERALICU "
             SQL &= ",TANGGAL = A.TGLMASUKICU "
+            SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
             SQL &= "S_GENERALICU_H A "
             SQL &= "INNER JOIN A_IDENTITASPASIEN_LIST B "
             SQL &= "ON A.KDIDENTITAS = B.KDIDENTITAS "
             SQL &= "WHERE B.KDCUSTOMER = '" & NoRM & "' "
-
 
             SQL &= "UNION "
 
@@ -8341,13 +8375,15 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= ",A.NAMADOKUMEN "
             SQL &= ",KODE = A.KDDKUMEN "
             SQL &= ",TANGGAL = A.DATECREATED "
+            SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
             SQL &= "A_DOKUMEN A "
             SQL &= "INNER JOIN A_IDENTITASPASIEN_LIST B "
             SQL &= "ON A.KDIDENTITAS = B.KDIDENTITAS "
             SQL &= "WHERE B.KDCUSTOMER = '" & NoRM & "' "
-
+            SQL &= "AND A.KDDKUMEN NOT LIKE '%MEDIS%' "
+            SQL &= "AND A.ISDELETE = 0 "
 
             oComm.Connection = oConn
             oComm.CommandText = SQL
@@ -8388,6 +8424,7 @@ Public Class frmMedrekRawatNew2JalanList
 
         grvAsesmenPerawat_Transaksi.Columns("KODE").Visible = False
         grvAsesmenPerawat_Transaksi.Columns("FORMULIR").Visible = False
+        grvAsesmenPerawat_Transaksi.Columns("NAMADOKUMEN").Caption = "NAMA FORMULIR"
         grvAsesmenPerawat_Transaksi.BestFitColumns()
     End Sub
     Private Sub QueryAsemenKeperawatan_LoadHistoryPDF(ByVal NoRM As String)
@@ -8486,7 +8523,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "UNION "
 
             SQL &= "SELECT "
-            SQL &= "FORMULIR = 'ASESMEN AWAL KEPERAWATAN RAWAT JALAN' "
+            SQL &= "DESCRIPTION = 'ASESMEN AWAL KEPERAWATAN RAWAT JALAN' "
             SQL &= ",NAMADOKUMEN = 'ASESMEN AWAL KEPERAWATAN RAWAT JALAN' "
             SQL &= ",KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",TANGGAL = A.DATECREATED "
@@ -8500,7 +8537,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "UNION "
 
             SQL &= "SELECT "
-            SQL &= "FORMULIR = 'PROTOKOL HEMODIALISA' "
+            SQL &= "DESCRIPTION = 'PROTOKOL HEMODIALISA' "
             SQL &= ",NAMADOKUMEN = 'PROTOKOL HEMODIALISA' "
             SQL &= ",KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",TANGGAL = A.DATE "
@@ -8514,7 +8551,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "UNION "
 
             SQL &= "SELECT "
-            SQL &= "FORMULIR = 'SURAT KETERANGAN HEMODIALISA' "
+            SQL &= "DESCRIPTION = 'SURAT KETERANGAN HEMODIALISA' "
             SQL &= ",NAMADOKUMEN = 'SURAT KETERANGAN HEMODIALISA' "
             SQL &= ",KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",TANGGAL = A.DATE "
@@ -8528,7 +8565,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "UNION "
 
             SQL &= "SELECT "
-            SQL &= "FORMULIR = 'ASESMEN KEPERAWATAN PASIEN HEMODIALISA' "
+            SQL &= "DESCRIPTION = 'ASESMEN KEPERAWATAN PASIEN HEMODIALISA' "
             SQL &= ",NAMADOKUMEN = 'ASESMEN KEPERAWATAN PASIEN HEMODIALISA' "
             SQL &= ",KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",TANGGAL = A.DATE "
@@ -8540,7 +8577,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "UNION "
 
             SQL &= "SELECT "
-            SQL &= "FORMULIR = 'LEMBAR PROGRAM TERAPI' "
+            SQL &= "DESCRIPTION = 'LEMBAR PROGRAM TERAPI' "
             SQL &= ",NAMADOKUMEN = 'LEMBAR PROGRAM TERAPI' "
             SQL &= ",KDFORMULIR = A.KDCPPT "
             SQL &= ",TANGGAL = A.DATE "
@@ -8555,7 +8592,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "UNION "
 
             SQL &= "SELECT "
-            SQL &= "FORMULIR = 'LEMBAR TRIAGE' "
+            SQL &= "DESCRIPTION = 'LEMBAR TRIAGE' "
             SQL &= ",NAMADOKUMEN = 'LEMBAR TRIAGE' "
             SQL &= ",KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",TANGGAL = A.DATE "
@@ -8569,7 +8606,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "UNION "
 
             SQL &= "SELECT "
-            SQL &= "FORMULIR = 'FORMULIR GERD Q' "
+            SQL &= "DESCRIPTION = 'FORMULIR GERD Q' "
             SQL &= ",NAMADOKUMEN = 'FORMULIR GERD Q' "
             SQL &= ",KDFORMULIR = A.KDGERDQ "
             SQL &= ",TANGGAL = A.DATE "
@@ -8582,7 +8619,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "UNION "
 
             SQL &= "SELECT "
-            SQL &= "FORMULIR = 'GENERAL ICU' "
+            SQL &= "DESCRIPTION = 'GENERAL ICU' "
             SQL &= ",NAMADOKUMEN = 'GENERAL ICU' "
             SQL &= ",KDFORMULIR = A.KDGENERALICU "
             SQL &= ",TANGGAL = A.TGLMASUKICU "
@@ -8596,7 +8633,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "UNION "
 
             SQL &= "SELECT "
-            SQL &= "FORMULIR = 'FORMULIR DOKUMEN' "
+            SQL &= "DESCRIPTION = 'FORMULIR DOKUMEN' "
             SQL &= ",A.NAMADOKUMEN "
             SQL &= ",KDFORMULIR = A.KDDKUMEN "
             SQL &= ",TANGGAL = A.DATECREATED "
@@ -8606,7 +8643,8 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "INNER JOIN A_IDENTITASPASIEN_LIST B "
             SQL &= "ON A.KDIDENTITAS = B.KDIDENTITAS "
             SQL &= "WHERE B.KDCUSTOMER = '" & NoRM & "' "
-
+            SQL &= "AND A.KDDKUMEN NOT LIKE '%MEDIS%' "
+            SQL &= "AND A.ISDELETE = 0 "
 
             oComm.Connection = oConn
             oComm.CommandText = SQL
@@ -8646,7 +8684,8 @@ Public Class frmMedrekRawatNew2JalanList
         Next
 
         grvAsesmenNakesPDF.Columns("KDFORMULIR").Visible = False
-        grvAsesmenNakesPDF.Columns("KDFORMULIR").Visible = False
+        grvAsesmenNakesPDF.Columns("DESCRIPTION").Visible = False
+        grvAsesmenNakesPDF.Columns("NAMADOKUMEN").Caption = "NAMA FORMULIR"
         grvAsesmenNakesPDF.BestFitColumns()
     End Sub
     Private Sub xtraReportAsesmenAwalPerawatIGD(ByVal Kode As String)
@@ -8655,7 +8694,7 @@ Public Class frmMedrekRawatNew2JalanList
 
             SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
 
-            SplashScreenManager.Default.SetWaitFormCaption("Processing data Asesmen Awal Nakes.....")
+            SplashScreenManager.Default.SetWaitFormCaption("Processing data Nakes.....")
 
             Dim dataList As New List(Of Byte())
             Dim Alamat As String = FolderSimpan & Kode & Now.ToString("yyyyMMddHHmmss") & ".pdf"
@@ -8689,7 +8728,7 @@ Public Class frmMedrekRawatNew2JalanList
 
             SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
 
-            SplashScreenManager.Default.SetWaitFormCaption("Processing data Asesmen Awal Nakes.....")
+            SplashScreenManager.Default.SetWaitFormCaption("Processing data Nakes.....")
 
             Dim dataList As New List(Of Byte())
             Dim Alamat As String = FolderSimpan & Kode & Now.ToString("yyyyMMddHHmmss") & ".pdf"
@@ -8717,13 +8756,13 @@ Public Class frmMedrekRawatNew2JalanList
             MsgBox("Cetak Asesmen Awal Nakes" & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
         End Try
     End Sub
-    Private Sub xtraReportDokumen(ByVal Kode As String, ByVal namadokumen As String)
+    Private Sub xtraReportDokumen(ByVal Kode As String)
         Try
             PdfViewerAsesmenNakes.CloseDocument()
 
             SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
 
-            SplashScreenManager.Default.SetWaitFormCaption("Processing data Asesmen Awal Nakes.....")
+            SplashScreenManager.Default.SetWaitFormCaption("Processing data Nakes.....")
 
             Dim dataList As New List(Of Byte())
             Dim Alamat As String = FolderSimpan & Kode & Now.ToString("yyyyMMddHHmmss") & ".pdf"
@@ -8771,7 +8810,7 @@ Public Class frmMedrekRawatNew2JalanList
 
             SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
 
-            SplashScreenManager.Default.SetWaitFormCaption("Processing data Asesmen Awal Nakes.....")
+            SplashScreenManager.Default.SetWaitFormCaption("Processing data Nakes.....")
 
             Dim dataList As New List(Of Byte())
             Dim Alamat As String = FolderSimpan & Kode & Now.ToString("yyyyMMddHHmmss") & ".pdf"
@@ -8806,7 +8845,7 @@ Public Class frmMedrekRawatNew2JalanList
 
             SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
 
-            SplashScreenManager.Default.SetWaitFormCaption("Processing data Asesmen Awal Nakes.....")
+            SplashScreenManager.Default.SetWaitFormCaption("Processing data Nakes.....")
 
             Dim dataList As New List(Of Byte())
             Dim Alamat As String = FolderSimpan & Kode & Now.ToString("yyyyMMddHHmmss") & ".pdf"
@@ -8840,7 +8879,7 @@ Public Class frmMedrekRawatNew2JalanList
 
             SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
 
-            SplashScreenManager.Default.SetWaitFormCaption("Processing data Asesmen Awal Nakes.....")
+            SplashScreenManager.Default.SetWaitFormCaption("Processing data Nakes.....")
 
             Dim dataList As New List(Of Byte())
             Dim Alamat As String = FolderSimpan & Kode & Now.ToString("yyyyMMddHHmmss") & ".pdf"
@@ -8874,7 +8913,7 @@ Public Class frmMedrekRawatNew2JalanList
 
             SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
 
-            SplashScreenManager.Default.SetWaitFormCaption("Processing data Asesmen Awal Nakes.....")
+            SplashScreenManager.Default.SetWaitFormCaption("Processing data Nakes.....")
 
             Dim dataList As New List(Of Byte())
             Dim Alamat As String = FolderSimpan & Kode & Now.ToString("yyyyMMddHHmmss") & ".pdf"
@@ -8908,7 +8947,7 @@ Public Class frmMedrekRawatNew2JalanList
 
             SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
 
-            SplashScreenManager.Default.SetWaitFormCaption("Processing data Asesmen Awal Nakes.....")
+            SplashScreenManager.Default.SetWaitFormCaption("Processing data Nakes.....")
 
             Dim dataList As New List(Of Byte())
             Dim Alamat As String = FolderSimpan & Kode & Now.ToString("yyyyMMddHHmmss") & ".pdf"
@@ -8942,7 +8981,7 @@ Public Class frmMedrekRawatNew2JalanList
 
             SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
 
-            SplashScreenManager.Default.SetWaitFormCaption("Processing data Asesmen Awal Nakes.....")
+            SplashScreenManager.Default.SetWaitFormCaption("Processing data Nakes.....")
 
             Dim dataList As New List(Of Byte())
             Dim Alamat As String = FolderSimpan & Kode & Now.ToString("yyyyMMddHHmmss") & ".pdf"
@@ -8976,7 +9015,7 @@ Public Class frmMedrekRawatNew2JalanList
 
             SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
 
-            SplashScreenManager.Default.SetWaitFormCaption("Processing data Asesmen Awal Nakes.....")
+            SplashScreenManager.Default.SetWaitFormCaption("Processing data Nakes.....")
 
             Dim dataList As New List(Of Byte())
             Dim Alamat As String = FolderSimpan & Kode & Now.ToString("yyyyMMddHHmmss") & ".pdf"
@@ -9010,7 +9049,7 @@ Public Class frmMedrekRawatNew2JalanList
 
             SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
 
-            SplashScreenManager.Default.SetWaitFormCaption("Processing data Asesmen Awal Nakes.....")
+            SplashScreenManager.Default.SetWaitFormCaption("Processing data Nakes.....")
 
             Dim dataList As New List(Of Byte())
             Dim Alamat As String = FolderSimpan & Kode & Now.ToString("yyyyMMddHHmmss") & ".pdf"
@@ -9663,7 +9702,7 @@ Public Class frmMedrekRawatNew2JalanList
                     pnlAsesmenPerawat_Transaksi.Controls.Add(frmDigital_A_Dokumen)
 
                     ' Tampilkan form anak
-                    frmDigital_A_Dokumen.LoadMe(FORM_MODE.FORM_MODE_ADD, dsIdentitas.KDIDENTITAS, "")
+                    frmDigital_A_Dokumen.LoadMe(FORM_MODE.FORM_MODE_ADD, dsIdentitas.KDIDENTITAS, "", "NAKES")
                     frmDigital_A_Dokumen.Show()
                 Else
                     MsgBox("Identitas Kosong", MsgBoxStyle.Exclamation, Me.Text)
@@ -9694,6 +9733,22 @@ Public Class frmMedrekRawatNew2JalanList
         '    MsgBox("Maap Tidak dapat Rubah Silahkan Hubungi User " & grvAsesmenPerawat_Transaksi.GetFocusedRowCellValue("KDUSER"), MsgBoxStyle.Exclamation, Me.Text)
         '    Exit Sub
         'End If
+
+
+        Dim frmPesanDelete As New frmPesanDelete
+        frmPesanDelete.ShowDialog(Me)
+
+        If sPesanHapus <> "XXXXXBATALXXXXX" Then
+            Dim oDelete As New Setting.clsDelete
+
+            If oDelete.InsertData("UPDATEASESMENAWALNAKES", sUserID, grvAsesmenPerawat_Transaksi.GetFocusedRowCellValue("FORMULIR") & " " & sPesanHapus & " " & Now.ToString("dd-MM-yyyy HH:mm:ss"), grvAsesmenPerawat_Transaksi.GetFocusedRowCellValue("KODE")) = False Then
+                MsgBox("Maap Insert Delete Gagal", MsgBoxStyle.Exclamation, Me.Text)
+                Exit Sub
+            End If
+        Else
+            Exit Sub
+        End If
+
 
         pnlAsesmenKeperawatan_pic.Dock = DockStyle.None
 
@@ -10081,7 +10136,7 @@ Public Class frmMedrekRawatNew2JalanList
                     pnlAsesmenPerawat_Transaksi.Controls.Add(frmDigital_A_Dokumen)
 
                     ' Tampilkan form anak
-                    frmDigital_A_Dokumen.LoadMe(FORM_MODE.FORM_MODE_EDIT, dsDokumen.KDIDENTITAS, dsDokumen.KDDKUMEN)
+                    frmDigital_A_Dokumen.LoadMe(FORM_MODE.FORM_MODE_EDIT, dsDokumen.KDIDENTITAS, dsDokumen.KDDKUMEN, "NAKES")
                     frmDigital_A_Dokumen.Show()
                 End If
 
@@ -10111,6 +10166,7 @@ Public Class frmMedrekRawatNew2JalanList
                 Dim oDigital As New Digital.clsDigital_IGD_02
                 oDigital.UpdateDelete(grvAsesmenPerawat_Transaksi.GetFocusedRowCellValue("KODE"), sUserID)
                 XtraTabControl1_SelectedPageChanged()
+                tabControlList_SelectedPageChanged()
             End If
         ElseIf grvAsesmenPerawat_Transaksi.GetFocusedRowCellValue("FORMULIR") = "ASESMEN KEBIDANAN VONEK" Then
             Dim frmPesanDelete As New frmPesanDelete
@@ -10120,6 +10176,7 @@ Public Class frmMedrekRawatNew2JalanList
                 Dim oDigital As New Digital.clsDigital_IGD_03
                 oDigital.UpdateDelete(grvAsesmenPerawat_Transaksi.GetFocusedRowCellValue("KODE"), sUserID)
                 XtraTabControl1_SelectedPageChanged()
+                tabControlList_SelectedPageChanged()
             End If
         ElseIf grvAsesmenPerawat_Transaksi.GetFocusedRowCellValue("FORMULIR") = "LAPORAN PERSALINAN" Then
             Dim frmPesanDelete As New frmPesanDelete
@@ -10129,6 +10186,7 @@ Public Class frmMedrekRawatNew2JalanList
                 Dim oDigital As New EMedrek.clsLaporanPersalinan
                 oDigital.UpdateDelete(grvAsesmenPerawat_Transaksi.GetFocusedRowCellValue("KODE"), sUserID)
                 XtraTabControl1_SelectedPageChanged()
+                tabControlList_SelectedPageChanged()
             End If
         ElseIf grvAsesmenPerawat_Transaksi.GetFocusedRowCellValue("FORMULIR") = "SKRINNING DAN EDUKASI GIZI" Then
             Dim frmPesanDelete As New frmPesanDelete
@@ -10138,6 +10196,17 @@ Public Class frmMedrekRawatNew2JalanList
                 Dim oDigital As New Digital.clsDigital_RI_20
                 oDigital.DeleteData(grvAsesmenPerawat_Transaksi.GetFocusedRowCellValue("KODE"))
                 XtraTabControl1_SelectedPageChanged()
+                tabControlList_SelectedPageChanged()
+            End If
+        ElseIf grvAsesmenPerawat_Transaksi.GetFocusedRowCellValue("FORMULIR") = "FORMULIR DOKUMEN" Then
+            Dim frmPesanDelete As New frmPesanDelete
+            frmPesanDelete.ShowDialog(Me)
+
+            If sPesanHapus <> "XXXXXBATALXXXXX" Then
+                Dim oDigital As New Digital.clsDigital_A_Dokumen
+                oDigital.DeleteData(grvAsesmenPerawat_Transaksi.GetFocusedRowCellValue("KODE"), sUserID)
+                XtraTabControl1_SelectedPageChanged()
+                tabControlList_SelectedPageChanged()
             End If
         End If
     End Sub
@@ -10222,7 +10291,7 @@ Public Class frmMedrekRawatNew2JalanList
             ElseIf grvAsesmenNakesPDF.GetFocusedRowCellValue("DESCRIPTION") = "GENERAL ICU" Then
                 xtraReportGeneralICU(grvAsesmenNakesPDF.GetFocusedRowCellValue("KDFORMULIR"))
             ElseIf grvAsesmenNakesPDF.GetFocusedRowCellValue("DESCRIPTION") = "FORMULIR DOKUMEN" Then
-                xtraReportDokumen(grvAsesmenNakesPDF.GetFocusedRowCellValue("KDFORMULIR"), grvAsesmenNakesPDF.GetFocusedRowCellValue("NAMADOKUMEN"))
+                xtraReportDokumen(grvAsesmenNakesPDF.GetFocusedRowCellValue("KDFORMULIR"))
             End If
         Catch oErr As Exception
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
@@ -10259,12 +10328,17 @@ Public Class frmMedrekRawatNew2JalanList
             SQL = "SELECT "
             SQL &= "KDFORMULIR = A.KODE "
             SQL &= ",DESCRIPTION = 'ASESMEN AWAL MEDIS IGD' "
+            SQL &= ",NAMAFORMULIR = 'ASESMEN AWAL MEDIS IGD' "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",A.KDPENDAFTARAN "
-            SQL &= ",TUJUAN = 'IGD' "
+            SQL &= ",TUJUAN = C.NAME_DISPLAY"
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
             SQL &= "S_DIGITAL_IGD_01 A "
+            SQL &= "INNER JOIN DATABASERS..S_PENDAFTARAN_H B "
+            SQL &= "ON A.KDPENDAFTARAN = B.KDPENDAFTARAN "
+            SQL &= "INNER JOIN DATABASERS..M_DEPARTMENT C "
+            SQL &= "ON B.KDDEPARTMENT = C.KDDEPARTMENT "
             SQL &= "WHERE A.KDCUSTOMER = '" & NoRM & "' "
             SQL &= "AND A.ISDELETE = 0 "
 
@@ -10273,6 +10347,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = B.KDREG "
             SQL &= ",DESCRIPTION = 'RESUME RAWAT INAP' "
+            SQL &= ",NAMAFORMULIR = 'RESUME RAWAT INAP' "
             SQL &= ",TANGGAL = B.TANGGALMASUK "
             SQL &= ",KDPENDAFTARAN = B.KDREG "
             SQL &= ",TUJUAN = A.KDDEPARTMENT_NAMA "
@@ -10288,12 +10363,17 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDLAPORANOPERASI "
             SQL &= ",DESCRIPTION = 'LAPORAN OPERASI' "
+            SQL &= ",NAMAFORMULIR = A.JENIS_OPERASI "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",A.KDPENDAFTARAN "
-            SQL &= ",TUJUAN = '-' "
+            SQL &= ",TUJUAN = C.NAME_DISPLAY"
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
             SQL &= "S_DIGITAL_OK_LAPORANOPERASI A "
+            SQL &= "INNER JOIN DATABASERS..S_PENDAFTARAN_H B "
+            SQL &= "ON A.KDPENDAFTARAN = B.KDPENDAFTARAN "
+            SQL &= "INNER JOIN DATABASERS..M_DEPARTMENT C "
+            SQL &= "ON B.KDDEPARTMENT = C.KDDEPARTMENT "
             SQL &= "WHERE A.KDCUSTOMER = '" & NoRM & "' "
             SQL &= "AND A.ISDELETE = 0 "
 
@@ -10302,12 +10382,17 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDLAPORANTINDAKAN "
             SQL &= ",DESCRIPTION = 'LAPORAN TINDAKAN' "
+            SQL &= ",NAMAFORMULIR = A.JENIS_OPERASI "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",A.KDPENDAFTARAN "
-            SQL &= ",TUJUAN = '-' "
+            SQL &= ",TUJUAN = C.NAME_DISPLAY"
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
             SQL &= "S_DIGITAL_OK_LAPORANTINDAKAN A "
+            SQL &= "INNER JOIN DATABASERS..S_PENDAFTARAN_H B "
+            SQL &= "ON A.KDPENDAFTARAN = B.KDPENDAFTARAN "
+            SQL &= "INNER JOIN DATABASERS..M_DEPARTMENT C "
+            SQL &= "ON B.KDDEPARTMENT = C.KDDEPARTMENT "
             SQL &= "WHERE A.KDCUSTOMER = '" & NoRM & "' "
             SQL &= "AND A.ISDELETE = '0' "
 
@@ -10316,12 +10401,17 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDREG "
             SQL &= ",DESCRIPTION = 'CATATAN MEDIS AWAL RAWAT INAP DAN DISCHARGE PLANNING' "
+            SQL &= ",NAMAFORMULIR = 'CATATAN MEDIS AWAL RAWAT INAP DAN DISCHARGE PLANNING' "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",KDPENDAFTARAN = A.KDREG "
-            SQL &= ",TUJUAN = A.ANAMNESIS_04 "
+            SQL &= ",TUJUAN = C.NAME_DISPLAY"
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
             SQL &= "S_DIGITAL_RI_13 A "
+            SQL &= "INNER JOIN DATABASERS..S_PENDAFTARAN_H B "
+            SQL &= "ON A.KDREG = B.KDPENDAFTARAN "
+            SQL &= "INNER JOIN DATABASERS..M_DEPARTMENT C "
+            SQL &= "ON B.KDDEPARTMENT = C.KDDEPARTMENT "
             SQL &= "WHERE A.KDCUSTOMER = '" & NoRM & "' "
             SQL &= "AND A.ISDELETE = 0 "
 
@@ -10330,12 +10420,17 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KODE "
             SQL &= ",DESCRIPTION = 'OK - KARTU ANASTESI A' "
+            SQL &= ",NAMAFORMULIR = 'OK - KARTU ANASTESI A' "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",KDPENDAFTARAN = A.KDPENDAFTARAN "
-            SQL &= ",TUJUAN = '' "
+            SQL &= ",TUJUAN = C.NAME_DISPLAY"
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
             SQL &= "S_DIGITAL_OK_KARTU_ANESTESI_A A "
+            SQL &= "INNER JOIN DATABASERS..S_PENDAFTARAN_KUNJUNGAN B "
+            SQL &= "ON A.KDPENDAFTARAN = B.KDKUNJUNGAN "
+            SQL &= "INNER JOIN DATABASERS..M_DEPARTMENT C "
+            SQL &= "ON B.KDDEPARTMENT = C.KDDEPARTMENT "
             SQL &= "WHERE A.KDCUSTOMER = '" & NoRM & "' "
             SQL &= "AND A.ISDELETE = 0 "
 
@@ -10344,12 +10439,17 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KODE "
             SQL &= ",DESCRIPTION = 'OK - KARTU ANASTESI B' "
+            SQL &= ",NAMAFORMULIR = 'OK - KARTU ANASTESI B' "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",KDPENDAFTARAN = A.KDPENDAFTARAN "
-            SQL &= ",TUJUAN = '' "
+            SQL &= ",TUJUAN = C.NAME_DISPLAY"
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
             SQL &= "S_DIGITAL_OK_KARTU_ANESTESI_B A "
+            SQL &= "INNER JOIN DATABASERS..S_PENDAFTARAN_KUNJUNGAN B "
+            SQL &= "ON A.KDPENDAFTARAN = B.KDKUNJUNGAN "
+            SQL &= "INNER JOIN DATABASERS..M_DEPARTMENT C "
+            SQL &= "ON B.KDDEPARTMENT = C.KDDEPARTMENT "
             SQL &= "WHERE A.KDCUSTOMER = '" & NoRM & "' "
             SQL &= "AND A.ISDELETE = 0 "
 
@@ -10358,6 +10458,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",DESCRIPTION = 'ASESMEN AWAL MEDIS PASIEN PARU' "
+            SQL &= ",NAMAFORMULIR = 'ASESMEN AWAL MEDIS PASIEN PARU' "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",KDPENDAFTARAN = A.KDKUNJUNGAN "
             SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
@@ -10374,6 +10475,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",DESCRIPTION = 'ASESMEN AWAL MEDIS PASIEN GIZI' "
+            SQL &= ",NAMAFORMULIR = 'ASESMEN AWAL MEDIS PASIEN GIZI' "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",KDPENDAFTARAN = A.KDKUNJUNGAN "
             SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
@@ -10390,6 +10492,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",DESCRIPTION = 'ASESMEN AWAL MEDIS PASIEN PENYAKIT DALAM' "
+            SQL &= ",NAMAFORMULIR = 'ASESMEN AWAL MEDIS PASIEN PENYAKIT DALAM' "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",KDPENDAFTARAN = A.KDKUNJUNGAN "
             SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
@@ -10405,6 +10508,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",DESCRIPTION = 'ASESMEN AWAL MEDIS PASIEN BEDAH' "
+            SQL &= ",NAMAFORMULIR =  'ASESMEN AWAL MEDIS PASIEN BEDAH' "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",KDPENDAFTARAN = A.KDKUNJUNGAN "
             SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
@@ -10420,6 +10524,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",DESCRIPTION = 'ASESMEN AWAL MEDIS PASIEN JANTUNG' "
+            SQL &= ",NAMAFORMULIR = 'ASESMEN AWAL MEDIS PASIEN JANTUNG' "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",KDPENDAFTARAN = A.KDKUNJUNGAN "
             SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
@@ -10435,6 +10540,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",DESCRIPTION = 'ASESMEN AWAL MEDIS PASIEN NEUROLOGI' "
+            SQL &= ",NAMAFORMULIR = 'ASESMEN AWAL MEDIS PASIEN NEUROLOGI' "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",KDPENDAFTARAN = A.KDKUNJUNGAN "
             SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
@@ -10450,6 +10556,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",DESCRIPTION = 'ASESMEN AWAL MEDIS PASIEN GIGI' "
+            SQL &= ",NAMAFORMULIR = 'ASESMEN AWAL MEDIS PASIEN GIGI' "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",KDPENDAFTARAN = A.KDKUNJUNGAN "
             SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
@@ -10465,6 +10572,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",DESCRIPTION = 'ASESMEN AWAL MEDIS PASIEN PSIKIATRIK' "
+            SQL &= ",NAMAFORMULIR = 'ASESMEN AWAL MEDIS PASIEN PSIKIATRIK' "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",KDPENDAFTARAN = A.KDKUNJUNGAN "
             SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
@@ -10480,6 +10588,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",DESCRIPTION = 'ASESMEN AWAL MEDIS PASIEN TUMBUH KEMBANG' "
+            SQL &= ",NAMAFORMULIR = 'ASESMEN AWAL MEDIS PASIEN TUMBUH KEMBANG' "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",KDPENDAFTARAN = A.KDKUNJUNGAN "
             SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
@@ -10495,6 +10604,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",DESCRIPTION = 'ASESMEN AWAL MEDIS PASIEN ANAK' "
+            SQL &= ",NAMAFORMULIR = 'ASESMEN AWAL MEDIS PASIEN ANAK' "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",KDPENDAFTARAN = A.KDKUNJUNGAN "
             SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
@@ -10510,6 +10620,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",DESCRIPTION = 'ASESMEN AWAL MEDIS OBSTETRI & GYNEKOLOGI' "
+            SQL &= ",NAMAFORMULIR = 'ASESMEN AWAL MEDIS OBSTETRI & GYNEKOLOGI' "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",KDPENDAFTARAN = A.KDKUNJUNGAN "
             SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
@@ -10525,6 +10636,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",DESCRIPTION = 'ASESMEN AWAL MEDIS PASIEN KULIT DAN KELAMIN' "
+            SQL &= ",NAMAFORMULIR = 'ASESMEN AWAL MEDIS PASIEN KULIT DAN KELAMIN' "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",KDPENDAFTARAN = A.KDKUNJUNGAN "
             SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
@@ -10541,6 +10653,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",DESCRIPTION = 'ASESMEN AWAL MEDIS PASIEN MATA' "
+            SQL &= ",NAMAFORMULIR = 'ASESMEN AWAL MEDIS PASIEN MATA' "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",KDPENDAFTARAN = A.KDKUNJUNGAN "
             SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
@@ -10556,6 +10669,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",DESCRIPTION = 'ASESMEN AWAL MEDIS PASIEN THT' "
+            SQL &= ",NAMAFORMULIR = 'ASESMEN AWAL MEDIS PASIEN THT' "
             SQL &= ",TANGGAL = A.DATE_AWAL "
             SQL &= ",KDPENDAFTARAN = A.KDKUNJUNGAN "
             SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
@@ -10571,6 +10685,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",DESCRIPTION = 'ASESMEN AWAL MEDIS NEONATUS' "
+            SQL &= ",NAMAFORMULIR = 'ASESMEN AWAL MEDIS NEONATUS' "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",KDPENDAFTARAN = A.KDKUNJUNGAN "
             SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
@@ -10587,6 +10702,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",DESCRIPTION = 'UJI FUNGSI, LAYANAN & PROSEDUR KEDOKTERAN FISIK & REHABILITASI' "
+            SQL &= ",NAMAFORMULIR = 'UJI FUNGSI, LAYANAN & PROSEDUR KEDOKTERAN FISIK & REHABILITASI' "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",KDPENDAFTARAN = A.KDKUNJUNGAN "
             SQL &= ",TUJUAN = A.TUJUAN + CASE A.ISDELETE WHEN 1 THEN 'HAPUS' ELSE '' END "
@@ -10601,6 +10717,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",DESCRIPTION = 'FORMULIR CATATAN KLINIS REHABILITASI MEDIK' "
+            SQL &= ",NAMAFORMULIR = 'FORMULIR CATATAN KLINIS REHABILITASI MEDIK' "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",KDPENDAFTARAN = A.KDKUNJUNGAN "
             SQL &= ",TUJUAN = A.TUJUAN + CASE A.ISDELETE WHEN 1 THEN 'HAPUS' ELSE '' END "
@@ -10615,6 +10732,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",DESCRIPTION = 'LAYANAN KEDOKTERAN FISIK DAN REHABILITASI' "
+            SQL &= ",NAMAFORMULIR = 'LAYANAN KEDOKTERAN FISIK DAN REHABILITASI' "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",KDPENDAFTARAN = A.KDKUNJUNGAN "
             SQL &= ",TUJUAN = A.TUJUAN + CASE A.ISDELETE WHEN 1 THEN 'HAPUS' ELSE '' END "
@@ -10629,6 +10747,7 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "SELECT "
             SQL &= "KDFORMULIR = A.KDKUNJUNGAN "
             SQL &= ",DESCRIPTION = 'ASESMEN AWAL MEDIS RAWAT JALAN' "
+            SQL &= ",NAMAFORMULIR = 'ASESMEN AWAL MEDIS RAWAT JALAN' "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",KDPENDAFTARAN = A.KDKUNJUNGAN "
             SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
@@ -10638,6 +10757,24 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "INNER JOIN A_IDENTITASPASIEN_LIST B "
             SQL &= "ON A.KDIDENTITAS = B.KDIDENTITAS "
             SQL &= "WHERE B.KDCUSTOMER = '" & NoRM & "' "
+
+            SQL &= "UNION "
+
+            SQL &= "SELECT "
+            SQL &= "KDFORMULIR = A.KDDKUMEN "
+            SQL &= ",DESCRIPTION = 'FORMULIR DOKUMEN MEDIS' "
+            SQL &= ",NAMAFORMULIR = A.NAMADOKUMEN "
+            SQL &= ",TANGGAL = A.DATECREATED "
+            SQL &= ",KDPENDAFTARAN = B.KDPENDAFTARAN "
+            SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
+            SQL &= ",A.KDUSER "
+            SQL &= "FROM "
+            SQL &= "A_DOKUMEN A "
+            SQL &= "INNER JOIN A_IDENTITASPASIEN_LIST B "
+            SQL &= "ON A.KDIDENTITAS = B.KDIDENTITAS "
+            SQL &= "WHERE B.KDCUSTOMER = '" & NoRM & "' "
+            SQL &= "AND A.KDDKUMEN LIKE '%MEDIS%' "
+            SQL &= "AND A.ISDELETE = 0 "
 
 
             oComm.Connection = oConn
@@ -10678,6 +10815,9 @@ Public Class frmMedrekRawatNew2JalanList
         Next
 
         grvAsesmenMedis_Transaksi.Columns("KDFORMULIR").Visible = False
+        grvAsesmenMedis_Transaksi.Columns("KDPENDAFTARAN").Visible = False
+        grvAsesmenMedis_Transaksi.Columns("DESCRIPTION").Visible = False
+        grvAsesmenMedis_Transaksi.Columns("NAMAFORMULIR").Caption = "NAMA FORMULIR"
         grvAsesmenMedis_Transaksi.BestFitColumns()
     End Sub
     Private Sub QueryAsemenMedis_LoadHistoryPDF(ByVal NoRM As String)
@@ -11065,6 +11205,23 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "ON A.KDIDENTITAS = B.KDIDENTITAS "
             SQL &= "WHERE B.KDCUSTOMER = '" & NoRM & "' "
 
+            SQL &= "UNION "
+
+            SQL &= "SELECT "
+            SQL &= "KDFORMULIR = A.KDDKUMEN "
+            SQL &= ",DESCRIPTION = 'FORMULIR DOKUMEN MEDIS' "
+            SQL &= ",NAMAFORMULIR = A.NAMADOKUMEN "
+            SQL &= ",TANGGAL = A.DATECREATED "
+            SQL &= ",KDPENDAFTARAN = B.KDPENDAFTARAN "
+            SQL &= ",A.KDUSER "
+            SQL &= "FROM "
+            SQL &= "A_DOKUMEN A "
+            SQL &= "INNER JOIN A_IDENTITASPASIEN_LIST B "
+            SQL &= "ON A.KDIDENTITAS = B.KDIDENTITAS "
+            SQL &= "WHERE B.KDCUSTOMER = '" & NoRM & "' "
+            SQL &= "AND A.KDDKUMEN LIKE '%MEDIS%' "
+            SQL &= "AND A.ISDELETE = 0 "
+
             oComm.Connection = oConn
             oComm.CommandText = SQL
             oComm.CommandTimeout = 120
@@ -11104,6 +11261,8 @@ Public Class frmMedrekRawatNew2JalanList
 
         grvAsesmenMedis_PDF.Columns("DESCRIPTION").Visible = False
         grvAsesmenMedis_PDF.Columns("KDFORMULIR").Visible = False
+        grvAsesmenMedis_PDF.Columns("KDPENDAFTARAN").Visible = False
+        grvAsesmenMedis_PDF.Columns("NAMAFORMULIR").Caption = "NAMA FORMULIR"
         grvAsesmenMedis_PDF.BestFitColumns()
     End Sub
     Private Sub xtraReportAsesmenAwalMedisIGD(ByVal Kode As String)
@@ -11902,6 +12061,54 @@ Public Class frmMedrekRawatNew2JalanList
             MsgBox("Cetak Asesmen Medis" & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
         End Try
     End Sub
+    Private Sub xtraReportDokumenMedis(ByVal Kode As String)
+        Try
+            PdfViewerAsesmenMedis.CloseDocument()
+
+            SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
+
+            SplashScreenManager.Default.SetWaitFormCaption("Processing data Medis.....")
+
+            Dim dataList As New List(Of Byte())
+            Dim Alamat As String = FolderSimpan & Kode & Now.ToString("yyyyMMddHHmmss") & ".pdf"
+            Dim oDigital As New Digital.clsDigital_A_Dokumen
+
+            Dim ds = oDigital.GetData(Kode)
+
+            If ds IsNot Nothing Then
+                If ds.ISCHEKED = True Then
+                    Dim rpt As New xtraDokumenFormulir1
+
+                    rpt.ShowPrintMarginsWarning = False
+                    rpt.Watermark.Text = sWATERMARK
+
+                    rpt.bindingSource.DataSource = ds
+                    rpt.ExportToPdf(Alamat)
+
+                    If FileIO.FileSystem.FileExists(Alamat) Then
+                        PdfViewerAsesmenMedis.LoadDocument(Alamat)
+                    End If
+                Else
+                    Dim rpt As New xtraDokumenFormulir
+
+                    rpt.ShowPrintMarginsWarning = False
+                    rpt.Watermark.Text = sWATERMARK
+
+                    rpt.bindingSource.DataSource = ds
+                    rpt.ExportToPdf(Alamat)
+
+                    If FileIO.FileSystem.FileExists(Alamat) Then
+                        PdfViewerAsesmenMedis.LoadDocument(Alamat)
+                    End If
+                End If
+            End If
+
+            SplashScreenManager.CloseForm(False)
+        Catch oErr As Exception
+            SplashScreenManager.CloseForm(False)
+            MsgBox("Cetak Asesmen Awal Nakes" & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+        End Try
+    End Sub
     Private Sub xtraReportLaporanOperasi(ByVal Kode As String)
         Try
             PdfViewerAsesmenMedis.CloseDocument()
@@ -12287,6 +12494,9 @@ Public Class frmMedrekRawatNew2JalanList
         
         If Not frmLaporanTindakan Is Nothing Then frmLaporanOperasi.Dispose()
         frmLaporanTindakan = Nothing
+
+        If Not frmDigital_A_Dokumen Is Nothing Then frmDigital_A_Dokumen.Dispose()
+        frmDigital_A_Dokumen = Nothing
     End Sub
     Private Sub btnAsesmenMedis_Back_Click(sender As Object, e As EventArgs) Handles btnAsesmenMedis_Back.Click
         fn_EmptyAsesmenMedis()
@@ -12382,7 +12592,7 @@ Public Class frmMedrekRawatNew2JalanList
                 ElseIf grdKDFORMULIRMEDIS.Text = "RESUME RAWAT INAP"
                     Dim oDigital As New EMedrek.clsRingkasanKeluar
 
-                    Dim dsDigital = oDigital.GetData(grvAsesmenMedis_Transaksi.GetFocusedRowCellValue("Kode"))
+                    Dim dsDigital = oDigital.GetData(ds.KDPENDAFTARAN)
 
                     If dsDigital IsNot Nothing Then
                         MsgBox("Formulir Sudah dibuatkan, Silahkan lakukan Edit untuk memperbaiki", MsgBoxStyle.Exclamation, Me.Text)
@@ -13008,6 +13218,20 @@ Public Class frmMedrekRawatNew2JalanList
                         If Not frmOrderRanapNonRacikanList Is Nothing Then frmOrderRanapNonRacikanList.Dispose()
                         frmOrderRanapNonRacikanList = Nothing
                     End Try
+                ElseIf grdKDFORMULIRMEDIS.Text = "FORMULIR DOKUMEN MEDIS"
+                    pnlAsemenMedis_Transaksi.Controls.Clear()
+
+                    ' Set properti form anak
+                    frmDigital_A_Dokumen.TopLevel = False
+                    frmDigital_A_Dokumen.FormBorderStyle = FormBorderStyle.None
+                    frmDigital_A_Dokumen.Dock = DockStyle.Fill
+
+                    ' Tambahkan form anak ke panel
+                    pnlAsemenMedis_Transaksi.Controls.Add(frmDigital_A_Dokumen)
+
+                    ' Tampilkan form anak
+                    frmDigital_A_Dokumen.LoadMe(FORM_MODE.FORM_MODE_ADD, ds.KDIDENTITAS, "", "MEDIS")
+                    frmDigital_A_Dokumen.Show()
                 Else
                     MsgBox("Dokumen Belum Ada", MsgBoxStyle.Exclamation, Me.Text)
                     fn_EmptyAsesmenMedis()
@@ -13822,6 +14046,31 @@ Public Class frmMedrekRawatNew2JalanList
             Catch ex As Exception
                 MsgBox("Load Form Detail : " & vbCrLf & ex.Message, MsgBoxStyle.Exclamation, Me.Text)
             End Try
+        ElseIf grvAsesmenMedis_Transaksi.GetFocusedRowCellValue("DESCRIPTION") = "FORMULIR DOKUMEN MEDIS" Then
+            Try
+                Dim oDigital_A_Dokumen As New Digital.clsDigital_A_Dokumen
+
+                Dim dsDokumen = oDigital_A_Dokumen.GetData(grvAsesmenMedis_Transaksi.GetFocusedRowCellValue("KDFORMULIR"))
+                If dsDokumen IsNot Nothing Then
+                    ' Bersihkan konten panel
+                    pnlAsemenMedis_Transaksi.Controls.Clear()
+
+                    ' Set properti form anak
+                    frmDigital_A_Dokumen.TopLevel = False
+                    frmDigital_A_Dokumen.FormBorderStyle = FormBorderStyle.None
+                    frmDigital_A_Dokumen.Dock = DockStyle.Fill
+
+                    ' Tambahkan form anak ke panel
+                    pnlAsemenMedis_Transaksi.Controls.Add(frmDigital_A_Dokumen)
+
+                    ' Tampilkan form anak
+                    frmDigital_A_Dokumen.LoadMe(FORM_MODE.FORM_MODE_EDIT, dsDokumen.KDIDENTITAS, dsDokumen.KDDKUMEN, "MEDIS")
+                    frmDigital_A_Dokumen.Show()
+                End If
+
+            Catch ex As Exception
+                MsgBox("Load Form Detail : " & vbCrLf & ex.Message, MsgBoxStyle.Exclamation, Me.Text)
+            End Try
         End If
     End Sub
     Private Sub picAsesmenAwalMedis_Delete_Click(sender As Object, e As EventArgs) Handles picAsesmenAwalMedis_Delete.Click
@@ -13888,6 +14137,18 @@ Public Class frmMedrekRawatNew2JalanList
             ElseIf grvAsesmenMedis_Transaksi.GetFocusedRowCellValue("DESCRIPTION") = "OK - KARTU ANASTESI B" Then
                 Dim oDelete As New Setting.clsDelete
                 Dim oDigital As New EMedrek.clsS_DIGITAL_OK_KARTU_ANESTESI_B
+
+                If oDelete.InsertData("DELETEASESMENAWALMEDIS", sUserID, grvAsesmenMedis_Transaksi.GetFocusedRowCellValue("DESCRIPTION") & " " & sPesanHapus & " " & Now.ToString("dd-MM-yyyy HH:mm:ss"), grvAsesmenMedis_Transaksi.GetFocusedRowCellValue("KDFORMULIR")) = False Then
+                    MsgBox("gagal hapus", MsgBoxStyle.Exclamation, Me.Text)
+                    Exit Sub
+                End If
+
+                oDigital.DeleteData(grvAsesmenMedis_Transaksi.GetFocusedRowCellValue("KDFORMULIR"), sUserID)
+                XtraTabControl1_SelectedPageChanged()
+                tabControlList_SelectedPageChanged()
+            ElseIf grvAsesmenMedis_Transaksi.GetFocusedRowCellValue("DESCRIPTION") = "FORMULIR DOKUMEN MEDIS" Then
+                Dim oDelete As New Setting.clsDelete
+                Dim oDigital As New Digital.clsDigital_A_Dokumen
 
                 If oDelete.InsertData("DELETEASESMENAWALMEDIS", sUserID, grvAsesmenMedis_Transaksi.GetFocusedRowCellValue("DESCRIPTION") & " " & sPesanHapus & " " & Now.ToString("dd-MM-yyyy HH:mm:ss"), grvAsesmenMedis_Transaksi.GetFocusedRowCellValue("KDFORMULIR")) = False Then
                     MsgBox("gagal hapus", MsgBoxStyle.Exclamation, Me.Text)
@@ -13991,6 +14252,9 @@ Public Class frmMedrekRawatNew2JalanList
 
         If Not frmLaporanTindakan Is Nothing Then frmLaporanOperasi.Dispose()
         frmLaporanTindakan = Nothing
+
+        If Not frmDigital_A_Dokumen Is Nothing Then frmDigital_A_Dokumen.Dispose()
+        frmDigital_A_Dokumen = Nothing
     End Sub
 #End Region
 #Region "Event"
@@ -14049,8 +14313,10 @@ Public Class frmMedrekRawatNew2JalanList
                 xtraReportAsesmenAwalMedisRawatJalan(grvAsesmenMedis_PDF.GetFocusedRowCellValue("KDFORMULIR"))
             ElseIf grvAsesmenMedis_PDF.GetFocusedRowCellValue("DESCRIPTION") = "LAPORAN OPERASI" Then
                 xtraReportLaporanOperasi(grvAsesmenMedis_PDF.GetFocusedRowCellValue("KDFORMULIR"))
-             ElseIf grvAsesmenMedis_PDF.GetFocusedRowCellValue("DESCRIPTION") = "LAPORAN TINDAKAN" Then
+            ElseIf grvAsesmenMedis_PDF.GetFocusedRowCellValue("DESCRIPTION") = "LAPORAN TINDAKAN" Then
                 xtraReportLaporanTindakan(grvAsesmenMedis_PDF.GetFocusedRowCellValue("KDFORMULIR"))
+            ElseIf grvAsesmenMedis_PDF.GetFocusedRowCellValue("DESCRIPTION") = "FORMULIR DOKUMEN MEDIS" Then
+                xtraReportDokumenMedis(grvAsesmenMedis_PDF.GetFocusedRowCellValue("KDFORMULIR"))
             End If
         Catch oErr As Exception
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
@@ -14867,6 +15133,7 @@ Public Class frmMedrekRawatNew2JalanList
                 Catch oErr As Exception
                     MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
                 Finally
+                    fn_LoadSecurity()
                     If Not frmKelasAplicareBed Is Nothing Then frmKelasAplicareBed.Dispose()
                     frmKelasAplicareBed = Nothing
                 End Try
@@ -14878,6 +15145,7 @@ Public Class frmMedrekRawatNew2JalanList
                 Catch oErr As Exception
                     MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
                 Finally
+                    fn_LoadSecurity()
                     If Not frmKelasAplicareBed Is Nothing Then frmKelasAplicareBed.Dispose()
                     frmKelasAplicareBed = Nothing
                 End Try

@@ -2,8 +2,8 @@
 
 Public Class xtraDokumenFormulir
     Private Sub xtraOpname_BeforePrint(sender As Object, e As System.Drawing.Printing.PrintEventArgs) Handles Me.BeforePrint
-        If sPictureLogoSEP IsNot Nothing Then
-            XrPictureBox3.Image = sPictureLogoSEP
+        If sPictureLogo IsNot Nothing Then
+            XrPictureBox3.Image = sPictureLogo
         End If
 
         lblJudul1.Text = sNPWP

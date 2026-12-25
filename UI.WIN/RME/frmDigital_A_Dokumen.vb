@@ -1,6 +1,7 @@
 ﻿Imports DataAccess
 Imports UI.WIN.MAIN.My.Resources
 Imports System.Linq
+Imports DevExpress.XtraRichEdit.API.Native
 
 Public Class frmDigital_A_Dokumen
 #Region "Declaration"
@@ -9,16 +10,19 @@ Public Class frmDigital_A_Dokumen
     Private sKDIDENTITAS As Integer = 0
     Private isLoad As Boolean = False
     Private oDigital_A_Dokumen As New Digital.clsDigital_A_Dokumen
+    Private sKodeFormulirSimpan As String = String.Empty
+
 #End Region
 #Region "Function"
-    Public Sub LoadMe(ByVal FormMode As Integer, ByVal KDIDENTITAS As Integer, ByVal NoId As String)
+    Public Sub LoadMe(ByVal FormMode As Integer, ByVal KDIDENTITAS As Integer, ByVal NoId As String, ByVal NamaDokumen As String)
         oFormMode = FormMode
         sKDIDENTITAS = KDIDENTITAS
+        sKodeFormulirSimpan = NamaDokumen
         sNoId = NoId
         sCode = ""
     End Sub
     Private Sub Form_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
-        Me.Text = "Dokumen"
+        Me.Text = "Dokumen " & sKodeFormulirSimpan
         fn_ChangeFormState()
         isLoad = True
     End Sub
@@ -47,8 +51,19 @@ Public Class frmDigital_A_Dokumen
         btnSaveClose.Enabled = Not Status
 
         txtMEMO.ReadOnly = Status
-        txtNAMADOKUMEN.ReadOnly = Status
+        txtNAMADOKUMEN.ReadOnly = True
         chkISACTIVE.Properties.ReadOnly = Status
+
+        ' Atur unit dulu
+        txtMEMO.Document.Unit = DevExpress.Office.DocumentUnit.Inch
+
+        ' Atur margin section pertama (sesuaikan nilainya)
+        Dim doc As Document = txtMEMO.Document
+        doc.Sections(0).Margins.Top = 0.5F
+        doc.Sections(0).Margins.Bottom = 0.5F
+        doc.Sections(0).Margins.Left = 0.5F
+        doc.Sections(0).Margins.Right = 0.5F
+
     End Sub
     Private Sub fn_EmptyMe()
         txtNAMADOKUMEN.ResetText()
@@ -115,7 +130,7 @@ Public Class frmDigital_A_Dokumen
 
             If oFormMode = FORM_MODE.FORM_MODE_ADD Then
                 Try
-                    fn_Save = oDigital_A_Dokumen.InsertData(ds)
+                    fn_Save = oDigital_A_Dokumen.InsertData(ds, sKodeFormulirSimpan)
                 Catch oErr As Exception
                     MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
                 End Try

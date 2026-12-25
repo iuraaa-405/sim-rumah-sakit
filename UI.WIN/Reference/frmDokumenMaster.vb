@@ -63,12 +63,13 @@ Public Class frmDokumenMaster
         End If
         'txtMEMO.Properties.ReadOnly = Status
         chkISACTIVE.Properties.ReadOnly = Status
-        'chkISDEFAULT.Properties.ReadOnly = Status
+        chkISDEFAULT.Properties.ReadOnly = Status
     End Sub
     Private Sub fn_EmptyMe()
         txtKDDOKUMEN.ResetText()
         RichEditControl1.ResetText()
         chkISACTIVE.Checked = True
+        chkISDEFAULT.Checked = False
     End Sub
     Private Sub fn_LoadData()
         Try
@@ -78,6 +79,7 @@ Public Class frmDokumenMaster
                 txtKDDOKUMEN.Text = .KDDKUMEN
                 RichEditControl1.RtfText = .MEMO
                 chkISACTIVE.Checked = .ISACTIVE
+                chkISDEFAULT.Checked = .ISDEFAULT
             End With
         Catch oErr As Exception
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
@@ -113,7 +115,7 @@ Public Class frmDokumenMaster
                 .KDDKUMEN = txtKDDOKUMEN.Text
                 .MEMO = RichEditControl1.RtfText
                 .ISACTIVE = chkISACTIVE.Checked
-                .ISDEFAULT = False
+                .ISDEFAULT = chkISDEFAULT.Checked
             End With
 
             If oFormMode = FORM_MODE.FORM_MODE_ADD Then

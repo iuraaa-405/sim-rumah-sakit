@@ -27,6 +27,9 @@ Partial Public Class xtraReportKARTUANESTESI_A
         Me.TopMargin = New DevExpress.XtraReports.UI.TopMarginBand()
         Me.BottomMargin = New DevExpress.XtraReports.UI.BottomMarginBand()
         Me.ReportHeader = New DevExpress.XtraReports.UI.ReportHeaderBand()
+        Me.XrLabel18 = New DevExpress.XtraReports.UI.XRLabel()
+        Me.XrLabel33 = New DevExpress.XtraReports.UI.XRLabel()
+        Me.XrLabel47 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrTable5 = New DevExpress.XtraReports.UI.XRTable()
         Me.XrTableRow25 = New DevExpress.XtraReports.UI.XRTableRow()
         Me.XrTableCell204 = New DevExpress.XtraReports.UI.XRTableCell()
@@ -289,7 +292,6 @@ Partial Public Class xtraReportKARTUANESTESI_A
         Me.XrLabel21 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel20 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel19 = New DevExpress.XtraReports.UI.XRLabel()
-        Me.XrLabel18 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel17 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel16 = New DevExpress.XtraReports.UI.XRLabel()
         Me.pJK = New DevExpress.XtraReports.Parameters.Parameter()
@@ -872,9 +874,42 @@ Partial Public Class xtraReportKARTUANESTESI_A
         '
         'ReportHeader
         '
-        Me.ReportHeader.Controls.AddRange(New DevExpress.XtraReports.UI.XRControl() {Me.XrTable5, Me.XrTable4, Me.XrTable3, Me.XrPictureBox2, Me.XrPictureBox1, Me.XrLabel473, Me.XrLabel195, Me.XrLabel193, Me.XrLabel192, Me.XrLabel190, Me.XrLabel191, Me.XrLabel186, Me.XrLabel187, Me.XrLabel188, Me.XrLabel189, Me.XrLabel185, Me.XrLabel183, Me.XrLabel184, Me.XrLabel181, Me.XrLabel182, Me.XrLabel179, Me.XrLabel180, Me.XrLabel178, Me.XrLabel177, Me.XrLabel176, Me.XrLabel174, Me.XrLabel175, Me.XrCheckBox39, Me.XrCheckBox38, Me.XrCheckBox37, Me.XrLabel172, Me.XrLabel173, Me.XrLabel171, Me.XrCheckBox36, Me.XrCheckBox35, Me.XrCheckBox34, Me.XrLabel169, Me.XrLabel170, Me.XrLabel166, Me.XrCheckBox33, Me.XrCheckBox32, Me.XrCheckBox31, Me.XrCheckBox30, Me.XrCheckBox29, Me.XrLabel168, Me.XrLabel167, Me.XrLabel165, Me.XrLabel164, Me.XrLabel163, Me.XrLabel162, Me.XrLabel161, Me.XrCheckBox26, Me.XrCheckBox27, Me.XrCheckBox28, Me.XrLabel159, Me.XrLabel160, Me.XrLabel156, Me.XrLabel157, Me.XrLabel158, Me.XrLabel155, Me.XrLabel154, Me.XrLabel152, Me.XrLabel153, Me.XrLabel150, Me.XrLabel151, Me.XrLabel148, Me.XrLabel149, Me.XrLabel146, Me.XrLabel147, Me.XrCheckBox22, Me.XrCheckBox23, Me.XrCheckBox24, Me.XrCheckBox25, Me.XrCheckBox21, Me.XrCheckBox20, Me.XrCheckBox19, Me.XrCheckBox18, Me.XrCheckBox17, Me.XrCheckBox16, Me.XrLabel145, Me.XrLabel144, Me.XrLabel143, Me.XrLabel142, Me.XrLabel141, Me.XrLabel138, Me.XrLabel139, Me.XrLabel140, Me.XrLabel135, Me.XrLabel136, Me.XrLabel137, Me.XrLabel132, Me.XrLabel133, Me.XrLabel134, Me.XrLabel129, Me.XrLabel130, Me.XrLabel131, Me.XrLabel126, Me.XrLabel127, Me.XrLabel128, Me.XrLabel123, Me.XrLabel124, Me.XrLabel125, Me.XrLabel120, Me.XrLabel121, Me.XrLabel122, Me.XrLabel117, Me.XrLabel118, Me.XrLabel119, Me.XrLabel116, Me.XrLabel115, Me.XrLabel114, Me.XrLabel113, Me.XrLabel112, Me.XrLabel110, Me.XrLabel111, Me.XrLabel108, Me.XrLabel109, Me.XrLabel106, Me.XrLabel107, Me.XrLabel104, Me.XrLabel105, Me.XrLabel103, Me.XrLabel102, Me.XrLabel101, Me.XrLabel97, Me.XrLabel98, Me.XrLabel99, Me.XrLabel100, Me.XrLabel93, Me.XrLabel94, Me.XrLabel95, Me.XrLabel96, Me.XrLabel91, Me.XrLabel92, Me.XrLabel90, Me.XrLabel88, Me.XrLabel89, Me.XrLabel87, Me.XrCheckBox15, Me.XrCheckBox14, Me.XrCheckBox13, Me.XrLabel86, Me.XrLabel85, Me.XrCheckBox12, Me.XrCheckBox11, Me.XrCheckBox10, Me.XrCheckBox9, Me.XrLabel83, Me.XrLabel84, Me.XrLabel82, Me.XrLabel81, Me.XrLabel80, Me.XrLabel79, Me.XrLabel78, Me.XrLabel77, Me.XrLabel75, Me.XrLabel76, Me.XrCheckBox8, Me.XrCheckBox7, Me.XrCheckBox6, Me.XrCheckBox5, Me.XrLabel71, Me.XrLabel72, Me.XrLabel73, Me.XrLabel74, Me.XrLabel70, Me.XrLabel69, Me.XrLabel67, Me.XrLabel68, Me.XrCheckBox4, Me.XrCheckBox3, Me.XrLabel65, Me.XrLabel66, Me.XrLabel62, Me.XrLabel63, Me.XrLabel64, Me.XrLabel59, Me.XrLabel60, Me.XrLabel61, Me.XrLabel56, Me.XrLabel57, Me.XrLabel58, Me.XrLabel53, Me.XrLabel54, Me.XrLabel55, Me.XrLabel52, Me.XrLabel51, Me.XrLabel50, Me.XrLabel49, Me.XrCheckBox2, Me.XrCheckBox1, Me.XrLabel43, Me.XrLabel44, Me.XrLabel45, Me.XrLabel46, Me.lblDokterAnestesi, Me.lblAsistenAnestesi, Me.XrLabel34, Me.XrLabel35, Me.XrLabel36, Me.XrLabel37, Me.XrLabel38, Me.XrLabel39, Me.XrLabel40, Me.XrLabel41, Me.XrLabel42, Me.lblAsistenBedah, Me.lblDokterBedah, Me.XrLabel31, Me.XrLabel30, Me.XrLabel29, Me.XrLabel28, Me.XrLabel27, Me.XrLabel26, Me.XrLabel25, Me.XrLabel24, Me.XrLabel23, Me.XrLabel22, Me.XrLabel21, Me.XrLabel20, Me.XrLabel19, Me.XrLabel18, Me.XrLabel17, Me.XrLabel16, Me.XrLabel15, Me.XrLabel14, Me.XrLabel13, Me.XrLabel12, Me.XrLabel11, Me.XrLabel10, Me.XrLabel9, Me.XrLabel8, Me.XrLabel7, Me.XrLabel6, Me.XrLabel5, Me.XrLabel4, Me.XrLabel3, Me.XrLabel2, Me.XrLabel1, Me.XrLabel270, Me.XrLabel241, Me.XrLabel242, Me.XrLabel243, Me.XrLabel244, Me.XrLabel245, Me.XrLabel246, Me.XrLabel247, Me.XrLabel248, Me.XrLabel249, Me.XrLabel250, Me.XrLabel251, Me.XrLabel252, Me.XrLabel253, Me.XrLabel254, Me.XrLabel255, Me.XrLabel256, Me.XrLabel257, Me.XrLabel258, Me.XrLabel259, Me.XrLabel260, Me.XrLabel261, Me.XrLabel262, Me.XrLabel263, Me.XrLabel264, Me.XrLabel265, Me.XrLabel266, Me.XrLabel267, Me.XrLabel268, Me.XrLabel269, Me.XrLabel239, Me.XrLabel240, Me.XrLabel238, Me.XrLabel237, Me.XrLabel225, Me.XrLabel226, Me.XrLabel227, Me.XrLabel228, Me.XrLabel229, Me.XrLabel230, Me.XrLabel231, Me.XrLabel232, Me.XrLabel233, Me.XrLabel234, Me.XrLabel235, Me.XrLabel236, Me.XrLabel217, Me.XrLabel218, Me.XrLabel219, Me.XrLabel220, Me.XrLabel221, Me.XrLabel222, Me.XrLabel223, Me.XrLabel224, Me.XrLabel213, Me.XrLabel214, Me.XrLabel215, Me.XrLabel216, Me.XrLabel211, Me.XrLabel212, Me.XrLabel209, Me.XrLabel208, Me.XrLabel210, Me.XrLabel481, Me.XrLabel480, Me.XrLabel196, Me.XrLabel478, Me.XrLabel479, Me.XrLabel207, Me.XrLabel206, Me.XrLabel204, Me.XrLabel205, Me.XrLabel202, Me.XrLabel203, Me.XrLabel200, Me.XrLabel201, Me.XrLabel199, Me.XrLabel198, Me.XrLabel197, Me.XrLabel477, Me.XrLabel271, Me.XrLabel272, Me.XrLabel338, Me.XrLabel335, Me.XrLabel336, Me.XrLabel337, Me.XrCheckBox64, Me.XrLabel334, Me.XrLabel332, Me.XrLabel333, Me.XrCheckBox62, Me.XrCheckBox61, Me.XrCheckBox60, Me.XrCheckBox59, Me.XrCheckBox58, Me.XrLabel331, Me.XrCheckBox57, Me.XrCheckBox56, Me.XrCheckBox55, Me.XrCheckBox54, Me.XrCheckBox53, Me.XrCheckBox52, Me.XrCheckBox51, Me.XrCheckBox50, Me.XrLabel330, Me.XrLabel329, Me.XrLabel328, Me.XrLabel327, Me.XrLabel326, Me.XrCheckBox47, Me.XrCheckBox84, Me.XrLabel322, Me.XrLabel323, Me.XrLabel324, Me.XrLabel325, Me.XrLabel320, Me.XrLabel321, Me.XrLabel318, Me.XrLabel319, Me.XrLabel317, Me.XrLabel316, Me.XrLabel315, Me.XrLabel314, Me.XrLabel313, Me.XrLabel312, Me.XrLabel310, Me.XrLabel311, Me.XrLabel308, Me.XrLabel309, Me.XrLabel306, Me.XrLabel307, Me.XrLabel304, Me.XrLabel305, Me.XrLabel302, Me.XrLabel303, Me.XrLabel300, Me.XrLabel301, Me.XrCheckBox49, Me.XrCheckBox48, Me.XrLabel298, Me.XrLabel299, Me.XrLabel296, Me.XrLabel297, Me.XrLabel293, Me.XrLabel294, Me.XrLabel295, Me.XrLabel291, Me.XrLabel290, Me.XrLabel292, Me.XrLabel287, Me.XrLabel288, Me.XrLabel289, Me.XrLabel284, Me.XrLabel285, Me.XrLabel286, Me.XrLabel281, Me.XrLabel282, Me.XrLabel283, Me.XrLabel278, Me.XrLabel279, Me.XrLabel280, Me.XrLabel277, Me.XrLabel276, Me.XrLabel275, Me.XrLabel274, Me.XrCheckBox46, Me.XrCheckBox45, Me.XrCheckBox44, Me.XrCheckBox43, Me.XrCheckBox42, Me.XrCheckBox40, Me.XrLabel273, Me.XrCheckBox41, Me.XrCheckBox85, Me.XrLabel357, Me.XrCheckBox86, Me.XrLabel475, Me.XrLabel474, Me.XrLabel457, Me.XrLabel456, Me.XrLabel452, Me.XrLabel453, Me.XrLabel454, Me.XrLabel451, Me.XrLabel449, Me.XrLabel450, Me.XrLabel443, Me.XrLabel444, Me.XrLabel445, Me.XrLabel446, Me.XrLabel447, Me.XrLabel448, Me.XrLabel435, Me.XrLabel434, Me.XrLabel436, Me.XrLabel437, Me.XrLabel438, Me.XrLabel439, Me.XrLabel440, Me.XrLabel441, Me.XrLabel442, Me.XrLabel433, Me.XrLabel430, Me.XrLabel431, Me.XrLabel432, Me.XrLabel427, Me.XrLabel428, Me.XrLabel429, Me.XrLabel426, Me.XrLabel425, Me.XrLabel424, Me.XrLabel423, Me.XrLabel422, Me.XrLabel421, Me.XrCheckBox83, Me.XrCheckBox82, Me.XrLabel420, Me.XrLabel419, Me.XrLabel418, Me.XrCheckBox81, Me.XrCheckBox80, Me.XrCheckBox79, Me.XrLabel417, Me.XrLabel416, Me.XrCheckBox78, Me.XrLabel414, Me.XrLabel415, Me.XrLabel411, Me.XrLabel412, Me.XrLabel413, Me.XrLabel410, Me.XrLabel409, Me.XrLabel408, Me.XrLabel406, Me.XrLabel407, Me.XrCheckBox77, Me.XrCheckBox76, Me.XrCheckBox75, Me.XrCheckBox74, Me.XrLabel405, Me.XrLabel403, Me.XrLabel404, Me.XrLabel402, Me.XrLabel399, Me.XrLabel400, Me.XrLabel401, Me.XrLabel397, Me.XrLabel398, Me.XrLabel395, Me.XrLabel396, Me.XrLabel393, Me.XrLabel394, Me.XrLabel392, Me.XrLabel390, Me.XrLabel391, Me.XrCheckBox73, Me.XrCheckBox72, Me.XrCheckBox71, Me.XrCheckBox70, Me.XrCheckBox69, Me.XrCheckBox68, Me.XrLabel382, Me.XrLabel381, Me.XrLabel389, Me.XrLabel387, Me.XrLabel388, Me.XrLabel385, Me.XrLabel386, Me.XrLabel383, Me.XrLabel384, Me.XrCheckBox66, Me.XrLabel379, Me.XrLabel380, Me.XrCheckBox67, Me.XrCheckBox65, Me.XrLabel377, Me.XrLabel378, Me.XrLabel376, Me.XrLabel362, Me.XrLabel363, Me.XrLabel364, Me.XrLabel365, Me.XrLabel366, Me.XrLabel367, Me.XrLabel368, Me.XrLabel369, Me.XrLabel370, Me.XrLabel371, Me.XrLabel372, Me.XrLabel373, Me.XrLabel374, Me.XrLabel375, Me.XrLabel358, Me.XrLabel359, Me.XrLabel360, Me.XrLabel361, Me.XrLabel354, Me.XrLabel355, Me.XrLabel356, Me.XrLabel32, Me.XrLabel350, Me.XrLabel351, Me.XrLabel352, Me.XrLabel353, Me.XrLabel349, Me.XrLabel348, Me.XrLabel346, Me.XrLabel347, Me.XrLabel345, Me.XrLabel344, Me.XrLabel343, Me.XrLabel339, Me.XrLabel340, Me.XrLabel341, Me.XrLabel342, Me.XrCheckBox63, Me.XrTable1, Me.XrLabel458, Me.XrLabel455, Me.XrLabel459, Me.XrTable2, Me.XrLabel460, Me.XrLabel461, Me.lblPJ, Me.XrLabel462, Me.XrLabel464, Me.XrLabel465, Me.XrLabel466, Me.XrLabel467, Me.lblPJ2, Me.XrLabel469, Me.XrLabel470, Me.XrLabel472, Me.XrLabel471, Me.XrLabel476, Me.XrBarCode1, Me.XrBarCode2})
+        Me.ReportHeader.Controls.AddRange(New DevExpress.XtraReports.UI.XRControl() {Me.XrLabel18, Me.XrLabel33, Me.XrLabel47, Me.XrTable5, Me.XrTable4, Me.XrTable3, Me.XrPictureBox2, Me.XrPictureBox1, Me.XrLabel473, Me.XrLabel195, Me.XrLabel193, Me.XrLabel192, Me.XrLabel190, Me.XrLabel191, Me.XrLabel186, Me.XrLabel187, Me.XrLabel188, Me.XrLabel189, Me.XrLabel185, Me.XrLabel183, Me.XrLabel184, Me.XrLabel181, Me.XrLabel182, Me.XrLabel179, Me.XrLabel180, Me.XrLabel178, Me.XrLabel177, Me.XrLabel176, Me.XrLabel174, Me.XrLabel175, Me.XrCheckBox39, Me.XrCheckBox38, Me.XrCheckBox37, Me.XrLabel172, Me.XrLabel173, Me.XrLabel171, Me.XrCheckBox36, Me.XrCheckBox35, Me.XrCheckBox34, Me.XrLabel169, Me.XrLabel170, Me.XrLabel166, Me.XrCheckBox33, Me.XrCheckBox32, Me.XrCheckBox31, Me.XrCheckBox30, Me.XrCheckBox29, Me.XrLabel168, Me.XrLabel167, Me.XrLabel165, Me.XrLabel164, Me.XrLabel163, Me.XrLabel162, Me.XrLabel161, Me.XrCheckBox26, Me.XrCheckBox27, Me.XrCheckBox28, Me.XrLabel159, Me.XrLabel160, Me.XrLabel156, Me.XrLabel157, Me.XrLabel158, Me.XrLabel155, Me.XrLabel154, Me.XrLabel152, Me.XrLabel153, Me.XrLabel150, Me.XrLabel151, Me.XrLabel148, Me.XrLabel149, Me.XrLabel146, Me.XrLabel147, Me.XrCheckBox22, Me.XrCheckBox23, Me.XrCheckBox24, Me.XrCheckBox25, Me.XrCheckBox21, Me.XrCheckBox20, Me.XrCheckBox19, Me.XrCheckBox18, Me.XrCheckBox17, Me.XrCheckBox16, Me.XrLabel145, Me.XrLabel144, Me.XrLabel143, Me.XrLabel142, Me.XrLabel141, Me.XrLabel138, Me.XrLabel139, Me.XrLabel140, Me.XrLabel135, Me.XrLabel136, Me.XrLabel137, Me.XrLabel132, Me.XrLabel133, Me.XrLabel134, Me.XrLabel129, Me.XrLabel130, Me.XrLabel131, Me.XrLabel126, Me.XrLabel127, Me.XrLabel128, Me.XrLabel123, Me.XrLabel124, Me.XrLabel125, Me.XrLabel120, Me.XrLabel121, Me.XrLabel122, Me.XrLabel117, Me.XrLabel118, Me.XrLabel119, Me.XrLabel116, Me.XrLabel115, Me.XrLabel114, Me.XrLabel113, Me.XrLabel112, Me.XrLabel110, Me.XrLabel111, Me.XrLabel108, Me.XrLabel109, Me.XrLabel106, Me.XrLabel107, Me.XrLabel104, Me.XrLabel105, Me.XrLabel103, Me.XrLabel102, Me.XrLabel101, Me.XrLabel97, Me.XrLabel98, Me.XrLabel99, Me.XrLabel100, Me.XrLabel93, Me.XrLabel94, Me.XrLabel95, Me.XrLabel96, Me.XrLabel91, Me.XrLabel92, Me.XrLabel90, Me.XrLabel88, Me.XrLabel89, Me.XrLabel87, Me.XrCheckBox15, Me.XrCheckBox14, Me.XrCheckBox13, Me.XrLabel86, Me.XrLabel85, Me.XrCheckBox12, Me.XrCheckBox11, Me.XrCheckBox10, Me.XrCheckBox9, Me.XrLabel83, Me.XrLabel84, Me.XrLabel82, Me.XrLabel81, Me.XrLabel80, Me.XrLabel79, Me.XrLabel78, Me.XrLabel77, Me.XrLabel75, Me.XrLabel76, Me.XrCheckBox8, Me.XrCheckBox7, Me.XrCheckBox6, Me.XrCheckBox5, Me.XrLabel71, Me.XrLabel72, Me.XrLabel73, Me.XrLabel74, Me.XrLabel70, Me.XrLabel69, Me.XrLabel67, Me.XrLabel68, Me.XrCheckBox4, Me.XrCheckBox3, Me.XrLabel65, Me.XrLabel66, Me.XrLabel62, Me.XrLabel63, Me.XrLabel64, Me.XrLabel59, Me.XrLabel60, Me.XrLabel61, Me.XrLabel56, Me.XrLabel57, Me.XrLabel58, Me.XrLabel53, Me.XrLabel54, Me.XrLabel55, Me.XrLabel52, Me.XrLabel51, Me.XrLabel50, Me.XrLabel49, Me.XrCheckBox2, Me.XrCheckBox1, Me.XrLabel43, Me.XrLabel44, Me.XrLabel45, Me.XrLabel46, Me.lblDokterAnestesi, Me.lblAsistenAnestesi, Me.XrLabel34, Me.XrLabel35, Me.XrLabel36, Me.XrLabel37, Me.XrLabel38, Me.XrLabel39, Me.XrLabel40, Me.XrLabel41, Me.XrLabel42, Me.lblAsistenBedah, Me.lblDokterBedah, Me.XrLabel31, Me.XrLabel30, Me.XrLabel29, Me.XrLabel28, Me.XrLabel27, Me.XrLabel26, Me.XrLabel25, Me.XrLabel24, Me.XrLabel23, Me.XrLabel22, Me.XrLabel21, Me.XrLabel20, Me.XrLabel19, Me.XrLabel17, Me.XrLabel16, Me.XrLabel15, Me.XrLabel14, Me.XrLabel13, Me.XrLabel12, Me.XrLabel11, Me.XrLabel10, Me.XrLabel9, Me.XrLabel8, Me.XrLabel7, Me.XrLabel6, Me.XrLabel5, Me.XrLabel4, Me.XrLabel3, Me.XrLabel2, Me.XrLabel1, Me.XrLabel270, Me.XrLabel241, Me.XrLabel242, Me.XrLabel243, Me.XrLabel244, Me.XrLabel245, Me.XrLabel246, Me.XrLabel247, Me.XrLabel248, Me.XrLabel249, Me.XrLabel250, Me.XrLabel251, Me.XrLabel252, Me.XrLabel253, Me.XrLabel254, Me.XrLabel255, Me.XrLabel256, Me.XrLabel257, Me.XrLabel258, Me.XrLabel259, Me.XrLabel260, Me.XrLabel261, Me.XrLabel262, Me.XrLabel263, Me.XrLabel264, Me.XrLabel265, Me.XrLabel266, Me.XrLabel267, Me.XrLabel268, Me.XrLabel269, Me.XrLabel239, Me.XrLabel240, Me.XrLabel238, Me.XrLabel237, Me.XrLabel225, Me.XrLabel226, Me.XrLabel227, Me.XrLabel228, Me.XrLabel229, Me.XrLabel230, Me.XrLabel231, Me.XrLabel232, Me.XrLabel233, Me.XrLabel234, Me.XrLabel235, Me.XrLabel236, Me.XrLabel217, Me.XrLabel218, Me.XrLabel219, Me.XrLabel220, Me.XrLabel221, Me.XrLabel222, Me.XrLabel223, Me.XrLabel224, Me.XrLabel213, Me.XrLabel214, Me.XrLabel215, Me.XrLabel216, Me.XrLabel211, Me.XrLabel212, Me.XrLabel209, Me.XrLabel208, Me.XrLabel210, Me.XrLabel481, Me.XrLabel480, Me.XrLabel196, Me.XrLabel478, Me.XrLabel479, Me.XrLabel207, Me.XrLabel206, Me.XrLabel204, Me.XrLabel205, Me.XrLabel202, Me.XrLabel203, Me.XrLabel200, Me.XrLabel201, Me.XrLabel199, Me.XrLabel198, Me.XrLabel197, Me.XrLabel477, Me.XrLabel271, Me.XrLabel272, Me.XrLabel338, Me.XrLabel335, Me.XrLabel336, Me.XrLabel337, Me.XrCheckBox64, Me.XrLabel334, Me.XrLabel332, Me.XrLabel333, Me.XrCheckBox62, Me.XrCheckBox61, Me.XrCheckBox60, Me.XrCheckBox59, Me.XrCheckBox58, Me.XrLabel331, Me.XrCheckBox57, Me.XrCheckBox56, Me.XrCheckBox55, Me.XrCheckBox54, Me.XrCheckBox53, Me.XrCheckBox52, Me.XrCheckBox51, Me.XrCheckBox50, Me.XrLabel330, Me.XrLabel329, Me.XrLabel328, Me.XrLabel327, Me.XrLabel326, Me.XrCheckBox47, Me.XrCheckBox84, Me.XrLabel322, Me.XrLabel323, Me.XrLabel324, Me.XrLabel325, Me.XrLabel320, Me.XrLabel321, Me.XrLabel318, Me.XrLabel319, Me.XrLabel317, Me.XrLabel316, Me.XrLabel315, Me.XrLabel314, Me.XrLabel313, Me.XrLabel312, Me.XrLabel310, Me.XrLabel311, Me.XrLabel308, Me.XrLabel309, Me.XrLabel306, Me.XrLabel307, Me.XrLabel304, Me.XrLabel305, Me.XrLabel302, Me.XrLabel303, Me.XrLabel300, Me.XrLabel301, Me.XrCheckBox49, Me.XrCheckBox48, Me.XrLabel298, Me.XrLabel299, Me.XrLabel296, Me.XrLabel297, Me.XrLabel293, Me.XrLabel294, Me.XrLabel295, Me.XrLabel291, Me.XrLabel290, Me.XrLabel292, Me.XrLabel287, Me.XrLabel288, Me.XrLabel289, Me.XrLabel284, Me.XrLabel285, Me.XrLabel286, Me.XrLabel281, Me.XrLabel282, Me.XrLabel283, Me.XrLabel278, Me.XrLabel279, Me.XrLabel280, Me.XrLabel277, Me.XrLabel276, Me.XrLabel275, Me.XrLabel274, Me.XrCheckBox46, Me.XrCheckBox45, Me.XrCheckBox44, Me.XrCheckBox43, Me.XrCheckBox42, Me.XrCheckBox40, Me.XrLabel273, Me.XrCheckBox41, Me.XrCheckBox85, Me.XrLabel357, Me.XrCheckBox86, Me.XrLabel475, Me.XrLabel474, Me.XrLabel457, Me.XrLabel456, Me.XrLabel452, Me.XrLabel453, Me.XrLabel454, Me.XrLabel451, Me.XrLabel449, Me.XrLabel450, Me.XrLabel443, Me.XrLabel444, Me.XrLabel445, Me.XrLabel446, Me.XrLabel447, Me.XrLabel448, Me.XrLabel435, Me.XrLabel434, Me.XrLabel436, Me.XrLabel437, Me.XrLabel438, Me.XrLabel439, Me.XrLabel440, Me.XrLabel441, Me.XrLabel442, Me.XrLabel433, Me.XrLabel430, Me.XrLabel431, Me.XrLabel432, Me.XrLabel427, Me.XrLabel428, Me.XrLabel429, Me.XrLabel426, Me.XrLabel425, Me.XrLabel424, Me.XrLabel423, Me.XrLabel422, Me.XrLabel421, Me.XrCheckBox83, Me.XrCheckBox82, Me.XrLabel420, Me.XrLabel419, Me.XrLabel418, Me.XrCheckBox81, Me.XrCheckBox80, Me.XrCheckBox79, Me.XrLabel417, Me.XrLabel416, Me.XrCheckBox78, Me.XrLabel414, Me.XrLabel415, Me.XrLabel411, Me.XrLabel412, Me.XrLabel413, Me.XrLabel410, Me.XrLabel409, Me.XrLabel408, Me.XrLabel406, Me.XrLabel407, Me.XrCheckBox77, Me.XrCheckBox76, Me.XrCheckBox75, Me.XrCheckBox74, Me.XrLabel405, Me.XrLabel403, Me.XrLabel404, Me.XrLabel402, Me.XrLabel399, Me.XrLabel400, Me.XrLabel401, Me.XrLabel397, Me.XrLabel398, Me.XrLabel395, Me.XrLabel396, Me.XrLabel393, Me.XrLabel394, Me.XrLabel392, Me.XrLabel390, Me.XrLabel391, Me.XrCheckBox73, Me.XrCheckBox72, Me.XrCheckBox71, Me.XrCheckBox70, Me.XrCheckBox69, Me.XrCheckBox68, Me.XrLabel382, Me.XrLabel381, Me.XrLabel389, Me.XrLabel387, Me.XrLabel388, Me.XrLabel385, Me.XrLabel386, Me.XrLabel383, Me.XrLabel384, Me.XrCheckBox66, Me.XrLabel379, Me.XrLabel380, Me.XrCheckBox67, Me.XrCheckBox65, Me.XrLabel377, Me.XrLabel378, Me.XrLabel376, Me.XrLabel362, Me.XrLabel363, Me.XrLabel364, Me.XrLabel365, Me.XrLabel366, Me.XrLabel367, Me.XrLabel368, Me.XrLabel369, Me.XrLabel370, Me.XrLabel371, Me.XrLabel372, Me.XrLabel373, Me.XrLabel374, Me.XrLabel375, Me.XrLabel358, Me.XrLabel359, Me.XrLabel360, Me.XrLabel361, Me.XrLabel354, Me.XrLabel355, Me.XrLabel356, Me.XrLabel32, Me.XrLabel350, Me.XrLabel351, Me.XrLabel352, Me.XrLabel353, Me.XrLabel349, Me.XrLabel348, Me.XrLabel346, Me.XrLabel347, Me.XrLabel345, Me.XrLabel344, Me.XrLabel343, Me.XrLabel339, Me.XrLabel340, Me.XrLabel341, Me.XrLabel342, Me.XrCheckBox63, Me.XrTable1, Me.XrLabel458, Me.XrLabel455, Me.XrLabel459, Me.XrTable2, Me.XrLabel460, Me.XrLabel461, Me.lblPJ, Me.XrLabel462, Me.XrLabel464, Me.XrLabel465, Me.XrLabel466, Me.XrLabel467, Me.lblPJ2, Me.XrLabel469, Me.XrLabel470, Me.XrLabel472, Me.XrLabel471, Me.XrLabel476, Me.XrBarCode1, Me.XrBarCode2})
         Me.ReportHeader.HeightF = 4673.176!
         Me.ReportHeader.Name = "ReportHeader"
+        '
+        'XrLabel18
+        '
+        Me.XrLabel18.Borders = CType((DevExpress.XtraPrinting.BorderSide.Left Or DevExpress.XtraPrinting.BorderSide.Bottom), DevExpress.XtraPrinting.BorderSide)
+        Me.XrLabel18.Font = New System.Drawing.Font("Calibri", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.XrLabel18.LocationFloat = New DevExpress.Utils.PointFloat(378.7502!, 79.49998!)
+        Me.XrLabel18.Name = "XrLabel18"
+        Me.XrLabel18.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
+        Me.XrLabel18.SizeF = New System.Drawing.SizeF(83.33334!, 19.875!)
+        Me.XrLabel18.StylePriority.UseBorders = False
+        Me.XrLabel18.StylePriority.UseFont = False
+        '
+        'XrLabel33
+        '
+        Me.XrLabel33.Borders = DevExpress.XtraPrinting.BorderSide.Bottom
+        Me.XrLabel33.Font = New System.Drawing.Font("Calibri", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.XrLabel33.LocationFloat = New DevExpress.Utils.PointFloat(462.0838!, 79.49996!)
+        Me.XrLabel33.Name = "XrLabel33"
+        Me.XrLabel33.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
+        Me.XrLabel33.SizeF = New System.Drawing.SizeF(14.58331!, 19.875!)
+        Me.XrLabel33.StylePriority.UseBorders = False
+        Me.XrLabel33.StylePriority.UseFont = False
+        '
+        'XrLabel47
+        '
+        Me.XrLabel47.Borders = CType((DevExpress.XtraPrinting.BorderSide.Right Or DevExpress.XtraPrinting.BorderSide.Bottom), DevExpress.XtraPrinting.BorderSide)
+        Me.XrLabel47.Font = New System.Drawing.Font("Calibri", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.XrLabel47.LocationFloat = New DevExpress.Utils.PointFloat(476.6671!, 79.49996!)
+        Me.XrLabel47.Name = "XrLabel47"
+        Me.XrLabel47.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
+        Me.XrLabel47.SizeF = New System.Drawing.SizeF(310.3329!, 19.875!)
+        Me.XrLabel47.StylePriority.UseBorders = False
+        Me.XrLabel47.StylePriority.UseFont = False
         '
         'XrTable5
         '
@@ -3699,18 +3734,6 @@ Partial Public Class xtraReportKARTUANESTESI_A
         Me.XrLabel19.StylePriority.UseFont = False
         Me.XrLabel19.Text = "Diagnosa Pre Op"
         '
-        'XrLabel18
-        '
-        Me.XrLabel18.Borders = CType(((DevExpress.XtraPrinting.BorderSide.Left Or DevExpress.XtraPrinting.BorderSide.Right) _
-            Or DevExpress.XtraPrinting.BorderSide.Bottom), DevExpress.XtraPrinting.BorderSide)
-        Me.XrLabel18.Font = New System.Drawing.Font("Calibri", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel18.LocationFloat = New DevExpress.Utils.PointFloat(378.7505!, 79.50001!)
-        Me.XrLabel18.Name = "XrLabel18"
-        Me.XrLabel18.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel18.SizeF = New System.Drawing.SizeF(408.2495!, 19.875!)
-        Me.XrLabel18.StylePriority.UseBorders = False
-        Me.XrLabel18.StylePriority.UseFont = False
-        '
         'XrLabel17
         '
         Me.XrLabel17.Borders = CType((DevExpress.XtraPrinting.BorderSide.Left Or DevExpress.XtraPrinting.BorderSide.Bottom), DevExpress.XtraPrinting.BorderSide)
@@ -3741,7 +3764,7 @@ Partial Public Class xtraReportKARTUANESTESI_A
         'XrLabel15
         '
         Me.XrLabel15.Borders = DevExpress.XtraPrinting.BorderSide.Right
-        Me.XrLabel15.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "DATE")})
+        Me.XrLabel15.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "DATE", "{0:dd-MM-yyyy HH:mm}")})
         Me.XrLabel15.Font = New System.Drawing.Font("Calibri", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.XrLabel15.LocationFloat = New DevExpress.Utils.PointFloat(476.6671!, 59.62501!)
         Me.XrLabel15.Name = "XrLabel15"
@@ -3820,7 +3843,7 @@ Partial Public Class xtraReportKARTUANESTESI_A
         Me.XrLabel9.SizeF = New System.Drawing.SizeF(83.33334!, 19.875!)
         Me.XrLabel9.StylePriority.UseBorders = False
         Me.XrLabel9.StylePriority.UseFont = False
-        Me.XrLabel9.Text = "Tanggal"
+        Me.XrLabel9.Text = "Tgl Laporan"
         '
         'XrLabel8
         '
@@ -9258,7 +9281,7 @@ Partial Public Class xtraReportKARTUANESTESI_A
         Me.XrBarCode1.AutoModule = True
         Me.XrBarCode1.Borders = DevExpress.XtraPrinting.BorderSide.None
         Me.XrBarCode1.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "SKARTUANASTESIA232")})
-        Me.XrBarCode1.Font = New System.Drawing.Font("Arial Rounded MT Bold", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.XrBarCode1.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.XrBarCode1.LocationFloat = New DevExpress.Utils.PointFloat(92.3802!, 4543.619!)
         Me.XrBarCode1.LockedInUserDesigner = True
         Me.XrBarCode1.Module = 2.000794!
@@ -9280,7 +9303,7 @@ Partial Public Class xtraReportKARTUANESTESI_A
         Me.XrBarCode2.AutoModule = True
         Me.XrBarCode2.Borders = DevExpress.XtraPrinting.BorderSide.None
         Me.XrBarCode2.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "SKARTUANASTESIA233")})
-        Me.XrBarCode2.Font = New System.Drawing.Font("Arial Rounded MT Bold", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.XrBarCode2.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.XrBarCode2.LocationFloat = New DevExpress.Utils.PointFloat(567.7112!, 4543.618!)
         Me.XrBarCode2.LockedInUserDesigner = True
         Me.XrBarCode2.Module = 2.000794!
@@ -9359,7 +9382,6 @@ End Sub
     Friend WithEvents XrLabel3 As DevExpress.XtraReports.UI.XRLabel
     Friend WithEvents XrLabel2 As DevExpress.XtraReports.UI.XRLabel
     Friend WithEvents XrLabel1 As DevExpress.XtraReports.UI.XRLabel
-    Friend WithEvents XrLabel18 As DevExpress.XtraReports.UI.XRLabel
     Friend WithEvents XrLabel17 As DevExpress.XtraReports.UI.XRLabel
     Friend WithEvents bindingSource As BindingSource
     Friend WithEvents XrLabel19 As DevExpress.XtraReports.UI.XRLabel
@@ -10157,4 +10179,7 @@ End Sub
     Friend WithEvents pJK As DevExpress.XtraReports.Parameters.Parameter
     Friend WithEvents pRM As DevExpress.XtraReports.Parameters.Parameter
     Friend WithEvents pUMUR As DevExpress.XtraReports.Parameters.Parameter
+    Friend WithEvents XrLabel18 As DevExpress.XtraReports.UI.XRLabel
+    Friend WithEvents XrLabel33 As DevExpress.XtraReports.UI.XRLabel
+    Friend WithEvents XrLabel47 As DevExpress.XtraReports.UI.XRLabel
 End Class

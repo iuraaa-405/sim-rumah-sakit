@@ -43,6 +43,8 @@ Public Class frmKelasRawat
         sCode = txtMEMO.Text.Trim.ToUpper
     End Sub
     Private Sub fn_ChangeFormState()
+        fn_LoadKDKELASRAWATAPLICARE()
+
         Select Case oFormMode
             Case FORM_MODE.FORM_MODE_VIEW
                 fn_ViewMode(True)
@@ -61,22 +63,24 @@ Public Class frmKelasRawat
         btnSaveNew.Enabled = Not Status
         btnSaveClose.Enabled = Not Status
 
-        txtKODEVCLAIM.Properties.ReadOnly = True
+        txtKODEVCLAIM.Properties.ReadOnly = Status
         txtAPLICARE.Properties.ReadOnly = True
         txtMEMO.Properties.ReadOnly = Status
         chkISACTIVE.Properties.ReadOnly = Status
         chkISDEFAULT.Properties.ReadOnly = Status
         cboKODEPENDAFTARAN.Properties.ReadOnly = Status
         cboKELOMPOK.Properties.ReadOnly = Status
+        grdKDKELASRAWATAPLICARE.Properties.ReadOnly = Status
     End Sub
     Private Sub fn_EmptyMe()
         txtMEMO.ResetText()
         chkISACTIVE.Checked = True
         chkISDEFAULT.Checked = False
-        cboKODEPENDAFTARAN.SelectedIndex = 0
+        cboKODEPENDAFTARAN.ResetText()
         cboKELOMPOK.SelectedIndex = 0
         txtKODEVCLAIM.Text = "-"
         txtAPLICARE.Text = "-"
+        grdKDKELASRAWATAPLICARE.ResetText()
     End Sub
     Private Sub fn_LoadData()
         Try
@@ -90,6 +94,7 @@ Public Class frmKelasRawat
                 chkISDEFAULT.Checked = .ISDEFAULT
                 cboKODEPENDAFTARAN.SelectedIndex = .KODEPENDAFTARAN
                 cboKELOMPOK.Text = .KELOMPOKKELAS
+                grdKDKELASRAWATAPLICARE.Text = .KDKELASAPLICARE
             End With
         Catch oErr As Exception
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
@@ -106,22 +111,22 @@ Public Class frmKelasRawat
                 fn_Validate = False
                 Exit Function
             End If
-            If txtKODEVCLAIM.Text = String.Empty Then
-                txtKODEVCLAIM.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
-                txtKODEVCLAIM.ErrorText = Statement.ErrorRequired
+            'If txtKODEVCLAIM.Text = String.Empty Then
+            '    txtKODEVCLAIM.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
+            '    txtKODEVCLAIM.ErrorText = Statement.ErrorRequired
 
-                txtKODEVCLAIM.Focus()
-                fn_Validate = False
-                Exit Function
-            End If
-            If txtAPLICARE.Text = String.Empty Then
-                txtAPLICARE.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
-                txtAPLICARE.ErrorText = Statement.ErrorRequired
+            '    txtKODEVCLAIM.Focus()
+            '    fn_Validate = False
+            '    Exit Function
+            'End If
+            'If txtAPLICARE.Text = String.Empty Then
+            '    txtAPLICARE.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
+            '    txtAPLICARE.ErrorText = Statement.ErrorRequired
 
-                txtAPLICARE.Focus()
-                fn_Validate = False
-                Exit Function
-            End If
+            '    txtAPLICARE.Focus()
+            '    fn_Validate = False
+            '    Exit Function
+            'End If
             If oFormMode = FORM_MODE.FORM_MODE_ADD Then
                 If oKelasRawat.IsExist(txtMEMO.Text.ToUpper.Trim) = True Then
                     txtMEMO.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
@@ -131,17 +136,17 @@ Public Class frmKelasRawat
                     fn_Validate = False
                     Exit Function
                 End If
-            Else
-                If txtMEMO.Text.Trim.ToUpper <> oKelasRawat.GetData(sNoId).MEMO Then
-                    If oKelasRawat.IsExist(txtMEMO.Text.ToUpper.Trim) = True Then
-                        txtMEMO.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
-                        txtMEMO.ErrorText = Statement.ErrorRegistered
+                'Else
+                'If txtMEMO.Text.Trim.ToUpper <> oKelasRawat.GetData(sNoId).MEMO Then
+                '    If oKelasRawat.IsExist(txtMEMO.Text.ToUpper.Trim) = True Then
+                '        txtMEMO.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
+                '        txtMEMO.ErrorText = Statement.ErrorRegistered
 
-                        txtMEMO.Focus()
-                        fn_Validate = False
-                        Exit Function
-                    End If
-                End If
+                '        txtMEMO.Focus()
+                '        fn_Validate = False
+                '        Exit Function
+                '    End If
+                'End If
             End If
         Catch oErr As Exception
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
@@ -160,13 +165,14 @@ Public Class frmKelasRawat
                 .DATEUPDATED = Now
 
                 .KDKELASRAWAT = sNoId
-                .KODE_VCLAIM = txtKODEVCLAIM.Text.Trim.ToUpper
-                .KODE_APLICARE = txtAPLICARE.Text.Trim.ToUpper
-                .MEMO = txtMEMO.Text.Trim.ToUpper
+                .KODE_VCLAIM = txtKODEVCLAIM.Text.Trim
+                .KODE_APLICARE = txtAPLICARE.Text.Trim
+                .MEMO = txtMEMO.Text.Trim
                 .ISACTIVE = chkISACTIVE.Checked
                 .ISDEFAULT = chkISDEFAULT.Checked
                 .KODEPENDAFTARAN = cboKODEPENDAFTARAN.SelectedIndex
                 .KELOMPOKKELAS = cboKELOMPOK.Text
+                .KDKELASAPLICARE = grdKDKELASRAWATAPLICARE.EditValue
             End With
 
             If oFormMode = FORM_MODE.FORM_MODE_ADD Then
@@ -316,8 +322,20 @@ Public Class frmKelasRawat
             End If
         End If
     End Sub
+    Private Sub SimpleButton1_Click(sender As Object, e As EventArgs) Handles SimpleButton1.Click
+        grdKDKELASRAWATAPLICARE.ResetText()
+    End Sub
 #End Region
 #Region "Lookup / Event"
-
+    Private Sub fn_LoadKDKELASRAWATAPLICARE()
+        Dim oKELAS As New Reference.clsKelasAplicare
+        Try
+            grdKDKELASRAWATAPLICARE.Properties.DataSource = oKELAS.GetData.Where(Function(x) x.ISACTIVE = True).ToList()
+            grdKDKELASRAWATAPLICARE.Properties.ValueMember = "KDKELASAPLICARE"
+            grdKDKELASRAWATAPLICARE.Properties.DisplayMember = "MEMO"
+        Catch oErr As Exception
+            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+        End Try
+    End Sub
 #End Region
 End Class
