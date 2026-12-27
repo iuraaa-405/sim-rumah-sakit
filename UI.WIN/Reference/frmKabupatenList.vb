@@ -47,8 +47,12 @@ Public Class frmKabupatenList
                 picRefresh.Enabled = ds.ISVIEW
 
                 If ds.ISVIEW = True Then
+                    fn_LoadKDPROPINSI()
                     fn_LoadData()
-                    fn_LoadLanguage()
+
+                    If grdKDPROPINSI.Text <> "" Then
+                        fn_LoadLanguage()
+                    End If
                 End If
             Catch oErr As Exception
                 MsgBox(Statement.SecurityNotInstalled, MsgBoxStyle.Exclamation, Me.Text)
@@ -79,8 +83,11 @@ Public Class frmKabupatenList
     End Sub
     Private Sub fn_LoadData()
         Try
-            Dim ds = From x In oKABUPATEN.GetData
-                     Select x.KDKABUPATEN, PROPINSI = x.M_PROPINSI.MEMO, x.MEMO, x.ISACTIVE, x.ISDEFAULT
+            If grdKDPROPINSI.Text = "" Then Exit Sub
+            If grdKDPROPINSI.Text = "[EditValue is null]" Then Exit Sub
+
+            Dim ds = From x In oKABUPATEN.GetDataByKodePropinsi(grdKDPROPINSI.EditValue)
+                     Select x.KDKABUPATEN, PROPINSI = x.M_PROPINSI.MEMO, KodeSatuSehat = x.KDSATUSEHAT, KodeBPJS = x.VCLAIM_KODE, x.MEMO, x.ISACTIVE, x.ISDEFAULT
 
             grd.DataSource = ds.ToList
 
@@ -119,6 +126,24 @@ Public Class frmKabupatenList
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
         End Try
     End Function
+    Private Sub grdKDPROPINSI_EditValueChanged(sender As Object, e As EventArgs) Handles grdKDPROPINSI.EditValueChanged
+        'If isLoad = False Then Exit Sub
+        If grdKDPROPINSI.Text <> "" Then
+            fn_LoadData()
+        End If
+    End Sub
+    Private Sub fn_LoadKDPROPINSI()
+        Dim oPRONISI As New Reference.clsPropinsi
+        Try
+            grdKDPROPINSI.Properties.DataSource = oPRONISI.GetData.Where(Function(x) x.ISACTIVE = True).ToList()
+            grdKDPROPINSI.Properties.ValueMember = "KDPROPINSI"
+            grdKDPROPINSI.Properties.DisplayMember = "MEMO"
+
+            grdKDPROPINSI.Text = oPRONISI.Default_Propinsi()
+        Catch oErr As Exception
+            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+        End Try
+    End Sub
 #End Region
 #Region "Command Button"
     Private Sub frmMember_KeyDown(ByVal sender As System.Object, ByVal e As System.Windows.Forms.KeyEventArgs) Handles MyBase.KeyDown

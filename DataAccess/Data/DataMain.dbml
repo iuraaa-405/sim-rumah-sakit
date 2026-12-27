@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="DATABASERS" Class="DataMainDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=localhost;Initial Catalog=DATABASERS;Integrated Security=True" SettingsObjectName="DataAccess.My.MySettings" SettingsPropertyName="DATABASERSConnectionString1" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=103.188.174.13;Initial Catalog=DATABASERS;User ID=sa" SettingsObjectName="DataAccess.My.MySettings" SettingsPropertyName="DATABASERSConnectionString" Provider="System.Data.SqlClient" />
   <Table Name="dbo.A_COA" Member="A_COAs">
     <Type Name="A_COA">
       <Column Name="DATECREATED" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
@@ -855,6 +855,7 @@
       <Association Name="M_DIAGNOSA_S_PENDAFTARAN_RUJUKAN" Member="S_PENDAFTARAN_RUJUKANs" ThisKey="KDDIAGNOSA" OtherKey="KDDIAGNOSA" Type="S_PENDAFTARAN_RUJUKAN" />
       <Association Name="M_DIAGNOSA_S_PENDAFTARAN_RUJUKAN_D1" Member="S_PENDAFTARAN_RUJUKAN_D1s" ThisKey="KDDIAGNOSA" OtherKey="KDDIAGNOSA" Type="S_PENDAFTARAN_RUJUKAN_D1" />
       <Association Name="M_DIAGNOSA_M_DIAGNOSA_SNOMED_CT" Member="M_DIAGNOSA_SNOMED_CT" ThisKey="KDDIAGNOSA" OtherKey="KDDIAGNOSA" Type="M_DIAGNOSA_SNOMED_CT" Cardinality="One" />
+      <Association Name="M_DIAGNOSA_S_RUJUKANKHUSUS_D1" Member="S_RUJUKANKHUSUS_D1s" ThisKey="KDDIAGNOSA" OtherKey="KDDIAGNOSA" Type="S_RUJUKANKHUSUS_D1" />
     </Type>
   </Table>
   <Table Name="dbo.M_DIAGNOSA_IM" Member="M_DIAGNOSA_IMs">
@@ -1220,6 +1221,8 @@
       <Column Name="ISDEFAULT" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
       <Column Name="ISACTIVE" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
       <Column Name="VCLAIM_KODE" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="KDSATUSEHAT" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="KDSATUSEHAT_PARENT" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Association Name="M_KABUPATEN_M_KECAMATAN" Member="M_KECAMATANs" ThisKey="KDKABUPATEN" OtherKey="KDKABUPATEN" Type="M_KECAMATAN" />
       <Association Name="M_PROPINSI_M_KABUPATEN" Member="M_PROPINSI" ThisKey="KDPROPINSI" OtherKey="KDPROPINSI" Type="M_PROPINSI" IsForeignKey="true" />
     </Type>
@@ -1235,6 +1238,8 @@
       <Column Name="ISACTIVE" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
       <Column Name="VCLAIM_KODE" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="KDPROPINSI" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="KDSATUSEHAT" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="KDSATUSEHAT_PARENT" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Association Name="M_KECAMATAN_M_KELURAHAN" Member="M_KELURAHANs" ThisKey="KDKECAMATAN" OtherKey="KDKECAMATAN" Type="M_KELURAHAN" />
       <Association Name="M_KABUPATEN_M_KECAMATAN" Member="M_KABUPATEN" ThisKey="KDKABUPATEN" OtherKey="KDKABUPATEN" Type="M_KABUPATEN" IsForeignKey="true" />
     </Type>
@@ -1290,6 +1295,8 @@
       <Column Name="ISDEFAULT" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
       <Column Name="ISACTIVE" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
       <Column Name="KODEPOS" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="KDSATUSEHAT" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="KDSATUSEHAT_PARENT" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Association Name="M_KELURAHAN_M_CUSTOMER" Member="M_CUSTOMERs" ThisKey="KDKELURAHAN" OtherKey="KDKELURAHAN" Type="M_CUSTOMER" />
       <Association Name="M_KECAMATAN_M_KELURAHAN" Member="M_KECAMATAN" ThisKey="KDKECAMATAN" OtherKey="KDKECAMATAN" Type="M_KECAMATAN" IsForeignKey="true" />
     </Type>
@@ -1505,6 +1512,7 @@
       <Column Name="ISDEFAULT" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
       <Column Name="ISACTIVE" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
       <Column Name="VCLAIM_KODE" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="KDSATUSEHAT" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Association Name="M_PROPINSI_M_KABUPATEN" Member="M_KABUPATENs" ThisKey="KDPROPINSI" OtherKey="KDPROPINSI" Type="M_KABUPATEN" />
     </Type>
   </Table>
@@ -1530,6 +1538,7 @@
       <Association Name="M_PROSEDUR_S_PENDAFTARAN_DIAGNOSA_MASTER5" Member="S_PENDAFTARAN_DIAGNOSA_MASTERs5" ThisKey="KDPROSEDUR" OtherKey="KDPROCEDURE6" Type="S_PENDAFTARAN_DIAGNOSA_MASTER" />
       <Association Name="M_PROSEDUR_S_PENDAFTARAN_LPK_D2" Member="S_PENDAFTARAN_LPK_D2s" ThisKey="KDPROSEDUR" OtherKey="KDPROSEDUR" Type="S_PENDAFTARAN_LPK_D2" />
       <Association Name="M_PROSEDUR_S_PENDAFTARAN_RUJUKAN_D2" Member="S_PENDAFTARAN_RUJUKAN_D2s" ThisKey="KDPROSEDUR" OtherKey="KDPROSEDUR" Type="S_PENDAFTARAN_RUJUKAN_D2" />
+      <Association Name="M_PROSEDUR_S_RUJUKANKHUSUS_D2" Member="S_RUJUKANKHUSUS_D2s" ThisKey="KDPROSEDUR" OtherKey="KDPROSEDUR" Type="S_RUJUKANKHUSUS_D2" />
     </Type>
   </Table>
   <Table Name="dbo.M_PROSEDUR_IM" Member="M_PROSEDUR_IMs">
@@ -4221,11 +4230,13 @@
       <Column Name="NEGARA" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
       <Column Name="KARTUBPJS" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="KDCUSTOMER_LAMA" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="KTP_IBU" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Association Name="M_CUSTOMER_I_JASA_H" Member="I_JASA_Hs" ThisKey="KDCUSTOMER" OtherKey="KDCUSTOMER" Type="I_JASA_H" />
       <Association Name="M_CUSTOMER_S_PENDAFTARAN_H" Member="S_PENDAFTARAN_Hs" ThisKey="KDCUSTOMER" OtherKey="KDCUSTOMER" Type="S_PENDAFTARAN_H" />
       <Association Name="M_CUSTOMER_T_APPROVAL_PENJAMIN_SEP" Member="T_APPROVAL_PENJAMIN_SEPs" ThisKey="KDCUSTOMER" OtherKey="KDCUSTOMER" Type="T_APPROVAL_PENJAMIN_SEP" />
       <Association Name="M_CUSTOMER_M_CUSTOMER_SATUSEHAT" Member="M_CUSTOMER_SATUSEHAT" ThisKey="KDCUSTOMER" OtherKey="KDCUSTOMER" Type="M_CUSTOMER_SATUSEHAT" Cardinality="One" />
       <Association Name="M_CUSTOMER_M_CUSTOMER_BPJSRME" Member="M_CUSTOMER_BPJSRME" ThisKey="KDCUSTOMER" OtherKey="KDCUSTOMER" Type="M_CUSTOMER_BPJSRME" Cardinality="One" />
+      <Association Name="M_CUSTOMER_S_RUJUKANKHUSUS_H" Member="S_RUJUKANKHUSUS_Hs" ThisKey="KDCUSTOMER" OtherKey="KDCUSTOMER" Type="S_RUJUKANKHUSUS_H" />
       <Association Name="A_COA_M_CUSTOMER" Member="A_COA" ThisKey="KDCOA" OtherKey="KDCOA" Type="A_COA" IsForeignKey="true" />
       <Association Name="M_AGAMA_M_CUSTOMER" Member="M_AGAMA" ThisKey="KDAGAMA" OtherKey="KDAGAMA" Type="M_AGAMA" IsForeignKey="true" />
       <Association Name="M_GOLONGAN_M_CUSTOMER" Member="M_GOLONGAN" ThisKey="KDGOLONGAN" OtherKey="KDGOLONGAN" Type="M_GOLONGAN" IsForeignKey="true" />
@@ -4630,6 +4641,43 @@
       <Column Name="ISDEFAULT" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
       <Column Name="ISACTIVE" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
       <Column Name="WAKTUESTIMASIMENIT" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.S_RUJUKANKHUSUS_D1" Member="S_RUJUKANKHUSUS_D1s">
+    <Type Name="S_RUJUKANKHUSUS_D1">
+      <Column Name="KDRUJUKANKHUSUS" Type="System.String" DbType="NVarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="SEQ" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="KDDIAGNOSA" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="REMARKS" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Association Name="M_DIAGNOSA_S_RUJUKANKHUSUS_D1" Member="M_DIAGNOSA" ThisKey="KDDIAGNOSA" OtherKey="KDDIAGNOSA" Type="M_DIAGNOSA" IsForeignKey="true" />
+      <Association Name="S_RUJUKANKHUSUS_H_S_RUJUKANKHUSUS_D1" Member="S_RUJUKANKHUSUS_H" ThisKey="KDRUJUKANKHUSUS" OtherKey="KDRUJUKANKHUSUS" Type="S_RUJUKANKHUSUS_H" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.S_RUJUKANKHUSUS_H" Member="S_RUJUKANKHUSUS_Hs">
+    <Type Name="S_RUJUKANKHUSUS_H">
+      <Column Name="DATECREATED" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
+      <Column Name="DATEUPDATED" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
+      <Column Name="KDRUJUKANKHUSUS" Type="System.String" DbType="NVarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="KDCUSTOMER" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="NOMORRUJUKAN" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="MEMO" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="KDUSER" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="RESPON" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="DATE_RUJUKANAWAL" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="DATE_RUJUKANAKHIR" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Association Name="S_RUJUKANKHUSUS_H_S_RUJUKANKHUSUS_D1" Member="S_RUJUKANKHUSUS_D1s" ThisKey="KDRUJUKANKHUSUS" OtherKey="KDRUJUKANKHUSUS" Type="S_RUJUKANKHUSUS_D1" />
+      <Association Name="S_RUJUKANKHUSUS_H_S_RUJUKANKHUSUS_D2" Member="S_RUJUKANKHUSUS_D2s" ThisKey="KDRUJUKANKHUSUS" OtherKey="KDRUJUKANKHUSUS" Type="S_RUJUKANKHUSUS_D2" />
+      <Association Name="M_CUSTOMER_S_RUJUKANKHUSUS_H" Member="M_CUSTOMER" ThisKey="KDCUSTOMER" OtherKey="KDCUSTOMER" Type="M_CUSTOMER" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.S_RUJUKANKHUSUS_D2" Member="S_RUJUKANKHUSUS_D2s">
+    <Type Name="S_RUJUKANKHUSUS_D2">
+      <Column Name="KDRUJUKANKHUSUS" Type="System.String" DbType="NVarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="SEQ" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="KDPROSEDUR" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="REMARKS" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Association Name="M_PROSEDUR_S_RUJUKANKHUSUS_D2" Member="M_PROSEDUR" ThisKey="KDPROSEDUR" OtherKey="KDPROSEDUR" Type="M_PROSEDUR" IsForeignKey="true" />
+      <Association Name="S_RUJUKANKHUSUS_H_S_RUJUKANKHUSUS_D2" Member="S_RUJUKANKHUSUS_H" ThisKey="KDRUJUKANKHUSUS" OtherKey="KDRUJUKANKHUSUS" Type="S_RUJUKANKHUSUS_H" IsForeignKey="true" />
     </Type>
   </Table>
 </Database>

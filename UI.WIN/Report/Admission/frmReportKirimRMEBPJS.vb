@@ -10,6 +10,7 @@ Imports System.Text.RegularExpressions
 Imports DevExpress.XtraSplashScreen
 Imports System
 Imports System.Globalization
+Imports System.Threading.Tasks
 
 Public Class frmReportKirimRMEBPJS
     Implements ILanguage
@@ -30,6 +31,7 @@ Public Class frmReportKirimRMEBPJS
     Private oGrouperDataCppt As New Grouper.clsR_CPPT
     Private oData As New Grouper.clsR_Identitas_Grouper_Data
     Private sTipe As Integer = 0
+    Private oToken As New Setting.clsSatuSehatKoneksiToken
 
 #Region "Function"
     Private Sub Me_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
@@ -100,11 +102,11 @@ Public Class frmReportKirimRMEBPJS
     End Sub
     Private Sub fn_Print()
         Try
-            PrintableComponentLink.Landscape = True
-            PrintableComponentLink.PaperKind = Printing.PaperKind.A4
+            printableComponentLink.Landscape = True
+            printableComponentLink.PaperKind = Printing.PaperKind.A4
 
             Dim phf As PageHeaderFooter =
-        TryCast(PrintableComponentLink.PageHeaderFooter, PageHeaderFooter)
+        TryCast(printableComponentLink.PageHeaderFooter, PageHeaderFooter)
             phf.Header.Content.Clear()
             phf.Header.Font = New Font("Times New Roman", 14, FontStyle.Bold)
             phf.Header.LineAlignment = BrickAlignment.Center
@@ -116,9 +118,9 @@ Public Class frmReportKirimRMEBPJS
             phf.Header.Content.AddRange(New String() _
 {"", "Laporan Rekap" & vbCrLf & deDATEFrom.DateTime.ToString("dd/MM/yyyy") & " - " & deDATETo.DateTime.ToString("dd/MM/yyyy"), ""})
 
-            PrintableComponentLink.Component = grd
-            PrintableComponentLink.CreateDocument()
-            PrintableComponentLink.ShowPreviewDialog(Me)
+            printableComponentLink.Component = grd
+            printableComponentLink.CreateDocument()
+            printableComponentLink.ShowPreviewDialog(Me)
         Catch oErr As Exception
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
         End Try
@@ -490,7 +492,7 @@ Public Class frmReportKirimRMEBPJS
             fn_SaveSatuSehatAnamnesa = False
         End Try
     End Function
-    Private Function fn_SaveSatuSehatCustomer(ByVal KDCUSTOMER As String, ByVal IDSATUSEHAT As String, ByVal REQUEST As String, ByVal RESPON As String) As Boolean
+    Public Function fn_SaveSatuSehatCustomer(ByVal KDCUSTOMER As String, ByVal IDSATUSEHAT As String, ByVal REQUEST As String, ByVal RESPON As String) As Boolean
         Try
             ' ***** HEADER *****
             Dim isUpdate As Boolean = False
@@ -548,8 +550,85 @@ Public Class frmReportKirimRMEBPJS
             fn_SaveSSSend = False
         End Try
     End Function
+    Private Function fn_SaveToken(ByVal token As String) As Boolean
+        Try
+            ' ***** HEADER *****
+            Dim ds = oToken.GetStructureHeader
+            With ds
+                Dim oData As New Grouper.clsR_Identitas_Grouper_Data
+                Dim WaktuServer As DateTime = oData.fn_LoadWaktuServer()
+                .DATECREATED = WaktuServer
+                .DATEUPDATED = WaktuServer
+                .KDKONEKSI = IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION")
+                Dim dsCollection = oToken.GetDataSEQ(.KDKONEKSI)
+
+                If dsCollection Is Nothing Then
+                    .SEQ = 0
+                Else
+                    .SEQ = dsCollection.SEQ + 1
+                End If
+
+                .COLLECTIONS = "01"
+                .URL = IIf(SatuSehat_Production = False, "https://api-satusehat-stg.dto.kemkes.go.id", "https://api-satusehat.kemkes.go.id")
+                .GENERATETOKEN = token
+                .MEMO = "Insert Data"
+                .KDUSER = sUserID
+                .ISACTIVE = True
+            End With
+
+            fn_SaveToken = oToken.InsertData(ds)
+        Catch oErr As Exception
+            MsgBox("Save Token" & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+            fn_SaveToken = False
+        End Try
+    End Function
 #End Region
 #Region "Command Button"
+    Private Sub grv_FocusedRowChanged(sender As Object, e As DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs) Handles grv.FocusedRowChanged
+        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
+            Exit Sub
+        End If
+
+        Dim dsCe = oPendaftaran.GetData(grv.GetFocusedRowCellValue("KDPENDAFTARAN"))
+        If dsCe IsNot Nothing Then
+            txtBulan.Text = CInt(dsCe.DATE.ToString("MM"))
+            txtTahun.Text = CInt(dsCe.DATE.ToString("yyyy"))
+            txtJenisKunjungan.Text = IIf(dsCe.CATEGORY = 0, "2", "1")
+        End If
+
+    End Sub
+    Private Sub BundleToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles BundleToolStripMenuItem.Click
+        KirimBPJS("Bundle")
+    End Sub
+    Private Sub PatientToolStripMenuItem_Click(sender As Object, e As EventArgs)
+        KirimBPJS("Patient")
+    End Sub
+    Private Sub CompotionToolStripMenuItem_Click(sender As Object, e As EventArgs)
+        KirimBPJS("Composition")
+    End Sub
+    Private Sub cboTYPE_SelectedIndexChanged() Handles cboTYPE.SelectedIndexChanged
+        If cboTYPE.Text = "Rekap BPJS RME" Then
+            sTipe = 0
+            lblSatuSehat.Visible = False
+            picKirimSatuSehat.Visible = False
+
+            lblBPJS.Visible = True
+            picKirimBPJS.Visible = True
+
+            grd.ContextMenuStrip = Nothing
+
+        Else
+            sTipe = 1
+            lblSatuSehat.Visible = True
+            picKirimSatuSehat.Visible = True
+
+            lblBPJS.Visible = False
+            picKirimBPJS.Visible = False
+
+            grd.ContextMenuStrip = ContextMenuStrip3
+
+        End If
+    End Sub
     Private Sub frmMember_KeyDown(ByVal sender As System.Object, ByVal e As System.Windows.Forms.KeyEventArgs) Handles MyBase.KeyDown
         Select Case e.KeyCode
             Case Keys.Escape
@@ -936,7 +1015,7 @@ Public Class frmReportKirimRMEBPJS
             For i As Integer = 0 To grv.RowCount - 1
                 If KirimResource = "Pasien" Then
                     If grv.GetRowCellValue(i, "KTP") <> "" Then
-                        If CekNIKPasien(grv.GetRowCellValue(i, "KDCUSTOMER"), grv.GetRowCellValue(i, "KTP"), False) = "" Then
+                        If Fn_CekNIKPasienEror(grv.GetRowCellValue(i, "KDCUSTOMER"), grv.GetRowCellValue(i, "KTP")).Contains("201") Then
                             counterGagal += 1
                         Else
                             counter += 1
@@ -1006,6 +1085,3769 @@ Public Class frmReportKirimRMEBPJS
         End Try
     End Sub
 #End Region
+#Region "Satu Sehat"
+#Region "Fungction Satu Sehat"
+    Public Function GetTokenAccessUpdate() As String
+        Try
+            Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
+
+            If dsToken IsNot Nothing Then
+                Dim WaktuToken As DateTime = dsToken.DATECREATED.AddMinutes(50)
+                Dim oData As New Grouper.clsR_Identitas_Grouper_Data
+                Dim WaktuServer As DateTime = oData.fn_LoadWaktuServer()
+
+                If WaktuServer >= WaktuToken Then
+                    Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
+
+                    GetTokenAccessUpdate = SatusehatAuth.GetToken(token, "access_token")
+
+                    oToken.UpdateTokenIsactive(dsToken.KDKONEKSI, dsToken.SEQ)
+
+                    If fn_SaveToken(GetTokenAccessUpdate) = False Then
+                        'MsgBox("✗ Token Gagal Simpan ke database!", MsgBoxStyle.Exclamation, Me.Text)
+                    End If
+                Else
+                    GetTokenAccessUpdate = dsToken.GENERATETOKEN
+                End If
+            Else
+                Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
+
+                GetTokenAccessUpdate = SatusehatAuth.GetToken(token, "access_token")
+
+                oToken.UpdateTokenIsactive(dsToken.KDKONEKSI, dsToken.SEQ)
+
+                If fn_SaveToken(GetTokenAccessUpdate) = False Then
+                    'MsgBox("✗ Token Gagal Simpan ke database!", MsgBoxStyle.Exclamation, Me.Text)
+                End If
+            End If
+        Catch oErr As Exception
+            GetTokenAccessUpdate = ""
+            'MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+        End Try
+    End Function
+    Public Function Fn_CekNIKPasienEror(kdcustomer As String, nik As String) As String
+        Try
+            Dim SatuSehat_token As String = GetTokenAccessUpdate()
+
+            Fn_CekNIKPasienEror = "201"
+
+            If SatuSehat_token = "" Then
+                Fn_CekNIKPasienEror = "201 Token Kosong"
+                MsgBox("201 Token Kosong", MsgBoxStyle.Exclamation, Me.Text)
+                Exit Function
+            End If
+
+            Dim dsCustomerSatusehatCek = oCustomerSatuSehat.GetData(kdcustomer)
+
+            If dsCustomerSatusehatCek Is Nothing Then
+                Dim respon As String = SatusehatAuth.PatientByNIK(SatuSehat_Production, SatuSehat_token, nik)
+
+                If respon.Contains("200") Then
+                    Dim IHS_SatuSehat = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
+
+                    If IHS_SatuSehat <> "" Then
+                        If fn_SaveSatuSehatCustomer(kdcustomer, IHS_SatuSehat, "", Regex.Replace(respon, "^.{4}", "")) = False Then
+                            Fn_CekNIKPasienEror = "201 Gagal Simpan ke database"
+                        Else
+                            Fn_CekNIKPasienEror = "200 Sudah Masuk dengan IHS " & IHS_SatuSehat
+                        End If
+                    Else
+                        Dim IHS_Insert As String = Fn_CreatePatientByNIK(kdcustomer, SatuSehat_token)
+                        If IHS_SatuSehat.Contains("200") Then
+                            Fn_CekNIKPasienEror = IHS_Insert
+                        Else
+                            Fn_CekNIKPasienEror = "201 Id Kosong dan Insert Pasien" & vbCrLf & Regex.Replace(respon, "^.{4}", "") & vbCrLf & IHS_Insert
+                        End If
+                    End If
+                Else
+                    Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
+                    If cektoken = "invalid-access-token" Then
+                        SatuSehat_token = GetTokenAccessUpdate()
+
+                        Dim respon2 As String = SatusehatAuth.PatientByNIK(SatuSehat_Production, SatuSehat_token, nik)
+
+                        If respon2.Contains("200") Then
+                            Dim IHS_SatuSehat = SatusehatAuth.GetToken(Regex.Replace(respon2, "^.{4}", ""), "id")
+
+                            If IHS_SatuSehat <> "" Then
+                                If fn_SaveSatuSehatCustomer(kdcustomer, IHS_SatuSehat, "", Regex.Replace(respon2, "^.{4}", "")) = False Then
+                                    Fn_CekNIKPasienEror = "201 Gagal Simpan ke database"
+                                Else
+                                    Fn_CekNIKPasienEror = "200 Sudah Masuk dengan IHS " & IHS_SatuSehat
+                                End If
+                            Else
+                                Dim IHS_Insert As String = Fn_CreatePatientByNIK(kdcustomer, SatuSehat_token)
+                                If IHS_SatuSehat.Contains("200") Then
+                                    Fn_CekNIKPasienEror = IHS_Insert
+                                Else
+                                    Fn_CekNIKPasienEror = "201 Id Kosong dan Insert Pasien" & vbCrLf & Regex.Replace(respon2, "^.{4}", "") & vbCrLf & IHS_Insert
+                                End If
+                            End If
+                        Else
+                            Fn_CekNIKPasienEror = "201 " & Regex.Replace(respon2, "^.{4}", "")
+                        End If
+                    Else
+                        Fn_CekNIKPasienEror = "201 " & Regex.Replace(respon, "^.{4}", "")
+                    End If
+                End If
+            Else
+                If dsCustomerSatusehatCek.IDSATUSEHAT = "" Then
+                    Dim respon As String = SatusehatAuth.PatientByNIK(SatuSehat_Production, SatuSehat_token, nik)
+
+                    If respon.Contains("200") Then
+                        Dim IHS_SatuSehat = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
+
+                        If IHS_SatuSehat <> "" Then
+                            If fn_SaveSatuSehatCustomer(kdcustomer, IHS_SatuSehat, "", Regex.Replace(respon, "^.{4}", "")) = False Then
+                                Fn_CekNIKPasienEror = "201 Gagal Simpan ke database"
+                            Else
+                                Fn_CekNIKPasienEror = "200 Sudah Masuk dengan IHS " & IHS_SatuSehat
+                            End If
+                        Else
+                            Dim IHS_Insert As String = Fn_CreatePatientByNIK(kdcustomer, SatuSehat_token)
+                            If IHS_SatuSehat.Contains("200") Then
+                                Fn_CekNIKPasienEror = IHS_Insert
+                            Else
+                                Fn_CekNIKPasienEror = "201 Id Kosong dan Insert Pasien" & vbCrLf & Regex.Replace(respon, "^.{4}", "") & vbCrLf & IHS_Insert
+                            End If
+                        End If
+                    Else
+                        Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
+                        If cektoken = "invalid-access-token" Then
+                            SatuSehat_token = GetTokenAccessUpdate()
+
+                            Dim respon2 As String = SatusehatAuth.PatientByNIK(SatuSehat_Production, SatuSehat_token, nik)
+
+                            If respon2.Contains("200") Then
+                                Dim IHS_SatuSehat = SatusehatAuth.GetToken(Regex.Replace(respon2, "^.{4}", ""), "id")
+
+                                If IHS_SatuSehat <> "" Then
+                                    If fn_SaveSatuSehatCustomer(kdcustomer, IHS_SatuSehat, "", Regex.Replace(respon2, "^.{4}", "")) = False Then
+                                        Fn_CekNIKPasienEror = "201 Gagal Simpan ke database"
+                                    Else
+                                        Fn_CekNIKPasienEror = "200 Sudah Masuk dengan IHS " & IHS_SatuSehat
+                                    End If
+                                Else
+                                    Dim IHS_Insert As String = Fn_CreatePatientByNIK(kdcustomer, SatuSehat_token)
+                                    If IHS_SatuSehat.Contains("200") Then
+                                        Fn_CekNIKPasienEror = IHS_Insert
+                                    Else
+                                        Fn_CekNIKPasienEror = "201 Id Kosong dan Insert Pasien" & vbCrLf & Regex.Replace(respon2, "^.{4}", "") & vbCrLf & IHS_Insert
+                                    End If
+                                End If
+                            Else
+                                Fn_CekNIKPasienEror = "201 " & Regex.Replace(respon2, "^.{4}", "")
+                            End If
+                        Else
+                            Fn_CekNIKPasienEror = "201 " & Regex.Replace(respon, "^.{4}", "")
+                        End If
+                    End If
+                Else
+                    Fn_CekNIKPasienEror = "200 Sudah Masuk dengan IHS " & dsCustomerSatusehatCek.IDSATUSEHAT
+                End If
+            End If
+        Catch oErr As Exception
+            Fn_CekNIKPasienEror = "201 " & oErr.Message
+        End Try
+    End Function
+    Public Function Fn_CreatePatientByNIK(ByVal kdcustomer As String, ByVal SatuSehat_token As String) As String
+        Try
+            Fn_CreatePatientByNIK = "201"
+
+            Dim oCustomer As New Reference.clsCustomer
+            Dim dsCustomer = oCustomer.GetData(kdcustomer)
+
+            If dsCustomer Is Nothing Then
+                Fn_CreatePatientByNIK = "201 Pasien tidak ada didatabase"
+                Exit Function
+            End If
+
+            Dim json As String = "{"
+            json &= """resourceType"":""Patient"","
+
+            ' meta
+            json &= """meta"":{"
+            json &= """profile"":["
+            json &= """https://fhir.kemkes.go.id/r4/StructureDefinition/Patient"""
+            json &= "]},"
+
+            ' identifier
+            json &= """identifier"":["
+            json &= "{"
+            json &= """use"":""official"","
+            json &= """system"":""https://fhir.kemkes.go.id/id/nik"","
+            json &= """value"":"" " & dsCustomer.KTP & " """
+            json &= "}"
+            json &= "],"
+
+            json &= """active"":true,"
+
+            ' name
+            json &= """name"":["
+            json &= "{"
+            json &= """use"":""official"","
+            json &= """text"":"" " & dsCustomer.NAME_DISPLAY & " """
+            json &= "}"
+            json &= "],"
+
+            json &= """gender"":"" " & IIf(dsCustomer.KDJENISKELAMIN = 0, "female", "male") & "  "","
+            json &= """birthDate"":"" " & dsCustomer.TANGGALLAHIR.ToString("yyyy-MM-dd") & " "","
+            json &= """deceasedBoolean"":false,"
+
+            ' address
+            json &= """address"":["
+            json &= "{"
+            json &= """use"":""home"","
+            json &= """line"":["
+            json &= """ " & dsCustomer.ALAMAT & " """
+            json &= "],"
+            json &= """city"":"" " & dsCustomer.M_KELURAHAN.M_KECAMATAN.M_KABUPATEN.MEMO & "  "","
+            json &= """postalCode"":"" " & dsCustomer.M_KELURAHAN.KODEPOS & "  "","
+            json &= """country"":""ID"","
+            json &= """extension"":["
+            json &= "{"
+            json &= """url"":""https://fhir.kemkes.go.id/r4/StructureDefinition/administrativeCode"","
+            json &= """extension"":["
+            json &= "{""url"":""province"",""valueCode"":"" " & dsCustomer.M_KELURAHAN.M_KECAMATAN.M_KABUPATEN.M_PROPINSI.KDSATUSEHAT & " ""},"
+            json &= "{""url"":""city"",""valueCode"":"" " & dsCustomer.M_KELURAHAN.M_KECAMATAN.M_KABUPATEN.KDSATUSEHAT & " ""},"
+            json &= "{""url"":""district"",""valueCode"":"" " & dsCustomer.M_KELURAHAN.M_KECAMATAN.KDSATUSEHAT & " ""},"
+            json &= "{""url"":""village"",""valueCode"":"" " & dsCustomer.M_KELURAHAN.KDSATUSEHAT & " ""},"
+
+
+            Dim rt As String = ""
+            Dim rw As String = ""
+
+            AmbilRtRw(dsCustomer.ALAMAT, rt, rw)
+
+            json &= "{""url"":""rw"",""valueCode"":"" " & rw & " ""},"
+            json &= "{""url"":""rt"",""valueCode"":""  " & rt & " ""}"
+            json &= "]"
+            json &= "}"
+            json &= "]"
+            json &= "}"
+            json &= "],"
+
+            ' maritalStatus
+
+            'BELUM MENIKAH
+            'MENIKAH
+            'JANDA
+            'DUDA
+            '-
+            Dim statuskawin_code As String = ""
+            Dim statuskawin_name As String = ""
+
+            Select Case dsCustomer.KDSTATUSKAWIN
+                Case 0
+                    statuskawin_code = "U"
+                    statuskawin_name = "unmarried"
+                Case 1
+                    statuskawin_code = "M"
+                    statuskawin_name = "Married"
+                Case 2
+                    statuskawin_code = "W"
+                    statuskawin_name = "Widowed"
+                Case 3
+                    statuskawin_code = "D"
+                    statuskawin_name = "Divorced"
+                Case 4
+                    statuskawin_code = "S"
+                    statuskawin_name = "Never Married"
+            End Select
+
+
+            json &= """maritalStatus"":{"
+            json &= """coding"":["
+            json &= "{"
+            json &= """system"":""http://terminology.hl7.org/CodeSystem/v3-MaritalStatus"","
+            json &= """code"":"" " & statuskawin_code & " "","
+            json &= """display"":"" " & statuskawin_name & " """
+            json &= "}"
+            json &= "],"
+            json &= """text"":"" " & statuskawin_name & " """
+            json &= "},"
+
+            json &= """multipleBirthInteger"":0,"
+
+            ' contact
+            json &= """contact"":["
+            json &= "{"
+            json &= """relationship"":["
+            json &= "{"
+            json &= """coding"":["
+            json &= "{"
+            json &= """system"":""http://terminology.hl7.org/CodeSystem/v2-0131"","
+            json &= """code"":""C"""
+            json &= "}"
+            json &= "]"
+            json &= "}"
+            json &= "],"
+            json &= """name"":{"
+            json &= """use"":""official"","
+            json &= """text"":"" " & dsCustomer.NAMAKELUARGA & " """
+            json &= "},"
+            json &= """telecom"":["
+            json &= "{"
+            json &= """system"":""phone"","
+            json &= """value"":"" " & dsCustomer.PHONE & " "","
+            json &= """use"":""mobile"""
+            json &= "}"
+            json &= "]"
+            json &= "}"
+            json &= "],"
+
+            ' communication
+            json &= """communication"":["
+            json &= "{"
+            json &= """language"":{"
+            json &= """coding"":["
+            json &= "{"
+            json &= """system"":""urn:ietf:bcp:47"","
+            json &= """code"":""id-ID"","
+            json &= """display"":""Indonesian"""
+            json &= "}"
+            json &= "],"
+            json &= """text"":""Indonesian"""
+            json &= "},"
+            json &= """preferred"":true"
+            json &= "}"
+            json &= "]"
+
+            json &= "}"
+
+            Dim respon As String = SatusehatAuth.CreatePatient(SatuSehat_Production, SatuSehat_token, json)
+
+            If respon.Contains("200") Then
+                Dim IHS_SatuSehat = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
+
+                If IHS_SatuSehat <> "" Then
+                    If fn_SaveSatuSehatCustomer(kdcustomer, IHS_SatuSehat, "", Regex.Replace(respon, "^.{4}", "")) = False Then
+                        Fn_CreatePatientByNIK = "201 Gagal Simpan ke database"
+                    Else
+                        Fn_CreatePatientByNIK = "200 Sudah Masuk dengan IHS " & IHS_SatuSehat
+                    End If
+                Else
+                    Fn_CreatePatientByNIK = "201 Id Kosong " & vbCrLf & Regex.Replace(respon, "^.{4}", "")
+                End If
+            Else
+                Fn_CreatePatientByNIK = "201 " & Regex.Replace(respon, "^.{4}", "")
+            End If
+        Catch oErr As Exception
+            Fn_CreatePatientByNIK = "201 " & oErr.Message
+        End Try
+    End Function
+    Sub AmbilRtRw(ByVal alamat As String, ByRef rt As String, ByRef rw As String)
+        rt = ""
+        rw = ""
+
+        alamat = alamat.Replace("/", "\")
+
+        Dim pattern As String = "RT\s*[\.:]?\s*(\d{1,3}).*?RW\s*[\.:]?\s*(\d{1,3})"
+        Dim m As Match = Regex.Match(alamat, pattern, RegexOptions.IgnoreCase)
+
+        If m.Success Then
+            rt = m.Groups(1).Value.PadLeft(2, "0"c)
+            rw = m.Groups(2).Value.PadLeft(2, "0"c)
+        End If
+    End Sub
+#Region "Get Json"
+    Private Function JsonSS(ByVal Category As String, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal sDate As DateTime, ByVal idLocation As String, ByVal nmLocation As String, ByVal Organization As String, ByVal Register As String, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal keterangan As String, ByVal Encounter As String, ByVal kodekesadaran As String, ByVal nmkesadaran As String, ByVal idItemSS As String, ByVal nmItemSS As String) As String
+        Try
+            JsonSS = ""
+
+            Dim SQL As String = ""
+            Dim url As String = String.Empty
+
+            If Category = "Encounter" Then
+                SQL = ""
+                SQL &= "{"
+                SQL &= "  ""resourceType"": ""Encounter"","
+                SQL &= "  ""status"": ""arrived"","
+                SQL &= "  ""class"": {"
+                SQL &= "    ""system"": ""http://terminology.hl7.org/CodeSystem/v3-ActCode"","
+                SQL &= "    ""code"": ""AMB"","
+                SQL &= "    ""display"": ""ambulatory"""
+                SQL &= "  },"
+                SQL &= "  ""subject"": {"
+                SQL &= "    ""reference"": ""Patient/" & idPasien & ""","
+                SQL &= "    ""display"": """ & nmPasien.Replace("'", "") & """"
+                SQL &= "  },"
+                SQL &= "  ""participant"": ["
+                SQL &= "    {"
+                SQL &= "      ""type"": ["
+                SQL &= "        {"
+                SQL &= "          ""coding"": ["
+                SQL &= "            {"
+                SQL &= "              ""system"": ""http://terminology.hl7.org/CodeSystem/v3-ParticipationType"","
+                SQL &= "              ""code"": ""ATND"","
+                SQL &= "              ""display"": ""attender"""
+                SQL &= "            }"
+                SQL &= "          ]"
+                SQL &= "        }"
+                SQL &= "      ],"
+                SQL &= "      ""individual"": {"
+                SQL &= "        ""reference"": ""Practitioner/" & idDokter & ""","
+                SQL &= "        ""display"": """ & nmDokter & """"
+                SQL &= "      }"
+                SQL &= "    }"
+                SQL &= "  ],"
+                SQL &= "  ""period"": {"
+                SQL &= "    ""start"": """ & sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture) & """"
+                SQL &= "  },"
+                SQL &= "  ""location"": ["
+                SQL &= "    {"
+                SQL &= "      ""location"": {"
+                SQL &= "        ""reference"": ""Location/" & idLocation & ""","
+                SQL &= "        ""display"": """ & nmLocation & """"
+                SQL &= "      }"
+                SQL &= "    }"
+                SQL &= "  ],"
+                SQL &= "  ""statusHistory"": ["
+                SQL &= "    {"
+                SQL &= "      ""status"": ""arrived"","
+                SQL &= "      ""period"": {"
+                SQL &= "        ""start"": """ & sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture) & """"
+                SQL &= "      }"
+                SQL &= "    }"
+                SQL &= "  ],"
+                SQL &= "  ""serviceProvider"": {"
+                SQL &= "    ""reference"": ""Organization/" & Organization & """"
+                SQL &= "  },"
+                SQL &= "  ""identifier"": ["
+                SQL &= "    {"
+                SQL &= "      ""system"": ""http://sys-ids.kemkes.go.id/encounter/" & Organization & ""","
+                SQL &= "      ""value"": """ & Register & """"
+                SQL &= "    }"
+                SQL &= "  ]"
+                SQL &= "}"
+            ElseIf Category = "ConditionDiagnosis"
+                If SatuSehat_Production = False Then
+                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Condition"
+                Else
+                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Condition"
+                End If
+
+                SQL = ""
+                SQL &= "{"
+                SQL &= "  ""resourceType"": ""Condition"","
+                SQL &= "  ""clinicalStatus"": {"
+                SQL &= "    ""coding"": ["
+                SQL &= "      {"
+                SQL &= "        ""system"": ""http://terminology.hl7.org/CodeSystem/condition-clinical"","
+                SQL &= "        ""code"": ""active"","
+                SQL &= "        ""display"": ""Active"""
+                SQL &= "      }"
+                SQL &= "    ]"
+                SQL &= "  },"
+                SQL &= "  ""category"": ["
+                SQL &= "    {"
+                SQL &= "      ""coding"": ["
+                SQL &= "        {"
+                SQL &= "          ""system"": ""http://terminology.hl7.org/CodeSystem/condition-category"","
+                SQL &= "          ""code"": ""encounter-diagnosis"","
+                SQL &= "          ""display"": ""Encounter Diagnosis"""
+                SQL &= "        }"
+                SQL &= "      ]"
+                SQL &= "    }"
+                SQL &= "  ],"
+                SQL &= "  ""code"": {"
+                SQL &= "    ""coding"": ["
+                SQL &= "      {"
+                SQL &= "        ""system"": ""http://hl7.org/fhir/sid/icd-10"","
+                SQL &= "        ""code"": """ & idIcd10 & ""","
+                SQL &= "        ""display"": """ & nmIcd10 & """"
+                SQL &= "      }"
+                SQL &= "    ]"
+                SQL &= "  },"
+                SQL &= "  ""subject"": {"
+                SQL &= "    ""reference"": ""Patient/" & idPasien & ""","
+                SQL &= "    ""display"": """ & nmPasien.Replace("'", "") & """"
+                SQL &= "  },"
+                SQL &= "  ""encounter"": {"
+                SQL &= "    ""reference"": ""Encounter/" & Encounter & ""","
+                SQL &= "    ""display"": """ & keterangan & """"
+                SQL &= "  }"
+                SQL &= "}"
+            ElseIf Category = "ConditionMeninggalkanFaskes"
+                If SatuSehat_Production = False Then
+                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Condition"
+                Else
+                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Condition"
+                End If
+                SQL = ""
+                SQL &= "{"
+                SQL &= "  ""resourceType"": ""Condition"","
+                SQL &= "  ""clinicalStatus"": {"
+                SQL &= "    ""coding"": ["
+                SQL &= "      {"
+                SQL &= "        ""system"": ""http://terminology.hl7.org/CodeSystem/condition-clinical"","
+                SQL &= "        ""code"": ""active"","
+                SQL &= "        ""display"": ""Active"""
+                SQL &= "      }"
+                SQL &= "    ]"
+                SQL &= "  },"
+                SQL &= "  ""category"": ["
+                SQL &= "    {"
+                SQL &= "      ""coding"": ["
+                SQL &= "        {"
+                SQL &= "          ""system"": ""http://terminology.hl7.org/CodeSystem/condition-category"","
+                SQL &= "          ""code"": ""encounter-diagnosis"","
+                SQL &= "          ""display"": ""Encounter Diagnosis"""
+                SQL &= "        }"
+                SQL &= "      ]"
+                SQL &= "    }"
+                SQL &= "  ],"
+                SQL &= "  ""code"": {"
+                SQL &= "    ""coding"": ["
+                SQL &= "      {"
+                SQL &= "        ""system"": ""http://snomed.info/sct"","
+                SQL &= "        ""code"": ""359746009"","
+                SQL &= "        ""display"": ""Patient's condition stable"""
+                SQL &= "      }"
+                SQL &= "    ]"
+                SQL &= "  },"
+                SQL &= "  ""subject"": {"
+                SQL &= "    ""reference"": ""Patient/" & idPasien & ""","
+                SQL &= "    ""display"": """ & nmPasien & """"
+                SQL &= "  },"
+                SQL &= "  ""encounter"": {"
+                SQL &= "    ""reference"": ""Encounter/" & Encounter & ""","
+                SQL &= "    ""display"": """ & keterangan & """"
+                SQL &= "  }"
+                SQL &= "}"
+            ElseIf Category = "ConditionKeluhanUtama"
+                If SatuSehat_Production = False Then
+                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Condition"
+                Else
+                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Condition"
+                End If
+                SQL = FhirBundleGenerator.CreateConditionJsonKeluhanUtama(idPasien, nmPasien, Encounter, idDokter, nmDokter, idIcd10, nmIcd10, sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), keterangan)
+            ElseIf Category = "ObservationSistolik"
+                If SatuSehat_Production = False Then
+                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
+                Else
+                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
+                End If
+                SQL = FhirBundleGenerator.CreateObservationJsonSistol(idPasien, nmPasien, Encounter, idDokter, nmDokter, idIcd10, nmIcd10, sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), keterangan)
+            ElseIf Category = "ObservationDiastolik"
+                If SatuSehat_Production = False Then
+                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
+                Else
+                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
+                End If
+                SQL = FhirBundleGenerator.CreateObservationJsonDiastol(idPasien, nmPasien, Encounter, idDokter, nmDokter, idIcd10, nmIcd10, sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), keterangan)
+            ElseIf Category = "ObservationSuhuTubuh"
+                If SatuSehat_Production = False Then
+                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
+                Else
+                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
+                End If
+                SQL = FhirBundleGenerator.CreateObservationJsonSuhuTubuh(idPasien, nmPasien, Encounter, idDokter, nmDokter, idIcd10, nmIcd10, sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), keterangan)
+            ElseIf Category = "ObservationDenyutJantung"
+                If SatuSehat_Production = False Then
+                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
+                Else
+                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
+                End If
+                SQL = FhirBundleGenerator.CreateObservationJsonDenyutJantung(idPasien, nmPasien, Encounter, idDokter, nmDokter, idIcd10, nmIcd10, sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), keterangan)
+            ElseIf Category = "ObservationPernapasan"
+                If SatuSehat_Production = False Then
+                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
+                Else
+                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
+                End If
+                SQL = FhirBundleGenerator.CreateObservationJsonPernapasan(idPasien, nmPasien, Encounter, idDokter, nmDokter, idIcd10, nmIcd10, sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), keterangan)
+            ElseIf Category = "ObservationPernapasan"
+                If SatuSehat_Production = False Then
+                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
+                Else
+                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
+                End If
+                SQL = FhirBundleGenerator.CreateObservationJsonPernapasan(idPasien, nmPasien, Encounter, idDokter, nmDokter, idIcd10, nmIcd10, sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), keterangan)
+            ElseIf Category = "ObservationTingkatKesadaran"
+                If SatuSehat_Production = False Then
+                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
+                Else
+                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
+                End If
+                SQL = FhirBundleGenerator.CreateObservationJsonTingkatKesadaran(idPasien, nmPasien, Encounter, idDokter, nmDokter, kodekesadaran, nmkesadaran, sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), keterangan)
+            ElseIf Category = "ObservationTinggiBadan"
+                If SatuSehat_Production = False Then
+                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
+                Else
+                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
+                End If
+                SQL = FhirBundleGenerator.CreateObservationJsonTinggiBadan(idPasien, nmPasien, Encounter, idDokter, nmDokter, idIcd10, nmIcd10, sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), keterangan)
+            ElseIf Category = "ObservationBeratBadan"
+                If SatuSehat_Production = False Then
+                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
+                Else
+                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
+                End If
+                SQL = FhirBundleGenerator.CreateObservationJsonBeratBadan(idPasien, nmPasien, Encounter, idDokter, nmDokter, idIcd10, nmIcd10, sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), keterangan)
+            ElseIf Category = "Procedure"
+                SQL = ""
+                SQL &= "{"
+                SQL &= "  ""resourceType"": ""Procedure"","
+                SQL &= "  ""status"": ""completed"","
+                SQL &= "  ""category"": {"
+                SQL &= "    ""coding"": ["
+                SQL &= "      {"
+                SQL &= "        ""system"": ""http://snomed.info/sct"","
+                SQL &= "        ""code"": ""103693007"","
+                SQL &= "        ""display"": ""Diagnostic procedure"""
+                SQL &= "      }"
+                SQL &= "    ],"
+                SQL &= "    ""text"": ""Diagnostic procedure"""
+                SQL &= "  },"
+                SQL &= "  ""code"": {"
+
+                Dim ds = oRIdentitasGrouperData.GetDataByRegisterData(Register)
+
+                If ds IsNot Nothing Then
+                    BuildCodingArrayFromDataTable(ds.kodegrouper)
+                End If
+
+                'SQL &= "    ""coding"": ["
+                'SQL &= "      {"
+                'SQL &= "        ""system"": ""http://hl7.org/fhir/sid/icd-9-cm"","
+                'SQL &= "        ""code"": ""87.44"","
+                'SQL &= "        ""display"": ""Routine chest x-ray, so described"""
+                'SQL &= "      }"
+                'SQL &= "    ]"
+
+
+                SQL &= "  },"
+                SQL &= "  ""subject"": {"
+                SQL &= "    ""reference"": ""Patient/100000030009"","
+                SQL &= "    ""display"": ""Budi Santoso"""
+                SQL &= "  },"
+                SQL &= "  ""encounter"": {"
+                SQL &= "    ""reference"": ""Encounter/" & Encounter & ""","
+                SQL &= "    ""display"": ""Tindakan Rontgen Dada Budi Santoso pada Selasa tanggal 14 Juni 2022"""
+                SQL &= "  },"
+                SQL &= "  ""performedPeriod"": {"
+                SQL &= "    ""start"": """ & sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00") & ""","
+                SQL &= "    ""end"": """ & sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00") & """"
+                SQL &= "  },"
+                SQL &= "  ""performer"": ["
+                SQL &= "    {"
+                SQL &= "      ""actor"": {"
+                SQL &= "        ""reference"": ""Practitioner/" & idDokter & ""","
+                SQL &= "        ""display"": """ & nmDokter & """"
+                SQL &= "      }"
+                SQL &= "    }"
+                SQL &= "  ],"
+                SQL &= "  ""reasonCode"": ["
+                SQL &= "    {"
+                SQL &= "      ""coding"": ["
+                SQL &= "        {"
+                SQL &= "          ""system"": ""http://hl7.org/fhir/sid/icd-10"","
+                SQL &= "          ""code"": """ & idIcd10 & ""","
+                SQL &= "          ""display"": """ & nmIcd10 & """"
+                SQL &= "        }"
+                SQL &= "      ]"
+                SQL &= "    }"
+                SQL &= "  ],"
+                SQL &= "  ""bodySite"": ["
+                SQL &= "    {"
+                SQL &= "      ""coding"": ["
+                SQL &= "        {"
+                SQL &= "          ""system"": ""http://snomed.info/sct"","
+                SQL &= "          ""code"": """ & idItemSS & ""","
+                SQL &= "          ""display"": """ & nmItemSS & """"
+                SQL &= "        }"
+                SQL &= "      ]"
+                SQL &= "    }"
+                SQL &= "  ],"
+                SQL &= "  ""note"": ["
+                SQL &= "    {"
+                SQL &= "      ""text"": """ & keterangan & """"
+                SQL &= "    }"
+                SQL &= "  ]"
+                SQL &= "}"
+                'ElseIf Category = "ClinicalImpression"
+                '    SQL = ""
+                '    SQL &= "{"
+                '    SQL &= "  ""resourceType"": ""ClinicalImpression"","
+                '    SQL &= "  ""identifier"": ["
+                '    SQL &= "    {"
+                '    SQL &= "      ""system"": ""http://sys-ids.kemkes.go.id/clinicalimpression/" & SatuSehat_Organisasi & ""","
+                '    SQL &= "      ""use"": ""official"","
+                '    SQL &= "      ""value"": ""Prognosis_000123"""
+                '    SQL &= "    }"
+                '    SQL &= "  ],"
+                '    SQL &= "  ""status"": ""completed"","
+                '    SQL &= "  ""description"": """ & "" & ""","
+                '    SQL &= "  ""subject"": {"
+                '    SQL &= "    ""reference"": ""Patient/" & idPasien & ""","
+                '    SQL &= "    ""display"": """ & nmPasien & """"
+                '    SQL &= "  },"
+                '    SQL &= "  ""encounter"": {"
+                '    SQL &= "    ""reference"": ""Encounter/" & Encounter  & ""","
+                '    SQL &= "    ""display"": """ & keterangan & """"
+                '    SQL &= "  },"
+                '    SQL &= "  ""effectiveDateTime"": """ & sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00") & ""","
+                '    SQL &= "  ""date"": """ & sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00") & ""","
+                '    SQL &= "  ""assessor"": {"
+                '    SQL &= "    ""reference"": ""Practitioner/" & idDokter & """"
+                '    SQL &= "  },"
+                '    SQL &= "  ""problem"": ["
+                '    SQL &= "    {"
+                '    SQL &= "      ""reference"": ""Condition/" & Condition & """"
+                '    SQL &= "    }"
+                '    SQL &= "  ],"
+                '    SQL &= "  ""investigation"": ["
+                '    SQL &= "    {"
+                '    SQL &= "      ""code"": {"
+                '    SQL &= "        ""text"": """ & pemeriksaan & """"
+                '    SQL &= "      },"
+                '    SQL &= "      ""item"": ["
+                '    SQL &= "        {"
+                '    SQL &= "          ""reference"": ""DiagnosticReport/a0fa6244-7638-43ba-bbc2-2af954761540"""
+                '    SQL &= "        },"
+                '    SQL &= "        {"
+                '    SQL &= "          ""reference"": ""Observation/" & Observation & """"
+                '    SQL &= "        }"
+                '    SQL &= "      ]"
+                '    SQL &= "    }"
+                '    SQL &= "  ],"
+                '    SQL &= "  ""summary"": ""Prognosis terhadap gejala klinis dan terkonfirmasi Tuberculosis"","
+                '    SQL &= "  ""finding"": ["
+                '    SQL &= "    {"
+                '    SQL &= "      ""itemCodeableConcept"": {"
+                '    SQL &= "        ""coding"": ["
+                '    SQL &= "          {"
+                '    SQL &= "            ""system"": ""http://hl7.org/fhir/sid/icd-10"","
+                '    SQL &= "            ""code"": ""A15.0"","
+                '    SQL &= "            ""display"": ""Tuberculosis of lung, confirmed by sputum microscopy with or without culture"""
+                '    SQL &= "          }"
+                '    SQL &= "        ]"
+                '    SQL &= "      },"
+                '    SQL &= "      ""itemReference"": {"
+                '    SQL &= "        ""reference"": ""Condition/f2bc12fe-0ab2-4e5c-a3cd-32c66150cbe9"""
+                '    SQL &= "      }"
+                '    SQL &= "    }"
+                '    SQL &= "  ],"
+                '    SQL &= "  ""prognosisCodeableConcept"": ["
+                '    SQL &= "    {"
+                '    SQL &= "      ""coding"": ["
+                '    SQL &= "        {"
+                '    SQL &= "          ""system"": ""http://snomed.info/sct"","
+                '    SQL &= "          ""code"": ""170968001"","
+                '    SQL &= "          ""display"": ""Prognosis good"""
+                '    SQL &= "        }"
+                '    SQL &= "      ]"
+                '    SQL &= "    }"
+                '    SQL &= "  ]"
+                '    SQL &= "}"
+            End If
+
+            If SQL = "" Then
+                JsonSS = ""
+            Else
+                Dim dsCek = oSSSend.GetDataByRegisterCategory(Register, Category)
+
+                If dsCek Is Nothing Then
+                    JsonSS = SQL
+                    If fn_SaveSSSend(Register, Category, JsonSS, url) = False Then
+                        JsonSS = ""
+                    End If
+                Else
+                    JsonSS = "OK"
+                End If
+            End If
+        Catch oErr As Exception
+            JsonSS = ""
+        End Try
+    End Function
+    Private Function Encounter(ByVal isPesan As Boolean, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal sDate As DateTime, ByVal idLocation As String, ByVal nmLocation As String, ByVal Organization As String, ByVal Register As String) As String
+        Try
+            Encounter = ""
+
+            'SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
+
+            'SplashScreenManager.Default.SetWaitFormCaption("Encounter Kirim.....")
+
+            'Dim SQL As String = ""
+
+            'SQL = ""
+            'SQL &= "{"
+            'SQL &= "  ""resourceType"": ""Encounter"","
+            'SQL &= "  ""status"": ""arrived"","
+            'SQL &= "  ""class"": {"
+            'SQL &= "    ""system"": ""http://terminology.hl7.org/CodeSystem/v3-ActCode"","
+            'SQL &= "    ""code"": ""AMB"","
+            'SQL &= "    ""display"": ""ambulatory"""
+            'SQL &= "  },"
+            'SQL &= "  ""subject"": {"
+            'SQL &= "    ""reference"": ""Patient/" & idPasien & ""","
+            'SQL &= "    ""display"": """ & nmPasien.Replace("'", "") & """"
+            'SQL &= "  },"
+            'SQL &= "  ""participant"": ["
+            'SQL &= "    {"
+            'SQL &= "      ""type"": ["
+            'SQL &= "        {"
+            'SQL &= "          ""coding"": ["
+            'SQL &= "            {"
+            'SQL &= "              ""system"": ""http://terminology.hl7.org/CodeSystem/v3-ParticipationType"","
+            'SQL &= "              ""code"": ""ATND"","
+            'SQL &= "              ""display"": ""attender"""
+            'SQL &= "            }"
+            'SQL &= "          ]"
+            'SQL &= "        }"
+            'SQL &= "      ],"
+            'SQL &= "      ""individual"": {"
+            'SQL &= "        ""reference"": ""Practitioner/" & idDokter & ""","
+            'SQL &= "        ""display"": """ & nmDokter & """"
+            'SQL &= "      }"
+            'SQL &= "    }"
+            'SQL &= "  ],"
+            'SQL &= "  ""period"": {"
+            'SQL &= "    ""start"": """ & sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture) & """"
+            'SQL &= "  },"
+            'SQL &= "  ""location"": ["
+            'SQL &= "    {"
+            'SQL &= "      ""location"": {"
+            'SQL &= "        ""reference"": ""Location/" & idLocation & ""","
+            'SQL &= "        ""display"": """ & nmLocation & """"
+            'SQL &= "      }"
+            'SQL &= "    }"
+            'SQL &= "  ],"
+            'SQL &= "  ""statusHistory"": ["
+            'SQL &= "    {"
+            'SQL &= "      ""status"": ""arrived"","
+            'SQL &= "      ""period"": {"
+            'SQL &= "        ""start"": """ & sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture) & """"
+            'SQL &= "      }"
+            'SQL &= "    }"
+            'SQL &= "  ],"
+            'SQL &= "  ""serviceProvider"": {"
+            'SQL &= "    ""reference"": ""Organization/" & Organization & """"
+            'SQL &= "  },"
+            'SQL &= "  ""identifier"": ["
+            'SQL &= "    {"
+            'SQL &= "      ""system"": ""http://sys-ids.kemkes.go.id/encounter/" & Organization & ""","
+            'SQL &= "      ""value"": """ & Register & """"
+            'SQL &= "    }"
+            'SQL &= "  ]"
+            'SQL &= "}"
+
+            Dim dsCek = oPendaftaran_TaskId3.GetData(Register)
+
+            If dsCek Is Nothing Then
+                'Dim respon As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
+
+                'If Not String.IsNullOrEmpty(respon) Then
+                '    Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
+                '    If ID <> "" Then
+                '        If fn_SaveSatuSehatAdmisi(Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+                '            Encounter = ID
+                '        End If
+                '    Else
+                '        Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
+                '        If cektoken = "duplicate" Then
+                '            If fn_SaveSatuSehatAdmisi(Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+                '                Encounter = ""
+                '            End If
+                '        ElseIf cektoken = "invalid-access-token"
+                '            Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
+
+                '            SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
+
+                '            Dim oToken As New Setting.clsSatuSehatKoneksiToken
+
+                '            Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
+                '            If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
+                '                SatuSehat_Organisasi = ""
+                '                SatuSehat_client_id = ""
+                '                SatuSehat_client_secret = ""
+
+                '                'SplashScreenManager.CloseForm(False)
+
+                '                MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+
+
+                '                Exit Function
+                '            Else
+                '                Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
+
+                '                Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
+
+                '                If IDULANG <> "" Then
+                '                    If fn_SaveSatuSehatAdmisi(Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+                '                        Encounter = IDULANG
+                '                    End If
+                '                Else
+                '                    Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
+                '                    If cektoken2 = "duplicate" Then
+                '                        If fn_SaveSatuSehatAdmisi(Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+                '                            Encounter = ""
+                '                        End If
+                '                    End If
+                '                End If
+                '            End If
+                '        Else
+                '            If isPesan = True Then
+                '                'SplashScreenManager.CloseForm(False)
+                '                MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+                '            End If
+                '        End If
+                '    End If
+                'End If
+            Else
+                Encounter = dsCek.IDSATUSEHAT
+
+                If isPesan = True Then
+                    'SplashScreenManager.CloseForm(False)
+                    MsgBox("Encounter sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
+                End If
+            End If
+
+            'SplashScreenManager.CloseForm(False)
+
+        Catch oErr As Exception
+            Encounter = ""
+            'SplashScreenManager.CloseForm(False)
+            If isPesan = True Then
+                MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+            End If
+        End Try
+    End Function
+    ' Fungsi helper untuk membangun array coding
+    Public Function BuildCodingArrayFromDataTable(ByVal kodegrouper As Integer) As String
+        Dim oRIdentitasGrouperData As New Grouper.clsR_Identitas_Grouper_Data
+
+        Dim sb As New System.Text.StringBuilder()
+        sb.Append("[")
+
+        Dim i As Integer = 0
+
+        For Each xloop In oRIdentitasGrouperData.GetDataDetailProsedur(kodegrouper).OrderBy(Function(x) x.seq)
+            If i > 0 Then sb.Append(",")
+
+            sb.Append("{")
+            sb.Append("""system"": """ & "http://hl7.org/fhir/sid/icd-9-cm" & """,")
+            sb.Append("""code"": """ & xloop.kdprpsedur & """,")
+            sb.Append("""display"": """ & xloop.memo & """")
+            sb.Append("}")
+
+            i += 1
+        Next
+
+        sb.Append("]")
+        Return sb.ToString()
+    End Function
+#End Region
+#End Region
+#Region "Klik"
+    'Kirim Looping
+    Private Sub PasienToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles PasienToolStripMenuItem.Click
+        Try
+            If SatuSehat_Organisasi = "" Then
+                MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+                Exit Sub
+            End If
+
+            SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
+
+            Dim counter As Integer = 0
+            Dim counterAll As Integer = 0
+            Dim counterGagal As Integer = 0
+            Dim listNIK As New List(Of String)
+            Dim oSalesOrderTransaksi As New Sales.clsSalesOrderTransaksi
+            Dim arrDetailCekData = oSalesOrderTransaksi.GetStructureDetailListCek
+            Dim idCek As Integer = 0
+
+            For i As Integer = 0 To grv.RowCount - 1
+                If grv.GetRowCellValue(i, "IDPASIEN") = "" Then
+                    If grv.GetRowCellValue(i, "KTP") <> "" Then
+                        If grv.GetRowCellValue(i, "KTP") <> "-" Then
+                            Dim dsDetailCekData = oSalesOrderTransaksi.GetStructureDetailCekdata
+                            Dim cek As Boolean = False
+
+                            With dsDetailCekData
+                                If arrDetailCekData.Count <= 0 Then
+                                    .ID = idCek
+                                    .KDCUSTOMER = grv.GetRowCellValue(i, "KDCUSTOMER")
+                                    .KTP = grv.GetRowCellValue(i, "KTP")
+                                    .MEMO = ""
+                                    idCek += 1
+                                    cek = True
+                                Else
+                                    Dim RMCARI As String = grv.GetRowCellValue(i, "KDCUSTOMER")
+                                    Dim dsCekDouble = arrDetailCekData.Where(Function(x) x.KDCUSTOMER = RMCARI)
+                                    If dsCekDouble.Count <= 0 Then
+                                        .ID = idCek
+                                        .KDCUSTOMER = grv.GetRowCellValue(i, "KDCUSTOMER")
+                                        .KTP = grv.GetRowCellValue(i, "KTP")
+                                        .MEMO = ""
+                                        idCek += 1
+                                        cek = True
+                                    End If
+                                End If
+
+                            End With
+
+                            If cek = True Then
+                                arrDetailCekData.Add(dsDetailCekData)
+                            End If
+
+                        End If
+                    End If
+                End If
+            Next
+
+            For Each xloop In arrDetailCekData
+                counterAll += 1
+            Next
+
+            If counterAll <= 0 Then
+                SplashScreenManager.CloseForm(False)
+                MsgBox("Tidak Ada data yg dikirim", MsgBoxStyle.Exclamation, Me.Text)
+                Exit Sub
+            End If
+
+            If MsgBox("Apakah Akan Kirim Data Ke Satu Sehat Sebanyak " & counterAll & "?", MsgBoxStyle.Exclamation + MsgBoxStyle.YesNo, Me.Text) = MsgBoxResult.No Then
+                SplashScreenManager.CloseForm(False)
+                Exit Sub
+            End If
+
+            For Each xloop In arrDetailCekData
+                If Fn_CekNIKPasienEror(xloop.KDCUSTOMER, xloop.KTP).Contains("201") Then
+                    counterGagal += 1
+                Else
+                    counter += 1
+                End If
+            Next
+
+            'For i As Integer = 0 To grv.RowCount - 1
+            '    If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
+            '        If grv.GetRowCellValue(i, "KTP") <> "" Then
+            '            If grv.GetFocusedRowCellValue("KTP") <> "-" Then
+            '                If CekNIKPasien(grv.GetRowCellValue(i, "KDCUSTOMER"), grv.GetRowCellValue(i, "KTP"), False) = "" Then
+            '                    counterGagal += 1
+            '                Else
+            '                    counter += 1
+            '                End If
+            '            Else
+            '                counter += 1
+            '            End If
+            '        Else
+            '            counterGagal += 1
+            '        End If
+            '    Else
+            '        counterGagal += 1
+            '    End If
+
+            'Next
+
+            SplashScreenManager.CloseForm(False)
+
+            MsgBox("Kirim Data : " & counterAll & vbCrLf & "*Gagal : " & counterGagal & vbCrLf & "*Berhasil : " & counter, MsgBoxStyle.Information, Me.Text)
+
+            fn_LoadSecurity()
+
+        Catch oErr As Exception
+            SplashScreenManager.CloseForm(False)
+            MsgBox("Looping" & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+        End Try
+    End Sub
+    '---------------------------
+    Private Sub CekPasienToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles CekPasienToolStripMenuItem.Click
+        If SatuSehat_Organisasi = "" Then
+            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+
+        If grv.GetFocusedRowCellValue("KDCUSTOMER") Is Nothing Then
+            Exit Sub
+        End If
+
+        If grv.GetFocusedRowCellValue("KTP").ToString.Count <> 16 Then
+            MsgBox("Harus 16 Digit", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+
+        If grv.GetFocusedRowCellValue("KTP") <> "" Then
+            If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
+                MsgBox(Fn_CekNIKPasienEror(grv.GetFocusedRowCellValue("KDCUSTOMER"), grv.GetFocusedRowCellValue("KTP")), MsgBoxStyle.Exclamation, Me.Text)
+            Else
+                MsgBox("Id Sudah Ada", MsgBoxStyle.Exclamation, Me.Text)
+            End If
+        Else
+            MsgBox("KTP Kosong", MsgBoxStyle.Exclamation, Me.Text)
+        End If
+    End Sub
+    Private Sub EncounterToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles EncounterToolStripMenuItem1.Click
+        If SatuSehat_Organisasi = "" Then
+            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
+            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+
+        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
+            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT") = "" Then
+            MsgBox("Dokter ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDORGANIZATION_SATUSEHAT") = "" Then
+            MsgBox("Organization ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDLOCATION_SATUSEHAT") = "" Then
+            MsgBox("Location ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+
+        If Encounter(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")), grv.GetFocusedRowCellValue("IDLOCATION_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetFocusedRowCellValue("KDPENDAFTARAN")) <> "" Then
+            MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        Else
+            MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        End If
+    End Sub
+    Private Sub ConditionDiagnosisToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ConditionDiagnosisToolStripMenuItem.Click
+        If SatuSehat_Organisasi = "" Then
+            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
+            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
+            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
+            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("ICD10_KODE") = "-" Then
+            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("ICD10_KODE") = "" Then
+            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        'If ConditionDiagnosis(True, grv.GetFocusedRowCellValue("ICD10_KODE"), grv.GetFocusedRowCellValue("ICD10_NAME"), grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), grv.GetFocusedRowCellValue("KETERANGANMASUK")) = True Then
+        '    MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        'Else
+        '    MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        'End If
+    End Sub
+    Private Sub ConditionMeninggalkanFaskesToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ConditionMeninggalkanFaskesToolStripMenuItem.Click
+        If SatuSehat_Organisasi = "" Then
+            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
+            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
+            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
+            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("KETERANGANSKD") = "" Then
+            MsgBox("SKD ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+
+        'If ConditionMeninggalkanFaskes(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), grv.GetFocusedRowCellValue("KETERANGANMASUK")) = True Then
+        '    MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        'Else
+        '    MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        'End If
+    End Sub
+    Private Sub ConditionKeluhanUtamaToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ConditionKeluhanUtamaToolStripMenuItem.Click
+        If SatuSehat_Organisasi = "" Then
+            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
+            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
+            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
+            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT") = "" Then
+            MsgBox("Dokter ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("ICD10_KODE") = "-" Then
+            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+
+        'Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(grv.GetFocusedRowCellValue("KDPENDAFTARAN"))
+
+        'If dsCPPT IsNot Nothing Then
+        '    If ConditionKeluhanUtama(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), grv.GetFocusedRowCellValue("ICD10_KODE"), grv.GetFocusedRowCellValue("ICD10_NAME"), grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture), dsCPPT.SUBJEKTIF_KELUHANUTAMA) = True Then
+        '        MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        '    Else
+        '        MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        '    End If
+        'Else
+        '    MsgBox("CPPT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
+        'End If
+    End Sub
+    Private Sub ObservationSistolikToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ObservationSistolikToolStripMenuItem.Click
+        If SatuSehat_Organisasi = "" Then
+            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
+            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
+            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
+            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT") = "" Then
+            MsgBox("Dokter ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("ICD10_KODE") = "-" Then
+            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+
+        'Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(grv.GetFocusedRowCellValue("KDPENDAFTARAN"))
+
+        'If dsCPPT IsNot Nothing Then
+        '    If ObservationSistolik(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), grv.GetFocusedRowCellValue("ICD10_KODE"), grv.GetFocusedRowCellValue("ICD10_NAME"), grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture), dsCPPT.OBJEKTIF_DIASTOLE) = True Then
+        '        MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        '    Else
+        '        MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        '    End If
+        'Else
+        '    MsgBox("CPPT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
+        'End If
+    End Sub
+    Private Sub ObservationDiastolikToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ObservationDiastolikToolStripMenuItem.Click
+        If SatuSehat_Organisasi = "" Then
+            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
+            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
+            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
+            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT") = "" Then
+            MsgBox("Dokter ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("ICD10_KODE") = "-" Then
+            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+
+        'Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(grv.GetFocusedRowCellValue("KDPENDAFTARAN"))
+
+        'If dsCPPT IsNot Nothing Then
+        '    If ObservationDiastolik(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), grv.GetFocusedRowCellValue("ICD10_KODE"), grv.GetFocusedRowCellValue("ICD10_NAME"), grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture), dsCPPT.OBJEKTIF_DIASTOLE) = True Then
+        '        MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        '    Else
+        '        MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        '    End If
+        'Else
+        '    MsgBox("CPPT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
+        'End If
+    End Sub
+    Private Sub ObservationSuhuTubuhToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ObservationSuhuTubuhToolStripMenuItem.Click
+        If SatuSehat_Organisasi = "" Then
+            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
+            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
+            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
+            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT") = "" Then
+            MsgBox("Dokter ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("ICD10_KODE") = "-" Then
+            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+
+        'Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(grv.GetFocusedRowCellValue("KDPENDAFTARAN"))
+
+        'If dsCPPT IsNot Nothing Then
+        '    If ObservationSuhuTubuh(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), grv.GetFocusedRowCellValue("ICD10_KODE"), grv.GetFocusedRowCellValue("ICD10_NAME"), grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture), dsCPPT.OBJEKTIF_SUHU) = True Then
+        '        MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        '    Else
+        '        MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        '    End If
+        'Else
+        '    MsgBox("CPPT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
+        'End If
+    End Sub
+    Private Sub ObservationDenyutJantungToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ObservationDenyutJantungToolStripMenuItem.Click
+        If SatuSehat_Organisasi = "" Then
+            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
+            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
+            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
+            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT") = "" Then
+            MsgBox("Dokter ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("ICD10_KODE") = "-" Then
+            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+
+        'Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(grv.GetFocusedRowCellValue("KDPENDAFTARAN"))
+
+        'If dsCPPT IsNot Nothing Then
+        '    If ObservationDenyutJantung(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), grv.GetFocusedRowCellValue("ICD10_KODE"), grv.GetFocusedRowCellValue("ICD10_NAME"), grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture), dsCPPT.OBJEKTIF_HR) = True Then
+        '        MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        '    Else
+        '        MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        '    End If
+        'Else
+        '    MsgBox("CPPT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
+        'End If
+    End Sub
+    Private Sub ObservationPernapasanToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ObservationPernapasanToolStripMenuItem.Click
+        If SatuSehat_Organisasi = "" Then
+            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
+            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
+            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
+            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT") = "" Then
+            MsgBox("Dokter ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("ICD10_KODE") = "-" Then
+            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+
+        'Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(grv.GetFocusedRowCellValue("KDPENDAFTARAN"))
+
+        'If dsCPPT IsNot Nothing Then
+        '    If ObservationPernapasan(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), grv.GetFocusedRowCellValue("ICD10_KODE"), grv.GetFocusedRowCellValue("ICD10_NAME"), grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture), dsCPPT.OBJEKTIF_RR) = True Then
+        '        MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        '    Else
+        '        MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        '    End If
+        'Else
+        '    MsgBox("CPPT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
+        'End If
+    End Sub
+    Private Sub ObservationTingkatKesadaranToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ObservationTingkatKesadaranToolStripMenuItem.Click
+        If SatuSehat_Organisasi = "" Then
+            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
+            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
+            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
+            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT") = "" Then
+            MsgBox("Dokter ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("ICD10_KODE") = "-" Then
+            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+
+        'Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(grv.GetFocusedRowCellValue("KDPENDAFTARAN"))
+
+        'If dsCPPT IsNot Nothing Then
+        '    Dim kodetingkatkesadaran As String = ""
+        '    Dim kodetingkatkesadaranname As String = ""
+
+        '    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Compos Mentis") Then
+        '        kodetingkatkesadaran = "248234008"
+        '        kodetingkatkesadaranname = "Mentally alert"
+        '    End If
+        '    If dsCPPT.OBJEKTIF_KESADARAN.Contains("cm") Then
+        '        kodetingkatkesadaran = "248234008"
+        '        kodetingkatkesadaranname = "Mentally alert"
+        '    End If
+        '    If dsCPPT.OBJEKTIF_KESADARAN.Contains("baik") Then
+        '        kodetingkatkesadaran = "248234008"
+        '        kodetingkatkesadaranname = "Mentally alert"
+        '    End If
+        '    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Somnolen") Then
+        '        kodetingkatkesadaran = ""
+        '        kodetingkatkesadaranname = ""
+        '    End If
+        '    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Sopor") Then
+        '        kodetingkatkesadaran = ""
+        '        kodetingkatkesadaranname = ""
+        '    End If
+        '    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Koma") Then
+        '        kodetingkatkesadaran = ""
+        '        kodetingkatkesadaranname = ""
+        '    End If
+        '    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Stupor") Then
+        '        kodetingkatkesadaran = ""
+        '        kodetingkatkesadaranname = ""
+        '    End If
+        '    If dsCPPT.OBJEKTIF_KESADARAN.Contains("CM") Then
+        '        kodetingkatkesadaran = "248234008"
+        '        kodetingkatkesadaranname = "Mentally alert"
+        '    End If
+
+        '    If kodetingkatkesadaran <> "" Then
+        '        If ObservationTingkatKesadaran(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), kodetingkatkesadaran, kodetingkatkesadaranname, grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture), dsCPPT.OBJEKTIF_RR) = True Then
+        '            MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        '        Else
+        '            MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        '        End If
+        '    Else
+        '        MsgBox("Tingat Kesadaran Kosong " & dsCPPT.OBJEKTIF_KESADARAN, MsgBoxStyle.Exclamation, Me.Text)
+        '    End If
+
+        'Else
+        '    MsgBox("CPPT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
+        'End If
+    End Sub
+    Private Sub ObservationTinggiBadanToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ObservationTinggiBadanToolStripMenuItem.Click
+        If SatuSehat_Organisasi = "" Then
+            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
+            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
+            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
+            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT") = "" Then
+            MsgBox("Dokter ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("ICD10_KODE") = "-" Then
+            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+
+        'Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(grv.GetFocusedRowCellValue("KDPENDAFTARAN"))
+
+        'If dsCPPT IsNot Nothing Then
+        '    Dim kodetingkatkesadaran As String = ""
+        '    Dim kodetingkatkesadaranname As String = ""
+
+        '    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Compos Mentis") Then
+        '        kodetingkatkesadaran = "248234008"
+        '        kodetingkatkesadaranname = "Mentally alert"
+        '    End If
+        '    If dsCPPT.OBJEKTIF_KESADARAN.Contains("cm") Then
+        '        kodetingkatkesadaran = "248234008"
+        '        kodetingkatkesadaranname = "Mentally alert"
+        '    End If
+        '    If dsCPPT.OBJEKTIF_KESADARAN.Contains("baik") Then
+        '        kodetingkatkesadaran = "248234008"
+        '        kodetingkatkesadaranname = "Mentally alert"
+        '    End If
+        '    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Somnolen") Then
+        '        kodetingkatkesadaran = ""
+        '        kodetingkatkesadaranname = ""
+        '    End If
+        '    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Sopor") Then
+        '        kodetingkatkesadaran = ""
+        '        kodetingkatkesadaranname = ""
+        '    End If
+        '    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Koma") Then
+        '        kodetingkatkesadaran = ""
+        '        kodetingkatkesadaranname = ""
+        '    End If
+        '    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Stupor") Then
+        '        kodetingkatkesadaran = ""
+        '        kodetingkatkesadaranname = ""
+        '    End If
+
+        '    If ObservationTinggiBadan(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), grv.GetFocusedRowCellValue("ICD10_KODE"), grv.GetFocusedRowCellValue("ICD10_NAME"), grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture), CInt(dsCPPT.OBJEKTIF_TINGGIBADAN.Replace(",", "."))) = True Then
+        '        MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        '    Else
+        '        MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        '    End If
+        'Else
+        '    MsgBox("CPPT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
+        'End If
+    End Sub
+    Private Sub ObservationBeratBadanToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ObservationBeratBadanToolStripMenuItem.Click
+        If SatuSehat_Organisasi = "" Then
+            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
+            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
+            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
+            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT") = "" Then
+            MsgBox("Dokter ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("ICD10_KODE") = "-" Then
+            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+
+        'Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(grv.GetFocusedRowCellValue("KDPENDAFTARAN"))
+
+        'If dsCPPT IsNot Nothing Then
+        '    Dim kodetingkatkesadaran As String = ""
+        '    Dim kodetingkatkesadaranname As String = ""
+
+        '    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Compos Mentis") Then
+        '        kodetingkatkesadaran = "248234008"
+        '        kodetingkatkesadaranname = "Mentally alert"
+        '    End If
+        '    If dsCPPT.OBJEKTIF_KESADARAN.Contains("cm") Then
+        '        kodetingkatkesadaran = "248234008"
+        '        kodetingkatkesadaranname = "Mentally alert"
+        '    End If
+        '    If dsCPPT.OBJEKTIF_KESADARAN.Contains("baik") Then
+        '        kodetingkatkesadaran = "248234008"
+        '        kodetingkatkesadaranname = "Mentally alert"
+        '    End If
+        '    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Somnolen") Then
+        '        kodetingkatkesadaran = ""
+        '        kodetingkatkesadaranname = ""
+        '    End If
+        '    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Sopor") Then
+        '        kodetingkatkesadaran = ""
+        '        kodetingkatkesadaranname = ""
+        '    End If
+        '    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Koma") Then
+        '        kodetingkatkesadaran = ""
+        '        kodetingkatkesadaranname = ""
+        '    End If
+        '    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Stupor") Then
+        '        kodetingkatkesadaran = ""
+        '        kodetingkatkesadaranname = ""
+        '    End If
+
+        '    If ObservationBeratBadan(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), grv.GetFocusedRowCellValue("ICD10_KODE"), grv.GetFocusedRowCellValue("ICD10_NAME"), grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture), CInt(dsCPPT.OBJEKTIF_BERATBADAN.Replace(",", "."))) = True Then
+        '        MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        '    Else
+        '        MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        '    End If
+        'Else
+        '    MsgBox("CPPT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
+        'End If
+    End Sub
+    Private Sub SendToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SendToolStripMenuItem.Click
+        Try
+            SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
+
+            SplashScreenManager.Default.SetWaitFormCaption("Send Satu Sehat Kirim.....")
+
+            Dim counter As Integer = 0
+            Dim counterAll As Integer = 0
+            Dim counterGagal As Integer = 0
+
+            For i As Integer = 0 To grv.RowCount - 1
+                If grv.GetRowCellValue(i, "KDPENDAFTARAN") <> "" Then
+                    If grv.GetRowCellValue(i, "IDPASIEN") <> "" Then
+                        If grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT") <> "" Then
+                            If grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT") <> "" Then
+                                If grv.GetRowCellValue(i, "ICD10_KODE") <> "" Then
+                                    If grv.GetRowCellValue(i, "ICD10_KODE") <> "-" Then
+                                        If grv.GetRowCellValue(i, "ICD10_KODE") <> "-" Then
+                                            counterAll += 1
+                                        End If
+                                    End If
+                                End If
+                            End If
+                        End If
+                    End If
+                End If
+            Next
+
+            If MsgBox("Apakah Akan Kirim Data Ke Satu Sehat Sebanyak " & counterAll & "?", MsgBoxStyle.Exclamation + MsgBoxStyle.YesNo, Me.Text) = MsgBoxResult.No Then
+                Exit Sub
+            End If
+
+            For i As Integer = 0 To grv.RowCount - 1
+                If grv.GetRowCellValue(i, "KDPENDAFTARAN") <> "" Then
+                    If grv.GetRowCellValue(i, "IDPASIEN") <> "" Then
+                        If grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT") <> "" Then
+                            If grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT") <> "" Then
+                                If grv.GetRowCellValue(i, "ICD10_KODE") <> "" Then
+                                    If grv.GetRowCellValue(i, "ICD10_KODE") <> "-" Then
+                                        If grv.GetRowCellValue(i, "ICD10_KODE") <> "-" Then
+                                            Dim encounterData As String = Encounter(False, grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"))
+                                            If encounterData <> "" Then
+                                                'JsonSS("ConditionDiagnosis", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), grv.GetRowCellValue(i, "KETERANGANMASUK"), encounterData, "", "", "", "")
+
+                                                If grv.GetRowCellValue(i, "KETERANGANSKD") = "" Then
+                                                    JsonSS("ConditionMeninggalkanFaskes", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), grv.GetRowCellValue(i, "KETERANGANMASUK"), encounterData, "", "", "", "")
+                                                End If
+
+                                                Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(grv.GetRowCellValue(i, "KDPENDAFTARAN"))
+
+                                                If dsCPPT IsNot Nothing Then
+                                                    JsonSS("ConditionKeluhanUtama", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), dsCPPT.SUBJEKTIF_KELUHANUTAMA, encounterData, "", "", "", "")
+                                                    Try
+                                                        JsonSS("ObservationSistolik", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), CInt(dsCPPT.OBJEKTIF_SISTOLE.Replace(",", ".")), encounterData, "", "", "", "")
+
+                                                    Catch ex As Exception
+                                                        JsonSS("ObservationSistolik", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), CInt(0), encounterData, "", "", "", "")
+
+                                                    End Try
+                                                    Try
+                                                        JsonSS("ObservationDiastolik", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), CInt(dsCPPT.OBJEKTIF_DIASTOLE.Replace(",", ".")), encounterData, "", "", "", "")
+
+                                                    Catch ex As Exception
+                                                        JsonSS("ObservationDiastolik", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), CInt(0), encounterData, "", "", "", "")
+
+                                                    End Try
+                                                    Try
+                                                        JsonSS("ObservationSuhuTubuh", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), CInt(dsCPPT.OBJEKTIF_SUHU.Replace(",", ".")), encounterData, "", "", "", "")
+
+                                                    Catch ex As Exception
+                                                        JsonSS("ObservationSuhuTubuh", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), dsCPPT.OBJEKTIF_SUHU, encounterData, "", "", "", "")
+
+                                                    End Try
+                                                    Try
+                                                        JsonSS("ObservationDenyutJantung", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), CInt(dsCPPT.OBJEKTIF_HR.Replace(",", ".")), encounterData, "", "", "", "")
+
+                                                    Catch ex As Exception
+                                                        JsonSS("ObservationDenyutJantung", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), dsCPPT.OBJEKTIF_HR, encounterData, "", "", "", "")
+
+                                                    End Try
+                                                    Try
+                                                        JsonSS("ObservationPernapasan", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), CInt(dsCPPT.OBJEKTIF_RR.Replace(",", ".")), encounterData, "", "", "", "")
+
+                                                    Catch ex As Exception
+                                                        JsonSS("ObservationPernapasan", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), dsCPPT.OBJEKTIF_RR, encounterData, "", "", "", "")
+
+                                                    End Try
+
+                                                    Dim kodetingkatkesadaran As String = ""
+                                                    Dim kodetingkatkesadaranname As String = ""
+
+                                                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Compos Mentis") Then
+                                                        kodetingkatkesadaran = "248234008"
+                                                        kodetingkatkesadaranname = "Mentally alert"
+                                                    End If
+                                                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("cm") Then
+                                                        kodetingkatkesadaran = "248234008"
+                                                        kodetingkatkesadaranname = "Mentally alert"
+                                                    End If
+                                                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("baik") Then
+                                                        kodetingkatkesadaran = "248234008"
+                                                        kodetingkatkesadaranname = "Mentally alert"
+                                                    End If
+                                                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Somnolen") Then
+                                                        kodetingkatkesadaran = ""
+                                                        kodetingkatkesadaranname = ""
+                                                    End If
+                                                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Sopor") Then
+                                                        kodetingkatkesadaran = ""
+                                                        kodetingkatkesadaranname = ""
+                                                    End If
+                                                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Koma") Then
+                                                        kodetingkatkesadaran = ""
+                                                        kodetingkatkesadaranname = ""
+                                                    End If
+                                                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Stupor") Then
+                                                        kodetingkatkesadaran = ""
+                                                        kodetingkatkesadaranname = ""
+                                                    End If
+                                                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("CM") Then
+                                                        kodetingkatkesadaran = "248234008"
+                                                        kodetingkatkesadaranname = "Mentally alert"
+                                                    End If
+                                                    If kodetingkatkesadaran <> "" Then
+                                                        JsonSS("ObservationTingkatKesadaran", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), dsCPPT.SUBJEKTIF_KELUHANUTAMA, encounterData, kodetingkatkesadaran, kodetingkatkesadaranname, "", "")
+                                                    End If
+
+                                                    Try
+                                                        JsonSS("ObservationTinggiBadan", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), CInt(dsCPPT.OBJEKTIF_TINGGIBADAN.Replace(",", ".")), encounterData, kodetingkatkesadaran, kodetingkatkesadaranname, "", "")
+
+                                                    Catch ex As Exception
+                                                        JsonSS("ObservationTinggiBadan", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), CInt(0), encounterData, kodetingkatkesadaran, kodetingkatkesadaranname, "", "")
+
+                                                    End Try
+                                                    Try
+                                                        JsonSS("ObservationBeratBadan", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), CInt(dsCPPT.OBJEKTIF_BERATBADAN.Replace(",", ".")), encounterData, kodetingkatkesadaran, kodetingkatkesadaranname, "", "")
+
+                                                    Catch ex As Exception
+                                                        JsonSS("ObservationBeratBadan", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), CInt(0), encounterData, kodetingkatkesadaran, kodetingkatkesadaranname, "", "")
+
+                                                    End Try
+
+                                                    'Dim oDiagnosaSnowmedCT As New Reference.clsDiagnosaSnowmedCT
+
+                                                    'Dim dsDiagnosa = oDiagnosaSnowmedCT.GetData(grv.GetRowCellValue(i, "ICD10_KODE"))
+                                                    'If dsDiagnosa IsNot Nothing Then
+                                                    '    JsonSS("Procedure", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), dsCPPT.OBJEKTIF_PEMERIKSAAN, encounterData, kodetingkatkesadaran, kodetingkatkesadaranname, dsDiagnosa.KDSNOMED_CT, dsDiagnosa.MEMO)
+                                                    'End If
+
+                                                    counter += 1
+                                                    counterGagal += 1
+                                                End If
+                                            Else
+                                                counter += 1
+                                                counterGagal += 1
+                                            End If
+
+                                            SplashScreenManager.Default.SetWaitFormCaption("Processing data " & counter & " of " & counterAll)
+
+                                        End If
+                                    End If
+                                End If
+                            End If
+                        End If
+                    End If
+                End If
+            Next
+
+            SplashScreenManager.CloseForm(False)
+
+            'MsgBox("Kirim Data : " & counterAll & vbCrLf & "*Gagal : " & counterGagal & vbCrLf & "*Berhasil : " & counter, MsgBoxStyle.Information, Me.Text)
+
+            fn_LoadSecurity()
+
+        Catch oErr As Exception
+            SplashScreenManager.CloseForm(False)
+            MsgBox("Looping" & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+        End Try
+    End Sub
+    Private Sub ProcedureToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ProcedureToolStripMenuItem.Click
+        If SatuSehat_Organisasi = "" Then
+            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
+            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
+            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
+            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT") = "" Then
+            MsgBox("Dokter ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+        If grv.GetFocusedRowCellValue("ICD10_KODE") = "-" Then
+            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+
+        'Dim oDiagnosaSnowmedCT As New Reference.clsDiagnosaSnowmedCT
+
+        'Dim dsDiagnosa = oDiagnosaSnowmedCT.GetData(grv.GetFocusedRowCellValue("ICD10_KODE"))
+        'If dsDiagnosa IsNot Nothing Then
+        '    Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(grv.GetFocusedRowCellValue("KDPENDAFTARAN"))
+
+        '    If dsCPPT IsNot Nothing Then
+        '        If Procedure(True, grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), grv.GetFocusedRowCellValue("ICD10_KODE"), grv.GetFocusedRowCellValue("ICD10_NAME"), grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsDiagnosa.KDSNOMED_CT, dsDiagnosa.MEMO, dsCPPT.OBJEKTIF_PEMERIKSAAN) = True Then
+        '            MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        '        Else
+        '            MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        '        End If
+        '    Else
+        '        MsgBox("CPPT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
+        '    End If
+        'Else
+        '    MsgBox("Kode Snowmed-CT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
+
+        'End If
+    End Sub
+
+#End Region
+#End Region
+#Region "Bak"
+    'Private Function ConditionDiagnosis(ByVal isPesan As Boolean, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal idPasien As String, ByVal nmPasien As String, ByVal Register As String, ByVal encounter As String, ByVal keterangan As String) As Boolean
+    '    Try
+    '        ConditionDiagnosis = False
+
+    '        SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
+
+    '        SplashScreenManager.Default.SetWaitFormCaption("Condition Diagnosis Kirim.....")
+
+    '        Dim SQL As String = ""
+
+    '        SQL = ""
+    '        SQL &= "{"
+    '        SQL &= "  ""resourceType"": ""Condition"","
+    '        SQL &= "  ""clinicalStatus"": {"
+    '        SQL &= "    ""coding"": ["
+    '        SQL &= "      {"
+    '        SQL &= "        ""system"": ""http://terminology.hl7.org/CodeSystem/condition-clinical"","
+    '        SQL &= "        ""code"": ""active"","
+    '        SQL &= "        ""display"": ""Active"""
+    '        SQL &= "      }"
+    '        SQL &= "    ]"
+    '        SQL &= "  },"
+    '        SQL &= "  ""category"": ["
+    '        SQL &= "    {"
+    '        SQL &= "      ""coding"": ["
+    '        SQL &= "        {"
+    '        SQL &= "          ""system"": ""http://terminology.hl7.org/CodeSystem/condition-category"","
+    '        SQL &= "          ""code"": ""encounter-diagnosis"","
+    '        SQL &= "          ""display"": ""Encounter Diagnosis"""
+    '        SQL &= "        }"
+    '        SQL &= "      ]"
+    '        SQL &= "    }"
+    '        SQL &= "  ],"
+    '        SQL &= "  ""code"": {"
+    '        SQL &= "    ""coding"": ["
+    '        SQL &= "      {"
+    '        SQL &= "        ""system"": ""http://hl7.org/fhir/sid/icd-10"","
+    '        SQL &= "        ""code"": """ & idIcd10 & ""","
+    '        SQL &= "        ""display"": """ & nmIcd10 & """"
+    '        SQL &= "      }"
+    '        SQL &= "    ]"
+    '        SQL &= "  },"
+    '        SQL &= "  ""subject"": {"
+    '        SQL &= "    ""reference"": ""Patient/" & idPasien & ""","
+    '        SQL &= "    ""display"": """ & nmPasien.Replace("'", "") & """"
+    '        SQL &= "  },"
+    '        SQL &= "  ""encounter"": {"
+    '        SQL &= "    ""reference"": ""Encounter/" & encounter & ""","
+    '        SQL &= "    ""display"": """ & keterangan & """"
+    '        SQL &= "  }"
+    '        SQL &= "}"
+
+    '        Dim Category As String = "ConditionDiagnosis"
+    '        Dim dsCek = oAnamnesis.GetData(Register, Category)
+
+    '        If dsCek Is Nothing Then
+    '            Dim url As String = String.Empty
+
+    '            If SatuSehat_Production = False Then
+    '                url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Condition"
+    '            Else
+    '                url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Condition"
+    '            End If
+
+    '            Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
+
+    '            If Not String.IsNullOrEmpty(respon) Then
+    '                Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
+    '                If ID <> "" Then
+    '                    If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                        ConditionDiagnosis = True
+    '                    End If
+    '                Else
+    '                    Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
+    '                    If cektoken = "duplicate" Then
+    '                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                            ConditionDiagnosis = True
+    '                        End If
+    '                    ElseIf cektoken = "invalid-access-token"
+    '                        Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
+
+    '                        SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
+
+    '                        Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
+    '                        If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
+    '                            SatuSehat_Organisasi = ""
+    '                            SatuSehat_client_id = ""
+    '                            SatuSehat_client_secret = ""
+
+    '                            SplashScreenManager.CloseForm(False)
+
+    '                            MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+
+    '                            Exit Function
+    '                        Else
+    '                            Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
+
+    '                            Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
+
+    '                            If IDULANG <> "" Then
+    '                                If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                    ConditionDiagnosis = True
+    '                                End If
+    '                            Else
+    '                                Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
+    '                                If cektoken2 = "duplicate" Then
+    '                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                        ConditionDiagnosis = True
+    '                                    End If
+    '                                End If
+    '                            End If
+    '                        End If
+    '                    Else
+    '                        If isPesan = True Then
+    '                            SplashScreenManager.CloseForm(False)
+    '                            MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+    '                        End If
+    '                    End If
+    '                End If
+    '            End If
+    '        Else
+    '            ConditionDiagnosis = True
+    '            If isPesan = True Then
+    '                SplashScreenManager.CloseForm(False)
+    '                MsgBox("ConditionDiagnosis sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
+    '            End If
+    '        End If
+
+    '        SplashScreenManager.CloseForm(False)
+
+    '    Catch oErr As Exception
+    '        SplashScreenManager.CloseForm(False)
+    '        If isPesan = True Then
+    '            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+    '        End If
+    '    End Try
+    'End Function
+    'Private Function ConditionMeninggalkanFaskes(ByVal isPesan As Boolean, ByVal idPasien As String, ByVal nmPasien As String, ByVal Register As String, ByVal encounter As String, ByVal keterangan As String) As Boolean
+    '    Try
+    '        ConditionMeninggalkanFaskes = False
+
+    '        SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
+
+    '        SplashScreenManager.Default.SetWaitFormCaption("Condition Diagnosis Kirim.....")
+
+    '        Dim SQL As String = ""
+
+    '        SQL = ""
+    '        SQL &= "{"
+    '        SQL &= "  ""resourceType"": ""Condition"","
+    '        SQL &= "  ""clinicalStatus"": {"
+    '        SQL &= "    ""coding"": ["
+    '        SQL &= "      {"
+    '        SQL &= "        ""system"": ""http://terminology.hl7.org/CodeSystem/condition-clinical"","
+    '        SQL &= "        ""code"": ""active"","
+    '        SQL &= "        ""display"": ""Active"""
+    '        SQL &= "      }"
+    '        SQL &= "    ]"
+    '        SQL &= "  },"
+    '        SQL &= "  ""category"": ["
+    '        SQL &= "    {"
+    '        SQL &= "      ""coding"": ["
+    '        SQL &= "        {"
+    '        SQL &= "          ""system"": ""http://terminology.hl7.org/CodeSystem/condition-category"","
+    '        SQL &= "          ""code"": ""encounter-diagnosis"","
+    '        SQL &= "          ""display"": ""Encounter Diagnosis"""
+    '        SQL &= "        }"
+    '        SQL &= "      ]"
+    '        SQL &= "    }"
+    '        SQL &= "  ],"
+    '        SQL &= "  ""code"": {"
+    '        SQL &= "    ""coding"": ["
+    '        SQL &= "      {"
+    '        SQL &= "        ""system"": ""http://snomed.info/sct"","
+    '        SQL &= "        ""code"": ""359746009"","
+    '        SQL &= "        ""display"": ""Patient's condition stable"""
+    '        SQL &= "      }"
+    '        SQL &= "    ]"
+    '        SQL &= "  },"
+    '        SQL &= "  ""subject"": {"
+    '        SQL &= "    ""reference"": ""Patient/" & idPasien & ""","
+    '        SQL &= "    ""display"": """ & nmPasien & """"
+    '        SQL &= "  },"
+    '        SQL &= "  ""encounter"": {"
+    '        SQL &= "    ""reference"": ""Encounter/" & encounter & ""","
+    '        SQL &= "    ""display"": """ & keterangan & """"
+    '        SQL &= "  }"
+    '        SQL &= "}"
+
+    '        Dim Category As String = "ConditionMeninggalkanFaskes"
+    '        Dim dsCek = oAnamnesis.GetData(Register, Category)
+
+    '        If dsCek Is Nothing Then
+    '            Dim url As String = String.Empty
+
+    '            If SatuSehat_Production = False Then
+    '                url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Condition"
+    '            Else
+    '                url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Condition"
+    '            End If
+
+    '            Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
+
+    '            If Not String.IsNullOrEmpty(respon) Then
+    '                Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
+    '                If ID <> "" Then
+    '                    If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                        ConditionMeninggalkanFaskes = True
+    '                    End If
+    '                Else
+    '                    Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
+    '                    If cektoken = "duplicate" Then
+    '                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                            ConditionMeninggalkanFaskes = True
+    '                        End If
+    '                    ElseIf cektoken = "invalid-access-token"
+    '                        Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
+
+    '                        SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
+
+    '                        Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
+    '                        If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
+    '                            SatuSehat_Organisasi = ""
+    '                            SatuSehat_client_id = ""
+    '                            SatuSehat_client_secret = ""
+
+    '                            SplashScreenManager.CloseForm(False)
+
+    '                            MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+
+    '                            Exit Function
+    '                        Else
+    '                            Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
+
+    '                            Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
+
+    '                            If IDULANG <> "" Then
+    '                                If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                    ConditionMeninggalkanFaskes = True
+    '                                End If
+    '                            Else
+    '                                Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
+    '                                If cektoken2 = "duplicate" Then
+    '                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                        ConditionMeninggalkanFaskes = True
+    '                                    End If
+    '                                End If
+    '                            End If
+    '                        End If
+    '                    Else
+    '                        If isPesan = True Then
+    '                            SplashScreenManager.CloseForm(False)
+    '                            MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+    '                        End If
+    '                    End If
+    '                End If
+    '            End If
+    '        Else
+    '            ConditionMeninggalkanFaskes = True
+    '            If isPesan = True Then
+    '                SplashScreenManager.CloseForm(False)
+    '                MsgBox("ConditionMeninggalkanFaskes sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
+    '            End If
+    '        End If
+
+    '        SplashScreenManager.CloseForm(False)
+
+    '    Catch oErr As Exception
+    '        SplashScreenManager.CloseForm(False)
+    '        If isPesan = True Then
+    '            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+    '        End If
+    '    End Try
+    'End Function
+    'Private Function ConditionKeluhanUtama(ByVal isPesan As Boolean, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal Register As String, ByVal encounter As String, ByVal tgl As String, ByVal keterangan As String) As Boolean
+    '    Try
+    '        ConditionKeluhanUtama = False
+
+    '        SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
+
+    '        SplashScreenManager.Default.SetWaitFormCaption("Condition Keluhan Utama Kirim.....")
+
+    '        Dim SQL As String = FhirBundleGenerator.CreateConditionJsonKeluhanUtama(idPasien, nmPasien, encounter, idDokter, nmDokter, idIcd10, nmIcd10, tgl, tgl, keterangan)
+
+    '        Dim Category As String = "ConditionKeluhanUtama"
+    '        Dim dsCek = oAnamnesis.GetData(Register, Category)
+
+    '        If dsCek Is Nothing Then
+    '            Dim url As String = String.Empty
+
+    '            If SatuSehat_Production = False Then
+    '                url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Condition"
+    '            Else
+    '                url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Condition"
+    '            End If
+
+    '            Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
+
+    '            If Not String.IsNullOrEmpty(respon) Then
+    '                Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
+    '                If ID <> "" Then
+    '                    If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                        ConditionKeluhanUtama = True
+    '                    End If
+    '                Else
+    '                    Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
+    '                    If cektoken = "duplicate" Then
+    '                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                            ConditionKeluhanUtama = True
+    '                        End If
+    '                    ElseIf cektoken = "invalid-access-token"
+    '                        Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
+
+    '                        SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
+
+    '                        Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
+    '                        If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
+    '                            SatuSehat_Organisasi = ""
+    '                            SatuSehat_client_id = ""
+    '                            SatuSehat_client_secret = ""
+
+    '                            SplashScreenManager.CloseForm(False)
+
+    '                            MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+
+    '                            Exit Function
+    '                        Else
+    '                            Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
+
+    '                            Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
+
+    '                            If IDULANG <> "" Then
+    '                                If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                    ConditionKeluhanUtama = True
+    '                                End If
+    '                            Else
+    '                                Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
+    '                                If cektoken2 = "duplicate" Then
+    '                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                        ConditionKeluhanUtama = True
+    '                                    End If
+    '                                End If
+    '                            End If
+    '                        End If
+    '                    Else
+    '                        If isPesan = True Then
+    '                            SplashScreenManager.CloseForm(False)
+    '                            MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+    '                        End If
+    '                    End If
+    '                End If
+    '            End If
+    '        Else
+    '            ConditionKeluhanUtama = True
+    '            If isPesan = True Then
+    '                SplashScreenManager.CloseForm(False)
+    '                MsgBox("ConditionKeluhanUtama sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
+    '            End If
+    '        End If
+
+    '        SplashScreenManager.CloseForm(False)
+
+    '    Catch oErr As Exception
+    '        SplashScreenManager.CloseForm(False)
+    '        If isPesan = True Then
+    '            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+    '        End If
+    '    End Try
+    'End Function
+    'Private Function ObservationSistolik(ByVal isPesan As Boolean, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal Register As String, ByVal encounter As String, ByVal tgl As String, ByVal keterangan As String) As Boolean
+    '    Try
+    '        ObservationSistolik = False
+
+    '        SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
+
+    '        SplashScreenManager.Default.SetWaitFormCaption("Observation Sistolik Kirim.....")
+
+    '        Dim SQL As String = FhirBundleGenerator.CreateObservationJsonSistol(idPasien, nmPasien, encounter, idDokter, nmDokter, idIcd10, nmIcd10, tgl, tgl, keterangan)
+
+    '        Dim Category As String = "ObservationSistolik"
+    '        Dim dsCek = oAnamnesis.GetData(Register, Category)
+
+    '        If dsCek Is Nothing Then
+    '            Dim url As String = String.Empty
+
+    '            If SatuSehat_Production = False Then
+    '                url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
+    '            Else
+    '                url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
+    '            End If
+
+    '            Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
+
+    '            If Not String.IsNullOrEmpty(respon) Then
+    '                Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
+    '                If ID <> "" Then
+    '                    If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                        ObservationSistolik = True
+    '                    End If
+    '                Else
+    '                    Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
+    '                    If cektoken = "duplicate" Then
+    '                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                            ObservationSistolik = True
+    '                        End If
+    '                    ElseIf cektoken = "invalid-access-token"
+    '                        Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
+
+    '                        SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
+
+    '                        Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
+    '                        If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
+    '                            SatuSehat_Organisasi = ""
+    '                            SatuSehat_client_id = ""
+    '                            SatuSehat_client_secret = ""
+
+    '                            SplashScreenManager.CloseForm(False)
+
+    '                            MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+
+    '                            Exit Function
+    '                        Else
+    '                            Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
+
+    '                            Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
+
+    '                            If IDULANG <> "" Then
+    '                                If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                    ObservationSistolik = True
+    '                                End If
+    '                            Else
+    '                                Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
+    '                                If cektoken2 = "duplicate" Then
+    '                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                        ObservationSistolik = True
+    '                                    End If
+    '                                End If
+    '                            End If
+    '                        End If
+    '                    Else
+    '                        If isPesan = True Then
+    '                            SplashScreenManager.CloseForm(False)
+    '                            MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+    '                        End If
+    '                    End If
+    '                End If
+    '            End If
+    '        Else
+    '            ObservationSistolik = True
+    '            If isPesan = True Then
+    '                SplashScreenManager.CloseForm(False)
+    '                MsgBox("ObservationSistolik sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
+    '            End If
+    '        End If
+
+    '        SplashScreenManager.CloseForm(False)
+
+    '    Catch oErr As Exception
+    '        SplashScreenManager.CloseForm(False)
+    '        If isPesan = True Then
+    '            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+    '        End If
+    '    End Try
+    'End Function
+    'Private Function ObservationDiastolik(ByVal isPesan As Boolean, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal Register As String, ByVal encounter As String, ByVal tgl As String, ByVal keterangan As String) As Boolean
+    '    Try
+    '        ObservationDiastolik = False
+
+    '        SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
+
+    '        SplashScreenManager.Default.SetWaitFormCaption("Observation Diastolik Kirim.....")
+
+    '        Dim SQL As String = FhirBundleGenerator.CreateObservationJsonDiastol(idPasien, nmPasien, encounter, idDokter, nmDokter, idIcd10, nmIcd10, tgl, tgl, keterangan)
+
+    '        Dim Category As String = "ObservationDiastolik"
+    '        Dim dsCek = oAnamnesis.GetData(Register, Category)
+
+    '        If dsCek Is Nothing Then
+    '            Dim url As String = String.Empty
+
+    '            If SatuSehat_Production = False Then
+    '                url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
+    '            Else
+    '                url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
+    '            End If
+
+    '            Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
+
+    '            If Not String.IsNullOrEmpty(respon) Then
+    '                Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
+    '                If ID <> "" Then
+    '                    If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                        ObservationDiastolik = True
+    '                    End If
+    '                Else
+    '                    Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
+    '                    If cektoken = "duplicate" Then
+    '                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                            ObservationDiastolik = True
+    '                        End If
+    '                    ElseIf cektoken = "invalid-access-token"
+    '                        Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
+
+    '                        SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
+
+    '                        Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
+    '                        If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
+    '                            SatuSehat_Organisasi = ""
+    '                            SatuSehat_client_id = ""
+    '                            SatuSehat_client_secret = ""
+
+    '                            SplashScreenManager.CloseForm(False)
+
+    '                            MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+
+    '                            Exit Function
+    '                        Else
+    '                            Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
+
+    '                            Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
+
+    '                            If IDULANG <> "" Then
+    '                                If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                    ObservationDiastolik = True
+    '                                End If
+    '                            Else
+    '                                Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
+    '                                If cektoken2 = "duplicate" Then
+    '                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                        ObservationDiastolik = True
+    '                                    End If
+    '                                End If
+    '                            End If
+    '                        End If
+    '                    Else
+    '                        If isPesan = True Then
+    '                            SplashScreenManager.CloseForm(False)
+    '                            MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+    '                        End If
+    '                    End If
+    '                End If
+    '            End If
+    '        Else
+    '            ObservationDiastolik = True
+    '            If isPesan = True Then
+    '                SplashScreenManager.CloseForm(False)
+    '                MsgBox("ObservationDiastolik sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
+    '            End If
+    '        End If
+
+    '        SplashScreenManager.CloseForm(False)
+
+    '    Catch oErr As Exception
+    '        SplashScreenManager.CloseForm(False)
+    '        If isPesan = True Then
+    '            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+    '        End If
+    '    End Try
+    'End Function
+    'Private Function ObservationSuhuTubuh(ByVal isPesan As Boolean, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal Register As String, ByVal encounter As String, ByVal tgl As String, ByVal keterangan As String) As Boolean
+    '    Try
+    '        ObservationSuhuTubuh = False
+
+    '        SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
+
+    '        SplashScreenManager.Default.SetWaitFormCaption("Observation Suhu Tubuh Kirim.....")
+
+    '        Dim SQL As String = FhirBundleGenerator.CreateObservationJsonSuhuTubuh(idPasien, nmPasien, encounter, idDokter, nmDokter, idIcd10, nmIcd10, tgl, tgl, keterangan)
+
+    '        Dim Category As String = "ObservationSuhuTubuh"
+    '        Dim dsCek = oAnamnesis.GetData(Register, Category)
+
+    '        If dsCek Is Nothing Then
+    '            Dim url As String = String.Empty
+
+    '            If SatuSehat_Production = False Then
+    '                url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
+    '            Else
+    '                url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
+    '            End If
+
+    '            Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
+
+    '            If Not String.IsNullOrEmpty(respon) Then
+    '                Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
+    '                If ID <> "" Then
+    '                    If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                        ObservationSuhuTubuh = True
+    '                    End If
+    '                Else
+    '                    Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
+    '                    If cektoken = "duplicate" Then
+    '                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                            ObservationSuhuTubuh = True
+    '                        End If
+    '                    ElseIf cektoken = "invalid-access-token"
+    '                        Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
+
+    '                        SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
+
+    '                        Dim oToken As New Setting.clsSatuSehatKoneksiToken
+
+    '                        Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
+    '                        If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
+    '                            SatuSehat_Organisasi = ""
+    '                            SatuSehat_client_id = ""
+    '                            SatuSehat_client_secret = ""
+
+    '                            SplashScreenManager.CloseForm(False)
+
+    '                            MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+
+    '                            Exit Function
+    '                        Else
+    '                            Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
+
+    '                            Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
+
+    '                            If IDULANG <> "" Then
+    '                                If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                    ObservationSuhuTubuh = True
+    '                                End If
+    '                            Else
+    '                                Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
+    '                                If cektoken2 = "duplicate" Then
+    '                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                        ObservationSuhuTubuh = True
+    '                                    End If
+    '                                End If
+    '                            End If
+    '                        End If
+    '                    Else
+    '                        If isPesan = True Then
+    '                            SplashScreenManager.CloseForm(False)
+    '                            MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+    '                        End If
+    '                    End If
+    '                End If
+    '            End If
+    '        Else
+    '            ObservationSuhuTubuh = True
+    '            If isPesan = True Then
+    '                SplashScreenManager.CloseForm(False)
+    '                MsgBox("ObservationSuhuTubuh sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
+    '            End If
+    '        End If
+
+    '        SplashScreenManager.CloseForm(False)
+
+    '    Catch oErr As Exception
+    '        SplashScreenManager.CloseForm(False)
+    '        If isPesan = True Then
+    '            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+    '        End If
+    '    End Try
+    'End Function
+    'Private Function ObservationDenyutJantung(ByVal isPesan As Boolean, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal Register As String, ByVal encounter As String, ByVal tgl As String, ByVal keterangan As String) As Boolean
+    '    Try
+    '        ObservationDenyutJantung = False
+
+    '        SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
+
+    '        SplashScreenManager.Default.SetWaitFormCaption("Observation Denyut Jantung Kirim.....")
+
+    '        Dim SQL As String = FhirBundleGenerator.CreateObservationJsonDenyutJantung(idPasien, nmPasien, encounter, idDokter, nmDokter, idIcd10, nmIcd10, tgl, tgl, keterangan)
+
+    '        Dim Category As String = "ObservationDenyutJantung"
+    '        Dim dsCek = oAnamnesis.GetData(Register, Category)
+
+    '        If dsCek Is Nothing Then
+    '            Dim url As String = String.Empty
+
+    '            If SatuSehat_Production = False Then
+    '                url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
+    '            Else
+    '                url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
+    '            End If
+
+    '            Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
+
+    '            If Not String.IsNullOrEmpty(respon) Then
+    '                Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
+    '                If ID <> "" Then
+    '                    If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                        ObservationDenyutJantung = True
+    '                    End If
+    '                Else
+    '                    Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
+    '                    If cektoken = "duplicate" Then
+    '                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                            ObservationDenyutJantung = True
+    '                        End If
+    '                    ElseIf cektoken = "invalid-access-token"
+    '                        Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
+
+    '                        SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
+
+    '                        Dim oToken As New Setting.clsSatuSehatKoneksiToken
+
+    '                        Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
+    '                        If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
+    '                            SatuSehat_Organisasi = ""
+    '                            SatuSehat_client_id = ""
+    '                            SatuSehat_client_secret = ""
+
+    '                            SplashScreenManager.CloseForm(False)
+
+    '                            MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+
+    '                            Exit Function
+    '                        Else
+    '                            Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
+
+    '                            Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
+
+    '                            If IDULANG <> "" Then
+    '                                If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                    ObservationDenyutJantung = True
+    '                                End If
+    '                            Else
+    '                                Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
+    '                                If cektoken2 = "duplicate" Then
+    '                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                        ObservationDenyutJantung = True
+    '                                    End If
+    '                                End If
+    '                            End If
+    '                        End If
+    '                    Else
+    '                        If isPesan = True Then
+    '                            SplashScreenManager.CloseForm(False)
+    '                            MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+    '                        End If
+    '                    End If
+    '                End If
+    '            End If
+    '        Else
+    '            ObservationDenyutJantung = True
+    '            If isPesan = True Then
+    '                SplashScreenManager.CloseForm(False)
+    '                MsgBox("ObservationDenyutJantung sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
+    '            End If
+    '        End If
+
+    '        SplashScreenManager.CloseForm(False)
+
+    '    Catch oErr As Exception
+    '        SplashScreenManager.CloseForm(False)
+    '        If isPesan = True Then
+    '            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+    '        End If
+    '    End Try
+    'End Function
+    'Private Function ObservationPernapasan(ByVal isPesan As Boolean, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal Register As String, ByVal encounter As String, ByVal tgl As String, ByVal keterangan As String) As Boolean
+    '    Try
+    '        ObservationPernapasan = False
+
+    '        SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
+
+    '        SplashScreenManager.Default.SetWaitFormCaption("Observation Pernapasan Kirim.....")
+
+    '        Dim SQL As String = FhirBundleGenerator.CreateObservationJsonPernapasan(idPasien, nmPasien, encounter, idDokter, nmDokter, idIcd10, nmIcd10, tgl, tgl, keterangan)
+
+    '        Dim Category As String = "ObservationPernapasan"
+    '        Dim dsCek = oAnamnesis.GetData(Register, Category)
+
+    '        If dsCek Is Nothing Then
+    '            Dim url As String = String.Empty
+
+    '            If SatuSehat_Production = False Then
+    '                url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
+    '            Else
+    '                url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
+    '            End If
+
+    '            Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
+
+    '            If Not String.IsNullOrEmpty(respon) Then
+    '                Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
+    '                If ID <> "" Then
+    '                    If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                        ObservationPernapasan = True
+    '                    End If
+    '                Else
+    '                    Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
+    '                    If cektoken = "duplicate" Then
+    '                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                            ObservationPernapasan = True
+    '                        End If
+    '                    ElseIf cektoken = "invalid-access-token"
+    '                        Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
+
+    '                        SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
+
+    '                        Dim oToken As New Setting.clsSatuSehatKoneksiToken
+
+    '                        Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
+    '                        If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
+    '                            SatuSehat_Organisasi = ""
+    '                            SatuSehat_client_id = ""
+    '                            SatuSehat_client_secret = ""
+
+    '                            SplashScreenManager.CloseForm(False)
+
+    '                            MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+
+    '                            Exit Function
+    '                        Else
+    '                            Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
+
+    '                            Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
+
+    '                            If IDULANG <> "" Then
+    '                                If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                    ObservationPernapasan = True
+    '                                End If
+    '                            Else
+    '                                Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
+    '                                If cektoken2 = "duplicate" Then
+    '                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                        ObservationPernapasan = True
+    '                                    End If
+    '                                End If
+    '                            End If
+    '                        End If
+    '                    Else
+    '                        If isPesan = True Then
+    '                            SplashScreenManager.CloseForm(False)
+    '                            MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+    '                        End If
+    '                    End If
+    '                End If
+    '            End If
+    '        Else
+    '            ObservationPernapasan = True
+    '            If isPesan = True Then
+    '                SplashScreenManager.CloseForm(False)
+    '                MsgBox("ObservationPernapasan sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
+    '            End If
+    '        End If
+
+    '        SplashScreenManager.CloseForm(False)
+
+    '    Catch oErr As Exception
+    '        SplashScreenManager.CloseForm(False)
+    '        If isPesan = True Then
+    '            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+    '        End If
+    '    End Try
+    'End Function
+    'Private Function ObservationTingkatKesadaran(ByVal isPesan As Boolean, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal kodekesadaran As String, ByVal nmKesadaran As String, ByVal Register As String, ByVal encounter As String, ByVal tgl As String, ByVal keterangan As String) As Boolean
+    '    Try
+    '        ObservationTingkatKesadaran = False
+
+    '        SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
+
+    '        SplashScreenManager.Default.SetWaitFormCaption("Observation Tingkat Kesadaran Kirim.....")
+
+    '        Dim SQL As String = FhirBundleGenerator.CreateObservationJsonTingkatKesadaran(idPasien, nmPasien, encounter, idDokter, nmDokter, kodekesadaran, nmKesadaran, tgl, tgl, keterangan)
+
+    '        Dim Category As String = "ObservationTingkatKesadaran"
+    '        Dim dsCek = oAnamnesis.GetData(Register, Category)
+
+    '        If dsCek Is Nothing Then
+    '            Dim url As String = String.Empty
+
+    '            If SatuSehat_Production = False Then
+    '                url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
+    '            Else
+    '                url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
+    '            End If
+
+    '            Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
+
+    '            If Not String.IsNullOrEmpty(respon) Then
+    '                Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
+    '                If ID <> "" Then
+    '                    If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                        ObservationTingkatKesadaran = True
+    '                    End If
+    '                Else
+    '                    Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
+    '                    If cektoken = "duplicate" Then
+    '                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                            ObservationTingkatKesadaran = True
+    '                        End If
+    '                    ElseIf cektoken = "invalid-access-token"
+    '                        Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
+
+    '                        SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
+
+    '                        Dim oToken As New Setting.clsSatuSehatKoneksiToken
+
+    '                        Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
+    '                        If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
+    '                            SatuSehat_Organisasi = ""
+    '                            SatuSehat_client_id = ""
+    '                            SatuSehat_client_secret = ""
+
+    '                            SplashScreenManager.CloseForm(False)
+
+    '                            MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+
+    '                            Exit Function
+    '                        Else
+    '                            Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
+
+    '                            Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
+
+    '                            If IDULANG <> "" Then
+    '                                If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                    ObservationTingkatKesadaran = True
+    '                                End If
+    '                            Else
+    '                                Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
+    '                                If cektoken2 = "duplicate" Then
+    '                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                        ObservationTingkatKesadaran = True
+    '                                    End If
+    '                                End If
+    '                            End If
+    '                        End If
+    '                    Else
+    '                        If isPesan = True Then
+    '                            SplashScreenManager.CloseForm(False)
+    '                            MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+    '                        End If
+    '                    End If
+    '                End If
+    '            End If
+    '        Else
+    '            ObservationTingkatKesadaran = True
+    '            If isPesan = True Then
+    '                SplashScreenManager.CloseForm(False)
+    '                MsgBox("ObservationTingkatKesadaran sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
+    '            End If
+    '        End If
+
+    '        SplashScreenManager.CloseForm(False)
+
+    '    Catch oErr As Exception
+    '        SplashScreenManager.CloseForm(False)
+    '        If isPesan = True Then
+    '            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+    '        End If
+    '    End Try
+    'End Function
+    'Private Function ObservationTinggiBadan(ByVal isPesan As Boolean, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal Register As String, ByVal encounter As String, ByVal tgl As String, ByVal keterangan As String) As Boolean
+    '    Try
+    '        ObservationTinggiBadan = False
+
+    '        SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
+
+    '        SplashScreenManager.Default.SetWaitFormCaption("Observation Tinggi Badan Kirim.....")
+
+    '        Dim SQL As String = FhirBundleGenerator.CreateObservationJsonTinggiBadan(idPasien, nmPasien, encounter, idDokter, nmDokter, idIcd10, nmIcd10, tgl, tgl, keterangan)
+
+    '        Dim Category As String = "ObservationTinggiBadan"
+    '        Dim dsCek = oAnamnesis.GetData(Register, Category)
+
+    '        If dsCek Is Nothing Then
+    '            Dim url As String = String.Empty
+
+    '            If SatuSehat_Production = False Then
+    '                url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
+    '            Else
+    '                url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
+    '            End If
+
+    '            Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
+
+    '            If Not String.IsNullOrEmpty(respon) Then
+    '                Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
+    '                If ID <> "" Then
+    '                    If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                        ObservationTinggiBadan = True
+    '                    End If
+    '                Else
+    '                    Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
+    '                    If cektoken = "duplicate" Then
+    '                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                            ObservationTinggiBadan = True
+    '                        End If
+    '                    ElseIf cektoken = "invalid-access-token"
+    '                        Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
+
+    '                        SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
+
+    '                        Dim oToken As New Setting.clsSatuSehatKoneksiToken
+
+    '                        Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
+    '                        If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
+    '                            SatuSehat_Organisasi = ""
+    '                            SatuSehat_client_id = ""
+    '                            SatuSehat_client_secret = ""
+
+    '                            SplashScreenManager.CloseForm(False)
+
+    '                            MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+
+    '                            Exit Function
+    '                        Else
+    '                            Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
+
+    '                            Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
+
+    '                            If IDULANG <> "" Then
+    '                                If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                    ObservationTinggiBadan = True
+    '                                End If
+    '                            Else
+    '                                Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
+    '                                If cektoken2 = "duplicate" Then
+    '                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                        ObservationTinggiBadan = True
+    '                                    End If
+    '                                End If
+    '                            End If
+    '                        End If
+    '                    Else
+    '                        If isPesan = True Then
+    '                            SplashScreenManager.CloseForm(False)
+    '                            MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+    '                        End If
+    '                    End If
+    '                End If
+    '            End If
+    '        Else
+    '            ObservationTinggiBadan = True
+    '            If isPesan = True Then
+    '                SplashScreenManager.CloseForm(False)
+    '                MsgBox("ObservationTinggiBadan sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
+    '            End If
+    '        End If
+
+    '        SplashScreenManager.CloseForm(False)
+
+    '    Catch oErr As Exception
+    '        SplashScreenManager.CloseForm(False)
+    '        If isPesan = True Then
+    '            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+    '        End If
+    '    End Try
+    'End Function
+    'Private Function ObservationBeratBadan(ByVal isPesan As Boolean, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal Register As String, ByVal encounter As String, ByVal tgl As String, ByVal keterangan As String) As Boolean
+    '    Try
+    '        ObservationBeratBadan = False
+
+    '        SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
+
+    '        SplashScreenManager.Default.SetWaitFormCaption("Observation Berat Badan Kirim.....")
+
+    '        Dim SQL As String = FhirBundleGenerator.CreateObservationJsonBeratBadan(idPasien, nmPasien, encounter, idDokter, nmDokter, idIcd10, nmIcd10, tgl, tgl, keterangan)
+
+    '        Dim Category As String = "ObservationBeratBadan"
+    '        Dim dsCek = oAnamnesis.GetData(Register, Category)
+
+    '        If dsCek Is Nothing Then
+    '            Dim url As String = String.Empty
+
+    '            If SatuSehat_Production = False Then
+    '                url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
+    '            Else
+    '                url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
+    '            End If
+
+    '            Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
+
+    '            If Not String.IsNullOrEmpty(respon) Then
+    '                Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
+    '                If ID <> "" Then
+    '                    If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                        ObservationBeratBadan = True
+    '                    End If
+    '                Else
+    '                    Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
+    '                    If cektoken = "duplicate" Then
+    '                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                            ObservationBeratBadan = True
+    '                        End If
+    '                    ElseIf cektoken = "invalid-access-token"
+    '                        Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
+
+    '                        SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
+
+    '                        Dim oToken As New Setting.clsSatuSehatKoneksiToken
+
+    '                        Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
+    '                        If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
+    '                            SatuSehat_Organisasi = ""
+    '                            SatuSehat_client_id = ""
+    '                            SatuSehat_client_secret = ""
+
+    '                            SplashScreenManager.CloseForm(False)
+
+    '                            MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+
+    '                            Exit Function
+    '                        Else
+    '                            Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
+
+    '                            Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
+
+    '                            If IDULANG <> "" Then
+    '                                If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                    ObservationBeratBadan = True
+    '                                End If
+    '                            Else
+    '                                Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
+    '                                If cektoken2 = "duplicate" Then
+    '                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                        ObservationBeratBadan = True
+    '                                    End If
+    '                                End If
+    '                            End If
+    '                        End If
+    '                    Else
+    '                        If isPesan = True Then
+    '                            SplashScreenManager.CloseForm(False)
+    '                            MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+    '                        End If
+    '                    End If
+    '                End If
+    '            End If
+    '        Else
+    '            ObservationBeratBadan = True
+    '            If isPesan = True Then
+    '                SplashScreenManager.CloseForm(False)
+    '                MsgBox("ObservationBeratBadan sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
+    '            End If
+    '        End If
+
+    '        SplashScreenManager.CloseForm(False)
+
+    '    Catch oErr As Exception
+    '        SplashScreenManager.CloseForm(False)
+    '        If isPesan = True Then
+    '            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+    '        End If
+    '    End Try
+    'End Function
+    'Private Function Procedure(ByVal isPesan As Boolean, ByVal idDokter As String, ByVal nmDokter As String, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal Register As String, ByVal encounter As String, ByVal tgl As String, ByVal idItemSS As String, ByVal nmItemSS As String, ByVal keterangan As String) As Boolean
+    '    Try
+    '        Procedure = False
+
+    '        SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
+
+    '        SplashScreenManager.Default.SetWaitFormCaption("Procedure Kirim.....")
+
+    '        Dim SQL As String = ""
+
+    '        SQL = ""
+    '        SQL &= "{"
+    '        SQL &= "  ""resourceType"": ""Procedure"","
+    '        SQL &= "  ""status"": ""completed"","
+    '        SQL &= "  ""category"": {"
+    '        SQL &= "    ""coding"": ["
+    '        SQL &= "      {"
+    '        SQL &= "        ""system"": ""http://snomed.info/sct"","
+    '        SQL &= "        ""code"": ""103693007"","
+    '        SQL &= "        ""display"": ""Diagnostic procedure"""
+    '        SQL &= "      }"
+    '        SQL &= "    ],"
+    '        SQL &= "    ""text"": ""Diagnostic procedure"""
+    '        SQL &= "  },"
+    '        SQL &= "  ""code"": {"
+
+    '        Dim ds = oRIdentitasGrouperData.GetDataByRegisterData(Register)
+
+    '        If ds IsNot Nothing Then
+    '            BuildCodingArrayFromDataTable(ds.kodegrouper)
+    '        End If
+
+    '        'SQL &= "    ""coding"": ["
+    '        'SQL &= "      {"
+    '        'SQL &= "        ""system"": ""http://hl7.org/fhir/sid/icd-9-cm"","
+    '        'SQL &= "        ""code"": ""87.44"","
+    '        'SQL &= "        ""display"": ""Routine chest x-ray, so described"""
+    '        'SQL &= "      }"
+    '        'SQL &= "    ]"
+
+
+    '        SQL &= "  },"
+    '        SQL &= "  ""subject"": {"
+    '        SQL &= "    ""reference"": ""Patient/100000030009"","
+    '        SQL &= "    ""display"": ""Budi Santoso"""
+    '        SQL &= "  },"
+    '        SQL &= "  ""encounter"": {"
+    '        SQL &= "    ""reference"": ""Encounter/" & encounter & ""","
+    '        SQL &= "    ""display"": ""Tindakan Rontgen Dada Budi Santoso pada Selasa tanggal 14 Juni 2022"""
+    '        SQL &= "  },"
+    '        SQL &= "  ""performedPeriod"": {"
+    '        SQL &= "    ""start"": """ & tgl & ""","
+    '        SQL &= "    ""end"": """ & tgl & """"
+    '        SQL &= "  },"
+    '        SQL &= "  ""performer"": ["
+    '        SQL &= "    {"
+    '        SQL &= "      ""actor"": {"
+    '        SQL &= "        ""reference"": ""Practitioner/" & idDokter & ""","
+    '        SQL &= "        ""display"": """ & nmDokter & """"
+    '        SQL &= "      }"
+    '        SQL &= "    }"
+    '        SQL &= "  ],"
+    '        SQL &= "  ""reasonCode"": ["
+    '        SQL &= "    {"
+    '        SQL &= "      ""coding"": ["
+    '        SQL &= "        {"
+    '        SQL &= "          ""system"": ""http://hl7.org/fhir/sid/icd-10"","
+    '        SQL &= "          ""code"": """ & idIcd10 & ""","
+    '        SQL &= "          ""display"": """ & nmIcd10 & """"
+    '        SQL &= "        }"
+    '        SQL &= "      ]"
+    '        SQL &= "    }"
+    '        SQL &= "  ],"
+    '        SQL &= "  ""bodySite"": ["
+    '        SQL &= "    {"
+    '        SQL &= "      ""coding"": ["
+    '        SQL &= "        {"
+    '        SQL &= "          ""system"": ""http://snomed.info/sct"","
+    '        SQL &= "          ""code"": """ & idItemSS & ""","
+    '        SQL &= "          ""display"": """ & nmItemSS & """"
+    '        SQL &= "        }"
+    '        SQL &= "      ]"
+    '        SQL &= "    }"
+    '        SQL &= "  ],"
+    '        SQL &= "  ""note"": ["
+    '        SQL &= "    {"
+    '        SQL &= "      ""text"": """ & keterangan & """"
+    '        SQL &= "    }"
+    '        SQL &= "  ]"
+    '        SQL &= "}"
+
+    '        Dim Category As String = "Procedure"
+    '        Dim dsCek = oAnamnesis.GetData(Register, Category)
+
+    '        If dsCek Is Nothing Then
+    '            Dim url As String = String.Empty
+
+    '            If SatuSehat_Production = False Then
+    '                url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1"
+    '            Else
+    '                url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1"
+    '            End If
+
+    '            Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
+
+    '            If Not String.IsNullOrEmpty(respon) Then
+    '                Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
+    '                If ID <> "" Then
+    '                    If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                        Procedure = True
+    '                    End If
+    '                Else
+    '                    Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
+    '                    If cektoken = "duplicate" Then
+    '                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                            Procedure = True
+    '                        End If
+    '                    ElseIf cektoken = "invalid-access-token"
+    '                        Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
+
+    '                        SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
+
+    '                        Dim oToken As New Setting.clsSatuSehatKoneksiToken
+
+    '                        Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
+    '                        If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
+    '                            SatuSehat_Organisasi = ""
+    '                            SatuSehat_client_id = ""
+    '                            SatuSehat_client_secret = ""
+
+    '                            SplashScreenManager.CloseForm(False)
+
+    '                            MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+
+    '                            Exit Function
+    '                        Else
+    '                            Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
+
+    '                            Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
+
+    '                            If IDULANG <> "" Then
+    '                                If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                    Procedure = True
+    '                                End If
+    '                            Else
+    '                                Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
+    '                                If cektoken2 = "duplicate" Then
+    '                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                        Procedure = True
+    '                                    End If
+    '                                End If
+    '                            End If
+    '                        End If
+    '                    Else
+    '                        If isPesan = True Then
+    '                            SplashScreenManager.CloseForm(False)
+    '                            MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+    '                        End If
+    '                    End If
+    '                End If
+    '            End If
+    '        Else
+    '            Procedure = True
+    '            If isPesan = True Then
+    '                SplashScreenManager.CloseForm(False)
+    '                MsgBox("Procedure sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
+    '            End If
+    '        End If
+
+    '        SplashScreenManager.CloseForm(False)
+
+    '    Catch oErr As Exception
+    '        SplashScreenManager.CloseForm(False)
+    '        If isPesan = True Then
+    '            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+    '        End If
+    '    End Try
+    'End Function
+    'Private Function kirimSatuSehat(ByVal category As String, ByVal jsondata As String) As String
+    '    Try
+    '        kirimSatuSehat = ""
+
+    '        If category = "KELUHAN UTAMA" Then
+    '            kirimSatuSehat = SatusehatAuth.ConditionKeluhanUtama(SatuSehat_Production, SatuSehat_token, jsondata)
+    '        ElseIf category = "KELUHAN PENYERTA"
+    '            kirimSatuSehat = SatusehatAuth.ConditionKeluhanPenyerta(SatuSehat_Production, SatuSehat_token, jsondata)
+    '        ElseIf category = "OBSERVATION - SISTOLIK"
+    '            kirimSatuSehat = SatusehatAuth.Obervasi(SatuSehat_Production, SatuSehat_token, jsondata)
+    '        ElseIf category = "OBSERVATION - DIASTOLIK"
+    '            kirimSatuSehat = SatusehatAuth.Obervasi(SatuSehat_Production, SatuSehat_token, jsondata)
+    '        ElseIf category = "SUHU TUBUH"
+    '            kirimSatuSehat = SatusehatAuth.Obervasi(SatuSehat_Production, SatuSehat_token, jsondata)
+    '        ElseIf category = "DENYUT JANTUNG"
+    '            kirimSatuSehat = SatusehatAuth.Obervasi(SatuSehat_Production, SatuSehat_token, jsondata)
+    '        ElseIf category = "PERNAPASAN"
+    '            kirimSatuSehat = SatusehatAuth.Obervasi(SatuSehat_Production, SatuSehat_token, jsondata)
+    '        ElseIf category = "TINGKAT KESADARAN"
+    '            kirimSatuSehat = SatusehatAuth.Obervasi(SatuSehat_Production, SatuSehat_token, jsondata)
+    '        ElseIf category = "TINGGI BADAN"
+    '            kirimSatuSehat = SatusehatAuth.Obervasi(SatuSehat_Production, SatuSehat_token, jsondata)
+    '        ElseIf category = "BERAT BADAN"
+    '            kirimSatuSehat = SatusehatAuth.Obervasi(SatuSehat_Production, SatuSehat_token, jsondata)
+    '        ElseIf category = "RIWAYAT PERJALANAN PENYAKIT"
+    '            kirimSatuSehat = SatusehatAuth.ClinicalImpression(SatuSehat_Production, SatuSehat_token, jsondata)
+    '            'ElseIf category = "TUJUAN PERAWATAN"
+    '            '    kirimSatuSehat = SatusehatAuth.TUJU(SatuSehat_Production, SatuSehat_token, jsondata)
+    '            'ElseIf category = "RENCANA RAWAT JALAN"
+    '            '    kirimSatuSehat = SatusehatAuth.REN(SatuSehat_Production, SatuSehat_token, jsondata)
+    '        End If
+    '    Catch ex As Exception
+    '        kirimSatuSehat = "Exception: " & ex.Message
+    '    End Try
+    'End Function
+    'Private Function IsianCPPT(ByVal isPesan As Boolean, Register As String, idpasien As String, snowmed As String, snowmeddisplay As String, idsatusehat As String) As Boolean
+    '    Try
+    '        IsianCPPT = False
+
+    '        SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
+
+    '        SplashScreenManager.Default.SetWaitFormCaption("Observation TTV Kirim.....")
+
+    '        Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(Register)
+
+    '        If dsCPPT IsNot Nothing Then
+    '            Dim dsDaftar = oPendaftaran.GetData(Register)
+    '            If dsDaftar IsNot Nothing Then
+    '                Dim KeluhanUtama As Boolean = False
+    '                Dim KeluhanPenyerta As Boolean = False
+    '                Dim ObservasiSistolik As Boolean = False
+    '                Dim ObservasiDiastolik As Boolean = False
+    '                Dim ObservasiSuhuTubuh As Boolean = False
+    '                Dim ObservasiDenyutJantung As Boolean = False
+    '                Dim ObservasiPernapasan As Boolean = False
+    '                Dim ObservasiTingkatKesadaran As Boolean = False
+    '                Dim ObservasiTinggiBadan As Boolean = False
+    '                Dim ObservasiBeratBadan As Boolean = False
+    '                Dim RiwayatPerjalananPenyakit As Boolean = False
+    '                Dim TujuanPerawatan As Boolean = False
+    '                Dim RencanaRawatJalan As Boolean = False
+
+    '                For Each xloop In oAnamnesis.GetDataByRegister(Register)
+    '                    If xloop.CATEGORY = "KELUHAN UTAMA" Then
+    '                        KeluhanUtama = True
+    '                    End If
+    '                    If xloop.CATEGORY = "KELUHAN PENYERTA" Then
+    '                        KeluhanPenyerta = True
+    '                    End If
+    '                    If xloop.CATEGORY = "OBSERVATION - SISTOLIK" Then
+    '                        ObservasiSistolik = True
+    '                    End If
+    '                    If xloop.CATEGORY = "OBSERVATION - DIASTOLIK" Then
+    '                        ObservasiDiastolik = True
+    '                    End If
+    '                    If xloop.CATEGORY = "SUHU TUBUH" Then
+    '                        ObservasiSuhuTubuh = True
+    '                    End If
+    '                    If xloop.CATEGORY = "DENYUT JANTUNG" Then
+    '                        ObservasiDenyutJantung = True
+    '                    End If
+    '                    If xloop.CATEGORY = "PERNAPASAN" Then
+    '                        ObservasiPernapasan = True
+    '                    End If
+    '                    If xloop.CATEGORY = "TINGKAT KESADARAN" Then
+    '                        ObservasiTingkatKesadaran = True
+    '                    End If
+    '                    If xloop.CATEGORY = "TINGGI BADAN" Then
+    '                        ObservasiTinggiBadan = True
+    '                    End If
+    '                    If xloop.CATEGORY = "BERAT BADAN" Then
+    '                        ObservasiBeratBadan = True
+    '                    End If
+    '                    If xloop.CATEGORY = "RIWAYAT PERJALANAN PENYAKIT" Then
+    '                        RiwayatPerjalananPenyakit = True
+    '                    End If
+    '                    If xloop.CATEGORY = "TUJUAN PERAWATAN" Then
+    '                        TujuanPerawatan = True
+    '                    End If
+    '                    'If xloop.CATEGORY = "RENCANA RAWAT JALAN" Then
+    '                    '    RencanaRawatJalan = True
+    '                    'End If
+    '                Next
+
+    '                If KeluhanUtama = False Then
+    '                    If KirimCPPT("KELUHAN UTAMA", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, snowmed, snowmeddisplay, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.SUBJEKTIF_KELUHANUTAMA, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
+    '                        IsianCPPT = True
+    '                    Else
+    '                        IsianCPPT = False
+    '                    End If
+    '                End If
+
+    '                If KeluhanPenyerta = False Then
+    '                    For Each xloop In oGrouperDataCppt.GetDataDetailDiagnosa(dsCPPT.KDCPPT)
+    '                        If xloop.KATEGORI <> "Primary" Then
+    '                            If xloop.KDDIAGNOSA <> "" Then
+    '                                Dim oDiagnosa As New Reference.clsDiagnosa
+    '                                Dim dsDiagnosa = oDiagnosa.GetData(xloop.KDDIAGNOSA)
+    '                                If dsDiagnosa IsNot Nothing Then
+    '                                    If KirimCPPT("KELUHAN PENYERTA", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, dsDiagnosa.KDDIAGNOSA, dsDiagnosa.MEMO, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.SUBJEKTIF_KELUHANUTAMA, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
+    '                                        IsianCPPT = True
+    '                                    Else
+    '                                        IsianCPPT = False
+    '                                    End If
+    '                                End If
+    '                            End If
+    '                        End If
+    '                    Next
+    '                End If
+
+    '                If ObservasiSistolik = False Then
+    '                    If KirimCPPT("OBSERVATION - SISTOLIK", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, snowmed, snowmeddisplay, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.OBJEKTIF_SISTOLE, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
+    '                        IsianCPPT = True
+    '                    Else
+    '                        IsianCPPT = False
+    '                    End If
+    '                End If
+    '                If ObservasiDiastolik = False Then
+    '                    If KirimCPPT("OBSERVATION - DIASTOLIK", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, snowmed, snowmeddisplay, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.OBJEKTIF_DIASTOLE, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
+    '                        IsianCPPT = True
+    '                    Else
+    '                        IsianCPPT = False
+    '                    End If
+    '                End If
+    '                If ObservasiSuhuTubuh = False Then
+    '                    If KirimCPPT("SUHU TUBUH", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, snowmed, snowmeddisplay, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.OBJEKTIF_SUHU, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
+    '                        IsianCPPT = True
+    '                    Else
+    '                        IsianCPPT = False
+    '                    End If
+    '                End If
+    '                If ObservasiDenyutJantung = False Then
+    '                    If KirimCPPT("DENYUT JANTUNG", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, snowmed, snowmeddisplay, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.OBJEKTIF_HR, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
+    '                        IsianCPPT = True
+    '                    Else
+    '                        IsianCPPT = False
+    '                    End If
+    '                End If
+    '                If ObservasiPernapasan = False Then
+    '                    If KirimCPPT("PERNAPASAN", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, snowmed, snowmeddisplay, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.OBJEKTIF_RR, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
+    '                        IsianCPPT = True
+    '                    Else
+    '                        IsianCPPT = False
+    '                    End If
+    '                End If
+    '                If ObservasiTingkatKesadaran = False Then
+    '                    Dim kodetingkatkesadaran As String = ""
+    '                    Dim kodetingkatkesadaranname As String = ""
+
+    '                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Compos Mentis") Then
+    '                        kodetingkatkesadaran = "248234008"
+    '                        kodetingkatkesadaranname = "Mentally alert"
+    '                    End If
+    '                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("cm") Then
+    '                        kodetingkatkesadaran = "248234008"
+    '                        kodetingkatkesadaranname = "Mentally alert"
+    '                    End If
+    '                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("baik") Then
+    '                        kodetingkatkesadaran = "248234008"
+    '                        kodetingkatkesadaranname = "Mentally alert"
+    '                    End If
+    '                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Somnolen") Then
+    '                        kodetingkatkesadaran = ""
+    '                        kodetingkatkesadaranname = ""
+    '                    End If
+    '                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Sopor") Then
+    '                        kodetingkatkesadaran = ""
+    '                        kodetingkatkesadaranname = ""
+    '                    End If
+    '                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Koma") Then
+    '                        kodetingkatkesadaran = ""
+    '                        kodetingkatkesadaranname = ""
+    '                    End If
+    '                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Stupor") Then
+    '                        kodetingkatkesadaran = ""
+    '                        kodetingkatkesadaranname = ""
+    '                    End If
+
+    '                    If kodetingkatkesadaran <> "" Then
+    '                        If KirimCPPT("TINGKAT KESADARAN", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, kodetingkatkesadaran, kodetingkatkesadaranname, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.OBJEKTIF_RR, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
+    '                            IsianCPPT = True
+    '                        Else
+    '                            IsianCPPT = False
+    '                        End If
+    '                    End If
+    '                End If
+
+    '                If ObservasiTinggiBadan = False Then
+    '                    If KirimCPPT("TINGGI BADAN", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, snowmed, snowmeddisplay, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.OBJEKTIF_TINGGIBADAN, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
+    '                        IsianCPPT = True
+    '                    Else
+    '                        IsianCPPT = False
+    '                    End If
+    '                End If
+    '                If ObservasiBeratBadan = False Then
+    '                    If KirimCPPT("BERAT BADAN", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, snowmed, snowmeddisplay, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.OBJEKTIF_BERATBADAN, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
+    '                        IsianCPPT = True
+    '                    Else
+    '                        IsianCPPT = False
+    '                    End If
+    '                End If
+    '                If RiwayatPerjalananPenyakit = False Then
+    '                    If dsCPPT.OBJEKTIF_PEMERIKSAAN <> "" Then
+    '                        If KirimCPPT("RIWAYAT PERJALANAN PENYAKIT", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, snowmed, snowmeddisplay, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.OBJEKTIF_PEMERIKSAAN, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
+    '                            IsianCPPT = True
+    '                        Else
+    '                            IsianCPPT = False
+    '                        End If
+    '                    End If
+    '                End If
+    '                'If TujuanPerawatan = False Then
+    '                '    If dsCPPT.PLANNING_ALASAN <> "" Then
+    '                '        If KirimCPPT("TUJUAN PERAWATAN", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, snowmed, snowmeddisplay, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.PLANNING_ALASAN, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
+    '                '            IsianCPPT = True
+    '                '        Else
+    '                '            IsianCPPT = False
+    '                '        End If
+    '                '    End If
+    '                'End If
+    '                'If RencanaRawatJalan = False Then
+    '                '    If dsCPPT.PLANNING_ALASAN <> "" Then
+    '                '        If KirimCPPT("RENCANA RAWAT JALAN", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, snowmed, snowmeddisplay, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.PLANNING_ALASAN, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
+    '                '            IsianCPPT = True
+    '                '        Else
+    '                '            IsianCPPT = False
+    '                '        End If
+    '                '    End If
+    '                'End If
+    '            End If
+    '        Else
+    '            IsianCPPT = False
+    '            If isPesan = True Then
+    '                SplashScreenManager.CloseForm(False)
+    '                MsgBox("CPPT Belum dibuat", MsgBoxStyle.Exclamation, Me.Text)
+    '            End If
+    '        End If
+
+    '        SplashScreenManager.CloseForm(False)
+    '    Catch oErr As Exception
+    '        IsianCPPT = False
+    '        If isPesan = True Then
+    '            SplashScreenManager.CloseForm(False)
+    '            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+    '        End If
+    '    End Try
+    'End Function
+    'Private Function KirimCPPT(category As String, register As String, iddoctor As String, iddoctordisplay As String, idpasien As String, snowmed As String, snowmedDisplay As String, ByVal idreg As String, tanggal1 As String, tanggal2 As String, isian As String, namapasien As String) As Boolean
+    'Try
+    '        KirimCPPT = False
+
+    '        Dim jsondata As String = ""
+    '        Dim respon As String = ""
+
+    '        If category = "KELUHAN UTAMA" Then
+    '            jsondata = FhirBundleGenerator.CreateConditionJsonKeluhanUtama(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, isian)
+    '        ElseIf category = "KELUHAN PENYERTA"
+    '            jsondata = FhirBundleGenerator.CreateConditionJsonKeluhanPenyerta(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2)
+    '        ElseIf category = "OBSERVATION - SISTOLIK"
+    '            jsondata = FhirBundleGenerator.CreateObservationJsonSistol(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, CInt(isian))
+    '        ElseIf category = "OBSERVATION - DIASTOLIK"
+    '            jsondata = FhirBundleGenerator.CreateObservationJsonDiastol(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, CInt(isian))
+    '        ElseIf category = "SUHU TUBUH"
+    '            jsondata = FhirBundleGenerator.CreateObservationJsonSuhuTubuh(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, CInt(isian.Replace(",", ".")))
+    '        ElseIf category = "DENYUT JANTUNG"
+    '            jsondata = FhirBundleGenerator.CreateObservationJsonDenyutJantung(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, CInt(isian.Replace(",", ".")))
+    '        ElseIf category = "PERNAPASAN"
+    '            jsondata = FhirBundleGenerator.CreateObservationJsonPernapasan(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, CInt(isian.Replace(",", ".")))
+    '        ElseIf category = "TINGKAT KESADARAN"
+    '            jsondata = FhirBundleGenerator.CreateObservationJsonTingkatKesadaran(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, CInt(isian.Replace(",", ".")))
+    '        ElseIf category = "TINGGI BADAN"
+    '            jsondata = FhirBundleGenerator.CreateObservationJsonTinggiBadan(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, CInt(isian.Replace(",", ".")))
+    '        ElseIf category = "BERAT BADAN"
+    '            jsondata = FhirBundleGenerator.CreateObservationJsonBeratBadan(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, CInt(isian.Replace(",", ".")))
+    '        ElseIf category = "RIWAYAT PERJALANAN PENYAKIT"
+    '            jsondata = FhirBundleGenerator.BuildClinicalImpressionJsonAnonymous(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, isian)
+    '            'ElseIf category = "TUJUAN PERAWATAN"
+    '            'jsondata = FhirBundleGenerator.D(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, isian)
+    '            'ElseIf category = "RENCANA RAWAT JALAN"
+    '            'jsondata = FhirBundleGenerator.D(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, isian)
+    '        End If
+
+    '        If jsondata = "" Then
+    '            Exit Function
+    '        End If
+
+    '        respon = kirimSatuSehat(category, jsondata)
+
+    '        If Not String.IsNullOrEmpty(respon) Then
+    '            If Not respon.Contains("Exception") Then
+    '                If respon.Contains("200") Or respon.Contains("201") Then
+    '                    Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
+    '                    If ID <> "" Then
+    '                        If fn_SaveSatuSehatAnamnesa(category, register, ID, jsondata, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                            KirimCPPT = True
+    '                        End If
+    '                    Else
+    '                        Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
+    '                        If cektoken = "duplicate" Then
+    '                            If fn_SaveSatuSehatAnamnesa(category, register, ID, jsondata, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                                KirimCPPT = True
+    '                            End If
+    '                        End If
+    '                    End If
+    '                Else
+    '                    Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
+    '                    If cektoken = "invalid-access-token" Then
+    '                        Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
+
+    '                        SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
+
+    '                        Dim oToken As New Setting.clsSatuSehatKoneksiToken
+
+    '                        Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
+
+    '                        If dsToken IsNot Nothing Then
+    '                            If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
+    '                                SatuSehat_Organisasi = ""
+    '                                SatuSehat_client_id = ""
+    '                                SatuSehat_client_secret = ""
+
+    '                                MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+
+    '                                Exit Function
+    '                            Else
+    '                                Dim responulang As String = kirimSatuSehat(category, jsondata)
+
+    '                                Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
+
+    '                                If ID <> "" Then
+    '                                    If fn_SaveSatuSehatAnamnesa(category, register, ID, jsondata, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                        KirimCPPT = True
+    '                                    End If
+    '                                Else
+    '                                    Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
+    '                                    If cektoken2 = "duplicate" Then
+    '                                        If fn_SaveSatuSehatAnamnesa(category, register, ID, jsondata, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                            KirimCPPT = True
+    '                                        End If
+    '                                    End If
+    '                                End If
+    '                            End If
+    '                        Else
+    '                            SatuSehat_Organisasi = ""
+    '                            SatuSehat_client_id = ""
+    '                            SatuSehat_client_secret = ""
+
+    '                            MsgBox("✗ Token Database Kosong, Silahkan Add Terlebih Dahulu di menu Setting!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+
+    '                            Exit Function
+    '                        End If
+    '                    ElseIf cektoken = "duplicate"
+    '                        If fn_SaveSatuSehatAnamnesa(category, register, "", jsondata, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                            KirimCPPT = True
+    '                        End If
+    '                    End If
+    '                End If
+    '            End If
+    '        End If
+    '    Catch oErr As Exception
+    '        MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+    '    End Try
+    'End Function
+    'Private Function Ecounter_Admisi_TaksID3(register As String, idpasien As String, snowmed As String, snowmedDisplay As String) As Boolean
+    '    Try
+    '        Ecounter_Admisi_TaksID3 = False
+
+    '        'oSet_Antrian.GetDataBySaveWaktuTunggu(dsSet_Antrian_Simpan.KODEBOOKING, 7)
+    '        Dim dsPendaftaranSatusehat = oPendaftaran_TaskId3.GetData(register)
+    '        If dsPendaftaranSatusehat Is Nothing Then
+    '            Dim dsPendaftaran = oPendaftaran.GetData(register)
+    '            If dsPendaftaran IsNot Nothing Then
+    '                Dim dsDoctorSatuSehat = oDoctorSatuSehat.GetData(dsPendaftaran.KDDOCTOR)
+    '                If dsDoctorSatuSehat IsNot Nothing Then
+    '                    Dim dsLocation = oDepartmentSatuSehatLokasi.GetData(dsPendaftaran.KDDEPARTMENT)
+    '                    If dsLocation IsNot Nothing Then
+    '                        Dim jsondata As String = FhirBundleGenerator.JSONEncounterKunjunganBaru(snowmed, snowmedDisplay, SatuSehat_Organisasi, register, idpasien, dsPendaftaran.M_CUSTOMER.NAME_DISPLAY, dsDoctorSatuSehat.IDSATUSEHAT, dsDoctorSatuSehat.M_DOCTOR.NAME_DISPLAY, dsLocation.IDSATUSEHAT, dsLocation.M_DEPARTMENT.NAME_DISPLAY, dsPendaftaran.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"))
+
+    '                        Dim respon As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, jsondata)
+
+    '                        If Not String.IsNullOrEmpty(respon) Then
+    '                            If respon.Contains("200") Or respon.Contains("201") Then
+    '                                Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
+    '                                If ID <> "" Then
+    '                                    If fn_SaveSatuSehatAdmisi(register, ID, jsondata, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                                        Ecounter_Admisi_TaksID3 = True
+    '                                    End If
+    '                                Else
+    '                                    Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
+    '                                    If cektoken = "duplicate" Then
+    '                                        If fn_SaveSatuSehatAdmisi(register, ID, jsondata, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                                            Ecounter_Admisi_TaksID3 = True
+    '                                        End If
+    '                                    End If
+    '                                End If
+    '                            Else
+    '                                Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
+    '                                If cektoken = "invalid-access-token" Then
+    '                                    Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
+
+    '                                    SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
+
+    '                                    Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
+
+    '                                    If dsToken IsNot Nothing Then
+    '                                        If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
+    '                                            SatuSehat_Organisasi = ""
+    '                                            SatuSehat_client_id = ""
+    '                                            SatuSehat_client_secret = ""
+
+    '                                            MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+
+    '                                            Exit Function
+    '                                        Else
+    '                                            Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, jsondata)
+
+    '                                            Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
+
+    '                                            If ID <> "" Then
+    '                                                If fn_SaveSatuSehatAdmisi(register, ID, jsondata, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                                    Ecounter_Admisi_TaksID3 = True
+    '                                                End If
+    '                                            Else
+    '                                                Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
+    '                                                If cektoken2 = "duplicate" Then
+    '                                                    If fn_SaveSatuSehatAdmisi(register, ID, jsondata, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                                        Ecounter_Admisi_TaksID3 = True
+    '                                                    End If
+    '                                                End If
+    '                                            End If
+    '                                        End If
+    '                                    Else
+    '                                        SatuSehat_Organisasi = ""
+    '                                        SatuSehat_client_id = ""
+    '                                        SatuSehat_client_secret = ""
+
+    '                                        MsgBox("✗ Token Database Kosong, Silahkan Add Terlebih Dahulu di menu Setting!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+
+    '                                        Exit Function
+    '                                    End If
+    '                                ElseIf cektoken = "duplicate"
+    '                                    If fn_SaveSatuSehatAdmisi(register, "", jsondata, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                                        Ecounter_Admisi_TaksID3 = True
+    '                                    End If
+    '                                End If
+    '                            End If
+    '                        End If
+    '                    End If
+    '                End If
+    '            End If
+    '        Else
+    '            Ecounter_Admisi_TaksID3 = True
+    '        End If
+    '    Catch oErr As Exception
+    '        MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+    '    End Try
+    'End Function
+    'Private Function Ecounter_Admisi_TaksID4(register As String, idpasien As String, snowmed As String, snowmedDisplay As String, ByVal idreg As String) As Boolean
+    '    Try
+    '        Ecounter_Admisi_TaksID4 = False
+
+    '        Dim dsPendaftaran2 = oPendaftaran.GetData(register)
+    '        If dsPendaftaran2 IsNot Nothing Then
+    '            Dim dsDoctorSatuSehat2 = oDoctorSatuSehat.GetData(dsPendaftaran2.KDDOCTOR)
+    '            If dsDoctorSatuSehat2 IsNot Nothing Then
+    '                Dim dsLocation2 = oDepartmentSatuSehatLokasi.GetData(dsPendaftaran2.KDDEPARTMENT)
+    '                If dsLocation2 IsNot Nothing Then
+
+    '                    Dim endwaktu As String = String.Empty
+
+    '                    If dsPendaftaran2.KODEBOOKING <> "" Then
+    '                        Dim dsTaksId4 = oSet_Antrian.GetDataBySaveWaktuTunggu(dsPendaftaran2.KODEBOOKING, 4)
+
+    '                        If dsTaksId4 IsNot Nothing Then
+    '                            endwaktu = dsTaksId4.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00")
+    '                        End If
+    '                    End If
+
+    '                    If endwaktu = "" Then
+    '                        Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(dsPendaftaran2.KDPENDAFTARAN)
+    '                        If dsCPPT IsNot Nothing Then
+    '                            endwaktu = dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00")
+    '                        End If
+    '                    End If
+
+    '                    Dim jsondata As String = FhirBundleGenerator.JSONEncounterMasukRuang(idreg, snowmed, snowmedDisplay, SatuSehat_Organisasi, register, idpasien, dsPendaftaran2.M_CUSTOMER.NAME_DISPLAY, dsDoctorSatuSehat2.IDSATUSEHAT, dsDoctorSatuSehat2.M_DOCTOR.NAME_DISPLAY, dsLocation2.IDSATUSEHAT, dsLocation2.M_DEPARTMENT.NAME_DISPLAY, dsPendaftaran2.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), endwaktu)
+
+    '                    Dim respon As String = SatusehatAuth.EncounterKunjunganBaruTaksi4(SatuSehat_Production, SatuSehat_token, jsondata, idreg)
+
+    '                    If Not String.IsNullOrEmpty(respon) Then
+    '                        If respon.Contains("200") Or respon.Contains("201") Then
+    '                            Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
+    '                            If ID <> "" Then
+    '                                If fn_SaveSatuSehatAdmisi(register, ID, jsondata, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                                    Ecounter_Admisi_TaksID4 = True
+    '                                End If
+    '                            Else
+    '                                Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
+    '                                If cektoken = "duplicate" Then
+    '                                    If fn_SaveSatuSehatAdmisi(register, ID, jsondata, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                                        Ecounter_Admisi_TaksID4 = True
+    '                                    End If
+    '                                End If
+    '                            End If
+    '                        Else
+    '                            Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
+    '                            If cektoken = "invalid-access-token" Then
+    '                                Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
+
+    '                                SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
+
+    '                                Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
+
+    '                                If dsToken IsNot Nothing Then
+    '                                    If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
+    '                                        SatuSehat_Organisasi = ""
+    '                                        SatuSehat_client_id = ""
+    '                                        SatuSehat_client_secret = ""
+
+    '                                        MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+
+    '                                        Exit Function
+    '                                    Else
+    '                                        Dim responulang As String = SatusehatAuth.EncounterKunjunganBaruTaksi4(SatuSehat_Production, SatuSehat_token, jsondata, idreg)
+
+    '                                        Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
+
+    '                                        If ID <> "" Then
+    '                                            If fn_SaveSatuSehatAdmisi(register, ID, jsondata, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                                Ecounter_Admisi_TaksID4 = True
+    '                                            End If
+    '                                        Else
+    '                                            Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
+    '                                            If cektoken2 = "duplicate" Then
+    '                                                If fn_SaveSatuSehatAdmisi(register, ID, jsondata, Regex.Replace(responulang, "^.{4}", "")) = True Then
+    '                                                    Ecounter_Admisi_TaksID4 = True
+    '                                                End If
+    '                                            End If
+    '                                        End If
+    '                                    End If
+    '                                Else
+    '                                    SatuSehat_Organisasi = ""
+    '                                    SatuSehat_client_id = ""
+    '                                    SatuSehat_client_secret = ""
+
+    '                                    MsgBox("✗ Token Database Kosong, Silahkan Add Terlebih Dahulu di menu Setting!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
+
+    '                                    Exit Function
+    '                                End If
+    '                            ElseIf cektoken = "duplicate"
+    '                                If fn_SaveSatuSehatAdmisi(register, "", jsondata, Regex.Replace(respon, "^.{4}", "")) = True Then
+    '                                    Ecounter_Admisi_TaksID4 = True
+    '                                End If
+    '                            End If
+    '                        End If
+    '                    End If
+    '                End If
+    '            End If
+    '        End If
+    '    Catch oErr As Exception
+    '        MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+    '    End Try
+    'End Function
 #Region "RME BPJS bak"
     Public Function BuildBundleWith6Resources(
     bundleId_id As String,
@@ -3835,3589 +7677,5 @@ Public Class frmReportKirimRMEBPJS
     '    Return wrapperObj.ToString(Formatting.Indented)
     'End Function
 #End Region
-#Region "RME Satu Sehat"
-    Private Function CekNIKPasien(kdcustomer As String, nik As String, ByVal Pesan As Boolean) As String
-        Try
-            CekNIKPasien = ""
-
-            Dim dsCustomerSatusehatCek = oCustomerSatuSehat.GetData(kdcustomer)
-
-            If dsCustomerSatusehatCek Is Nothing Then
-                Dim respon As String = SatusehatAuth.PatientByNIK(SatuSehat_Production, SatuSehat_token, nik)
-
-                If respon.Contains("200") Then
-                    CekNIKPasien = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
-
-                    If fn_SaveSatuSehatCustomer(kdcustomer, CekNIKPasien, "", Regex.Replace(respon, "^.{4}", "")) = False Then
-                        CekNIKPasien = ""
-
-                        If Pesan = True Then
-                            MsgBox("✗ Gagal Simpan ke database", MsgBoxStyle.Exclamation, Me.Text)
-                        End If
-                    Else
-                        If Pesan = True Then
-                            MsgBox("Sudah Masuk dengan Id " & CekNIKPasien, MsgBoxStyle.Exclamation, Me.Text)
-                        End If
-                    End If
-                Else
-                    Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
-                    If cektoken = "invalid-access-token" Then
-                        Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
-
-                        SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
-
-                        Dim oToken As New Setting.clsSatuSehatKoneksiToken
-
-                        Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
-
-                        If dsToken IsNot Nothing Then
-                            If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
-                                CekNIKPasien = ""
-                                SatuSehat_Organisasi = ""
-                                SatuSehat_client_id = ""
-                                SatuSehat_client_secret = ""
-
-                                MsgBox("✗ Gagal Simpan Token, Silahkan ulangi dengan close form dan masuk kembali!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-
-                                Exit Function
-                            Else
-                                Dim respon2 As String = SatusehatAuth.PatientByNIK(SatuSehat_Production, SatuSehat_token, nik)
-
-                                If respon2.Contains("200") Then
-                                    CekNIKPasien = SatusehatAuth.GetToken(Regex.Replace(respon2, "^.{4}", ""), "id")
-
-                                    If fn_SaveSatuSehatCustomer(kdcustomer, CekNIKPasien, "", Regex.Replace(respon2, "^.{4}", "")) = False Then
-                                        CekNIKPasien = ""
-
-                                        If Pesan = True Then
-                                            MsgBox("✗ Gagal Simpan ke database", MsgBoxStyle.Exclamation, Me.Text)
-                                        End If
-                                    Else
-                                        If Pesan = True Then
-                                            MsgBox("Sudah Masuk dengan Id " & CekNIKPasien, MsgBoxStyle.Exclamation, Me.Text)
-                                        End If
-                                    End If
-                                Else
-                                    CekNIKPasien = ""
-                                    If Pesan = True Then
-                                        MsgBox("Gagl Cek Nik Pasien" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-                                    End If
-                                End If
-                            End If
-                        Else
-                            CekNIKPasien = ""
-                            If Pesan = True Then
-                                MsgBox("Tidak Ada Token di Database!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-                            End If
-                        End If
-                    Else
-                        CekNIKPasien = ""
-                        If Pesan = True Then
-                            MsgBox("Gagl Cek Nik Pasien" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-                        End If
-                    End If
-                End If
-            Else
-                CekNIKPasien = dsCustomerSatusehatCek.IDSATUSEHAT
-                If Pesan = True Then
-                    MsgBox("Sudah Masuk dengan Id " & CekNIKPasien, MsgBoxStyle.Exclamation, Me.Text)
-                End If
-            End If
-        Catch oErr As Exception
-            CekNIKPasien = ""
-            If Pesan = True Then
-                MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        End Try
-    End Function
-    Private Function Ecounter_Admisi_TaksID3(register As String, idpasien As String, snowmed As String, snowmedDisplay As String) As Boolean
-        Try
-            Ecounter_Admisi_TaksID3 = False
-
-            'oSet_Antrian.GetDataBySaveWaktuTunggu(dsSet_Antrian_Simpan.KODEBOOKING, 7)
-            Dim dsPendaftaranSatusehat = oPendaftaran_TaskId3.GetData(register)
-            If dsPendaftaranSatusehat Is Nothing Then
-                Dim dsPendaftaran = oPendaftaran.GetData(register)
-                If dsPendaftaran IsNot Nothing Then
-                    Dim dsDoctorSatuSehat = oDoctorSatuSehat.GetData(dsPendaftaran.KDDOCTOR)
-                    If dsDoctorSatuSehat IsNot Nothing Then
-                        Dim dsLocation = oDepartmentSatuSehatLokasi.GetData(dsPendaftaran.KDDEPARTMENT)
-                        If dsLocation IsNot Nothing Then
-                            Dim jsondata As String = FhirBundleGenerator.JSONEncounterKunjunganBaru(snowmed, snowmedDisplay, SatuSehat_Organisasi, register, idpasien, dsPendaftaran.M_CUSTOMER.NAME_DISPLAY, dsDoctorSatuSehat.IDSATUSEHAT, dsDoctorSatuSehat.M_DOCTOR.NAME_DISPLAY, dsLocation.IDSATUSEHAT, dsLocation.M_DEPARTMENT.NAME_DISPLAY, dsPendaftaran.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"))
-
-                            Dim respon As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, jsondata)
-
-                            If Not String.IsNullOrEmpty(respon) Then
-                                If respon.Contains("200") Or respon.Contains("201") Then
-                                    Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
-                                    If ID <> "" Then
-                                        If fn_SaveSatuSehatAdmisi(register, ID, jsondata, Regex.Replace(respon, "^.{4}", "")) = True Then
-                                            Ecounter_Admisi_TaksID3 = True
-                                        End If
-                                    Else
-                                        Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
-                                        If cektoken = "duplicate" Then
-                                            If fn_SaveSatuSehatAdmisi(register, ID, jsondata, Regex.Replace(respon, "^.{4}", "")) = True Then
-                                                Ecounter_Admisi_TaksID3 = True
-                                            End If
-                                        End If
-                                    End If
-                                Else
-                                    Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
-                                    If cektoken = "invalid-access-token" Then
-                                        Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
-
-                                        SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
-
-                                        Dim oToken As New Setting.clsSatuSehatKoneksiToken
-
-                                        Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
-
-                                        If dsToken IsNot Nothing Then
-                                            If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
-                                                SatuSehat_Organisasi = ""
-                                                SatuSehat_client_id = ""
-                                                SatuSehat_client_secret = ""
-
-                                                MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-
-                                                Exit Function
-                                            Else
-                                                Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, jsondata)
-
-                                                Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
-
-                                                If ID <> "" Then
-                                                    If fn_SaveSatuSehatAdmisi(register, ID, jsondata, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                                        Ecounter_Admisi_TaksID3 = True
-                                                    End If
-                                                Else
-                                                    Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
-                                                    If cektoken2 = "duplicate" Then
-                                                        If fn_SaveSatuSehatAdmisi(register, ID, jsondata, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                                            Ecounter_Admisi_TaksID3 = True
-                                                        End If
-                                                    End If
-                                                End If
-                                            End If
-                                        Else
-                                            SatuSehat_Organisasi = ""
-                                            SatuSehat_client_id = ""
-                                            SatuSehat_client_secret = ""
-
-                                            MsgBox("✗ Token Database Kosong, Silahkan Add Terlebih Dahulu di menu Setting!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-
-                                            Exit Function
-                                        End If
-                                    ElseIf cektoken = "duplicate"
-                                        If fn_SaveSatuSehatAdmisi(register, "", jsondata, Regex.Replace(respon, "^.{4}", "")) = True Then
-                                            Ecounter_Admisi_TaksID3 = True
-                                        End If
-                                    End If
-                                End If
-                            End If
-                        End If
-                    End If
-                End If
-            Else
-                Ecounter_Admisi_TaksID3 = True
-            End If
-        Catch oErr As Exception
-            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-        End Try
-    End Function
-    Private Function Ecounter_Admisi_TaksID4(register As String, idpasien As String, snowmed As String, snowmedDisplay As String, ByVal idreg As String) As Boolean
-        Try
-            Ecounter_Admisi_TaksID4 = False
-
-            Dim dsPendaftaran2 = oPendaftaran.GetData(register)
-            If dsPendaftaran2 IsNot Nothing Then
-                Dim dsDoctorSatuSehat2 = oDoctorSatuSehat.GetData(dsPendaftaran2.KDDOCTOR)
-                If dsDoctorSatuSehat2 IsNot Nothing Then
-                    Dim dsLocation2 = oDepartmentSatuSehatLokasi.GetData(dsPendaftaran2.KDDEPARTMENT)
-                    If dsLocation2 IsNot Nothing Then
-
-                        Dim endwaktu As String = String.Empty
-
-                        If dsPendaftaran2.KODEBOOKING <> "" Then
-                            Dim dsTaksId4 = oSet_Antrian.GetDataBySaveWaktuTunggu(dsPendaftaran2.KODEBOOKING, 4)
-
-                            If dsTaksId4 IsNot Nothing Then
-                                endwaktu = dsTaksId4.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00")
-                            End If
-                        End If
-
-                        If endwaktu = "" Then
-                            Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(dsPendaftaran2.KDPENDAFTARAN)
-                            If dsCPPT IsNot Nothing Then
-                                endwaktu = dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00")
-                            End If
-                        End If
-
-                        Dim jsondata As String = FhirBundleGenerator.JSONEncounterMasukRuang(idreg, snowmed, snowmedDisplay, SatuSehat_Organisasi, register, idpasien, dsPendaftaran2.M_CUSTOMER.NAME_DISPLAY, dsDoctorSatuSehat2.IDSATUSEHAT, dsDoctorSatuSehat2.M_DOCTOR.NAME_DISPLAY, dsLocation2.IDSATUSEHAT, dsLocation2.M_DEPARTMENT.NAME_DISPLAY, dsPendaftaran2.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), endwaktu)
-
-                        Dim respon As String = SatusehatAuth.EncounterKunjunganBaruTaksi4(SatuSehat_Production, SatuSehat_token, jsondata, idreg)
-
-                        If Not String.IsNullOrEmpty(respon) Then
-                            If respon.Contains("200") Or respon.Contains("201") Then
-                                Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
-                                If ID <> "" Then
-                                    If fn_SaveSatuSehatAdmisi(register, ID, jsondata, Regex.Replace(respon, "^.{4}", "")) = True Then
-                                        Ecounter_Admisi_TaksID4 = True
-                                    End If
-                                Else
-                                    Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
-                                    If cektoken = "duplicate" Then
-                                        If fn_SaveSatuSehatAdmisi(register, ID, jsondata, Regex.Replace(respon, "^.{4}", "")) = True Then
-                                            Ecounter_Admisi_TaksID4 = True
-                                        End If
-                                    End If
-                                End If
-                            Else
-                                Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
-                                If cektoken = "invalid-access-token" Then
-                                    Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
-
-                                    SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
-
-                                    Dim oToken As New Setting.clsSatuSehatKoneksiToken
-
-                                    Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
-
-                                    If dsToken IsNot Nothing Then
-                                        If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
-                                            SatuSehat_Organisasi = ""
-                                            SatuSehat_client_id = ""
-                                            SatuSehat_client_secret = ""
-
-                                            MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-
-                                            Exit Function
-                                        Else
-                                            Dim responulang As String = SatusehatAuth.EncounterKunjunganBaruTaksi4(SatuSehat_Production, SatuSehat_token, jsondata, idreg)
-
-                                            Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
-
-                                            If ID <> "" Then
-                                                If fn_SaveSatuSehatAdmisi(register, ID, jsondata, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                                    Ecounter_Admisi_TaksID4 = True
-                                                End If
-                                            Else
-                                                Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
-                                                If cektoken2 = "duplicate" Then
-                                                    If fn_SaveSatuSehatAdmisi(register, ID, jsondata, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                                        Ecounter_Admisi_TaksID4 = True
-                                                    End If
-                                                End If
-                                            End If
-                                        End If
-                                    Else
-                                        SatuSehat_Organisasi = ""
-                                        SatuSehat_client_id = ""
-                                        SatuSehat_client_secret = ""
-
-                                        MsgBox("✗ Token Database Kosong, Silahkan Add Terlebih Dahulu di menu Setting!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-
-                                        Exit Function
-                                    End If
-                                ElseIf cektoken = "duplicate"
-                                    If fn_SaveSatuSehatAdmisi(register, "", jsondata, Regex.Replace(respon, "^.{4}", "")) = True Then
-                                        Ecounter_Admisi_TaksID4 = True
-                                    End If
-                                End If
-                            End If
-                        End If
-                    End If
-                End If
-            End If
-        Catch oErr As Exception
-            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-        End Try
-    End Function
-    Private Function kirimSatuSehat(ByVal category As String, ByVal jsondata As String) As String
-        Try
-            kirimSatuSehat = ""
-
-            If category = "KELUHAN UTAMA" Then
-                kirimSatuSehat = SatusehatAuth.ConditionKeluhanUtama(SatuSehat_Production, SatuSehat_token, jsondata)
-            ElseIf category = "KELUHAN PENYERTA"
-                kirimSatuSehat = SatusehatAuth.ConditionKeluhanPenyerta(SatuSehat_Production, SatuSehat_token, jsondata)
-            ElseIf category = "OBSERVATION - SISTOLIK"
-                kirimSatuSehat = SatusehatAuth.Obervasi(SatuSehat_Production, SatuSehat_token, jsondata)
-            ElseIf category = "OBSERVATION - DIASTOLIK"
-                kirimSatuSehat = SatusehatAuth.Obervasi(SatuSehat_Production, SatuSehat_token, jsondata)
-            ElseIf category = "SUHU TUBUH"
-                kirimSatuSehat = SatusehatAuth.Obervasi(SatuSehat_Production, SatuSehat_token, jsondata)
-            ElseIf category = "DENYUT JANTUNG"
-                kirimSatuSehat = SatusehatAuth.Obervasi(SatuSehat_Production, SatuSehat_token, jsondata)
-            ElseIf category = "PERNAPASAN"
-                kirimSatuSehat = SatusehatAuth.Obervasi(SatuSehat_Production, SatuSehat_token, jsondata)
-            ElseIf category = "TINGKAT KESADARAN"
-                kirimSatuSehat = SatusehatAuth.Obervasi(SatuSehat_Production, SatuSehat_token, jsondata)
-            ElseIf category = "TINGGI BADAN"
-                kirimSatuSehat = SatusehatAuth.Obervasi(SatuSehat_Production, SatuSehat_token, jsondata)
-            ElseIf category = "BERAT BADAN"
-                kirimSatuSehat = SatusehatAuth.Obervasi(SatuSehat_Production, SatuSehat_token, jsondata)
-            ElseIf category = "RIWAYAT PERJALANAN PENYAKIT"
-                kirimSatuSehat = SatusehatAuth.ClinicalImpression(SatuSehat_Production, SatuSehat_token, jsondata)
-                'ElseIf category = "TUJUAN PERAWATAN"
-                '    kirimSatuSehat = SatusehatAuth.TUJU(SatuSehat_Production, SatuSehat_token, jsondata)
-                'ElseIf category = "RENCANA RAWAT JALAN"
-                '    kirimSatuSehat = SatusehatAuth.REN(SatuSehat_Production, SatuSehat_token, jsondata)
-            End If
-        Catch ex As Exception
-            kirimSatuSehat = "Exception: " & ex.Message
-        End Try
-    End Function
-    Private Sub grv_FocusedRowChanged(sender As Object, e As DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs) Handles grv.FocusedRowChanged
-        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
-            Exit Sub
-        End If
-
-        Dim dsCe = oPendaftaran.GetData(grv.GetFocusedRowCellValue("KDPENDAFTARAN"))
-        If dsCe IsNot Nothing Then
-            txtBulan.Text = CInt(dsCe.DATE.ToString("MM"))
-            txtTahun.Text = CInt(dsCe.DATE.ToString("yyyy"))
-            txtJenisKunjungan.Text = IIf(dsCe.CATEGORY = 0, "2", "1")
-        End If
-
-    End Sub
-    Private Sub BundleToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles BundleToolStripMenuItem.Click
-        KirimBPJS("Bundle")
-    End Sub
-    Private Sub PatientToolStripMenuItem_Click(sender As Object, e As EventArgs)
-        KirimBPJS("Patient")
-    End Sub
-    Private Sub CompotionToolStripMenuItem_Click(sender As Object, e As EventArgs)
-        KirimBPJS("Composition")
-    End Sub
-
-    Private Sub cboTYPE_SelectedIndexChanged() Handles cboTYPE.SelectedIndexChanged
-        If cboTYPE.Text = "Rekap BPJS RME" Then
-            sTipe = 0
-            lblSatuSehat.Visible = False
-            picKirimSatuSehat.Visible = False
-
-            lblBPJS.Visible = True
-            picKirimBPJS.Visible = True
-
-            grd.ContextMenuStrip = Nothing
-
-        Else
-            sTipe = 1
-            lblSatuSehat.Visible = True
-            picKirimSatuSehat.Visible = True
-
-            lblBPJS.Visible = False
-            picKirimBPJS.Visible = False
-
-            grd.ContextMenuStrip = ContextMenuStrip3
-
-        End If
-    End Sub
-#End Region
-#Region "Satu Sehat"
-#Region "Klik"
-    'Kirim Looping
-    Private Sub PasienToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles PasienToolStripMenuItem.Click
-        Try
-            If SatuSehat_Organisasi = "" Then
-                MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-                Exit Sub
-            End If
-
-            SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
-
-            Dim counter As Integer = 0
-            Dim counterAll As Integer = 0
-            Dim counterGagal As Integer = 0
-            Dim listNIK As New List(Of String)
-            Dim oSalesOrderTransaksi As New Sales.clsSalesOrderTransaksi
-            Dim arrDetailCekData = oSalesOrderTransaksi.GetStructureDetailListCek
-            Dim idCek As Integer = 0
-
-            For i As Integer = 0 To grv.RowCount - 1
-                If grv.GetRowCellValue(i, "IDPASIEN") = "" Then
-                    If grv.GetRowCellValue(i, "KTP") <> "" Then
-                        If grv.GetRowCellValue(i, "KTP") <> "-" Then
-                            Dim dsDetailCekData = oSalesOrderTransaksi.GetStructureDetailCekdata
-                            Dim cek As Boolean = False
-
-                            With dsDetailCekData
-                                If arrDetailCekData.Count <= 0 Then
-                                    .ID = idCek
-                                    .KDCUSTOMER = grv.GetRowCellValue(i, "KDCUSTOMER")
-                                    .KTP = grv.GetRowCellValue(i, "KTP")
-                                    .MEMO = ""
-                                    idCek += 1
-                                    cek = True
-                                Else
-                                    Dim RMCARI As String = grv.GetRowCellValue(i, "KDCUSTOMER")
-                                    Dim dsCekDouble = arrDetailCekData.Where(Function(x) x.KDCUSTOMER = RMCARI)
-                                    If dsCekDouble.Count <= 0 Then
-                                        .ID = idCek
-                                        .KDCUSTOMER = grv.GetRowCellValue(i, "KDCUSTOMER")
-                                        .KTP = grv.GetRowCellValue(i, "KTP")
-                                        .MEMO = ""
-                                        idCek += 1
-                                        cek = True
-                                    End If
-                                End If
-
-                            End With
-
-                            If cek = True Then
-                                arrDetailCekData.Add(dsDetailCekData)
-                            End If
-
-                        End If
-                    End If
-                End If
-            Next
-
-            For Each xloop In arrDetailCekData
-                counterAll += 1
-            Next
-
-            If counterAll <= 0 Then
-                SplashScreenManager.CloseForm(False)
-                MsgBox("Tidak Ada data yg dikirim", MsgBoxStyle.Exclamation, Me.Text)
-                Exit Sub
-            End If
-
-            If MsgBox("Apakah Akan Kirim Data Ke Satu Sehat Sebanyak " & counterAll & "?", MsgBoxStyle.Exclamation + MsgBoxStyle.YesNo, Me.Text) = MsgBoxResult.No Then
-                SplashScreenManager.CloseForm(False)
-                Exit Sub
-            End If
-
-            For Each xloop In arrDetailCekData
-                If CekNIKPasien(xloop.KDCUSTOMER, xloop.KTP, False) = "" Then
-                    counterGagal += 1
-                Else
-                    counter += 1
-                End If
-            Next
-
-            'For i As Integer = 0 To grv.RowCount - 1
-            '    If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
-            '        If grv.GetRowCellValue(i, "KTP") <> "" Then
-            '            If grv.GetFocusedRowCellValue("KTP") <> "-" Then
-            '                If CekNIKPasien(grv.GetRowCellValue(i, "KDCUSTOMER"), grv.GetRowCellValue(i, "KTP"), False) = "" Then
-            '                    counterGagal += 1
-            '                Else
-            '                    counter += 1
-            '                End If
-            '            Else
-            '                counter += 1
-            '            End If
-            '        Else
-            '            counterGagal += 1
-            '        End If
-            '    Else
-            '        counterGagal += 1
-            '    End If
-
-            'Next
-
-            SplashScreenManager.CloseForm(False)
-
-            MsgBox("Kirim Data : " & counterAll & vbCrLf & "*Gagal : " & counterGagal & vbCrLf & "*Berhasil : " & counter, MsgBoxStyle.Information, Me.Text)
-
-            fn_LoadSecurity()
-
-        Catch oErr As Exception
-            SplashScreenManager.CloseForm(False)
-            MsgBox("Looping" & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-        End Try
-    End Sub
-    '---------------------------
-    Private Sub CekPasienToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles CekPasienToolStripMenuItem.Click
-        If SatuSehat_Organisasi = "" Then
-            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-
-        If grv.GetFocusedRowCellValue("KDCUSTOMER") Is Nothing Then
-            Exit Sub
-        End If
-
-        If grv.GetFocusedRowCellValue("KTP") <> "" Then
-            If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
-                CekNIKPasien(grv.GetFocusedRowCellValue("KDCUSTOMER"), grv.GetFocusedRowCellValue("KTP"), True)
-            Else
-                MsgBox("Id Sudah Ada", MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        Else
-            MsgBox("KTP Kosong", MsgBoxStyle.Exclamation, Me.Text)
-        End If
-    End Sub
-    Private Sub UpdateIdToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles UpdateIdToolStripMenuItem1.Click
-        If SatuSehat_Organisasi = "" Then
-            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-
-        If grv.GetFocusedRowCellValue("KDCUSTOMER") Is Nothing Then
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("KTP") = "" Then
-            MsgBox("KTP KOSONG", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("KTP") = "-" Then
-            MsgBox("KTP STRIP", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-
-        Dim dsCustomerSatusehatCek = oCustomerSatuSehat.GetData(grv.GetFocusedRowCellValue("KDCUSTOMER"))
-
-        If dsCustomerSatusehatCek IsNot Nothing Then
-            Dim respon As String = SatusehatAuth.PatientByNIK(SatuSehat_Production, SatuSehat_token, grv.GetFocusedRowCellValue("KTP"))
-
-            If fn_SaveSatuSehatCustomer(grv.GetFocusedRowCellValue("KDCUSTOMER"), SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id"), "", Regex.Replace(respon, "^.{4}", "")) = False Then
-                MsgBox("✗ Gagal Simpan ke database", MsgBoxStyle.Exclamation, Me.Text)
-            Else
-                MsgBox("Sudah Masuk dengan Id " & Regex.Replace(respon, "^.{4}", ""), MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        Else
-            MsgBox("Data Belum Masuk ke database", MsgBoxStyle.Exclamation, Me.Text)
-        End If
-    End Sub
-    Private Sub EncounterToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles EncounterToolStripMenuItem1.Click
-        If SatuSehat_Organisasi = "" Then
-            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
-            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-
-        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
-            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT") = "" Then
-            MsgBox("Dokter ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDORGANIZATION_SATUSEHAT") = "" Then
-            MsgBox("Organization ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDLOCATION_SATUSEHAT") = "" Then
-            MsgBox("Location ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-
-        If Encounter(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")), grv.GetFocusedRowCellValue("IDLOCATION_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetFocusedRowCellValue("KDPENDAFTARAN")) <> "" Then
-            MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
-        Else
-            MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
-        End If
-    End Sub
-    Private Sub ConditionDiagnosisToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ConditionDiagnosisToolStripMenuItem.Click
-        If SatuSehat_Organisasi = "" Then
-            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
-            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
-            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
-            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("ICD10_KODE") = "-" Then
-            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("ICD10_KODE") = "" Then
-            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If ConditionDiagnosis(True, grv.GetFocusedRowCellValue("ICD10_KODE"), grv.GetFocusedRowCellValue("ICD10_NAME"), grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), grv.GetFocusedRowCellValue("KETERANGANMASUK")) = True Then
-            MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
-        Else
-            MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
-        End If
-    End Sub
-    Private Sub ConditionMeninggalkanFaskesToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ConditionMeninggalkanFaskesToolStripMenuItem.Click
-        If SatuSehat_Organisasi = "" Then
-            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
-            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
-            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
-            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("KETERANGANSKD") = "" Then
-            MsgBox("SKD ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-
-        If ConditionMeninggalkanFaskes(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), grv.GetFocusedRowCellValue("KETERANGANMASUK")) = True Then
-            MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
-        Else
-            MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
-        End If
-    End Sub
-    Private Sub ConditionKeluhanUtamaToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ConditionKeluhanUtamaToolStripMenuItem.Click
-        If SatuSehat_Organisasi = "" Then
-            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
-            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
-            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
-            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT") = "" Then
-            MsgBox("Dokter ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("ICD10_KODE") = "-" Then
-            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-
-        Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(grv.GetFocusedRowCellValue("KDPENDAFTARAN"))
-
-        If dsCPPT IsNot Nothing Then
-            If ConditionKeluhanUtama(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), grv.GetFocusedRowCellValue("ICD10_KODE"), grv.GetFocusedRowCellValue("ICD10_NAME"), grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture), dsCPPT.SUBJEKTIF_KELUHANUTAMA) = True Then
-                MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
-            Else
-                MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        Else
-            MsgBox("CPPT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
-        End If
-    End Sub
-    Private Sub ObservationSistolikToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ObservationSistolikToolStripMenuItem.Click
-        If SatuSehat_Organisasi = "" Then
-            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
-            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
-            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
-            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT") = "" Then
-            MsgBox("Dokter ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("ICD10_KODE") = "-" Then
-            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-
-        Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(grv.GetFocusedRowCellValue("KDPENDAFTARAN"))
-
-        If dsCPPT IsNot Nothing Then
-            If ObservationSistolik(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), grv.GetFocusedRowCellValue("ICD10_KODE"), grv.GetFocusedRowCellValue("ICD10_NAME"), grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture), dsCPPT.OBJEKTIF_DIASTOLE) = True Then
-                MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
-            Else
-                MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        Else
-            MsgBox("CPPT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
-        End If
-    End Sub
-    Private Sub ObservationDiastolikToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ObservationDiastolikToolStripMenuItem.Click
-        If SatuSehat_Organisasi = "" Then
-            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
-            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
-            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
-            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT") = "" Then
-            MsgBox("Dokter ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("ICD10_KODE") = "-" Then
-            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-
-        Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(grv.GetFocusedRowCellValue("KDPENDAFTARAN"))
-
-        If dsCPPT IsNot Nothing Then
-            If ObservationDiastolik(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), grv.GetFocusedRowCellValue("ICD10_KODE"), grv.GetFocusedRowCellValue("ICD10_NAME"), grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture), dsCPPT.OBJEKTIF_DIASTOLE) = True Then
-                MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
-            Else
-                MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        Else
-            MsgBox("CPPT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
-        End If
-    End Sub
-    Private Sub ObservationSuhuTubuhToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ObservationSuhuTubuhToolStripMenuItem.Click
-        If SatuSehat_Organisasi = "" Then
-            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
-            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
-            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
-            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT") = "" Then
-            MsgBox("Dokter ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("ICD10_KODE") = "-" Then
-            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-
-        Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(grv.GetFocusedRowCellValue("KDPENDAFTARAN"))
-
-        If dsCPPT IsNot Nothing Then
-            If ObservationSuhuTubuh(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), grv.GetFocusedRowCellValue("ICD10_KODE"), grv.GetFocusedRowCellValue("ICD10_NAME"), grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture), dsCPPT.OBJEKTIF_SUHU) = True Then
-                MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
-            Else
-                MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        Else
-            MsgBox("CPPT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
-        End If
-    End Sub
-    Private Sub ObservationDenyutJantungToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ObservationDenyutJantungToolStripMenuItem.Click
-        If SatuSehat_Organisasi = "" Then
-            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
-            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
-            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
-            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT") = "" Then
-            MsgBox("Dokter ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("ICD10_KODE") = "-" Then
-            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-
-        Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(grv.GetFocusedRowCellValue("KDPENDAFTARAN"))
-
-        If dsCPPT IsNot Nothing Then
-            If ObservationDenyutJantung(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), grv.GetFocusedRowCellValue("ICD10_KODE"), grv.GetFocusedRowCellValue("ICD10_NAME"), grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture), dsCPPT.OBJEKTIF_HR) = True Then
-                MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
-            Else
-                MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        Else
-            MsgBox("CPPT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
-        End If
-    End Sub
-    Private Sub ObservationPernapasanToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ObservationPernapasanToolStripMenuItem.Click
-        If SatuSehat_Organisasi = "" Then
-            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
-            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
-            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
-            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT") = "" Then
-            MsgBox("Dokter ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("ICD10_KODE") = "-" Then
-            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-
-        Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(grv.GetFocusedRowCellValue("KDPENDAFTARAN"))
-
-        If dsCPPT IsNot Nothing Then
-            If ObservationPernapasan(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), grv.GetFocusedRowCellValue("ICD10_KODE"), grv.GetFocusedRowCellValue("ICD10_NAME"), grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture), dsCPPT.OBJEKTIF_RR) = True Then
-                MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
-            Else
-                MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        Else
-            MsgBox("CPPT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
-        End If
-    End Sub
-    Private Sub ObservationTingkatKesadaranToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ObservationTingkatKesadaranToolStripMenuItem.Click
-        If SatuSehat_Organisasi = "" Then
-            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
-            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
-            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
-            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT") = "" Then
-            MsgBox("Dokter ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("ICD10_KODE") = "-" Then
-            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-
-        Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(grv.GetFocusedRowCellValue("KDPENDAFTARAN"))
-
-        If dsCPPT IsNot Nothing Then
-            Dim kodetingkatkesadaran As String = ""
-            Dim kodetingkatkesadaranname As String = ""
-
-            If dsCPPT.OBJEKTIF_KESADARAN.Contains("Compos Mentis") Then
-                kodetingkatkesadaran = "248234008"
-                kodetingkatkesadaranname = "Mentally alert"
-            End If
-            If dsCPPT.OBJEKTIF_KESADARAN.Contains("cm") Then
-                kodetingkatkesadaran = "248234008"
-                kodetingkatkesadaranname = "Mentally alert"
-            End If
-            If dsCPPT.OBJEKTIF_KESADARAN.Contains("baik") Then
-                kodetingkatkesadaran = "248234008"
-                kodetingkatkesadaranname = "Mentally alert"
-            End If
-            If dsCPPT.OBJEKTIF_KESADARAN.Contains("Somnolen") Then
-                kodetingkatkesadaran = ""
-                kodetingkatkesadaranname = ""
-            End If
-            If dsCPPT.OBJEKTIF_KESADARAN.Contains("Sopor") Then
-                kodetingkatkesadaran = ""
-                kodetingkatkesadaranname = ""
-            End If
-            If dsCPPT.OBJEKTIF_KESADARAN.Contains("Koma") Then
-                kodetingkatkesadaran = ""
-                kodetingkatkesadaranname = ""
-            End If
-            If dsCPPT.OBJEKTIF_KESADARAN.Contains("Stupor") Then
-                kodetingkatkesadaran = ""
-                kodetingkatkesadaranname = ""
-            End If
-            If dsCPPT.OBJEKTIF_KESADARAN.Contains("CM") Then
-                kodetingkatkesadaran = "248234008"
-                kodetingkatkesadaranname = "Mentally alert"
-            End If
-
-            If kodetingkatkesadaran <> "" Then
-                If ObservationTingkatKesadaran(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), kodetingkatkesadaran, kodetingkatkesadaranname, grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture), dsCPPT.OBJEKTIF_RR) = True Then
-                    MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
-                Else
-                    MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
-                End If
-            Else
-                MsgBox("Tingat Kesadaran Kosong " & dsCPPT.OBJEKTIF_KESADARAN, MsgBoxStyle.Exclamation, Me.Text)
-            End If
-
-        Else
-            MsgBox("CPPT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
-        End If
-    End Sub
-    Private Sub ObservationTinggiBadanToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ObservationTinggiBadanToolStripMenuItem.Click
-        If SatuSehat_Organisasi = "" Then
-            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
-            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
-            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
-            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT") = "" Then
-            MsgBox("Dokter ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("ICD10_KODE") = "-" Then
-            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-
-        Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(grv.GetFocusedRowCellValue("KDPENDAFTARAN"))
-
-        If dsCPPT IsNot Nothing Then
-            Dim kodetingkatkesadaran As String = ""
-            Dim kodetingkatkesadaranname As String = ""
-
-            If dsCPPT.OBJEKTIF_KESADARAN.Contains("Compos Mentis") Then
-                kodetingkatkesadaran = "248234008"
-                kodetingkatkesadaranname = "Mentally alert"
-            End If
-            If dsCPPT.OBJEKTIF_KESADARAN.Contains("cm") Then
-                kodetingkatkesadaran = "248234008"
-                kodetingkatkesadaranname = "Mentally alert"
-            End If
-            If dsCPPT.OBJEKTIF_KESADARAN.Contains("baik") Then
-                kodetingkatkesadaran = "248234008"
-                kodetingkatkesadaranname = "Mentally alert"
-            End If
-            If dsCPPT.OBJEKTIF_KESADARAN.Contains("Somnolen") Then
-                kodetingkatkesadaran = ""
-                kodetingkatkesadaranname = ""
-            End If
-            If dsCPPT.OBJEKTIF_KESADARAN.Contains("Sopor") Then
-                kodetingkatkesadaran = ""
-                kodetingkatkesadaranname = ""
-            End If
-            If dsCPPT.OBJEKTIF_KESADARAN.Contains("Koma") Then
-                kodetingkatkesadaran = ""
-                kodetingkatkesadaranname = ""
-            End If
-            If dsCPPT.OBJEKTIF_KESADARAN.Contains("Stupor") Then
-                kodetingkatkesadaran = ""
-                kodetingkatkesadaranname = ""
-            End If
-
-            If ObservationTinggiBadan(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), grv.GetFocusedRowCellValue("ICD10_KODE"), grv.GetFocusedRowCellValue("ICD10_NAME"), grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture), CInt(dsCPPT.OBJEKTIF_TINGGIBADAN.Replace(",", "."))) = True Then
-                MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
-            Else
-                MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        Else
-            MsgBox("CPPT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
-        End If
-    End Sub
-    Private Sub ObservationBeratBadanToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ObservationBeratBadanToolStripMenuItem.Click
-        If SatuSehat_Organisasi = "" Then
-            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
-            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
-            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
-            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT") = "" Then
-            MsgBox("Dokter ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("ICD10_KODE") = "-" Then
-            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-
-        Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(grv.GetFocusedRowCellValue("KDPENDAFTARAN"))
-
-        If dsCPPT IsNot Nothing Then
-            Dim kodetingkatkesadaran As String = ""
-            Dim kodetingkatkesadaranname As String = ""
-
-            If dsCPPT.OBJEKTIF_KESADARAN.Contains("Compos Mentis") Then
-                kodetingkatkesadaran = "248234008"
-                kodetingkatkesadaranname = "Mentally alert"
-            End If
-            If dsCPPT.OBJEKTIF_KESADARAN.Contains("cm") Then
-                kodetingkatkesadaran = "248234008"
-                kodetingkatkesadaranname = "Mentally alert"
-            End If
-            If dsCPPT.OBJEKTIF_KESADARAN.Contains("baik") Then
-                kodetingkatkesadaran = "248234008"
-                kodetingkatkesadaranname = "Mentally alert"
-            End If
-            If dsCPPT.OBJEKTIF_KESADARAN.Contains("Somnolen") Then
-                kodetingkatkesadaran = ""
-                kodetingkatkesadaranname = ""
-            End If
-            If dsCPPT.OBJEKTIF_KESADARAN.Contains("Sopor") Then
-                kodetingkatkesadaran = ""
-                kodetingkatkesadaranname = ""
-            End If
-            If dsCPPT.OBJEKTIF_KESADARAN.Contains("Koma") Then
-                kodetingkatkesadaran = ""
-                kodetingkatkesadaranname = ""
-            End If
-            If dsCPPT.OBJEKTIF_KESADARAN.Contains("Stupor") Then
-                kodetingkatkesadaran = ""
-                kodetingkatkesadaranname = ""
-            End If
-
-            If ObservationBeratBadan(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), grv.GetFocusedRowCellValue("ICD10_KODE"), grv.GetFocusedRowCellValue("ICD10_NAME"), grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture), CInt(dsCPPT.OBJEKTIF_BERATBADAN.Replace(",", "."))) = True Then
-                MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
-            Else
-                MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        Else
-            MsgBox("CPPT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
-        End If
-    End Sub
-    Private Sub SendToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SendToolStripMenuItem.Click
-        Try
-            SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
-
-            SplashScreenManager.Default.SetWaitFormCaption("Send Satu Sehat Kirim.....")
-
-            Dim counter As Integer = 0
-            Dim counterAll As Integer = 0
-            Dim counterGagal As Integer = 0
-
-            For i As Integer = 0 To grv.RowCount - 1
-                If grv.GetRowCellValue(i, "KDPENDAFTARAN") <> "" Then
-                    If grv.GetRowCellValue(i, "IDPASIEN") <> "" Then
-                        If grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT") <> "" Then
-                            If grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT") <> "" Then
-                                If grv.GetRowCellValue(i, "ICD10_KODE") <> "" Then
-                                    If grv.GetRowCellValue(i, "ICD10_KODE") <> "-" Then
-                                        If grv.GetRowCellValue(i, "ICD10_KODE") <> "-" Then
-                                            counterAll += 1
-                                        End If
-                                    End If
-                                End If
-                            End If
-                        End If
-                    End If
-                End If
-            Next
-
-            If MsgBox("Apakah Akan Kirim Data Ke Satu Sehat Sebanyak " & counterAll & "?", MsgBoxStyle.Exclamation + MsgBoxStyle.YesNo, Me.Text) = MsgBoxResult.No Then
-                Exit Sub
-            End If
-
-            For i As Integer = 0 To grv.RowCount - 1
-                If grv.GetRowCellValue(i, "KDPENDAFTARAN") <> "" Then
-                    If grv.GetRowCellValue(i, "IDPASIEN") <> "" Then
-                        If grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT") <> "" Then
-                            If grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT") <> "" Then
-                                If grv.GetRowCellValue(i, "ICD10_KODE") <> "" Then
-                                    If grv.GetRowCellValue(i, "ICD10_KODE") <> "-" Then
-                                        If grv.GetRowCellValue(i, "ICD10_KODE") <> "-" Then
-                                            Dim encounterData As String = Encounter(False, grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"))
-                                            If encounterData <> "" Then
-                                                'JsonSS("ConditionDiagnosis", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), grv.GetRowCellValue(i, "KETERANGANMASUK"), encounterData, "", "", "", "")
-
-                                                If grv.GetRowCellValue(i, "KETERANGANSKD") = "" Then
-                                                    JsonSS("ConditionMeninggalkanFaskes", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), grv.GetRowCellValue(i, "KETERANGANMASUK"), encounterData, "", "", "", "")
-                                                End If
-
-                                                Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(grv.GetRowCellValue(i, "KDPENDAFTARAN"))
-
-                                                If dsCPPT IsNot Nothing Then
-                                                    JsonSS("ConditionKeluhanUtama", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), dsCPPT.SUBJEKTIF_KELUHANUTAMA, encounterData, "", "", "", "")
-                                                    Try
-                                                        JsonSS("ObservationSistolik", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), CInt(dsCPPT.OBJEKTIF_SISTOLE.Replace(",", ".")), encounterData, "", "", "", "")
-
-                                                    Catch ex As Exception
-                                                        JsonSS("ObservationSistolik", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), CInt(0), encounterData, "", "", "", "")
-
-                                                    End Try
-                                                    Try
-                                                        JsonSS("ObservationDiastolik", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), CInt(dsCPPT.OBJEKTIF_DIASTOLE.Replace(",", ".")), encounterData, "", "", "", "")
-
-                                                    Catch ex As Exception
-                                                        JsonSS("ObservationDiastolik", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), CInt(0), encounterData, "", "", "", "")
-
-                                                    End Try
-                                                    Try
-                                                        JsonSS("ObservationSuhuTubuh", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), CInt(dsCPPT.OBJEKTIF_SUHU.Replace(",", ".")), encounterData, "", "", "", "")
-
-                                                    Catch ex As Exception
-                                                        JsonSS("ObservationSuhuTubuh", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), dsCPPT.OBJEKTIF_SUHU, encounterData, "", "", "", "")
-
-                                                    End Try
-                                                    Try
-                                                        JsonSS("ObservationDenyutJantung", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), CInt(dsCPPT.OBJEKTIF_HR.Replace(",", ".")), encounterData, "", "", "", "")
-
-                                                    Catch ex As Exception
-                                                        JsonSS("ObservationDenyutJantung", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), dsCPPT.OBJEKTIF_HR, encounterData, "", "", "", "")
-
-                                                    End Try
-                                                    Try
-                                                        JsonSS("ObservationPernapasan", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), CInt(dsCPPT.OBJEKTIF_RR.Replace(",", ".")), encounterData, "", "", "", "")
-
-                                                    Catch ex As Exception
-                                                        JsonSS("ObservationPernapasan", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), dsCPPT.OBJEKTIF_RR, encounterData, "", "", "", "")
-
-                                                    End Try
-
-                                                    Dim kodetingkatkesadaran As String = ""
-                                                    Dim kodetingkatkesadaranname As String = ""
-
-                                                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Compos Mentis") Then
-                                                        kodetingkatkesadaran = "248234008"
-                                                        kodetingkatkesadaranname = "Mentally alert"
-                                                    End If
-                                                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("cm") Then
-                                                        kodetingkatkesadaran = "248234008"
-                                                        kodetingkatkesadaranname = "Mentally alert"
-                                                    End If
-                                                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("baik") Then
-                                                        kodetingkatkesadaran = "248234008"
-                                                        kodetingkatkesadaranname = "Mentally alert"
-                                                    End If
-                                                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Somnolen") Then
-                                                        kodetingkatkesadaran = ""
-                                                        kodetingkatkesadaranname = ""
-                                                    End If
-                                                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Sopor") Then
-                                                        kodetingkatkesadaran = ""
-                                                        kodetingkatkesadaranname = ""
-                                                    End If
-                                                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Koma") Then
-                                                        kodetingkatkesadaran = ""
-                                                        kodetingkatkesadaranname = ""
-                                                    End If
-                                                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("Stupor") Then
-                                                        kodetingkatkesadaran = ""
-                                                        kodetingkatkesadaranname = ""
-                                                    End If
-                                                    If dsCPPT.OBJEKTIF_KESADARAN.Contains("CM") Then
-                                                        kodetingkatkesadaran = "248234008"
-                                                        kodetingkatkesadaranname = "Mentally alert"
-                                                    End If
-                                                    If kodetingkatkesadaran <> "" Then
-                                                        JsonSS("ObservationTingkatKesadaran", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), dsCPPT.SUBJEKTIF_KELUHANUTAMA, encounterData, kodetingkatkesadaran, kodetingkatkesadaranname, "", "")
-                                                    End If
-
-                                                    Try
-                                                        JsonSS("ObservationTinggiBadan", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), CInt(dsCPPT.OBJEKTIF_TINGGIBADAN.Replace(",", ".")), encounterData, kodetingkatkesadaran, kodetingkatkesadaranname, "", "")
-
-                                                    Catch ex As Exception
-                                                        JsonSS("ObservationTinggiBadan", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), CInt(0), encounterData, kodetingkatkesadaran, kodetingkatkesadaranname, "", "")
-
-                                                    End Try
-                                                    Try
-                                                        JsonSS("ObservationBeratBadan", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), CInt(dsCPPT.OBJEKTIF_BERATBADAN.Replace(",", ".")), encounterData, kodetingkatkesadaran, kodetingkatkesadaranname, "", "")
-
-                                                    Catch ex As Exception
-                                                        JsonSS("ObservationBeratBadan", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), CInt(0), encounterData, kodetingkatkesadaran, kodetingkatkesadaranname, "", "")
-
-                                                    End Try
-
-                                                    'Dim oDiagnosaSnowmedCT As New Reference.clsDiagnosaSnowmedCT
-
-                                                    'Dim dsDiagnosa = oDiagnosaSnowmedCT.GetData(grv.GetRowCellValue(i, "ICD10_KODE"))
-                                                    'If dsDiagnosa IsNot Nothing Then
-                                                    '    JsonSS("Procedure", grv.GetRowCellValue(i, "IDPASIEN"), grv.GetRowCellValue(i, "NAMAPASIEN"), grv.GetRowCellValue(i, "IDDOCTOR_SATUSEHAT"), grv.GetRowCellValue(i, "NAMADOKTER"), CDate(grv.GetRowCellValue(i, "TANGGALMASUK")), grv.GetRowCellValue(i, "IDLOCATION_SATUSEHAT"), grv.GetRowCellValue(i, "NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetRowCellValue(i, "KDPENDAFTARAN"), grv.GetRowCellValue(i, "ICD10_KODE"), grv.GetRowCellValue(i, "ICD10_NAME"), dsCPPT.OBJEKTIF_PEMERIKSAAN, encounterData, kodetingkatkesadaran, kodetingkatkesadaranname, dsDiagnosa.KDSNOMED_CT, dsDiagnosa.MEMO)
-                                                    'End If
-
-                                                    counter += 1
-                                                    counterGagal += 1
-                                                End If
-                                            Else
-                                                counter += 1
-                                                counterGagal += 1
-                                            End If
-
-                                            SplashScreenManager.Default.SetWaitFormCaption("Processing data " & counter & " of " & counterAll)
-
-                                        End If
-                                    End If
-                                End If
-                            End If
-                        End If
-                    End If
-                End If
-            Next
-
-            SplashScreenManager.CloseForm(False)
-
-            'MsgBox("Kirim Data : " & counterAll & vbCrLf & "*Gagal : " & counterGagal & vbCrLf & "*Berhasil : " & counter, MsgBoxStyle.Information, Me.Text)
-
-            fn_LoadSecurity()
-
-        Catch oErr As Exception
-            SplashScreenManager.CloseForm(False)
-            MsgBox("Looping" & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-        End Try
-    End Sub
-    Private Sub ProcedureToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ProcedureToolStripMenuItem.Click
-        If SatuSehat_Organisasi = "" Then
-            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("KDPENDAFTARAN") Is Nothing Then
-            MsgBox("Registrasi belum di pilih", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDENCOUNTER") = "" Then
-            MsgBox("Encounter masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
-            MsgBox("Pasien ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT") = "" Then
-            MsgBox("Dokter ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-        If grv.GetFocusedRowCellValue("ICD10_KODE") = "-" Then
-            MsgBox("Diagnosa masih kosong", MsgBoxStyle.Exclamation, Me.Text)
-            Exit Sub
-        End If
-
-        Dim oDiagnosaSnowmedCT As New Reference.clsDiagnosaSnowmedCT
-
-        Dim dsDiagnosa = oDiagnosaSnowmedCT.GetData(grv.GetFocusedRowCellValue("ICD10_KODE"))
-        If dsDiagnosa IsNot Nothing Then
-            Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(grv.GetFocusedRowCellValue("KDPENDAFTARAN"))
-
-            If dsCPPT IsNot Nothing Then
-                If Procedure(True, grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), grv.GetFocusedRowCellValue("ICD10_KODE"), grv.GetFocusedRowCellValue("ICD10_NAME"), grv.GetFocusedRowCellValue("KDPENDAFTARAN"), grv.GetFocusedRowCellValue("IDENCOUNTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsDiagnosa.KDSNOMED_CT, dsDiagnosa.MEMO, dsCPPT.OBJEKTIF_PEMERIKSAAN) = True Then
-                    MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
-                Else
-                    MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
-                End If
-            Else
-                MsgBox("CPPT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        Else
-            MsgBox("Kode Snowmed-CT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
-
-        End If
-
-
-    End Sub
-
-#End Region
-#Region "Fungction Satu Sehat"
-    Private Function JsonSS(ByVal Category As String, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal sDate As DateTime, ByVal idLocation As String, ByVal nmLocation As String, ByVal Organization As String, ByVal Register As String, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal keterangan As String, ByVal Encounter As String, ByVal kodekesadaran As String, ByVal nmkesadaran As String, ByVal idItemSS As String, ByVal nmItemSS As String) As String
-        Try
-            JsonSS = ""
-
-            Dim SQL As String = ""
-            Dim url As String = String.Empty
-
-            If Category = "Encounter" Then
-                SQL = ""
-                SQL &= "{"
-                SQL &= "  ""resourceType"": ""Encounter"","
-                SQL &= "  ""status"": ""arrived"","
-                SQL &= "  ""class"": {"
-                SQL &= "    ""system"": ""http://terminology.hl7.org/CodeSystem/v3-ActCode"","
-                SQL &= "    ""code"": ""AMB"","
-                SQL &= "    ""display"": ""ambulatory"""
-                SQL &= "  },"
-                SQL &= "  ""subject"": {"
-                SQL &= "    ""reference"": ""Patient/" & idPasien & ""","
-                SQL &= "    ""display"": """ & nmPasien.Replace("'", "") & """"
-                SQL &= "  },"
-                SQL &= "  ""participant"": ["
-                SQL &= "    {"
-                SQL &= "      ""type"": ["
-                SQL &= "        {"
-                SQL &= "          ""coding"": ["
-                SQL &= "            {"
-                SQL &= "              ""system"": ""http://terminology.hl7.org/CodeSystem/v3-ParticipationType"","
-                SQL &= "              ""code"": ""ATND"","
-                SQL &= "              ""display"": ""attender"""
-                SQL &= "            }"
-                SQL &= "          ]"
-                SQL &= "        }"
-                SQL &= "      ],"
-                SQL &= "      ""individual"": {"
-                SQL &= "        ""reference"": ""Practitioner/" & idDokter & ""","
-                SQL &= "        ""display"": """ & nmDokter & """"
-                SQL &= "      }"
-                SQL &= "    }"
-                SQL &= "  ],"
-                SQL &= "  ""period"": {"
-                SQL &= "    ""start"": """ & sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture) & """"
-                SQL &= "  },"
-                SQL &= "  ""location"": ["
-                SQL &= "    {"
-                SQL &= "      ""location"": {"
-                SQL &= "        ""reference"": ""Location/" & idLocation & ""","
-                SQL &= "        ""display"": """ & nmLocation & """"
-                SQL &= "      }"
-                SQL &= "    }"
-                SQL &= "  ],"
-                SQL &= "  ""statusHistory"": ["
-                SQL &= "    {"
-                SQL &= "      ""status"": ""arrived"","
-                SQL &= "      ""period"": {"
-                SQL &= "        ""start"": """ & sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture) & """"
-                SQL &= "      }"
-                SQL &= "    }"
-                SQL &= "  ],"
-                SQL &= "  ""serviceProvider"": {"
-                SQL &= "    ""reference"": ""Organization/" & Organization & """"
-                SQL &= "  },"
-                SQL &= "  ""identifier"": ["
-                SQL &= "    {"
-                SQL &= "      ""system"": ""http://sys-ids.kemkes.go.id/encounter/" & Organization & ""","
-                SQL &= "      ""value"": """ & Register & """"
-                SQL &= "    }"
-                SQL &= "  ]"
-                SQL &= "}"
-            ElseIf Category = "ConditionDiagnosis"
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Condition"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Condition"
-                End If
-
-                SQL = ""
-                SQL &= "{"
-                SQL &= "  ""resourceType"": ""Condition"","
-                SQL &= "  ""clinicalStatus"": {"
-                SQL &= "    ""coding"": ["
-                SQL &= "      {"
-                SQL &= "        ""system"": ""http://terminology.hl7.org/CodeSystem/condition-clinical"","
-                SQL &= "        ""code"": ""active"","
-                SQL &= "        ""display"": ""Active"""
-                SQL &= "      }"
-                SQL &= "    ]"
-                SQL &= "  },"
-                SQL &= "  ""category"": ["
-                SQL &= "    {"
-                SQL &= "      ""coding"": ["
-                SQL &= "        {"
-                SQL &= "          ""system"": ""http://terminology.hl7.org/CodeSystem/condition-category"","
-                SQL &= "          ""code"": ""encounter-diagnosis"","
-                SQL &= "          ""display"": ""Encounter Diagnosis"""
-                SQL &= "        }"
-                SQL &= "      ]"
-                SQL &= "    }"
-                SQL &= "  ],"
-                SQL &= "  ""code"": {"
-                SQL &= "    ""coding"": ["
-                SQL &= "      {"
-                SQL &= "        ""system"": ""http://hl7.org/fhir/sid/icd-10"","
-                SQL &= "        ""code"": """ & idIcd10 & ""","
-                SQL &= "        ""display"": """ & nmIcd10 & """"
-                SQL &= "      }"
-                SQL &= "    ]"
-                SQL &= "  },"
-                SQL &= "  ""subject"": {"
-                SQL &= "    ""reference"": ""Patient/" & idPasien & ""","
-                SQL &= "    ""display"": """ & nmPasien.Replace("'", "") & """"
-                SQL &= "  },"
-                SQL &= "  ""encounter"": {"
-                SQL &= "    ""reference"": ""Encounter/" & Encounter & ""","
-                SQL &= "    ""display"": """ & keterangan & """"
-                SQL &= "  }"
-                SQL &= "}"
-            ElseIf Category = "ConditionMeninggalkanFaskes"
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Condition"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Condition"
-                End If
-                SQL = ""
-                SQL &= "{"
-                SQL &= "  ""resourceType"": ""Condition"","
-                SQL &= "  ""clinicalStatus"": {"
-                SQL &= "    ""coding"": ["
-                SQL &= "      {"
-                SQL &= "        ""system"": ""http://terminology.hl7.org/CodeSystem/condition-clinical"","
-                SQL &= "        ""code"": ""active"","
-                SQL &= "        ""display"": ""Active"""
-                SQL &= "      }"
-                SQL &= "    ]"
-                SQL &= "  },"
-                SQL &= "  ""category"": ["
-                SQL &= "    {"
-                SQL &= "      ""coding"": ["
-                SQL &= "        {"
-                SQL &= "          ""system"": ""http://terminology.hl7.org/CodeSystem/condition-category"","
-                SQL &= "          ""code"": ""encounter-diagnosis"","
-                SQL &= "          ""display"": ""Encounter Diagnosis"""
-                SQL &= "        }"
-                SQL &= "      ]"
-                SQL &= "    }"
-                SQL &= "  ],"
-                SQL &= "  ""code"": {"
-                SQL &= "    ""coding"": ["
-                SQL &= "      {"
-                SQL &= "        ""system"": ""http://snomed.info/sct"","
-                SQL &= "        ""code"": ""359746009"","
-                SQL &= "        ""display"": ""Patient's condition stable"""
-                SQL &= "      }"
-                SQL &= "    ]"
-                SQL &= "  },"
-                SQL &= "  ""subject"": {"
-                SQL &= "    ""reference"": ""Patient/" & idPasien & ""","
-                SQL &= "    ""display"": """ & nmPasien & """"
-                SQL &= "  },"
-                SQL &= "  ""encounter"": {"
-                SQL &= "    ""reference"": ""Encounter/" & Encounter & ""","
-                SQL &= "    ""display"": """ & keterangan & """"
-                SQL &= "  }"
-                SQL &= "}"
-            ElseIf Category = "ConditionKeluhanUtama"
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Condition"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Condition"
-                End If
-                SQL = FhirBundleGenerator.CreateConditionJsonKeluhanUtama(idPasien, nmPasien, Encounter, idDokter, nmDokter, idIcd10, nmIcd10, sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), keterangan)
-            ElseIf Category = "ObservationSistolik"
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
-                End If
-                SQL = FhirBundleGenerator.CreateObservationJsonSistol(idPasien, nmPasien, Encounter, idDokter, nmDokter, idIcd10, nmIcd10, sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), keterangan)
-            ElseIf Category = "ObservationDiastolik"
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
-                End If
-                SQL = FhirBundleGenerator.CreateObservationJsonDiastol(idPasien, nmPasien, Encounter, idDokter, nmDokter, idIcd10, nmIcd10, sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), keterangan)
-            ElseIf Category = "ObservationSuhuTubuh"
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
-                End If
-                SQL = FhirBundleGenerator.CreateObservationJsonSuhuTubuh(idPasien, nmPasien, Encounter, idDokter, nmDokter, idIcd10, nmIcd10, sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), keterangan)
-            ElseIf Category = "ObservationDenyutJantung"
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
-                End If
-                SQL = FhirBundleGenerator.CreateObservationJsonDenyutJantung(idPasien, nmPasien, Encounter, idDokter, nmDokter, idIcd10, nmIcd10, sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), keterangan)
-            ElseIf Category = "ObservationPernapasan"
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
-                End If
-                SQL = FhirBundleGenerator.CreateObservationJsonPernapasan(idPasien, nmPasien, Encounter, idDokter, nmDokter, idIcd10, nmIcd10, sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), keterangan)
-            ElseIf Category = "ObservationPernapasan"
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
-                End If
-                SQL = FhirBundleGenerator.CreateObservationJsonPernapasan(idPasien, nmPasien, Encounter, idDokter, nmDokter, idIcd10, nmIcd10, sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), keterangan)
-            ElseIf Category = "ObservationTingkatKesadaran"
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
-                End If
-                SQL = FhirBundleGenerator.CreateObservationJsonTingkatKesadaran(idPasien, nmPasien, Encounter, idDokter, nmDokter, kodekesadaran, nmkesadaran, sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), keterangan)
-            ElseIf Category = "ObservationTinggiBadan"
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
-                End If
-                SQL = FhirBundleGenerator.CreateObservationJsonTinggiBadan(idPasien, nmPasien, Encounter, idDokter, nmDokter, idIcd10, nmIcd10, sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), keterangan)
-            ElseIf Category = "ObservationBeratBadan"
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
-                End If
-                SQL = FhirBundleGenerator.CreateObservationJsonBeratBadan(idPasien, nmPasien, Encounter, idDokter, nmDokter, idIcd10, nmIcd10, sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), keterangan)
-            ElseIf Category = "Procedure"
-                SQL = ""
-                SQL &= "{"
-                SQL &= "  ""resourceType"": ""Procedure"","
-                SQL &= "  ""status"": ""completed"","
-                SQL &= "  ""category"": {"
-                SQL &= "    ""coding"": ["
-                SQL &= "      {"
-                SQL &= "        ""system"": ""http://snomed.info/sct"","
-                SQL &= "        ""code"": ""103693007"","
-                SQL &= "        ""display"": ""Diagnostic procedure"""
-                SQL &= "      }"
-                SQL &= "    ],"
-                SQL &= "    ""text"": ""Diagnostic procedure"""
-                SQL &= "  },"
-                SQL &= "  ""code"": {"
-
-                Dim ds = oRIdentitasGrouperData.GetDataByRegisterData(Register)
-
-                If ds IsNot Nothing Then
-                    BuildCodingArrayFromDataTable(ds.kodegrouper)
-                End If
-
-                'SQL &= "    ""coding"": ["
-                'SQL &= "      {"
-                'SQL &= "        ""system"": ""http://hl7.org/fhir/sid/icd-9-cm"","
-                'SQL &= "        ""code"": ""87.44"","
-                'SQL &= "        ""display"": ""Routine chest x-ray, so described"""
-                'SQL &= "      }"
-                'SQL &= "    ]"
-
-
-                SQL &= "  },"
-                SQL &= "  ""subject"": {"
-                SQL &= "    ""reference"": ""Patient/100000030009"","
-                SQL &= "    ""display"": ""Budi Santoso"""
-                SQL &= "  },"
-                SQL &= "  ""encounter"": {"
-                SQL &= "    ""reference"": ""Encounter/" & Encounter & ""","
-                SQL &= "    ""display"": ""Tindakan Rontgen Dada Budi Santoso pada Selasa tanggal 14 Juni 2022"""
-                SQL &= "  },"
-                SQL &= "  ""performedPeriod"": {"
-                SQL &= "    ""start"": """ & sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00") & ""","
-                SQL &= "    ""end"": """ & sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00") & """"
-                SQL &= "  },"
-                SQL &= "  ""performer"": ["
-                SQL &= "    {"
-                SQL &= "      ""actor"": {"
-                SQL &= "        ""reference"": ""Practitioner/" & idDokter & ""","
-                SQL &= "        ""display"": """ & nmDokter & """"
-                SQL &= "      }"
-                SQL &= "    }"
-                SQL &= "  ],"
-                SQL &= "  ""reasonCode"": ["
-                SQL &= "    {"
-                SQL &= "      ""coding"": ["
-                SQL &= "        {"
-                SQL &= "          ""system"": ""http://hl7.org/fhir/sid/icd-10"","
-                SQL &= "          ""code"": """ & idIcd10 & ""","
-                SQL &= "          ""display"": """ & nmIcd10 & """"
-                SQL &= "        }"
-                SQL &= "      ]"
-                SQL &= "    }"
-                SQL &= "  ],"
-                SQL &= "  ""bodySite"": ["
-                SQL &= "    {"
-                SQL &= "      ""coding"": ["
-                SQL &= "        {"
-                SQL &= "          ""system"": ""http://snomed.info/sct"","
-                SQL &= "          ""code"": """ & idItemSS & ""","
-                SQL &= "          ""display"": """ & nmItemSS & """"
-                SQL &= "        }"
-                SQL &= "      ]"
-                SQL &= "    }"
-                SQL &= "  ],"
-                SQL &= "  ""note"": ["
-                SQL &= "    {"
-                SQL &= "      ""text"": """ & keterangan & """"
-                SQL &= "    }"
-                SQL &= "  ]"
-                SQL &= "}"
-                'ElseIf Category = "ClinicalImpression"
-                '    SQL = ""
-                '    SQL &= "{"
-                '    SQL &= "  ""resourceType"": ""ClinicalImpression"","
-                '    SQL &= "  ""identifier"": ["
-                '    SQL &= "    {"
-                '    SQL &= "      ""system"": ""http://sys-ids.kemkes.go.id/clinicalimpression/" & SatuSehat_Organisasi & ""","
-                '    SQL &= "      ""use"": ""official"","
-                '    SQL &= "      ""value"": ""Prognosis_000123"""
-                '    SQL &= "    }"
-                '    SQL &= "  ],"
-                '    SQL &= "  ""status"": ""completed"","
-                '    SQL &= "  ""description"": """ & "" & ""","
-                '    SQL &= "  ""subject"": {"
-                '    SQL &= "    ""reference"": ""Patient/" & idPasien & ""","
-                '    SQL &= "    ""display"": """ & nmPasien & """"
-                '    SQL &= "  },"
-                '    SQL &= "  ""encounter"": {"
-                '    SQL &= "    ""reference"": ""Encounter/" & Encounter  & ""","
-                '    SQL &= "    ""display"": """ & keterangan & """"
-                '    SQL &= "  },"
-                '    SQL &= "  ""effectiveDateTime"": """ & sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00") & ""","
-                '    SQL &= "  ""date"": """ & sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00") & ""","
-                '    SQL &= "  ""assessor"": {"
-                '    SQL &= "    ""reference"": ""Practitioner/" & idDokter & """"
-                '    SQL &= "  },"
-                '    SQL &= "  ""problem"": ["
-                '    SQL &= "    {"
-                '    SQL &= "      ""reference"": ""Condition/" & Condition & """"
-                '    SQL &= "    }"
-                '    SQL &= "  ],"
-                '    SQL &= "  ""investigation"": ["
-                '    SQL &= "    {"
-                '    SQL &= "      ""code"": {"
-                '    SQL &= "        ""text"": """ & pemeriksaan & """"
-                '    SQL &= "      },"
-                '    SQL &= "      ""item"": ["
-                '    SQL &= "        {"
-                '    SQL &= "          ""reference"": ""DiagnosticReport/a0fa6244-7638-43ba-bbc2-2af954761540"""
-                '    SQL &= "        },"
-                '    SQL &= "        {"
-                '    SQL &= "          ""reference"": ""Observation/" & Observation & """"
-                '    SQL &= "        }"
-                '    SQL &= "      ]"
-                '    SQL &= "    }"
-                '    SQL &= "  ],"
-                '    SQL &= "  ""summary"": ""Prognosis terhadap gejala klinis dan terkonfirmasi Tuberculosis"","
-                '    SQL &= "  ""finding"": ["
-                '    SQL &= "    {"
-                '    SQL &= "      ""itemCodeableConcept"": {"
-                '    SQL &= "        ""coding"": ["
-                '    SQL &= "          {"
-                '    SQL &= "            ""system"": ""http://hl7.org/fhir/sid/icd-10"","
-                '    SQL &= "            ""code"": ""A15.0"","
-                '    SQL &= "            ""display"": ""Tuberculosis of lung, confirmed by sputum microscopy with or without culture"""
-                '    SQL &= "          }"
-                '    SQL &= "        ]"
-                '    SQL &= "      },"
-                '    SQL &= "      ""itemReference"": {"
-                '    SQL &= "        ""reference"": ""Condition/f2bc12fe-0ab2-4e5c-a3cd-32c66150cbe9"""
-                '    SQL &= "      }"
-                '    SQL &= "    }"
-                '    SQL &= "  ],"
-                '    SQL &= "  ""prognosisCodeableConcept"": ["
-                '    SQL &= "    {"
-                '    SQL &= "      ""coding"": ["
-                '    SQL &= "        {"
-                '    SQL &= "          ""system"": ""http://snomed.info/sct"","
-                '    SQL &= "          ""code"": ""170968001"","
-                '    SQL &= "          ""display"": ""Prognosis good"""
-                '    SQL &= "        }"
-                '    SQL &= "      ]"
-                '    SQL &= "    }"
-                '    SQL &= "  ]"
-                '    SQL &= "}"
-            End If
-
-            If SQL = "" Then
-                JsonSS = ""
-            Else
-                Dim dsCek = oSSSend.GetDataByRegisterCategory(Register, Category)
-
-                If dsCek Is Nothing Then
-                    JsonSS = SQL
-                    If fn_SaveSSSend(Register, Category, JsonSS, url) = False Then
-                        JsonSS = ""
-                    End If
-                Else
-                    JsonSS = "OK"
-                End If
-            End If
-        Catch oErr As Exception
-            JsonSS = ""
-        End Try
-    End Function
-    Private Function Encounter(ByVal isPesan As Boolean, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal sDate As DateTime, ByVal idLocation As String, ByVal nmLocation As String, ByVal Organization As String, ByVal Register As String) As String
-        Try
-            Encounter = ""
-
-            'SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
-
-            'SplashScreenManager.Default.SetWaitFormCaption("Encounter Kirim.....")
-
-            'Dim SQL As String = ""
-
-            'SQL = ""
-            'SQL &= "{"
-            'SQL &= "  ""resourceType"": ""Encounter"","
-            'SQL &= "  ""status"": ""arrived"","
-            'SQL &= "  ""class"": {"
-            'SQL &= "    ""system"": ""http://terminology.hl7.org/CodeSystem/v3-ActCode"","
-            'SQL &= "    ""code"": ""AMB"","
-            'SQL &= "    ""display"": ""ambulatory"""
-            'SQL &= "  },"
-            'SQL &= "  ""subject"": {"
-            'SQL &= "    ""reference"": ""Patient/" & idPasien & ""","
-            'SQL &= "    ""display"": """ & nmPasien.Replace("'", "") & """"
-            'SQL &= "  },"
-            'SQL &= "  ""participant"": ["
-            'SQL &= "    {"
-            'SQL &= "      ""type"": ["
-            'SQL &= "        {"
-            'SQL &= "          ""coding"": ["
-            'SQL &= "            {"
-            'SQL &= "              ""system"": ""http://terminology.hl7.org/CodeSystem/v3-ParticipationType"","
-            'SQL &= "              ""code"": ""ATND"","
-            'SQL &= "              ""display"": ""attender"""
-            'SQL &= "            }"
-            'SQL &= "          ]"
-            'SQL &= "        }"
-            'SQL &= "      ],"
-            'SQL &= "      ""individual"": {"
-            'SQL &= "        ""reference"": ""Practitioner/" & idDokter & ""","
-            'SQL &= "        ""display"": """ & nmDokter & """"
-            'SQL &= "      }"
-            'SQL &= "    }"
-            'SQL &= "  ],"
-            'SQL &= "  ""period"": {"
-            'SQL &= "    ""start"": """ & sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture) & """"
-            'SQL &= "  },"
-            'SQL &= "  ""location"": ["
-            'SQL &= "    {"
-            'SQL &= "      ""location"": {"
-            'SQL &= "        ""reference"": ""Location/" & idLocation & ""","
-            'SQL &= "        ""display"": """ & nmLocation & """"
-            'SQL &= "      }"
-            'SQL &= "    }"
-            'SQL &= "  ],"
-            'SQL &= "  ""statusHistory"": ["
-            'SQL &= "    {"
-            'SQL &= "      ""status"": ""arrived"","
-            'SQL &= "      ""period"": {"
-            'SQL &= "        ""start"": """ & sDate.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture) & """"
-            'SQL &= "      }"
-            'SQL &= "    }"
-            'SQL &= "  ],"
-            'SQL &= "  ""serviceProvider"": {"
-            'SQL &= "    ""reference"": ""Organization/" & Organization & """"
-            'SQL &= "  },"
-            'SQL &= "  ""identifier"": ["
-            'SQL &= "    {"
-            'SQL &= "      ""system"": ""http://sys-ids.kemkes.go.id/encounter/" & Organization & ""","
-            'SQL &= "      ""value"": """ & Register & """"
-            'SQL &= "    }"
-            'SQL &= "  ]"
-            'SQL &= "}"
-
-            Dim dsCek = oPendaftaran_TaskId3.GetData(Register)
-
-            If dsCek Is Nothing Then
-                'Dim respon As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
-
-                'If Not String.IsNullOrEmpty(respon) Then
-                '    Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
-                '    If ID <> "" Then
-                '        If fn_SaveSatuSehatAdmisi(Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                '            Encounter = ID
-                '        End If
-                '    Else
-                '        Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
-                '        If cektoken = "duplicate" Then
-                '            If fn_SaveSatuSehatAdmisi(Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                '                Encounter = ""
-                '            End If
-                '        ElseIf cektoken = "invalid-access-token"
-                '            Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
-
-                '            SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
-
-                '            Dim oToken As New Setting.clsSatuSehatKoneksiToken
-
-                '            Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
-                '            If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
-                '                SatuSehat_Organisasi = ""
-                '                SatuSehat_client_id = ""
-                '                SatuSehat_client_secret = ""
-
-                '                'SplashScreenManager.CloseForm(False)
-
-                '                MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-
-
-                '                Exit Function
-                '            Else
-                '                Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
-
-                '                Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
-
-                '                If IDULANG <> "" Then
-                '                    If fn_SaveSatuSehatAdmisi(Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                '                        Encounter = IDULANG
-                '                    End If
-                '                Else
-                '                    Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
-                '                    If cektoken2 = "duplicate" Then
-                '                        If fn_SaveSatuSehatAdmisi(Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                '                            Encounter = ""
-                '                        End If
-                '                    End If
-                '                End If
-                '            End If
-                '        Else
-                '            If isPesan = True Then
-                '                'SplashScreenManager.CloseForm(False)
-                '                MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-                '            End If
-                '        End If
-                '    End If
-                'End If
-            Else
-                Encounter = dsCek.IDSATUSEHAT
-
-                If isPesan = True Then
-                    'SplashScreenManager.CloseForm(False)
-                    MsgBox("Encounter sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
-                End If
-            End If
-
-            'SplashScreenManager.CloseForm(False)
-
-        Catch oErr As Exception
-            Encounter = ""
-            'SplashScreenManager.CloseForm(False)
-            If isPesan = True Then
-                MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        End Try
-    End Function
-    Private Function ConditionDiagnosis(ByVal isPesan As Boolean, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal idPasien As String, ByVal nmPasien As String, ByVal Register As String, ByVal encounter As String, ByVal keterangan As String) As Boolean
-        Try
-            ConditionDiagnosis = False
-
-            SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
-
-            SplashScreenManager.Default.SetWaitFormCaption("Condition Diagnosis Kirim.....")
-
-            Dim SQL As String = ""
-
-            SQL = ""
-            SQL &= "{"
-            SQL &= "  ""resourceType"": ""Condition"","
-            SQL &= "  ""clinicalStatus"": {"
-            SQL &= "    ""coding"": ["
-            SQL &= "      {"
-            SQL &= "        ""system"": ""http://terminology.hl7.org/CodeSystem/condition-clinical"","
-            SQL &= "        ""code"": ""active"","
-            SQL &= "        ""display"": ""Active"""
-            SQL &= "      }"
-            SQL &= "    ]"
-            SQL &= "  },"
-            SQL &= "  ""category"": ["
-            SQL &= "    {"
-            SQL &= "      ""coding"": ["
-            SQL &= "        {"
-            SQL &= "          ""system"": ""http://terminology.hl7.org/CodeSystem/condition-category"","
-            SQL &= "          ""code"": ""encounter-diagnosis"","
-            SQL &= "          ""display"": ""Encounter Diagnosis"""
-            SQL &= "        }"
-            SQL &= "      ]"
-            SQL &= "    }"
-            SQL &= "  ],"
-            SQL &= "  ""code"": {"
-            SQL &= "    ""coding"": ["
-            SQL &= "      {"
-            SQL &= "        ""system"": ""http://hl7.org/fhir/sid/icd-10"","
-            SQL &= "        ""code"": """ & idIcd10 & ""","
-            SQL &= "        ""display"": """ & nmIcd10 & """"
-            SQL &= "      }"
-            SQL &= "    ]"
-            SQL &= "  },"
-            SQL &= "  ""subject"": {"
-            SQL &= "    ""reference"": ""Patient/" & idPasien & ""","
-            SQL &= "    ""display"": """ & nmPasien.Replace("'", "") & """"
-            SQL &= "  },"
-            SQL &= "  ""encounter"": {"
-            SQL &= "    ""reference"": ""Encounter/" & encounter & ""","
-            SQL &= "    ""display"": """ & keterangan & """"
-            SQL &= "  }"
-            SQL &= "}"
-
-            Dim Category As String = "ConditionDiagnosis"
-            Dim dsCek = oAnamnesis.GetData(Register, Category)
-
-            If dsCek Is Nothing Then
-                Dim url As String = String.Empty
-
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Condition"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Condition"
-                End If
-
-                Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
-
-                If Not String.IsNullOrEmpty(respon) Then
-                    Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
-                    If ID <> "" Then
-                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                            ConditionDiagnosis = True
-                        End If
-                    Else
-                        Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
-                        If cektoken = "duplicate" Then
-                            If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                                ConditionDiagnosis = True
-                            End If
-                        ElseIf cektoken = "invalid-access-token"
-                            Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
-
-                            SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
-
-                            Dim oToken As New Setting.clsSatuSehatKoneksiToken
-
-                            Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
-                            If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
-                                SatuSehat_Organisasi = ""
-                                SatuSehat_client_id = ""
-                                SatuSehat_client_secret = ""
-
-                                SplashScreenManager.CloseForm(False)
-
-                                MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-
-                                Exit Function
-                            Else
-                                Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
-
-                                Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
-
-                                If IDULANG <> "" Then
-                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                        ConditionDiagnosis = True
-                                    End If
-                                Else
-                                    Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
-                                    If cektoken2 = "duplicate" Then
-                                        If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                            ConditionDiagnosis = True
-                                        End If
-                                    End If
-                                End If
-                            End If
-                        Else
-                            If isPesan = True Then
-                                SplashScreenManager.CloseForm(False)
-                                MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-                            End If
-                        End If
-                    End If
-                End If
-            Else
-                ConditionDiagnosis = True
-                If isPesan = True Then
-                    SplashScreenManager.CloseForm(False)
-                    MsgBox("ConditionDiagnosis sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
-                End If
-            End If
-
-            SplashScreenManager.CloseForm(False)
-
-        Catch oErr As Exception
-            SplashScreenManager.CloseForm(False)
-            If isPesan = True Then
-                MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        End Try
-    End Function
-    Private Function ConditionMeninggalkanFaskes(ByVal isPesan As Boolean, ByVal idPasien As String, ByVal nmPasien As String, ByVal Register As String, ByVal encounter As String, ByVal keterangan As String) As Boolean
-        Try
-            ConditionMeninggalkanFaskes = False
-
-            SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
-
-            SplashScreenManager.Default.SetWaitFormCaption("Condition Diagnosis Kirim.....")
-
-            Dim SQL As String = ""
-
-            SQL = ""
-            SQL &= "{"
-            SQL &= "  ""resourceType"": ""Condition"","
-            SQL &= "  ""clinicalStatus"": {"
-            SQL &= "    ""coding"": ["
-            SQL &= "      {"
-            SQL &= "        ""system"": ""http://terminology.hl7.org/CodeSystem/condition-clinical"","
-            SQL &= "        ""code"": ""active"","
-            SQL &= "        ""display"": ""Active"""
-            SQL &= "      }"
-            SQL &= "    ]"
-            SQL &= "  },"
-            SQL &= "  ""category"": ["
-            SQL &= "    {"
-            SQL &= "      ""coding"": ["
-            SQL &= "        {"
-            SQL &= "          ""system"": ""http://terminology.hl7.org/CodeSystem/condition-category"","
-            SQL &= "          ""code"": ""encounter-diagnosis"","
-            SQL &= "          ""display"": ""Encounter Diagnosis"""
-            SQL &= "        }"
-            SQL &= "      ]"
-            SQL &= "    }"
-            SQL &= "  ],"
-            SQL &= "  ""code"": {"
-            SQL &= "    ""coding"": ["
-            SQL &= "      {"
-            SQL &= "        ""system"": ""http://snomed.info/sct"","
-            SQL &= "        ""code"": ""359746009"","
-            SQL &= "        ""display"": ""Patient's condition stable"""
-            SQL &= "      }"
-            SQL &= "    ]"
-            SQL &= "  },"
-            SQL &= "  ""subject"": {"
-            SQL &= "    ""reference"": ""Patient/" & idPasien & ""","
-            SQL &= "    ""display"": """ & nmPasien & """"
-            SQL &= "  },"
-            SQL &= "  ""encounter"": {"
-            SQL &= "    ""reference"": ""Encounter/" & encounter & ""","
-            SQL &= "    ""display"": """ & keterangan & """"
-            SQL &= "  }"
-            SQL &= "}"
-
-            Dim Category As String = "ConditionMeninggalkanFaskes"
-            Dim dsCek = oAnamnesis.GetData(Register, Category)
-
-            If dsCek Is Nothing Then
-                Dim url As String = String.Empty
-
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Condition"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Condition"
-                End If
-
-                Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
-
-                If Not String.IsNullOrEmpty(respon) Then
-                    Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
-                    If ID <> "" Then
-                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                            ConditionMeninggalkanFaskes = True
-                        End If
-                    Else
-                        Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
-                        If cektoken = "duplicate" Then
-                            If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                                ConditionMeninggalkanFaskes = True
-                            End If
-                        ElseIf cektoken = "invalid-access-token"
-                            Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
-
-                            SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
-
-                            Dim oToken As New Setting.clsSatuSehatKoneksiToken
-
-                            Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
-                            If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
-                                SatuSehat_Organisasi = ""
-                                SatuSehat_client_id = ""
-                                SatuSehat_client_secret = ""
-
-                                SplashScreenManager.CloseForm(False)
-
-                                MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-
-                                Exit Function
-                            Else
-                                Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
-
-                                Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
-
-                                If IDULANG <> "" Then
-                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                        ConditionMeninggalkanFaskes = True
-                                    End If
-                                Else
-                                    Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
-                                    If cektoken2 = "duplicate" Then
-                                        If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                            ConditionMeninggalkanFaskes = True
-                                        End If
-                                    End If
-                                End If
-                            End If
-                        Else
-                            If isPesan = True Then
-                                SplashScreenManager.CloseForm(False)
-                                MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-                            End If
-                        End If
-                    End If
-                End If
-            Else
-                ConditionMeninggalkanFaskes = True
-                If isPesan = True Then
-                    SplashScreenManager.CloseForm(False)
-                    MsgBox("ConditionMeninggalkanFaskes sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
-                End If
-            End If
-
-            SplashScreenManager.CloseForm(False)
-
-        Catch oErr As Exception
-            SplashScreenManager.CloseForm(False)
-            If isPesan = True Then
-                MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        End Try
-    End Function
-    Private Function ConditionKeluhanUtama(ByVal isPesan As Boolean, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal Register As String, ByVal encounter As String, ByVal tgl As String, ByVal keterangan As String) As Boolean
-        Try
-            ConditionKeluhanUtama = False
-
-            SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
-
-            SplashScreenManager.Default.SetWaitFormCaption("Condition Keluhan Utama Kirim.....")
-
-            Dim SQL As String = FhirBundleGenerator.CreateConditionJsonKeluhanUtama(idPasien, nmPasien, encounter, idDokter, nmDokter, idIcd10, nmIcd10, tgl, tgl, keterangan)
-
-            Dim Category As String = "ConditionKeluhanUtama"
-            Dim dsCek = oAnamnesis.GetData(Register, Category)
-
-            If dsCek Is Nothing Then
-                Dim url As String = String.Empty
-
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Condition"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Condition"
-                End If
-
-                Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
-
-                If Not String.IsNullOrEmpty(respon) Then
-                    Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
-                    If ID <> "" Then
-                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                            ConditionKeluhanUtama = True
-                        End If
-                    Else
-                        Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
-                        If cektoken = "duplicate" Then
-                            If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                                ConditionKeluhanUtama = True
-                            End If
-                        ElseIf cektoken = "invalid-access-token"
-                            Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
-
-                            SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
-
-                            Dim oToken As New Setting.clsSatuSehatKoneksiToken
-
-                            Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
-                            If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
-                                SatuSehat_Organisasi = ""
-                                SatuSehat_client_id = ""
-                                SatuSehat_client_secret = ""
-
-                                SplashScreenManager.CloseForm(False)
-
-                                MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-
-                                Exit Function
-                            Else
-                                Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
-
-                                Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
-
-                                If IDULANG <> "" Then
-                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                        ConditionKeluhanUtama = True
-                                    End If
-                                Else
-                                    Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
-                                    If cektoken2 = "duplicate" Then
-                                        If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                            ConditionKeluhanUtama = True
-                                        End If
-                                    End If
-                                End If
-                            End If
-                        Else
-                            If isPesan = True Then
-                                SplashScreenManager.CloseForm(False)
-                                MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-                            End If
-                        End If
-                    End If
-                End If
-            Else
-                ConditionKeluhanUtama = True
-                If isPesan = True Then
-                    SplashScreenManager.CloseForm(False)
-                    MsgBox("ConditionKeluhanUtama sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
-                End If
-            End If
-
-            SplashScreenManager.CloseForm(False)
-
-        Catch oErr As Exception
-            SplashScreenManager.CloseForm(False)
-            If isPesan = True Then
-                MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        End Try
-    End Function
-    Private Function ObservationSistolik(ByVal isPesan As Boolean, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal Register As String, ByVal encounter As String, ByVal tgl As String, ByVal keterangan As String) As Boolean
-        Try
-            ObservationSistolik = False
-
-            SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
-
-            SplashScreenManager.Default.SetWaitFormCaption("Observation Sistolik Kirim.....")
-
-            Dim SQL As String = FhirBundleGenerator.CreateObservationJsonSistol(idPasien, nmPasien, encounter, idDokter, nmDokter, idIcd10, nmIcd10, tgl, tgl, keterangan)
-
-            Dim Category As String = "ObservationSistolik"
-            Dim dsCek = oAnamnesis.GetData(Register, Category)
-
-            If dsCek Is Nothing Then
-                Dim url As String = String.Empty
-
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
-                End If
-
-                Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
-
-                If Not String.IsNullOrEmpty(respon) Then
-                    Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
-                    If ID <> "" Then
-                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                            ObservationSistolik = True
-                        End If
-                    Else
-                        Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
-                        If cektoken = "duplicate" Then
-                            If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                                ObservationSistolik = True
-                            End If
-                        ElseIf cektoken = "invalid-access-token"
-                            Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
-
-                            SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
-
-                            Dim oToken As New Setting.clsSatuSehatKoneksiToken
-
-                            Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
-                            If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
-                                SatuSehat_Organisasi = ""
-                                SatuSehat_client_id = ""
-                                SatuSehat_client_secret = ""
-
-                                SplashScreenManager.CloseForm(False)
-
-                                MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-
-                                Exit Function
-                            Else
-                                Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
-
-                                Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
-
-                                If IDULANG <> "" Then
-                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                        ObservationSistolik = True
-                                    End If
-                                Else
-                                    Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
-                                    If cektoken2 = "duplicate" Then
-                                        If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                            ObservationSistolik = True
-                                        End If
-                                    End If
-                                End If
-                            End If
-                        Else
-                            If isPesan = True Then
-                                SplashScreenManager.CloseForm(False)
-                                MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-                            End If
-                        End If
-                    End If
-                End If
-            Else
-                ObservationSistolik = True
-                If isPesan = True Then
-                    SplashScreenManager.CloseForm(False)
-                    MsgBox("ObservationSistolik sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
-                End If
-            End If
-
-            SplashScreenManager.CloseForm(False)
-
-        Catch oErr As Exception
-            SplashScreenManager.CloseForm(False)
-            If isPesan = True Then
-                MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        End Try
-    End Function
-    Private Function ObservationDiastolik(ByVal isPesan As Boolean, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal Register As String, ByVal encounter As String, ByVal tgl As String, ByVal keterangan As String) As Boolean
-        Try
-            ObservationDiastolik = False
-
-            SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
-
-            SplashScreenManager.Default.SetWaitFormCaption("Observation Diastolik Kirim.....")
-
-            Dim SQL As String = FhirBundleGenerator.CreateObservationJsonDiastol(idPasien, nmPasien, encounter, idDokter, nmDokter, idIcd10, nmIcd10, tgl, tgl, keterangan)
-
-            Dim Category As String = "ObservationDiastolik"
-            Dim dsCek = oAnamnesis.GetData(Register, Category)
-
-            If dsCek Is Nothing Then
-                Dim url As String = String.Empty
-
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
-                End If
-
-                Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
-
-                If Not String.IsNullOrEmpty(respon) Then
-                    Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
-                    If ID <> "" Then
-                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                            ObservationDiastolik = True
-                        End If
-                    Else
-                        Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
-                        If cektoken = "duplicate" Then
-                            If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                                ObservationDiastolik = True
-                            End If
-                        ElseIf cektoken = "invalid-access-token"
-                            Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
-
-                            SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
-
-                            Dim oToken As New Setting.clsSatuSehatKoneksiToken
-
-                            Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
-                            If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
-                                SatuSehat_Organisasi = ""
-                                SatuSehat_client_id = ""
-                                SatuSehat_client_secret = ""
-
-                                SplashScreenManager.CloseForm(False)
-
-                                MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-
-                                Exit Function
-                            Else
-                                Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
-
-                                Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
-
-                                If IDULANG <> "" Then
-                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                        ObservationDiastolik = True
-                                    End If
-                                Else
-                                    Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
-                                    If cektoken2 = "duplicate" Then
-                                        If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                            ObservationDiastolik = True
-                                        End If
-                                    End If
-                                End If
-                            End If
-                        Else
-                            If isPesan = True Then
-                                SplashScreenManager.CloseForm(False)
-                                MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-                            End If
-                        End If
-                    End If
-                End If
-            Else
-                ObservationDiastolik = True
-                If isPesan = True Then
-                    SplashScreenManager.CloseForm(False)
-                    MsgBox("ObservationDiastolik sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
-                End If
-            End If
-
-            SplashScreenManager.CloseForm(False)
-
-        Catch oErr As Exception
-            SplashScreenManager.CloseForm(False)
-            If isPesan = True Then
-                MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        End Try
-    End Function
-    Private Function ObservationSuhuTubuh(ByVal isPesan As Boolean, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal Register As String, ByVal encounter As String, ByVal tgl As String, ByVal keterangan As String) As Boolean
-        Try
-            ObservationSuhuTubuh = False
-
-            SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
-
-            SplashScreenManager.Default.SetWaitFormCaption("Observation Suhu Tubuh Kirim.....")
-
-            Dim SQL As String = FhirBundleGenerator.CreateObservationJsonSuhuTubuh(idPasien, nmPasien, encounter, idDokter, nmDokter, idIcd10, nmIcd10, tgl, tgl, keterangan)
-
-            Dim Category As String = "ObservationSuhuTubuh"
-            Dim dsCek = oAnamnesis.GetData(Register, Category)
-
-            If dsCek Is Nothing Then
-                Dim url As String = String.Empty
-
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
-                End If
-
-                Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
-
-                If Not String.IsNullOrEmpty(respon) Then
-                    Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
-                    If ID <> "" Then
-                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                            ObservationSuhuTubuh = True
-                        End If
-                    Else
-                        Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
-                        If cektoken = "duplicate" Then
-                            If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                                ObservationSuhuTubuh = True
-                            End If
-                        ElseIf cektoken = "invalid-access-token"
-                            Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
-
-                            SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
-
-                            Dim oToken As New Setting.clsSatuSehatKoneksiToken
-
-                            Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
-                            If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
-                                SatuSehat_Organisasi = ""
-                                SatuSehat_client_id = ""
-                                SatuSehat_client_secret = ""
-
-                                SplashScreenManager.CloseForm(False)
-
-                                MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-
-                                Exit Function
-                            Else
-                                Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
-
-                                Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
-
-                                If IDULANG <> "" Then
-                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                        ObservationSuhuTubuh = True
-                                    End If
-                                Else
-                                    Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
-                                    If cektoken2 = "duplicate" Then
-                                        If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                            ObservationSuhuTubuh = True
-                                        End If
-                                    End If
-                                End If
-                            End If
-                        Else
-                            If isPesan = True Then
-                                SplashScreenManager.CloseForm(False)
-                                MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-                            End If
-                        End If
-                    End If
-                End If
-            Else
-                ObservationSuhuTubuh = True
-                If isPesan = True Then
-                    SplashScreenManager.CloseForm(False)
-                    MsgBox("ObservationSuhuTubuh sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
-                End If
-            End If
-
-            SplashScreenManager.CloseForm(False)
-
-        Catch oErr As Exception
-            SplashScreenManager.CloseForm(False)
-            If isPesan = True Then
-                MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        End Try
-    End Function
-    Private Function ObservationDenyutJantung(ByVal isPesan As Boolean, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal Register As String, ByVal encounter As String, ByVal tgl As String, ByVal keterangan As String) As Boolean
-        Try
-            ObservationDenyutJantung = False
-
-            SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
-
-            SplashScreenManager.Default.SetWaitFormCaption("Observation Denyut Jantung Kirim.....")
-
-            Dim SQL As String = FhirBundleGenerator.CreateObservationJsonDenyutJantung(idPasien, nmPasien, encounter, idDokter, nmDokter, idIcd10, nmIcd10, tgl, tgl, keterangan)
-
-            Dim Category As String = "ObservationDenyutJantung"
-            Dim dsCek = oAnamnesis.GetData(Register, Category)
-
-            If dsCek Is Nothing Then
-                Dim url As String = String.Empty
-
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
-                End If
-
-                Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
-
-                If Not String.IsNullOrEmpty(respon) Then
-                    Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
-                    If ID <> "" Then
-                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                            ObservationDenyutJantung = True
-                        End If
-                    Else
-                        Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
-                        If cektoken = "duplicate" Then
-                            If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                                ObservationDenyutJantung = True
-                            End If
-                        ElseIf cektoken = "invalid-access-token"
-                            Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
-
-                            SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
-
-                            Dim oToken As New Setting.clsSatuSehatKoneksiToken
-
-                            Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
-                            If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
-                                SatuSehat_Organisasi = ""
-                                SatuSehat_client_id = ""
-                                SatuSehat_client_secret = ""
-
-                                SplashScreenManager.CloseForm(False)
-
-                                MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-
-                                Exit Function
-                            Else
-                                Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
-
-                                Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
-
-                                If IDULANG <> "" Then
-                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                        ObservationDenyutJantung = True
-                                    End If
-                                Else
-                                    Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
-                                    If cektoken2 = "duplicate" Then
-                                        If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                            ObservationDenyutJantung = True
-                                        End If
-                                    End If
-                                End If
-                            End If
-                        Else
-                            If isPesan = True Then
-                                SplashScreenManager.CloseForm(False)
-                                MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-                            End If
-                        End If
-                    End If
-                End If
-            Else
-                ObservationDenyutJantung = True
-                If isPesan = True Then
-                    SplashScreenManager.CloseForm(False)
-                    MsgBox("ObservationDenyutJantung sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
-                End If
-            End If
-
-            SplashScreenManager.CloseForm(False)
-
-        Catch oErr As Exception
-            SplashScreenManager.CloseForm(False)
-            If isPesan = True Then
-                MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        End Try
-    End Function
-    Private Function ObservationPernapasan(ByVal isPesan As Boolean, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal Register As String, ByVal encounter As String, ByVal tgl As String, ByVal keterangan As String) As Boolean
-        Try
-            ObservationPernapasan = False
-
-            SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
-
-            SplashScreenManager.Default.SetWaitFormCaption("Observation Pernapasan Kirim.....")
-
-            Dim SQL As String = FhirBundleGenerator.CreateObservationJsonPernapasan(idPasien, nmPasien, encounter, idDokter, nmDokter, idIcd10, nmIcd10, tgl, tgl, keterangan)
-
-            Dim Category As String = "ObservationPernapasan"
-            Dim dsCek = oAnamnesis.GetData(Register, Category)
-
-            If dsCek Is Nothing Then
-                Dim url As String = String.Empty
-
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
-                End If
-
-                Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
-
-                If Not String.IsNullOrEmpty(respon) Then
-                    Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
-                    If ID <> "" Then
-                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                            ObservationPernapasan = True
-                        End If
-                    Else
-                        Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
-                        If cektoken = "duplicate" Then
-                            If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                                ObservationPernapasan = True
-                            End If
-                        ElseIf cektoken = "invalid-access-token"
-                            Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
-
-                            SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
-
-                            Dim oToken As New Setting.clsSatuSehatKoneksiToken
-
-                            Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
-                            If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
-                                SatuSehat_Organisasi = ""
-                                SatuSehat_client_id = ""
-                                SatuSehat_client_secret = ""
-
-                                SplashScreenManager.CloseForm(False)
-
-                                MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-
-                                Exit Function
-                            Else
-                                Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
-
-                                Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
-
-                                If IDULANG <> "" Then
-                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                        ObservationPernapasan = True
-                                    End If
-                                Else
-                                    Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
-                                    If cektoken2 = "duplicate" Then
-                                        If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                            ObservationPernapasan = True
-                                        End If
-                                    End If
-                                End If
-                            End If
-                        Else
-                            If isPesan = True Then
-                                SplashScreenManager.CloseForm(False)
-                                MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-                            End If
-                        End If
-                    End If
-                End If
-            Else
-                ObservationPernapasan = True
-                If isPesan = True Then
-                    SplashScreenManager.CloseForm(False)
-                    MsgBox("ObservationPernapasan sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
-                End If
-            End If
-
-            SplashScreenManager.CloseForm(False)
-
-        Catch oErr As Exception
-            SplashScreenManager.CloseForm(False)
-            If isPesan = True Then
-                MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        End Try
-    End Function
-    Private Function ObservationTingkatKesadaran(ByVal isPesan As Boolean, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal kodekesadaran As String, ByVal nmKesadaran As String, ByVal Register As String, ByVal encounter As String, ByVal tgl As String, ByVal keterangan As String) As Boolean
-        Try
-            ObservationTingkatKesadaran = False
-
-            SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
-
-            SplashScreenManager.Default.SetWaitFormCaption("Observation Tingkat Kesadaran Kirim.....")
-
-            Dim SQL As String = FhirBundleGenerator.CreateObservationJsonTingkatKesadaran(idPasien, nmPasien, encounter, idDokter, nmDokter, kodekesadaran, nmKesadaran, tgl, tgl, keterangan)
-
-            Dim Category As String = "ObservationTingkatKesadaran"
-            Dim dsCek = oAnamnesis.GetData(Register, Category)
-
-            If dsCek Is Nothing Then
-                Dim url As String = String.Empty
-
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
-                End If
-
-                Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
-
-                If Not String.IsNullOrEmpty(respon) Then
-                    Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
-                    If ID <> "" Then
-                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                            ObservationTingkatKesadaran = True
-                        End If
-                    Else
-                        Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
-                        If cektoken = "duplicate" Then
-                            If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                                ObservationTingkatKesadaran = True
-                            End If
-                        ElseIf cektoken = "invalid-access-token"
-                            Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
-
-                            SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
-
-                            Dim oToken As New Setting.clsSatuSehatKoneksiToken
-
-                            Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
-                            If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
-                                SatuSehat_Organisasi = ""
-                                SatuSehat_client_id = ""
-                                SatuSehat_client_secret = ""
-
-                                SplashScreenManager.CloseForm(False)
-
-                                MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-
-                                Exit Function
-                            Else
-                                Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
-
-                                Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
-
-                                If IDULANG <> "" Then
-                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                        ObservationTingkatKesadaran = True
-                                    End If
-                                Else
-                                    Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
-                                    If cektoken2 = "duplicate" Then
-                                        If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                            ObservationTingkatKesadaran = True
-                                        End If
-                                    End If
-                                End If
-                            End If
-                        Else
-                            If isPesan = True Then
-                                SplashScreenManager.CloseForm(False)
-                                MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-                            End If
-                        End If
-                    End If
-                End If
-            Else
-                ObservationTingkatKesadaran = True
-                If isPesan = True Then
-                    SplashScreenManager.CloseForm(False)
-                    MsgBox("ObservationTingkatKesadaran sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
-                End If
-            End If
-
-            SplashScreenManager.CloseForm(False)
-
-        Catch oErr As Exception
-            SplashScreenManager.CloseForm(False)
-            If isPesan = True Then
-                MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        End Try
-    End Function
-    Private Function ObservationTinggiBadan(ByVal isPesan As Boolean, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal Register As String, ByVal encounter As String, ByVal tgl As String, ByVal keterangan As String) As Boolean
-        Try
-            ObservationTinggiBadan = False
-
-            SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
-
-            SplashScreenManager.Default.SetWaitFormCaption("Observation Tinggi Badan Kirim.....")
-
-            Dim SQL As String = FhirBundleGenerator.CreateObservationJsonTinggiBadan(idPasien, nmPasien, encounter, idDokter, nmDokter, idIcd10, nmIcd10, tgl, tgl, keterangan)
-
-            Dim Category As String = "ObservationTinggiBadan"
-            Dim dsCek = oAnamnesis.GetData(Register, Category)
-
-            If dsCek Is Nothing Then
-                Dim url As String = String.Empty
-
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
-                End If
-
-                Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
-
-                If Not String.IsNullOrEmpty(respon) Then
-                    Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
-                    If ID <> "" Then
-                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                            ObservationTinggiBadan = True
-                        End If
-                    Else
-                        Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
-                        If cektoken = "duplicate" Then
-                            If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                                ObservationTinggiBadan = True
-                            End If
-                        ElseIf cektoken = "invalid-access-token"
-                            Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
-
-                            SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
-
-                            Dim oToken As New Setting.clsSatuSehatKoneksiToken
-
-                            Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
-                            If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
-                                SatuSehat_Organisasi = ""
-                                SatuSehat_client_id = ""
-                                SatuSehat_client_secret = ""
-
-                                SplashScreenManager.CloseForm(False)
-
-                                MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-
-                                Exit Function
-                            Else
-                                Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
-
-                                Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
-
-                                If IDULANG <> "" Then
-                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                        ObservationTinggiBadan = True
-                                    End If
-                                Else
-                                    Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
-                                    If cektoken2 = "duplicate" Then
-                                        If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                            ObservationTinggiBadan = True
-                                        End If
-                                    End If
-                                End If
-                            End If
-                        Else
-                            If isPesan = True Then
-                                SplashScreenManager.CloseForm(False)
-                                MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-                            End If
-                        End If
-                    End If
-                End If
-            Else
-                ObservationTinggiBadan = True
-                If isPesan = True Then
-                    SplashScreenManager.CloseForm(False)
-                    MsgBox("ObservationTinggiBadan sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
-                End If
-            End If
-
-            SplashScreenManager.CloseForm(False)
-
-        Catch oErr As Exception
-            SplashScreenManager.CloseForm(False)
-            If isPesan = True Then
-                MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        End Try
-    End Function
-    Private Function ObservationBeratBadan(ByVal isPesan As Boolean, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal Register As String, ByVal encounter As String, ByVal tgl As String, ByVal keterangan As String) As Boolean
-        Try
-            ObservationBeratBadan = False
-
-            SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
-
-            SplashScreenManager.Default.SetWaitFormCaption("Observation Berat Badan Kirim.....")
-
-            Dim SQL As String = FhirBundleGenerator.CreateObservationJsonBeratBadan(idPasien, nmPasien, encounter, idDokter, nmDokter, idIcd10, nmIcd10, tgl, tgl, keterangan)
-
-            Dim Category As String = "ObservationBeratBadan"
-            Dim dsCek = oAnamnesis.GetData(Register, Category)
-
-            If dsCek Is Nothing Then
-                Dim url As String = String.Empty
-
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Observation"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Observation"
-                End If
-
-                Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
-
-                If Not String.IsNullOrEmpty(respon) Then
-                    Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
-                    If ID <> "" Then
-                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                            ObservationBeratBadan = True
-                        End If
-                    Else
-                        Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
-                        If cektoken = "duplicate" Then
-                            If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                                ObservationBeratBadan = True
-                            End If
-                        ElseIf cektoken = "invalid-access-token"
-                            Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
-
-                            SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
-
-                            Dim oToken As New Setting.clsSatuSehatKoneksiToken
-
-                            Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
-                            If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
-                                SatuSehat_Organisasi = ""
-                                SatuSehat_client_id = ""
-                                SatuSehat_client_secret = ""
-
-                                SplashScreenManager.CloseForm(False)
-
-                                MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-
-                                Exit Function
-                            Else
-                                Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
-
-                                Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
-
-                                If IDULANG <> "" Then
-                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                        ObservationBeratBadan = True
-                                    End If
-                                Else
-                                    Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
-                                    If cektoken2 = "duplicate" Then
-                                        If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                            ObservationBeratBadan = True
-                                        End If
-                                    End If
-                                End If
-                            End If
-                        Else
-                            If isPesan = True Then
-                                SplashScreenManager.CloseForm(False)
-                                MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-                            End If
-                        End If
-                    End If
-                End If
-            Else
-                ObservationBeratBadan = True
-                If isPesan = True Then
-                    SplashScreenManager.CloseForm(False)
-                    MsgBox("ObservationBeratBadan sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
-                End If
-            End If
-
-            SplashScreenManager.CloseForm(False)
-
-        Catch oErr As Exception
-            SplashScreenManager.CloseForm(False)
-            If isPesan = True Then
-                MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        End Try
-    End Function
-    Private Function Procedure(ByVal isPesan As Boolean,ByVal idDokter As String, ByVal nmDokter As String, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal Register As String, ByVal encounter As String, ByVal tgl As String, ByVal idItemSS As String, ByVal nmItemSS As String, ByVal keterangan As String) As Boolean
-        Try
-            Procedure = False
-
-            SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
-
-            SplashScreenManager.Default.SetWaitFormCaption("Procedure Kirim.....")
-
-            Dim SQL As String = ""
-
-            SQL = ""
-            SQL &= "{"
-            SQL &= "  ""resourceType"": ""Procedure"","
-            SQL &= "  ""status"": ""completed"","
-            SQL &= "  ""category"": {"
-            SQL &= "    ""coding"": ["
-            SQL &= "      {"
-            SQL &= "        ""system"": ""http://snomed.info/sct"","
-            SQL &= "        ""code"": ""103693007"","
-            SQL &= "        ""display"": ""Diagnostic procedure"""
-            SQL &= "      }"
-            SQL &= "    ],"
-            SQL &= "    ""text"": ""Diagnostic procedure"""
-            SQL &= "  },"
-            SQL &= "  ""code"": {"
-
-            Dim ds = oRIdentitasGrouperData.GetDataByRegisterData(Register)
-
-            If ds IsNot Nothing Then
-                BuildCodingArrayFromDataTable(ds.kodegrouper)
-            End If
-
-            'SQL &= "    ""coding"": ["
-            'SQL &= "      {"
-            'SQL &= "        ""system"": ""http://hl7.org/fhir/sid/icd-9-cm"","
-            'SQL &= "        ""code"": ""87.44"","
-            'SQL &= "        ""display"": ""Routine chest x-ray, so described"""
-            'SQL &= "      }"
-            'SQL &= "    ]"
-
-
-            SQL &= "  },"
-            SQL &= "  ""subject"": {"
-            SQL &= "    ""reference"": ""Patient/100000030009"","
-            SQL &= "    ""display"": ""Budi Santoso"""
-            SQL &= "  },"
-            SQL &= "  ""encounter"": {"
-            SQL &= "    ""reference"": ""Encounter/" & encounter & ""","
-            SQL &= "    ""display"": ""Tindakan Rontgen Dada Budi Santoso pada Selasa tanggal 14 Juni 2022"""
-            SQL &= "  },"
-            SQL &= "  ""performedPeriod"": {"
-            SQL &= "    ""start"": """ & tgl & ""","
-            SQL &= "    ""end"": """ & tgl & """"
-            SQL &= "  },"
-            SQL &= "  ""performer"": ["
-            SQL &= "    {"
-            SQL &= "      ""actor"": {"
-            SQL &= "        ""reference"": ""Practitioner/" & idDokter & ""","
-            SQL &= "        ""display"": """ & nmDokter & """"
-            SQL &= "      }"
-            SQL &= "    }"
-            SQL &= "  ],"
-            SQL &= "  ""reasonCode"": ["
-            SQL &= "    {"
-            SQL &= "      ""coding"": ["
-            SQL &= "        {"
-            SQL &= "          ""system"": ""http://hl7.org/fhir/sid/icd-10"","
-            SQL &= "          ""code"": """ & idIcd10 & ""","
-            SQL &= "          ""display"": """ & nmIcd10 & """"
-            SQL &= "        }"
-            SQL &= "      ]"
-            SQL &= "    }"
-            SQL &= "  ],"
-            SQL &= "  ""bodySite"": ["
-            SQL &= "    {"
-            SQL &= "      ""coding"": ["
-            SQL &= "        {"
-            SQL &= "          ""system"": ""http://snomed.info/sct"","
-            SQL &= "          ""code"": """ & idItemSS & ""","
-            SQL &= "          ""display"": """ & nmItemSS & """"
-            SQL &= "        }"
-            SQL &= "      ]"
-            SQL &= "    }"
-            SQL &= "  ],"
-            SQL &= "  ""note"": ["
-            SQL &= "    {"
-            SQL &= "      ""text"": """ & keterangan & """"
-            SQL &= "    }"
-            SQL &= "  ]"
-            SQL &= "}"
-
-            Dim Category As String = "Procedure"
-            Dim dsCek = oAnamnesis.GetData(Register, Category)
-
-            If dsCek Is Nothing Then
-                Dim url As String = String.Empty
-
-                If SatuSehat_Production = False Then
-                    url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1"
-                Else
-                    url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1"
-                End If
-
-                Dim respon As String = SatusehatAuth.KirimPOST(url, SatuSehat_token, SQL)
-
-                If Not String.IsNullOrEmpty(respon) Then
-                    Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
-                    If ID <> "" Then
-                        If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                            Procedure = True
-                        End If
-                    Else
-                        Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
-                        If cektoken = "duplicate" Then
-                            If fn_SaveSatuSehatAnamnesa(Category, Register, ID, SQL, Regex.Replace(respon, "^.{4}", "")) = True Then
-                                Procedure = True
-                            End If
-                        ElseIf cektoken = "invalid-access-token"
-                            Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
-
-                            SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
-
-                            Dim oToken As New Setting.clsSatuSehatKoneksiToken
-
-                            Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
-                            If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
-                                SatuSehat_Organisasi = ""
-                                SatuSehat_client_id = ""
-                                SatuSehat_client_secret = ""
-
-                                SplashScreenManager.CloseForm(False)
-
-                                MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-
-                                Exit Function
-                            Else
-                                Dim responulang As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
-
-                                Dim IDULANG As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
-
-                                If IDULANG <> "" Then
-                                    If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                        Procedure = True
-                                    End If
-                                Else
-                                    Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
-                                    If cektoken2 = "duplicate" Then
-                                        If fn_SaveSatuSehatAnamnesa(Category, Register, IDULANG, SQL, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                            Procedure = True
-                                        End If
-                                    End If
-                                End If
-                            End If
-                        Else
-                            If isPesan = True Then
-                                SplashScreenManager.CloseForm(False)
-                                MsgBox(Statement.ErrorStatement & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-                            End If
-                        End If
-                    End If
-                End If
-            Else
-                Procedure = True
-                If isPesan = True Then
-                    SplashScreenManager.CloseForm(False)
-                    MsgBox("Procedure sudah di simpan", MsgBoxStyle.Exclamation, Me.Text)
-                End If
-            End If
-
-            SplashScreenManager.CloseForm(False)
-
-        Catch oErr As Exception
-            SplashScreenManager.CloseForm(False)
-            If isPesan = True Then
-                MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        End Try
-    End Function
-    ' Fungsi helper untuk membangun array coding
-    Public Function BuildCodingArrayFromDataTable(ByVal kodegrouper As Integer) As String
-        Dim oRIdentitasGrouperData As New Grouper.clsR_Identitas_Grouper_Data
-
-        Dim sb As New System.Text.StringBuilder()
-        sb.Append("[")
-
-        Dim i As Integer = 0
-
-        For Each xloop In oRIdentitasGrouperData.GetDataDetailProsedur(kodegrouper).OrderBy(Function(x) x.seq)
-            If i > 0 Then sb.Append(",")
-
-            sb.Append("{")
-            sb.Append("""system"": """ & "http://hl7.org/fhir/sid/icd-9-cm" & """,")
-            sb.Append("""code"": """ & xloop.kdprpsedur & """,")
-            sb.Append("""display"": """ & xloop.memo & """")
-            sb.Append("}")
-
-            i += 1
-        Next
-
-        sb.Append("]")
-        Return sb.ToString()
-    End Function
-#End Region
-#End Region
-#Region "Bak"
-    Private Function IsianCPPT(ByVal isPesan As Boolean, Register As String, idpasien As String, snowmed As String, snowmeddisplay As String, idsatusehat As String) As Boolean
-        Try
-            IsianCPPT = False
-
-            SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
-
-            SplashScreenManager.Default.SetWaitFormCaption("Observation TTV Kirim.....")
-
-            Dim dsCPPT = oGrouperDataCppt.GetDataByKodePendaftaranRawatJalanDokter(Register)
-
-            If dsCPPT IsNot Nothing Then
-                Dim dsDaftar = oPendaftaran.GetData(Register)
-                If dsDaftar IsNot Nothing Then
-                    Dim KeluhanUtama As Boolean = False
-                    Dim KeluhanPenyerta As Boolean = False
-                    Dim ObservasiSistolik As Boolean = False
-                    Dim ObservasiDiastolik As Boolean = False
-                    Dim ObservasiSuhuTubuh As Boolean = False
-                    Dim ObservasiDenyutJantung As Boolean = False
-                    Dim ObservasiPernapasan As Boolean = False
-                    Dim ObservasiTingkatKesadaran As Boolean = False
-                    Dim ObservasiTinggiBadan As Boolean = False
-                    Dim ObservasiBeratBadan As Boolean = False
-                    Dim RiwayatPerjalananPenyakit As Boolean = False
-                    Dim TujuanPerawatan As Boolean = False
-                    Dim RencanaRawatJalan As Boolean = False
-
-                    For Each xloop In oAnamnesis.GetDataByRegister(Register)
-                        If xloop.CATEGORY = "KELUHAN UTAMA" Then
-                            KeluhanUtama = True
-                        End If
-                        If xloop.CATEGORY = "KELUHAN PENYERTA" Then
-                            KeluhanPenyerta = True
-                        End If
-                        If xloop.CATEGORY = "OBSERVATION - SISTOLIK" Then
-                            ObservasiSistolik = True
-                        End If
-                        If xloop.CATEGORY = "OBSERVATION - DIASTOLIK" Then
-                            ObservasiDiastolik = True
-                        End If
-                        If xloop.CATEGORY = "SUHU TUBUH" Then
-                            ObservasiSuhuTubuh = True
-                        End If
-                        If xloop.CATEGORY = "DENYUT JANTUNG" Then
-                            ObservasiDenyutJantung = True
-                        End If
-                        If xloop.CATEGORY = "PERNAPASAN" Then
-                            ObservasiPernapasan = True
-                        End If
-                        If xloop.CATEGORY = "TINGKAT KESADARAN" Then
-                            ObservasiTingkatKesadaran = True
-                        End If
-                        If xloop.CATEGORY = "TINGGI BADAN" Then
-                            ObservasiTinggiBadan = True
-                        End If
-                        If xloop.CATEGORY = "BERAT BADAN" Then
-                            ObservasiBeratBadan = True
-                        End If
-                        If xloop.CATEGORY = "RIWAYAT PERJALANAN PENYAKIT" Then
-                            RiwayatPerjalananPenyakit = True
-                        End If
-                        If xloop.CATEGORY = "TUJUAN PERAWATAN" Then
-                            TujuanPerawatan = True
-                        End If
-                        'If xloop.CATEGORY = "RENCANA RAWAT JALAN" Then
-                        '    RencanaRawatJalan = True
-                        'End If
-                    Next
-
-                    If KeluhanUtama = False Then
-                        If KirimCPPT("KELUHAN UTAMA", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, snowmed, snowmeddisplay, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.SUBJEKTIF_KELUHANUTAMA, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
-                            IsianCPPT = True
-                        Else
-                            IsianCPPT = False
-                        End If
-                    End If
-
-                    If KeluhanPenyerta = False Then
-                        For Each xloop In oGrouperDataCppt.GetDataDetailDiagnosa(dsCPPT.KDCPPT)
-                            If xloop.KATEGORI <> "Primary" Then
-                                If xloop.KDDIAGNOSA <> "" Then
-                                    Dim oDiagnosa As New Reference.clsDiagnosa
-                                    Dim dsDiagnosa = oDiagnosa.GetData(xloop.KDDIAGNOSA)
-                                    If dsDiagnosa IsNot Nothing Then
-                                        If KirimCPPT("KELUHAN PENYERTA", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, dsDiagnosa.KDDIAGNOSA, dsDiagnosa.MEMO, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.SUBJEKTIF_KELUHANUTAMA, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
-                                            IsianCPPT = True
-                                        Else
-                                            IsianCPPT = False
-                                        End If
-                                    End If
-                                End If
-                            End If
-                        Next
-                    End If
-
-                    If ObservasiSistolik = False Then
-                        If KirimCPPT("OBSERVATION - SISTOLIK", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, snowmed, snowmeddisplay, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.OBJEKTIF_SISTOLE, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
-                            IsianCPPT = True
-                        Else
-                            IsianCPPT = False
-                        End If
-                    End If
-                    If ObservasiDiastolik = False Then
-                        If KirimCPPT("OBSERVATION - DIASTOLIK", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, snowmed, snowmeddisplay, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.OBJEKTIF_DIASTOLE, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
-                            IsianCPPT = True
-                        Else
-                            IsianCPPT = False
-                        End If
-                    End If
-                    If ObservasiSuhuTubuh = False Then
-                        If KirimCPPT("SUHU TUBUH", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, snowmed, snowmeddisplay, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.OBJEKTIF_SUHU, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
-                            IsianCPPT = True
-                        Else
-                            IsianCPPT = False
-                        End If
-                    End If
-                    If ObservasiDenyutJantung = False Then
-                        If KirimCPPT("DENYUT JANTUNG", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, snowmed, snowmeddisplay, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.OBJEKTIF_HR, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
-                            IsianCPPT = True
-                        Else
-                            IsianCPPT = False
-                        End If
-                    End If
-                    If ObservasiPernapasan = False Then
-                        If KirimCPPT("PERNAPASAN", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, snowmed, snowmeddisplay, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.OBJEKTIF_RR, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
-                            IsianCPPT = True
-                        Else
-                            IsianCPPT = False
-                        End If
-                    End If
-                    If ObservasiTingkatKesadaran = False Then
-                        Dim kodetingkatkesadaran As String = ""
-                        Dim kodetingkatkesadaranname As String = ""
-
-                        If dsCPPT.OBJEKTIF_KESADARAN.Contains("Compos Mentis") Then
-                            kodetingkatkesadaran = "248234008"
-                            kodetingkatkesadaranname = "Mentally alert"
-                        End If
-                        If dsCPPT.OBJEKTIF_KESADARAN.Contains("cm") Then
-                            kodetingkatkesadaran = "248234008"
-                            kodetingkatkesadaranname = "Mentally alert"
-                        End If
-                        If dsCPPT.OBJEKTIF_KESADARAN.Contains("baik") Then
-                            kodetingkatkesadaran = "248234008"
-                            kodetingkatkesadaranname = "Mentally alert"
-                        End If
-                        If dsCPPT.OBJEKTIF_KESADARAN.Contains("Somnolen") Then
-                            kodetingkatkesadaran = ""
-                            kodetingkatkesadaranname = ""
-                        End If
-                        If dsCPPT.OBJEKTIF_KESADARAN.Contains("Sopor") Then
-                            kodetingkatkesadaran = ""
-                            kodetingkatkesadaranname = ""
-                        End If
-                        If dsCPPT.OBJEKTIF_KESADARAN.Contains("Koma") Then
-                            kodetingkatkesadaran = ""
-                            kodetingkatkesadaranname = ""
-                        End If
-                        If dsCPPT.OBJEKTIF_KESADARAN.Contains("Stupor") Then
-                            kodetingkatkesadaran = ""
-                            kodetingkatkesadaranname = ""
-                        End If
-
-                        If kodetingkatkesadaran <> "" Then
-                            If KirimCPPT("TINGKAT KESADARAN", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, kodetingkatkesadaran, kodetingkatkesadaranname, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.OBJEKTIF_RR, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
-                                IsianCPPT = True
-                            Else
-                                IsianCPPT = False
-                            End If
-                        End If
-                    End If
-
-                    If ObservasiTinggiBadan = False Then
-                        If KirimCPPT("TINGGI BADAN", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, snowmed, snowmeddisplay, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.OBJEKTIF_TINGGIBADAN, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
-                            IsianCPPT = True
-                        Else
-                            IsianCPPT = False
-                        End If
-                    End If
-                    If ObservasiBeratBadan = False Then
-                        If KirimCPPT("BERAT BADAN", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, snowmed, snowmeddisplay, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.OBJEKTIF_BERATBADAN, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
-                            IsianCPPT = True
-                        Else
-                            IsianCPPT = False
-                        End If
-                    End If
-                    If RiwayatPerjalananPenyakit = False Then
-                        If dsCPPT.OBJEKTIF_PEMERIKSAAN <> "" Then
-                            If KirimCPPT("RIWAYAT PERJALANAN PENYAKIT", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, snowmed, snowmeddisplay, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.OBJEKTIF_PEMERIKSAAN, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
-                                IsianCPPT = True
-                            Else
-                                IsianCPPT = False
-                            End If
-                        End If
-                    End If
-                    'If TujuanPerawatan = False Then
-                    '    If dsCPPT.PLANNING_ALASAN <> "" Then
-                    '        If KirimCPPT("TUJUAN PERAWATAN", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, snowmed, snowmeddisplay, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.PLANNING_ALASAN, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
-                    '            IsianCPPT = True
-                    '        Else
-                    '            IsianCPPT = False
-                    '        End If
-                    '    End If
-                    'End If
-                    'If RencanaRawatJalan = False Then
-                    '    If dsCPPT.PLANNING_ALASAN <> "" Then
-                    '        If KirimCPPT("RENCANA RAWAT JALAN", Register, dsDaftar.M_DOCTOR.M_DOCTOR_SATUSEHAT.IDSATUSEHAT, dsDaftar.M_DOCTOR.NAME_DISPLAY, idpasien, snowmed, snowmeddisplay, idsatusehat, dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00"), dsCPPT.PLANNING_ALASAN, dsCPPT.A_IDENTITASPASIEN_LIST.NAMAPASIEN) = True Then
-                    '            IsianCPPT = True
-                    '        Else
-                    '            IsianCPPT = False
-                    '        End If
-                    '    End If
-                    'End If
-                End If
-            Else
-                IsianCPPT = False
-                If isPesan = True Then
-                    SplashScreenManager.CloseForm(False)
-                    MsgBox("CPPT Belum dibuat", MsgBoxStyle.Exclamation, Me.Text)
-                End If
-            End If
-
-            SplashScreenManager.CloseForm(False)
-        Catch oErr As Exception
-            IsianCPPT = False
-            If isPesan = True Then
-                SplashScreenManager.CloseForm(False)
-                MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-            End If
-        End Try
-    End Function
-    Private Function KirimCPPT(category As String, register As String, iddoctor As String, iddoctordisplay As String, idpasien As String, snowmed As String, snowmedDisplay As String, ByVal idreg As String, tanggal1 As String, tanggal2 As String, isian As String, namapasien As String) As Boolean
-        Try
-            KirimCPPT = False
-
-            Dim jsondata As String = ""
-            Dim respon As String = ""
-
-            If category = "KELUHAN UTAMA" Then
-                jsondata = FhirBundleGenerator.CreateConditionJsonKeluhanUtama(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, isian)
-            ElseIf category = "KELUHAN PENYERTA"
-                jsondata = FhirBundleGenerator.CreateConditionJsonKeluhanPenyerta(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2)
-            ElseIf category = "OBSERVATION - SISTOLIK"
-                jsondata = FhirBundleGenerator.CreateObservationJsonSistol(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, CInt(isian))
-            ElseIf category = "OBSERVATION - DIASTOLIK"
-                jsondata = FhirBundleGenerator.CreateObservationJsonDiastol(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, CInt(isian))
-            ElseIf category = "SUHU TUBUH"
-                jsondata = FhirBundleGenerator.CreateObservationJsonSuhuTubuh(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, CInt(isian.Replace(",", ".")))
-            ElseIf category = "DENYUT JANTUNG"
-                jsondata = FhirBundleGenerator.CreateObservationJsonDenyutJantung(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, CInt(isian.Replace(",", ".")))
-            ElseIf category = "PERNAPASAN"
-                jsondata = FhirBundleGenerator.CreateObservationJsonPernapasan(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, CInt(isian.Replace(",", ".")))
-            ElseIf category = "TINGKAT KESADARAN"
-                jsondata = FhirBundleGenerator.CreateObservationJsonTingkatKesadaran(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, CInt(isian.Replace(",", ".")))
-            ElseIf category = "TINGGI BADAN"
-                jsondata = FhirBundleGenerator.CreateObservationJsonTinggiBadan(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, CInt(isian.Replace(",", ".")))
-            ElseIf category = "BERAT BADAN"
-                jsondata = FhirBundleGenerator.CreateObservationJsonBeratBadan(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, CInt(isian.Replace(",", ".")))
-            ElseIf category = "RIWAYAT PERJALANAN PENYAKIT"
-                jsondata = FhirBundleGenerator.BuildClinicalImpressionJsonAnonymous(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, isian)
-                'ElseIf category = "TUJUAN PERAWATAN"
-                'jsondata = FhirBundleGenerator.D(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, isian)
-                'ElseIf category = "RENCANA RAWAT JALAN"
-                'jsondata = FhirBundleGenerator.D(idpasien, namapasien, idreg, iddoctor, iddoctordisplay, snowmed, snowmedDisplay, tanggal1, tanggal2, isian)
-            End If
-
-            If jsondata = "" Then
-                Exit Function
-            End If
-
-            respon = kirimSatuSehat(category, jsondata)
-
-            If Not String.IsNullOrEmpty(respon) Then
-                If Not respon.Contains("Exception") Then
-                    If respon.Contains("200") Or respon.Contains("201") Then
-                        Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
-                        If ID <> "" Then
-                            If fn_SaveSatuSehatAnamnesa(category, register, ID, jsondata, Regex.Replace(respon, "^.{4}", "")) = True Then
-                                KirimCPPT = True
-                            End If
-                        Else
-                            Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
-                            If cektoken = "duplicate" Then
-                                If fn_SaveSatuSehatAnamnesa(category, register, ID, jsondata, Regex.Replace(respon, "^.{4}", "")) = True Then
-                                    KirimCPPT = True
-                                End If
-                            End If
-                        End If
-                    Else
-                        Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
-                        If cektoken = "invalid-access-token" Then
-                            Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
-
-                            SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
-
-                            Dim oToken As New Setting.clsSatuSehatKoneksiToken
-
-                            Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
-
-                            If dsToken IsNot Nothing Then
-                                If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
-                                    SatuSehat_Organisasi = ""
-                                    SatuSehat_client_id = ""
-                                    SatuSehat_client_secret = ""
-
-                                    MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-
-                                    Exit Function
-                                Else
-                                    Dim responulang As String = kirimSatuSehat(category, jsondata)
-
-                                    Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
-
-                                    If ID <> "" Then
-                                        If fn_SaveSatuSehatAnamnesa(category, register, ID, jsondata, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                            KirimCPPT = True
-                                        End If
-                                    Else
-                                        Dim cektoken2 As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "code")
-                                        If cektoken2 = "duplicate" Then
-                                            If fn_SaveSatuSehatAnamnesa(category, register, ID, jsondata, Regex.Replace(responulang, "^.{4}", "")) = True Then
-                                                KirimCPPT = True
-                                            End If
-                                        End If
-                                    End If
-                                End If
-                            Else
-                                SatuSehat_Organisasi = ""
-                                SatuSehat_client_id = ""
-                                SatuSehat_client_secret = ""
-
-                                MsgBox("✗ Token Database Kosong, Silahkan Add Terlebih Dahulu di menu Setting!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-
-                                Exit Function
-                            End If
-                        ElseIf cektoken = "duplicate"
-                            If fn_SaveSatuSehatAnamnesa(category, register, "", jsondata, Regex.Replace(respon, "^.{4}", "")) = True Then
-                                KirimCPPT = True
-                            End If
-                        End If
-                    End If
-                End If
-            End If
-        Catch oErr As Exception
-            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-        End Try
-    End Function
-
 #End Region
 End Class

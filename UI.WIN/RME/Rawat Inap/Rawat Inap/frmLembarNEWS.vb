@@ -623,7 +623,12 @@ Public Class frmLembarNEWS
                     .KODE = ""
                 End Try
 
-                .KET = ""
+
+                Try
+                    .KET = oS_DIGITAL_LEMBARNEWS.GetData(txCODE.Text, sKode).KET
+                Catch ex As Exception
+                    .KET = ""
+                End Try
 
                 .KDUSER = sPERAWAT
                 .KDUSER_SIGNATURE = sUserID
@@ -669,7 +674,7 @@ Public Class frmLembarNEWS
                 End Try
             ElseIf oFormMode = FORM_MODE.FORM_MODE_EDIT Then
                 Try
-                    fn_Save = oS_DIGITAL_LEMBARNEWS.UpdateData(txCODE.Text,sKode, ds, arrDetail)
+                    fn_Save = oS_DIGITAL_LEMBARNEWS.UpdateData(txCODE.Text, sKode, ds, arrDetail)
                 Catch ex As Exception
                     MsgBox("Simpan Data : " & vbCrLf & ex.Message, MsgBoxStyle.Exclamation, Me.Text)
                 End Try
@@ -800,7 +805,7 @@ Public Class frmLembarNEWS
 
             grdKDUSER_1.Focus()
             grvNEWS.Focus()
-            
+
         Catch oErr As Exception
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
         End Try

@@ -58,9 +58,9 @@ Public Class frmDokumenMasterList
         Try
             Me.Text = "Dokumen Master"
 
-            'grv.Columns("MEMO").Caption = DokumenMaster.MEMO
-            'grv.Columns("ISACTIVE").Caption = DokumenMaster.ISACTIVE
-            'grv.Columns("ISDEFAULT").Caption = DokumenMaster.ISDEFAULT
+            grv.Columns("KDDKUMEN").Caption = "Nama Dokumen"
+            grv.Columns("ISACTIVE").Caption = "Tanpa Logo?"
+            grv.Columns("ISDEFAULT").Caption = "Muncul di Klaim?"
 
             ColumnChooserToolStripMenuItem.Text = Caption.ColumnChooser
         Catch oErr As Exception
@@ -70,7 +70,7 @@ Public Class frmDokumenMasterList
     Private Sub fn_LoadData()
         Try
             Dim ds = From x In oDokumenMaster.GetData
-                     Select x.KDDKUMEN, x.ISACTIVE
+                     Select x.KDDKUMEN, x.ISACTIVE, x.ISDEFAULT
 
             grd.DataSource = ds.ToList
 

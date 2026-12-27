@@ -410,6 +410,7 @@ Public Class frmDepartment
 
                                 If SatuSehat_Organisasi <> "" Then
                                     Dim jsondata As String = BuildLocationJSON(txtNAME_DISPLAY.Text, txtMEMO.Text, txtPHONE.Text, txtWEBSITE.Text, txtEMAIL.Text, txtOrganization.Text, txtlongitude.Text, txtlatitude2.Text)
+                                    Dim SatuSehat_token As String = frmReportKirimRMEBPJS.GetTokenAccessUpdate()
 
                                     Dim respon As String = SatusehatAuth.LocationCreatePoliRuang(SatuSehat_Production, SatuSehat_token, jsondata)
 
@@ -842,6 +843,8 @@ Public Class frmDepartment
         Try
             If TextEdit1.Text <> "" Then
                 If SatuSehat_Organisasi <> "" Then
+                    Dim SatuSehat_token As String = frmReportKirimRMEBPJS.GetTokenAccessUpdate()
+
                     Dim respon As String = SatusehatAuth.LocationSearchbyName(SatuSehat_Production, SatuSehat_token, TextEdit1.Text)
 
                     If Not String.IsNullOrEmpty(respon) Then
@@ -866,6 +869,8 @@ Public Class frmDepartment
         Try
             If TextEdit1.Text <> "" Then
                 If SatuSehat_Organisasi <> "" Then
+                    Dim SatuSehat_token As String = frmReportKirimRMEBPJS.GetTokenAccessUpdate()
+
                     Dim respon As String = SatusehatAuth.LocationSearchbyOrgID(SatuSehat_Production, SatuSehat_token, TextEdit1.Text)
 
                     If Not String.IsNullOrEmpty(respon) Then
@@ -890,6 +895,8 @@ Public Class frmDepartment
         Try
             If TextEdit1.Text <> "" Then
                 If SatuSehat_Organisasi <> "" Then
+                    Dim SatuSehat_token As String = frmReportKirimRMEBPJS.GetTokenAccessUpdate()
+
                     Dim respon As String = SatusehatAuth.OrganizationSearchbyName(SatuSehat_Production, SatuSehat_token, TextEdit1.Text)
 
                     If Not String.IsNullOrEmpty(respon) Then
@@ -914,6 +921,8 @@ Public Class frmDepartment
         Try
             If TextEdit1.Text <> "" Then
                 If SatuSehat_Organisasi <> "" Then
+                    Dim SatuSehat_token As String = frmReportKirimRMEBPJS.GetTokenAccessUpdate()
+
                     Dim respon As String = SatusehatAuth.OrganizationByID(SatuSehat_Production, SatuSehat_token, TextEdit1.Text)
 
                     If Not String.IsNullOrEmpty(respon) Then
@@ -1003,6 +1012,8 @@ Public Class frmDepartment
                     End If
 
                     Dim jsondata As String = SatusehatAuth.BuildOrganizationJSON(SatuSehat_Organisasi, sCompany, TextEdit1.Text, txtPHONE.Text, txtEMAIL.Text, txtWEBSITE.Text, txtBILL_STREET.Text, txtBILL_CITY.Text, txtBILL_ZIP.Text, txtKDPROPINSI.Text, txtKDKABUPATEN.Text, txtKDKECAMATAN.Text, txtKDKELURAHAN.Text)
+
+                    Dim SatuSehat_token As String = frmReportKirimRMEBPJS.GetTokenAccessUpdate()
 
                     Dim respon As String = SatusehatAuth.OrganizationCreatePoliOrg(SatuSehat_Production, SatuSehat_token, jsondata)
 

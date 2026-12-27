@@ -21,7 +21,7 @@ Partial Class frmKecamatan
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
         Me.layoutControl = New DevExpress.XtraLayout.LayoutControl()
-        Me.txtVCLAIM_KODE = New DevExpress.XtraEditors.TextEdit()
+        Me.txtKDSATUSEHAT_PARENT = New DevExpress.XtraEditors.TextEdit()
         Me.barManager = New DevExpress.XtraBars.BarManager(Me.components)
         Me.barTop = New DevExpress.XtraBars.Bar()
         Me.btnSaveNew = New DevExpress.XtraBars.BarButtonItem()
@@ -33,6 +33,13 @@ Partial Class frmKecamatan
         Me.barDockControlRight = New DevExpress.XtraBars.BarDockControl()
         Me.progressBarSave = New DevExpress.XtraEditors.Repository.RepositoryItemMarqueeProgressBar()
         Me.progressSave = New DevExpress.XtraEditors.Repository.RepositoryItemMarqueeProgressBar()
+        Me.SimpleButton2 = New DevExpress.XtraEditors.SimpleButton()
+        Me.txtKDSATUSEHAT = New DevExpress.XtraEditors.TextEdit()
+        Me.SimpleButton1 = New DevExpress.XtraEditors.SimpleButton()
+        Me.grdKDSATUSEHAT = New DevExpress.XtraEditors.GridLookUpEdit()
+        Me.grvKDSATUSEHAT = New DevExpress.XtraGrid.Views.Grid.GridView()
+        Me.txtKDKECAMATAN = New DevExpress.XtraEditors.TextEdit()
+        Me.txtVCLAIM_KODE = New DevExpress.XtraEditors.TextEdit()
         Me.grdKECAMATAN = New DevExpress.XtraEditors.GridLookUpEdit()
         Me.GridView9 = New DevExpress.XtraGrid.Views.Grid.GridView()
         Me.grdKDKABUPATEN = New DevExpress.XtraEditors.GridLookUpEdit()
@@ -46,17 +53,30 @@ Partial Class frmKecamatan
         Me.lMEMO = New DevExpress.XtraLayout.LayoutControlItem()
         Me.LayoutControlItem1 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.LayoutControlItem2 = New DevExpress.XtraLayout.LayoutControlItem()
-        Me.lKABUPATEN = New DevExpress.XtraLayout.LayoutControlItem()
-        Me.LayoutControlItem3 = New DevExpress.XtraLayout.LayoutControlItem()
-        Me.lVCLAIM_KODE = New DevExpress.XtraLayout.LayoutControlItem()
-        Me.txtKDKECAMATAN = New DevExpress.XtraEditors.TextEdit()
         Me.LayoutControlItem4 = New DevExpress.XtraLayout.LayoutControlItem()
+        Me.lKABUPATEN = New DevExpress.XtraLayout.LayoutControlItem()
+        Me.lVCLAIM_KODE = New DevExpress.XtraLayout.LayoutControlItem()
+        Me.LayoutControlGroup2 = New DevExpress.XtraLayout.LayoutControlGroup()
+        Me.LayoutControlItem3 = New DevExpress.XtraLayout.LayoutControlItem()
+        Me.LayoutControlItem7 = New DevExpress.XtraLayout.LayoutControlItem()
+        Me.LayoutControlGroup3 = New DevExpress.XtraLayout.LayoutControlGroup()
+        Me.LayoutControlItem5 = New DevExpress.XtraLayout.LayoutControlItem()
+        Me.LayoutControlItem6 = New DevExpress.XtraLayout.LayoutControlItem()
+        Me.LayoutControlItem8 = New DevExpress.XtraLayout.LayoutControlItem()
+        Me.LayoutControlItem9 = New DevExpress.XtraLayout.LayoutControlItem()
+        Me.SimpleButton3 = New DevExpress.XtraEditors.SimpleButton()
+        Me.LayoutControlItem10 = New DevExpress.XtraLayout.LayoutControlItem()
         CType(Me.layoutControl, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.layoutControl.SuspendLayout()
-        CType(Me.txtVCLAIM_KODE.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtKDSATUSEHAT_PARENT.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.barManager, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.progressBarSave, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.progressSave, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtKDSATUSEHAT.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.grdKDSATUSEHAT.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.grvKDSATUSEHAT, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtKDKECAMATAN.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtVCLAIM_KODE.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.grdKECAMATAN.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.GridView9, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.grdKDKABUPATEN.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -68,15 +88,28 @@ Partial Class frmKecamatan
         CType(Me.lMEMO, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.LayoutControlItem1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.LayoutControlItem2, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.lKABUPATEN, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.lVCLAIM_KODE, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtKDKECAMATAN.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.LayoutControlItem4, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.lKABUPATEN, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.lVCLAIM_KODE, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.LayoutControlGroup2, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.LayoutControlItem7, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.LayoutControlGroup3, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.LayoutControlItem5, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.LayoutControlItem6, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.LayoutControlItem8, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.LayoutControlItem9, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.LayoutControlItem10, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'layoutControl
         '
+        Me.layoutControl.Controls.Add(Me.SimpleButton3)
+        Me.layoutControl.Controls.Add(Me.txtKDSATUSEHAT_PARENT)
+        Me.layoutControl.Controls.Add(Me.SimpleButton2)
+        Me.layoutControl.Controls.Add(Me.txtKDSATUSEHAT)
+        Me.layoutControl.Controls.Add(Me.SimpleButton1)
+        Me.layoutControl.Controls.Add(Me.grdKDSATUSEHAT)
         Me.layoutControl.Controls.Add(Me.txtKDKECAMATAN)
         Me.layoutControl.Controls.Add(Me.txtVCLAIM_KODE)
         Me.layoutControl.Controls.Add(Me.grdKECAMATAN)
@@ -93,14 +126,14 @@ Partial Class frmKecamatan
         Me.layoutControl.TabIndex = 0
         Me.layoutControl.Text = "LayoutControl1"
         '
-        'txtVCLAIM_KODE
+        'txtKDSATUSEHAT_PARENT
         '
-        Me.txtVCLAIM_KODE.Location = New System.Drawing.Point(117, 60)
-        Me.txtVCLAIM_KODE.MenuManager = Me.barManager
-        Me.txtVCLAIM_KODE.Name = "txtVCLAIM_KODE"
-        Me.txtVCLAIM_KODE.Size = New System.Drawing.Size(369, 20)
-        Me.txtVCLAIM_KODE.StyleController = Me.layoutControl
-        Me.txtVCLAIM_KODE.TabIndex = 50
+        Me.txtKDSATUSEHAT_PARENT.Location = New System.Drawing.Point(137, 246)
+        Me.txtKDSATUSEHAT_PARENT.MenuManager = Me.barManager
+        Me.txtKDSATUSEHAT_PARENT.Name = "txtKDSATUSEHAT_PARENT"
+        Me.txtKDSATUSEHAT_PARENT.Size = New System.Drawing.Size(375, 20)
+        Me.txtKDSATUSEHAT_PARENT.StyleController = Me.layoutControl
+        Me.txtKDSATUSEHAT_PARENT.TabIndex = 51
         '
         'barManager
         '
@@ -184,17 +217,84 @@ Partial Class frmKecamatan
         Me.progressSave.Name = "progressSave"
         Me.progressSave.Paused = True
         '
+        'SimpleButton2
+        '
+        Me.SimpleButton2.Location = New System.Drawing.Point(374, 68)
+        Me.SimpleButton2.Name = "SimpleButton2"
+        Me.SimpleButton2.Size = New System.Drawing.Size(126, 22)
+        Me.SimpleButton2.StyleController = Me.layoutControl
+        Me.SimpleButton2.TabIndex = 53
+        Me.SimpleButton2.Text = "Reload Data BPJS"
+        '
+        'txtKDSATUSEHAT
+        '
+        Me.txtKDSATUSEHAT.Location = New System.Drawing.Point(137, 222)
+        Me.txtKDSATUSEHAT.MenuManager = Me.barManager
+        Me.txtKDSATUSEHAT.Name = "txtKDSATUSEHAT"
+        Me.txtKDSATUSEHAT.Size = New System.Drawing.Size(375, 20)
+        Me.txtKDSATUSEHAT.StyleController = Me.layoutControl
+        Me.txtKDSATUSEHAT.TabIndex = 52
+        '
+        'SimpleButton1
+        '
+        Me.SimpleButton1.Location = New System.Drawing.Point(374, 136)
+        Me.SimpleButton1.Name = "SimpleButton1"
+        Me.SimpleButton1.Size = New System.Drawing.Size(126, 22)
+        Me.SimpleButton1.StyleController = Me.layoutControl
+        Me.SimpleButton1.TabIndex = 52
+        Me.SimpleButton1.Text = "Reload Data Satu Sehat"
+        '
+        'grdKDSATUSEHAT
+        '
+        Me.grdKDSATUSEHAT.EnterMoveNextControl = True
+        Me.grdKDSATUSEHAT.Location = New System.Drawing.Point(149, 136)
+        Me.grdKDSATUSEHAT.MenuManager = Me.barManager
+        Me.grdKDSATUSEHAT.Name = "grdKDSATUSEHAT"
+        Me.grdKDSATUSEHAT.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
+        Me.grdKDSATUSEHAT.Properties.NullText = ""
+        Me.grdKDSATUSEHAT.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
+        Me.grdKDSATUSEHAT.Properties.View = Me.grvKDSATUSEHAT
+        Me.grdKDSATUSEHAT.Size = New System.Drawing.Size(221, 20)
+        Me.grdKDSATUSEHAT.StyleController = Me.layoutControl
+        Me.grdKDSATUSEHAT.TabIndex = 46
+        '
+        'grvKDSATUSEHAT
+        '
+        Me.grvKDSATUSEHAT.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
+        Me.grvKDSATUSEHAT.Name = "grvKDSATUSEHAT"
+        Me.grvKDSATUSEHAT.OptionsSelection.EnableAppearanceFocusedCell = False
+        Me.grvKDSATUSEHAT.OptionsView.ShowAutoFilterRow = True
+        Me.grvKDSATUSEHAT.OptionsView.ShowGroupPanel = False
+        '
+        'txtKDKECAMATAN
+        '
+        Me.txtKDKECAMATAN.Location = New System.Drawing.Point(137, 174)
+        Me.txtKDKECAMATAN.MenuManager = Me.barManager
+        Me.txtKDKECAMATAN.Name = "txtKDKECAMATAN"
+        Me.txtKDKECAMATAN.Size = New System.Drawing.Size(375, 20)
+        Me.txtKDKECAMATAN.StyleController = Me.layoutControl
+        Me.txtKDKECAMATAN.TabIndex = 51
+        '
+        'txtVCLAIM_KODE
+        '
+        Me.txtVCLAIM_KODE.Location = New System.Drawing.Point(137, 198)
+        Me.txtVCLAIM_KODE.MenuManager = Me.barManager
+        Me.txtVCLAIM_KODE.Name = "txtVCLAIM_KODE"
+        Me.txtVCLAIM_KODE.Size = New System.Drawing.Size(375, 20)
+        Me.txtVCLAIM_KODE.StyleController = Me.layoutControl
+        Me.txtVCLAIM_KODE.TabIndex = 50
+        '
         'grdKECAMATAN
         '
         Me.grdKECAMATAN.EnterMoveNextControl = True
-        Me.grdKECAMATAN.Location = New System.Drawing.Point(279, 36)
+        Me.grdKECAMATAN.Location = New System.Drawing.Point(149, 68)
         Me.grdKECAMATAN.MenuManager = Me.barManager
         Me.grdKECAMATAN.Name = "grdKECAMATAN"
         Me.grdKECAMATAN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKECAMATAN.Properties.NullText = ""
         Me.grdKECAMATAN.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdKECAMATAN.Properties.View = Me.GridView9
-        Me.grdKECAMATAN.Size = New System.Drawing.Size(207, 20)
+        Me.grdKECAMATAN.Size = New System.Drawing.Size(221, 20)
         Me.grdKECAMATAN.StyleController = Me.layoutControl
         Me.grdKECAMATAN.TabIndex = 45
         '
@@ -210,14 +310,14 @@ Partial Class frmKecamatan
         '
         Me.grdKDKABUPATEN.EditValue = ""
         Me.grdKDKABUPATEN.EnterMoveNextControl = True
-        Me.grdKDKABUPATEN.Location = New System.Drawing.Point(117, 36)
+        Me.grdKDKABUPATEN.Location = New System.Drawing.Point(137, 12)
         Me.grdKDKABUPATEN.MenuManager = Me.barManager
         Me.grdKDKABUPATEN.Name = "grdKDKABUPATEN"
         Me.grdKDKABUPATEN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDKABUPATEN.Properties.NullText = ""
         Me.grdKDKABUPATEN.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdKDKABUPATEN.Properties.View = Me.GridView4
-        Me.grdKDKABUPATEN.Size = New System.Drawing.Size(158, 20)
+        Me.grdKDKABUPATEN.Size = New System.Drawing.Size(270, 20)
         Me.grdKDKABUPATEN.StyleController = Me.layoutControl
         Me.grdKDKABUPATEN.TabIndex = 24
         '
@@ -249,11 +349,11 @@ Partial Class frmKecamatan
         'chkISDEFAULT
         '
         Me.chkISDEFAULT.EnterMoveNextControl = True
-        Me.chkISDEFAULT.Location = New System.Drawing.Point(490, 35)
+        Me.chkISDEFAULT.Location = New System.Drawing.Point(516, 35)
         Me.chkISDEFAULT.MenuManager = Me.barManager
         Me.chkISDEFAULT.Name = "chkISDEFAULT"
         Me.chkISDEFAULT.Properties.Caption = "Default?"
-        Me.chkISDEFAULT.Size = New System.Drawing.Size(88, 19)
+        Me.chkISDEFAULT.Size = New System.Drawing.Size(62, 19)
         Me.chkISDEFAULT.StyleController = Me.layoutControl
         Me.chkISDEFAULT.TabIndex = 15
         Me.chkISDEFAULT.TabStop = False
@@ -261,12 +361,12 @@ Partial Class frmKecamatan
         'chkISACTIVE
         '
         Me.chkISACTIVE.EnterMoveNextControl = True
-        Me.chkISACTIVE.Location = New System.Drawing.Point(490, 12)
+        Me.chkISACTIVE.Location = New System.Drawing.Point(516, 12)
         Me.chkISACTIVE.MenuManager = Me.barManager
         Me.chkISACTIVE.Name = "chkISACTIVE"
         Me.chkISACTIVE.Properties.Caption = "Active?"
         Me.chkISACTIVE.Properties.NullStyle = DevExpress.XtraEditors.Controls.StyleIndeterminate.Unchecked
-        Me.chkISACTIVE.Size = New System.Drawing.Size(88, 19)
+        Me.chkISACTIVE.Size = New System.Drawing.Size(62, 19)
         Me.chkISACTIVE.StyleController = Me.layoutControl
         Me.chkISACTIVE.TabIndex = 14
         Me.chkISACTIVE.TabStop = False
@@ -274,9 +374,9 @@ Partial Class frmKecamatan
         'txtMEMO
         '
         Me.txtMEMO.EditValue = ""
-        Me.txtMEMO.Location = New System.Drawing.Point(117, 84)
+        Me.txtMEMO.Location = New System.Drawing.Point(137, 270)
         Me.txtMEMO.Name = "txtMEMO"
-        Me.txtMEMO.Size = New System.Drawing.Size(369, 305)
+        Me.txtMEMO.Size = New System.Drawing.Size(375, 119)
         Me.txtMEMO.StyleController = Me.layoutControl
         Me.txtMEMO.TabIndex = 9
         '
@@ -285,7 +385,7 @@ Partial Class frmKecamatan
         Me.LayoutControlGroup1.CustomizationFormText = "LayoutControlGroup1"
         Me.LayoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
         Me.LayoutControlGroup1.GroupBordersVisible = False
-        Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.lMEMO, Me.LayoutControlItem1, Me.LayoutControlItem2, Me.lKABUPATEN, Me.LayoutControlItem3, Me.lVCLAIM_KODE, Me.LayoutControlItem4})
+        Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.lMEMO, Me.LayoutControlItem1, Me.LayoutControlItem2, Me.LayoutControlItem4, Me.lKABUPATEN, Me.lVCLAIM_KODE, Me.LayoutControlGroup2, Me.LayoutControlGroup3, Me.LayoutControlItem8, Me.LayoutControlItem9, Me.LayoutControlItem10})
         Me.LayoutControlGroup1.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup1.Name = "LayoutControlGroup1"
         Me.LayoutControlGroup1.Size = New System.Drawing.Size(590, 401)
@@ -298,21 +398,21 @@ Partial Class frmKecamatan
         Me.lMEMO.AppearanceItemCaption.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Top
         Me.lMEMO.Control = Me.txtMEMO
         Me.lMEMO.CustomizationFormText = "Display Name * :"
-        Me.lMEMO.Location = New System.Drawing.Point(0, 72)
+        Me.lMEMO.Location = New System.Drawing.Point(0, 258)
         Me.lMEMO.Name = "lMEMO"
-        Me.lMEMO.Size = New System.Drawing.Size(478, 309)
+        Me.lMEMO.Size = New System.Drawing.Size(504, 123)
         Me.lMEMO.Text = "Description * :"
         Me.lMEMO.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
-        Me.lMEMO.TextSize = New System.Drawing.Size(100, 20)
+        Me.lMEMO.TextSize = New System.Drawing.Size(120, 20)
         Me.lMEMO.TextToControlDistance = 5
         '
         'LayoutControlItem1
         '
         Me.LayoutControlItem1.Control = Me.chkISACTIVE
         Me.LayoutControlItem1.CustomizationFormText = "LayoutControlItem1"
-        Me.LayoutControlItem1.Location = New System.Drawing.Point(478, 0)
+        Me.LayoutControlItem1.Location = New System.Drawing.Point(504, 0)
         Me.LayoutControlItem1.Name = "LayoutControlItem1"
-        Me.LayoutControlItem1.Size = New System.Drawing.Size(92, 23)
+        Me.LayoutControlItem1.Size = New System.Drawing.Size(66, 23)
         Me.LayoutControlItem1.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem1.TextVisible = False
         '
@@ -320,66 +420,152 @@ Partial Class frmKecamatan
         '
         Me.LayoutControlItem2.Control = Me.chkISDEFAULT
         Me.LayoutControlItem2.CustomizationFormText = "LayoutControlItem2"
-        Me.LayoutControlItem2.Location = New System.Drawing.Point(478, 23)
+        Me.LayoutControlItem2.Location = New System.Drawing.Point(504, 23)
         Me.LayoutControlItem2.Name = "LayoutControlItem2"
-        Me.LayoutControlItem2.Size = New System.Drawing.Size(92, 358)
+        Me.LayoutControlItem2.Size = New System.Drawing.Size(66, 358)
         Me.LayoutControlItem2.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem2.TextVisible = False
-        '
-        'lKABUPATEN
-        '
-        Me.lKABUPATEN.AppearanceItemCaption.Options.UseTextOptions = True
-        Me.lKABUPATEN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
-        Me.lKABUPATEN.Control = Me.grdKDKABUPATEN
-        Me.lKABUPATEN.Location = New System.Drawing.Point(0, 24)
-        Me.lKABUPATEN.Name = "lKABUPATEN"
-        Me.lKABUPATEN.Size = New System.Drawing.Size(267, 24)
-        Me.lKABUPATEN.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
-        Me.lKABUPATEN.TextSize = New System.Drawing.Size(100, 20)
-        Me.lKABUPATEN.TextToControlDistance = 5
-        '
-        'LayoutControlItem3
-        '
-        Me.LayoutControlItem3.Control = Me.grdKECAMATAN
-        Me.LayoutControlItem3.Location = New System.Drawing.Point(267, 24)
-        Me.LayoutControlItem3.Name = "LayoutControlItem3"
-        Me.LayoutControlItem3.Size = New System.Drawing.Size(211, 24)
-        Me.LayoutControlItem3.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem3.TextVisible = False
-        '
-        'lVCLAIM_KODE
-        '
-        Me.lVCLAIM_KODE.AppearanceItemCaption.Options.UseTextOptions = True
-        Me.lVCLAIM_KODE.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
-        Me.lVCLAIM_KODE.Control = Me.txtVCLAIM_KODE
-        Me.lVCLAIM_KODE.Location = New System.Drawing.Point(0, 48)
-        Me.lVCLAIM_KODE.Name = "lVCLAIM_KODE"
-        Me.lVCLAIM_KODE.Size = New System.Drawing.Size(478, 24)
-        Me.lVCLAIM_KODE.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
-        Me.lVCLAIM_KODE.TextSize = New System.Drawing.Size(100, 20)
-        Me.lVCLAIM_KODE.TextToControlDistance = 5
-        '
-        'txtKDKECAMATAN
-        '
-        Me.txtKDKECAMATAN.Location = New System.Drawing.Point(117, 12)
-        Me.txtKDKECAMATAN.MenuManager = Me.barManager
-        Me.txtKDKECAMATAN.Name = "txtKDKECAMATAN"
-        Me.txtKDKECAMATAN.Size = New System.Drawing.Size(369, 20)
-        Me.txtKDKECAMATAN.StyleController = Me.layoutControl
-        Me.txtKDKECAMATAN.TabIndex = 51
         '
         'LayoutControlItem4
         '
         Me.LayoutControlItem4.AppearanceItemCaption.Options.UseTextOptions = True
         Me.LayoutControlItem4.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem4.Control = Me.txtKDKECAMATAN
-        Me.LayoutControlItem4.Location = New System.Drawing.Point(0, 0)
+        Me.LayoutControlItem4.Location = New System.Drawing.Point(0, 162)
         Me.LayoutControlItem4.Name = "LayoutControlItem4"
-        Me.LayoutControlItem4.Size = New System.Drawing.Size(478, 24)
+        Me.LayoutControlItem4.Size = New System.Drawing.Size(504, 24)
         Me.LayoutControlItem4.Text = "Kode Kecamatan * :"
         Me.LayoutControlItem4.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
-        Me.LayoutControlItem4.TextSize = New System.Drawing.Size(100, 20)
+        Me.LayoutControlItem4.TextSize = New System.Drawing.Size(120, 20)
         Me.LayoutControlItem4.TextToControlDistance = 5
+        '
+        'lKABUPATEN
+        '
+        Me.lKABUPATEN.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lKABUPATEN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
+        Me.lKABUPATEN.Control = Me.grdKDKABUPATEN
+        Me.lKABUPATEN.Location = New System.Drawing.Point(0, 0)
+        Me.lKABUPATEN.Name = "lKABUPATEN"
+        Me.lKABUPATEN.Size = New System.Drawing.Size(399, 26)
+        Me.lKABUPATEN.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
+        Me.lKABUPATEN.TextSize = New System.Drawing.Size(120, 20)
+        Me.lKABUPATEN.TextToControlDistance = 5
+        '
+        'lVCLAIM_KODE
+        '
+        Me.lVCLAIM_KODE.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.lVCLAIM_KODE.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
+        Me.lVCLAIM_KODE.Control = Me.txtVCLAIM_KODE
+        Me.lVCLAIM_KODE.Location = New System.Drawing.Point(0, 186)
+        Me.lVCLAIM_KODE.Name = "lVCLAIM_KODE"
+        Me.lVCLAIM_KODE.Size = New System.Drawing.Size(504, 24)
+        Me.lVCLAIM_KODE.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
+        Me.lVCLAIM_KODE.TextSize = New System.Drawing.Size(120, 20)
+        Me.lVCLAIM_KODE.TextToControlDistance = 5
+        '
+        'LayoutControlGroup2
+        '
+        Me.LayoutControlGroup2.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem3, Me.LayoutControlItem7})
+        Me.LayoutControlGroup2.Location = New System.Drawing.Point(0, 26)
+        Me.LayoutControlGroup2.Name = "LayoutControlGroup2"
+        Me.LayoutControlGroup2.Size = New System.Drawing.Size(504, 68)
+        Me.LayoutControlGroup2.Text = "Filter BPJS"
+        '
+        'LayoutControlItem3
+        '
+        Me.LayoutControlItem3.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem3.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
+        Me.LayoutControlItem3.Control = Me.grdKECAMATAN
+        Me.LayoutControlItem3.Location = New System.Drawing.Point(0, 0)
+        Me.LayoutControlItem3.Name = "LayoutControlItem3"
+        Me.LayoutControlItem3.Size = New System.Drawing.Size(350, 26)
+        Me.LayoutControlItem3.Text = "Data BPJS :"
+        Me.LayoutControlItem3.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
+        Me.LayoutControlItem3.TextSize = New System.Drawing.Size(120, 0)
+        Me.LayoutControlItem3.TextToControlDistance = 5
+        '
+        'LayoutControlItem7
+        '
+        Me.LayoutControlItem7.Control = Me.SimpleButton2
+        Me.LayoutControlItem7.Location = New System.Drawing.Point(350, 0)
+        Me.LayoutControlItem7.Name = "LayoutControlItem7"
+        Me.LayoutControlItem7.Size = New System.Drawing.Size(130, 26)
+        Me.LayoutControlItem7.TextSize = New System.Drawing.Size(0, 0)
+        Me.LayoutControlItem7.TextVisible = False
+        '
+        'LayoutControlGroup3
+        '
+        Me.LayoutControlGroup3.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem5, Me.LayoutControlItem6})
+        Me.LayoutControlGroup3.Location = New System.Drawing.Point(0, 94)
+        Me.LayoutControlGroup3.Name = "LayoutControlGroup3"
+        Me.LayoutControlGroup3.Size = New System.Drawing.Size(504, 68)
+        Me.LayoutControlGroup3.Text = "Filter Satu Sehat"
+        '
+        'LayoutControlItem5
+        '
+        Me.LayoutControlItem5.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem5.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
+        Me.LayoutControlItem5.Control = Me.grdKDSATUSEHAT
+        Me.LayoutControlItem5.Location = New System.Drawing.Point(0, 0)
+        Me.LayoutControlItem5.Name = "LayoutControlItem5"
+        Me.LayoutControlItem5.Size = New System.Drawing.Size(350, 26)
+        Me.LayoutControlItem5.Text = "Data Satu Sehat :"
+        Me.LayoutControlItem5.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
+        Me.LayoutControlItem5.TextSize = New System.Drawing.Size(120, 20)
+        Me.LayoutControlItem5.TextToControlDistance = 5
+        '
+        'LayoutControlItem6
+        '
+        Me.LayoutControlItem6.Control = Me.SimpleButton1
+        Me.LayoutControlItem6.Location = New System.Drawing.Point(350, 0)
+        Me.LayoutControlItem6.Name = "LayoutControlItem6"
+        Me.LayoutControlItem6.Size = New System.Drawing.Size(130, 26)
+        Me.LayoutControlItem6.TextSize = New System.Drawing.Size(0, 0)
+        Me.LayoutControlItem6.TextVisible = False
+        '
+        'LayoutControlItem8
+        '
+        Me.LayoutControlItem8.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem8.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
+        Me.LayoutControlItem8.Control = Me.txtKDSATUSEHAT
+        Me.LayoutControlItem8.Location = New System.Drawing.Point(0, 210)
+        Me.LayoutControlItem8.Name = "LayoutControlItem8"
+        Me.LayoutControlItem8.Size = New System.Drawing.Size(504, 24)
+        Me.LayoutControlItem8.Text = "Kode Satu Sehat :"
+        Me.LayoutControlItem8.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
+        Me.LayoutControlItem8.TextSize = New System.Drawing.Size(120, 20)
+        Me.LayoutControlItem8.TextToControlDistance = 5
+        '
+        'LayoutControlItem9
+        '
+        Me.LayoutControlItem9.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem9.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
+        Me.LayoutControlItem9.Control = Me.txtKDSATUSEHAT_PARENT
+        Me.LayoutControlItem9.Location = New System.Drawing.Point(0, 234)
+        Me.LayoutControlItem9.Name = "LayoutControlItem9"
+        Me.LayoutControlItem9.Size = New System.Drawing.Size(504, 24)
+        Me.LayoutControlItem9.Text = "Parent Kode :"
+        Me.LayoutControlItem9.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
+        Me.LayoutControlItem9.TextSize = New System.Drawing.Size(120, 20)
+        Me.LayoutControlItem9.TextToControlDistance = 5
+        '
+        'SimpleButton3
+        '
+        Me.SimpleButton3.Location = New System.Drawing.Point(411, 12)
+        Me.SimpleButton3.Name = "SimpleButton3"
+        Me.SimpleButton3.Size = New System.Drawing.Size(101, 22)
+        Me.SimpleButton3.StyleController = Me.layoutControl
+        Me.SimpleButton3.TabIndex = 54
+        Me.SimpleButton3.Text = "Update Kabupaten"
+        '
+        'LayoutControlItem10
+        '
+        Me.LayoutControlItem10.Control = Me.SimpleButton3
+        Me.LayoutControlItem10.Location = New System.Drawing.Point(399, 0)
+        Me.LayoutControlItem10.Name = "LayoutControlItem10"
+        Me.LayoutControlItem10.Size = New System.Drawing.Size(105, 26)
+        Me.LayoutControlItem10.TextSize = New System.Drawing.Size(0, 0)
+        Me.LayoutControlItem10.TextVisible = False
         '
         'frmKecamatan
         '
@@ -400,10 +586,15 @@ Partial Class frmKecamatan
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         CType(Me.layoutControl, System.ComponentModel.ISupportInitialize).EndInit()
         Me.layoutControl.ResumeLayout(False)
-        CType(Me.txtVCLAIM_KODE.Properties, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtKDSATUSEHAT_PARENT.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.barManager, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.progressBarSave, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.progressSave, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtKDSATUSEHAT.Properties, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.grdKDSATUSEHAT.Properties, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.grvKDSATUSEHAT, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtKDKECAMATAN.Properties, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtVCLAIM_KODE.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.grdKECAMATAN.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.GridView9, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.grdKDKABUPATEN.Properties, System.ComponentModel.ISupportInitialize).EndInit()
@@ -415,11 +606,18 @@ Partial Class frmKecamatan
         CType(Me.lMEMO, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.LayoutControlItem1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.LayoutControlItem2, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.lKABUPATEN, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.lVCLAIM_KODE, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtKDKECAMATAN.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.LayoutControlItem4, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.lKABUPATEN, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.lVCLAIM_KODE, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.LayoutControlGroup2, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.LayoutControlItem7, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.LayoutControlGroup3, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.LayoutControlItem5, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.LayoutControlItem6, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.LayoutControlItem8, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.LayoutControlItem9, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.LayoutControlItem10, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -455,4 +653,19 @@ Partial Class frmKecamatan
     Friend WithEvents GridColumn1 As DevExpress.XtraGrid.Columns.GridColumn
     Friend WithEvents txtKDKECAMATAN As DevExpress.XtraEditors.TextEdit
     Friend WithEvents LayoutControlItem4 As DevExpress.XtraLayout.LayoutControlItem
+    Friend WithEvents LayoutControlGroup2 As DevExpress.XtraLayout.LayoutControlGroup
+    Friend WithEvents SimpleButton2 As DevExpress.XtraEditors.SimpleButton
+    Friend WithEvents SimpleButton1 As DevExpress.XtraEditors.SimpleButton
+    Friend WithEvents grdKDSATUSEHAT As DevExpress.XtraEditors.GridLookUpEdit
+    Friend WithEvents grvKDSATUSEHAT As DevExpress.XtraGrid.Views.Grid.GridView
+    Friend WithEvents LayoutControlItem7 As DevExpress.XtraLayout.LayoutControlItem
+    Friend WithEvents LayoutControlGroup3 As DevExpress.XtraLayout.LayoutControlGroup
+    Friend WithEvents LayoutControlItem5 As DevExpress.XtraLayout.LayoutControlItem
+    Friend WithEvents LayoutControlItem6 As DevExpress.XtraLayout.LayoutControlItem
+    Friend WithEvents txtKDSATUSEHAT_PARENT As DevExpress.XtraEditors.TextEdit
+    Friend WithEvents txtKDSATUSEHAT As DevExpress.XtraEditors.TextEdit
+    Friend WithEvents LayoutControlItem8 As DevExpress.XtraLayout.LayoutControlItem
+    Friend WithEvents LayoutControlItem9 As DevExpress.XtraLayout.LayoutControlItem
+    Friend WithEvents SimpleButton3 As DevExpress.XtraEditors.SimpleButton
+    Friend WithEvents LayoutControlItem10 As DevExpress.XtraLayout.LayoutControlItem
 End Class

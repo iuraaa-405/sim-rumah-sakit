@@ -21,9 +21,7 @@ Partial Class frmPendaftaran
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
         Me.layoutControl = New DevExpress.XtraLayout.LayoutControl()
-        Me.btnKodeBookingThalasemi = New DevExpress.XtraEditors.SimpleButton()
-        Me.btnKodeBookingHD = New DevExpress.XtraEditors.SimpleButton()
-        Me.txtANTRIANPOLI = New DevExpress.XtraEditors.TextEdit()
+        Me.chkGabung = New DevExpress.XtraEditors.CheckEdit()
         Me.barManager = New DevExpress.XtraBars.BarManager(Me.components)
         Me.barTop = New DevExpress.XtraBars.Bar()
         Me.btnSaveNew = New DevExpress.XtraBars.BarButtonItem()
@@ -44,6 +42,9 @@ Partial Class frmPendaftaran
         Me.barDockControlRight = New DevExpress.XtraBars.BarDockControl()
         Me.progressBarSave = New DevExpress.XtraEditors.Repository.RepositoryItemMarqueeProgressBar()
         Me.progressSave = New DevExpress.XtraEditors.Repository.RepositoryItemMarqueeProgressBar()
+        Me.btnKodeBookingThalasemi = New DevExpress.XtraEditors.SimpleButton()
+        Me.btnKodeBookingHD = New DevExpress.XtraEditors.SimpleButton()
+        Me.txtANTRIANPOLI = New DevExpress.XtraEditors.TextEdit()
         Me.btnIcare = New DevExpress.XtraEditors.SimpleButton()
         Me.chkAntrian = New DevExpress.XtraEditors.CheckEdit()
         Me.txtKDBOOKING = New DevExpress.XtraEditors.TextEdit()
@@ -308,17 +309,19 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem44 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.LayoutControlItem45 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.EmptySpaceItem3 = New DevExpress.XtraLayout.EmptySpaceItem()
+        Me.lGabungRegister = New DevExpress.XtraLayout.LayoutControlItem()
         Me.GridColumn6 = New DevExpress.XtraGrid.Columns.GridColumn()
         Me.SimpleButton1 = New DevExpress.XtraEditors.SimpleButton()
         Me.LayoutControlItem4 = New DevExpress.XtraLayout.LayoutControlItem()
-        Me.chkGabung = New DevExpress.XtraEditors.CheckEdit()
-        Me.lGabungRegister = New DevExpress.XtraLayout.LayoutControlItem()
+        Me.btnRujukanKusus = New DevExpress.XtraEditors.SimpleButton()
+        Me.LayoutControlItem46 = New DevExpress.XtraLayout.LayoutControlItem()
         CType(Me.layoutControl, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.layoutControl.SuspendLayout()
-        CType(Me.txtANTRIANPOLI.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.chkGabung.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.barManager, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.progressBarSave, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.progressSave, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtANTRIANPOLI.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.chkAntrian.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtKDBOOKING.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.cboASESMENPELAYANAN.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -552,13 +555,14 @@ Partial Class frmPendaftaran
         CType(Me.LayoutControlItem44, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.LayoutControlItem45, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.EmptySpaceItem3, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem4, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.chkGabung.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.lGabungRegister, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.LayoutControlItem4, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.LayoutControlItem46, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'layoutControl
         '
+        Me.layoutControl.Controls.Add(Me.btnRujukanKusus)
         Me.layoutControl.Controls.Add(Me.chkGabung)
         Me.layoutControl.Controls.Add(Me.btnKodeBookingThalasemi)
         Me.layoutControl.Controls.Add(Me.btnKodeBookingHD)
@@ -616,34 +620,15 @@ Partial Class frmPendaftaran
         Me.layoutControl.TabIndex = 0
         Me.layoutControl.Text = "LayoutControl1"
         '
-        'btnKodeBookingThalasemi
+        'chkGabung
         '
-        Me.btnKodeBookingThalasemi.Location = New System.Drawing.Point(285, 12)
-        Me.btnKodeBookingThalasemi.Name = "btnKodeBookingThalasemi"
-        Me.btnKodeBookingThalasemi.Size = New System.Drawing.Size(116, 22)
-        Me.btnKodeBookingThalasemi.StyleController = Me.layoutControl
-        Me.btnKodeBookingThalasemi.TabIndex = 61
-        Me.btnKodeBookingThalasemi.Text = "BUAT KODE BOOKING"
-        '
-        'btnKodeBookingHD
-        '
-        Me.btnKodeBookingHD.Location = New System.Drawing.Point(405, 12)
-        Me.btnKodeBookingHD.Name = "btnKodeBookingHD"
-        Me.btnKodeBookingHD.Size = New System.Drawing.Size(32, 22)
-        Me.btnKodeBookingHD.StyleController = Me.layoutControl
-        Me.btnKodeBookingHD.TabIndex = 60
-        Me.btnKodeBookingHD.Text = "HDD"
-        '
-        'txtANTRIANPOLI
-        '
-        Me.txtANTRIANPOLI.Location = New System.Drawing.Point(636, 12)
-        Me.txtANTRIANPOLI.MenuManager = Me.barManager
-        Me.txtANTRIANPOLI.Name = "txtANTRIANPOLI"
-        Me.txtANTRIANPOLI.Properties.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
-        Me.txtANTRIANPOLI.Properties.Appearance.Options.UseFont = True
-        Me.txtANTRIANPOLI.Size = New System.Drawing.Size(179, 20)
-        Me.txtANTRIANPOLI.StyleController = Me.layoutControl
-        Me.txtANTRIANPOLI.TabIndex = 49
+        Me.chkGabung.Location = New System.Drawing.Point(317, 86)
+        Me.chkGabung.MenuManager = Me.barManager
+        Me.chkGabung.Name = "chkGabung"
+        Me.chkGabung.Properties.Caption = "Gabung Rajal?"
+        Me.chkGabung.Size = New System.Drawing.Size(117, 19)
+        Me.chkGabung.StyleController = Me.layoutControl
+        Me.chkGabung.TabIndex = 62
         '
         'barManager
         '
@@ -781,22 +766,51 @@ Partial Class frmPendaftaran
         Me.progressSave.Name = "progressSave"
         Me.progressSave.Paused = True
         '
+        'btnKodeBookingThalasemi
+        '
+        Me.btnKodeBookingThalasemi.Location = New System.Drawing.Point(256, 12)
+        Me.btnKodeBookingThalasemi.Name = "btnKodeBookingThalasemi"
+        Me.btnKodeBookingThalasemi.Size = New System.Drawing.Size(116, 22)
+        Me.btnKodeBookingThalasemi.StyleController = Me.layoutControl
+        Me.btnKodeBookingThalasemi.TabIndex = 61
+        Me.btnKodeBookingThalasemi.Text = "BUAT KODE BOOKING"
+        '
+        'btnKodeBookingHD
+        '
+        Me.btnKodeBookingHD.Location = New System.Drawing.Point(376, 12)
+        Me.btnKodeBookingHD.Name = "btnKodeBookingHD"
+        Me.btnKodeBookingHD.Size = New System.Drawing.Size(58, 22)
+        Me.btnKodeBookingHD.StyleController = Me.layoutControl
+        Me.btnKodeBookingHD.TabIndex = 60
+        Me.btnKodeBookingHD.Text = "HDD"
+        '
+        'txtANTRIANPOLI
+        '
+        Me.txtANTRIANPOLI.Location = New System.Drawing.Point(633, 12)
+        Me.txtANTRIANPOLI.MenuManager = Me.barManager
+        Me.txtANTRIANPOLI.Name = "txtANTRIANPOLI"
+        Me.txtANTRIANPOLI.Properties.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
+        Me.txtANTRIANPOLI.Properties.Appearance.Options.UseFont = True
+        Me.txtANTRIANPOLI.Size = New System.Drawing.Size(177, 20)
+        Me.txtANTRIANPOLI.StyleController = Me.layoutControl
+        Me.txtANTRIANPOLI.TabIndex = 49
+        '
         'btnIcare
         '
-        Me.btnIcare.Location = New System.Drawing.Point(350, 351)
+        Me.btnIcare.Location = New System.Drawing.Point(335, 351)
         Me.btnIcare.Name = "btnIcare"
-        Me.btnIcare.Size = New System.Drawing.Size(87, 22)
+        Me.btnIcare.Size = New System.Drawing.Size(99, 22)
         Me.btnIcare.StyleController = Me.layoutControl
         Me.btnIcare.TabIndex = 59
         Me.btnIcare.Text = "ICare"
         '
         'chkAntrian
         '
-        Me.chkAntrian.Location = New System.Drawing.Point(819, 12)
+        Me.chkAntrian.Location = New System.Drawing.Point(814, 12)
         Me.chkAntrian.MenuManager = Me.barManager
         Me.chkAntrian.Name = "chkAntrian"
         Me.chkAntrian.Properties.Caption = "Tanpa Antrian ?"
-        Me.chkAntrian.Size = New System.Drawing.Size(98, 19)
+        Me.chkAntrian.Size = New System.Drawing.Size(103, 19)
         Me.chkAntrian.StyleController = Me.layoutControl
         Me.chkAntrian.TabIndex = 58
         '
@@ -808,24 +822,24 @@ Partial Class frmPendaftaran
         Me.txtKDBOOKING.Properties.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
         Me.txtKDBOOKING.Properties.Appearance.Options.UseFont = True
         Me.txtKDBOOKING.Properties.ReadOnly = True
-        Me.txtKDBOOKING.Size = New System.Drawing.Size(84, 20)
+        Me.txtKDBOOKING.Size = New System.Drawing.Size(55, 20)
         Me.txtKDBOOKING.StyleController = Me.layoutControl
         Me.txtKDBOOKING.TabIndex = 48
         '
         'SimpleButton2
         '
-        Me.SimpleButton2.Location = New System.Drawing.Point(877, 108)
+        Me.SimpleButton2.Location = New System.Drawing.Point(889, 134)
         Me.SimpleButton2.Name = "SimpleButton2"
-        Me.SimpleButton2.Size = New System.Drawing.Size(40, 22)
+        Me.SimpleButton2.Size = New System.Drawing.Size(28, 22)
         Me.SimpleButton2.StyleController = Me.layoutControl
         Me.SimpleButton2.TabIndex = 57
         Me.SimpleButton2.Text = "..."
         '
         'btnFinger
         '
-        Me.btnFinger.Location = New System.Drawing.Point(338, 253)
+        Me.btnFinger.Location = New System.Drawing.Point(320, 253)
         Me.btnFinger.Name = "btnFinger"
-        Me.btnFinger.Size = New System.Drawing.Size(99, 22)
+        Me.btnFinger.Size = New System.Drawing.Size(114, 22)
         Me.btnFinger.StyleController = Me.layoutControl
         Me.btnFinger.TabIndex = 56
         Me.btnFinger.Text = "Cek Finger BPJS"
@@ -833,52 +847,52 @@ Partial Class frmPendaftaran
         'cboASESMENPELAYANAN
         '
         Me.cboASESMENPELAYANAN.EditValue = ""
-        Me.cboASESMENPELAYANAN.Location = New System.Drawing.Point(636, 326)
+        Me.cboASESMENPELAYANAN.Location = New System.Drawing.Point(633, 352)
         Me.cboASESMENPELAYANAN.MenuManager = Me.barManager
         Me.cboASESMENPELAYANAN.Name = "cboASESMENPELAYANAN"
         Me.cboASESMENPELAYANAN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.cboASESMENPELAYANAN.Properties.Items.AddRange(New Object() {"Poli spesialis tidak tersedia pada hari sebelumnya", "Jam Poli telah berakhir pada hari sebelumnya", "Dokter Spesialis yang dimaksud tidak praktek pada hari sebelumnya", "Atas Instruksi RS", "Tujuan Kontrol"})
         Me.cboASESMENPELAYANAN.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor
-        Me.cboASESMENPELAYANAN.Size = New System.Drawing.Size(281, 20)
+        Me.cboASESMENPELAYANAN.Size = New System.Drawing.Size(284, 20)
         Me.cboASESMENPELAYANAN.StyleController = Me.layoutControl
         Me.cboASESMENPELAYANAN.TabIndex = 46
         '
         'cboKODEKUNJUNGAN
         '
         Me.cboKODEKUNJUNGAN.EditValue = ""
-        Me.cboKODEKUNJUNGAN.Location = New System.Drawing.Point(636, 374)
+        Me.cboKODEKUNJUNGAN.Location = New System.Drawing.Point(633, 400)
         Me.cboKODEKUNJUNGAN.MenuManager = Me.barManager
         Me.cboKODEKUNJUNGAN.Name = "cboKODEKUNJUNGAN"
         Me.cboKODEKUNJUNGAN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.cboKODEKUNJUNGAN.Properties.Items.AddRange(New Object() {"Radioterapi", "Kemoterapi", "Rehabilitasi Medik", "Rehabilitasi Psikososial", "Transfusi Darah", "Pelayanan Gigi", "Laboratorium", "USG", "Farmasi", "Lain-Lain", "MRI", "HEMODIALISA"})
         Me.cboKODEKUNJUNGAN.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor
-        Me.cboKODEKUNJUNGAN.Size = New System.Drawing.Size(281, 20)
+        Me.cboKODEKUNJUNGAN.Size = New System.Drawing.Size(284, 20)
         Me.cboKODEKUNJUNGAN.StyleController = Me.layoutControl
         Me.cboKODEKUNJUNGAN.TabIndex = 46
         '
         'cboFLAGPROCEDURE
         '
         Me.cboFLAGPROCEDURE.EditValue = ""
-        Me.cboFLAGPROCEDURE.Location = New System.Drawing.Point(636, 350)
+        Me.cboFLAGPROCEDURE.Location = New System.Drawing.Point(633, 376)
         Me.cboFLAGPROCEDURE.MenuManager = Me.barManager
         Me.cboFLAGPROCEDURE.Name = "cboFLAGPROCEDURE"
         Me.cboFLAGPROCEDURE.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.cboFLAGPROCEDURE.Properties.Items.AddRange(New Object() {"Prosedur Tidak Berkelanjutan", "Prosedur dan Terapi Berkelanjutan"})
         Me.cboFLAGPROCEDURE.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor
-        Me.cboFLAGPROCEDURE.Size = New System.Drawing.Size(281, 20)
+        Me.cboFLAGPROCEDURE.Size = New System.Drawing.Size(284, 20)
         Me.cboFLAGPROCEDURE.StyleController = Me.layoutControl
         Me.cboFLAGPROCEDURE.TabIndex = 46
         '
         'cboTUJUANKUNJUNGAN
         '
         Me.cboTUJUANKUNJUNGAN.EditValue = ""
-        Me.cboTUJUANKUNJUNGAN.Location = New System.Drawing.Point(636, 302)
+        Me.cboTUJUANKUNJUNGAN.Location = New System.Drawing.Point(633, 328)
         Me.cboTUJUANKUNJUNGAN.MenuManager = Me.barManager
         Me.cboTUJUANKUNJUNGAN.Name = "cboTUJUANKUNJUNGAN"
         Me.cboTUJUANKUNJUNGAN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.cboTUJUANKUNJUNGAN.Properties.Items.AddRange(New Object() {"Normal", "Prosedur", "Konsul Dokter"})
         Me.cboTUJUANKUNJUNGAN.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor
-        Me.cboTUJUANKUNJUNGAN.Size = New System.Drawing.Size(281, 20)
+        Me.cboTUJUANKUNJUNGAN.Size = New System.Drawing.Size(284, 20)
         Me.cboTUJUANKUNJUNGAN.StyleController = Me.layoutControl
         Me.cboTUJUANKUNJUNGAN.TabIndex = 45
         '
@@ -893,7 +907,7 @@ Partial Class frmPendaftaran
         Me.grdCARI.Properties.NullText = ""
         Me.grdCARI.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdCARI.Properties.View = Me.grvCARI
-        Me.grdCARI.Size = New System.Drawing.Size(401, 20)
+        Me.grdCARI.Size = New System.Drawing.Size(398, 20)
         Me.grdCARI.StyleController = Me.layoutControl
         Me.grdCARI.TabIndex = 40
         '
@@ -907,11 +921,11 @@ Partial Class frmPendaftaran
         '
         'txtKDPENDAFTARAN_AWAL
         '
-        Me.txtKDPENDAFTARAN_AWAL.Location = New System.Drawing.Point(349, 38)
+        Me.txtKDPENDAFTARAN_AWAL.Location = New System.Drawing.Point(334, 38)
         Me.txtKDPENDAFTARAN_AWAL.MenuManager = Me.barManager
         Me.txtKDPENDAFTARAN_AWAL.Name = "txtKDPENDAFTARAN_AWAL"
         Me.txtKDPENDAFTARAN_AWAL.Properties.ReadOnly = True
-        Me.txtKDPENDAFTARAN_AWAL.Size = New System.Drawing.Size(88, 20)
+        Me.txtKDPENDAFTARAN_AWAL.Size = New System.Drawing.Size(100, 20)
         Me.txtKDPENDAFTARAN_AWAL.StyleController = Me.layoutControl
         Me.txtKDPENDAFTARAN_AWAL.TabIndex = 45
         '
@@ -921,16 +935,16 @@ Partial Class frmPendaftaran
         Me.txtKTP.MenuManager = Me.barManager
         Me.txtKTP.Name = "txtKTP"
         Me.txtKTP.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple
-        Me.txtKTP.Size = New System.Drawing.Size(240, 20)
+        Me.txtKTP.Size = New System.Drawing.Size(237, 20)
         Me.txtKTP.StyleController = Me.layoutControl
         Me.txtKTP.TabIndex = 44
         '
         'txtNOMORRUJUKAN
         '
-        Me.txtNOMORRUJUKAN.Location = New System.Drawing.Point(636, 84)
+        Me.txtNOMORRUJUKAN.Location = New System.Drawing.Point(633, 84)
         Me.txtNOMORRUJUKAN.MenuManager = Me.barManager
         Me.txtNOMORRUJUKAN.Name = "txtNOMORRUJUKAN"
-        Me.txtNOMORRUJUKAN.Size = New System.Drawing.Size(55, 20)
+        Me.txtNOMORRUJUKAN.Size = New System.Drawing.Size(284, 20)
         Me.txtNOMORRUJUKAN.StyleController = Me.layoutControl
         Me.txtNOMORRUJUKAN.TabIndex = 45
         '
@@ -940,7 +954,7 @@ Partial Class frmPendaftaran
         Me.txtKARTUBPJS.MenuManager = Me.barManager
         Me.txtKARTUBPJS.Name = "txtKARTUBPJS"
         Me.txtKARTUBPJS.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple
-        Me.txtKARTUBPJS.Size = New System.Drawing.Size(137, 20)
+        Me.txtKARTUBPJS.Size = New System.Drawing.Size(119, 20)
         Me.txtKARTUBPJS.StyleController = Me.layoutControl
         Me.txtKARTUBPJS.TabIndex = 43
         '
@@ -952,21 +966,21 @@ Partial Class frmPendaftaran
         Me.txtKDCUSTOMER.Name = "txtKDCUSTOMER"
         Me.txtKDCUSTOMER.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple
         Me.txtKDCUSTOMER.Properties.MaxLength = 9
-        Me.txtKDCUSTOMER.Size = New System.Drawing.Size(240, 20)
+        Me.txtKDCUSTOMER.Size = New System.Drawing.Size(237, 20)
         Me.txtKDCUSTOMER.StyleController = Me.layoutControl
         Me.txtKDCUSTOMER.TabIndex = 44
         '
         'grdKDDAFTAR_L4
         '
         Me.grdKDDAFTAR_L4.EnterMoveNextControl = True
-        Me.grdKDDAFTAR_L4.Location = New System.Drawing.Point(800, 254)
+        Me.grdKDDAFTAR_L4.Location = New System.Drawing.Point(807, 280)
         Me.grdKDDAFTAR_L4.MenuManager = Me.barManager
         Me.grdKDDAFTAR_L4.Name = "grdKDDAFTAR_L4"
         Me.grdKDDAFTAR_L4.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDDAFTAR_L4.Properties.NullText = ""
         Me.grdKDDAFTAR_L4.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdKDDAFTAR_L4.Properties.View = Me.GridView10
-        Me.grdKDDAFTAR_L4.Size = New System.Drawing.Size(117, 20)
+        Me.grdKDDAFTAR_L4.Size = New System.Drawing.Size(110, 20)
         Me.grdKDDAFTAR_L4.StyleController = Me.layoutControl
         Me.grdKDDAFTAR_L4.TabIndex = 44
         '
@@ -990,14 +1004,14 @@ Partial Class frmPendaftaran
         'grdKDDAFTAR_L5
         '
         Me.grdKDDAFTAR_L5.EnterMoveNextControl = True
-        Me.grdKDDAFTAR_L5.Location = New System.Drawing.Point(800, 230)
+        Me.grdKDDAFTAR_L5.Location = New System.Drawing.Point(807, 256)
         Me.grdKDDAFTAR_L5.MenuManager = Me.barManager
         Me.grdKDDAFTAR_L5.Name = "grdKDDAFTAR_L5"
         Me.grdKDDAFTAR_L5.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDDAFTAR_L5.Properties.NullText = ""
         Me.grdKDDAFTAR_L5.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdKDDAFTAR_L5.Properties.View = Me.GridView11
-        Me.grdKDDAFTAR_L5.Size = New System.Drawing.Size(117, 20)
+        Me.grdKDDAFTAR_L5.Size = New System.Drawing.Size(110, 20)
         Me.grdKDDAFTAR_L5.StyleController = Me.layoutControl
         Me.grdKDDAFTAR_L5.TabIndex = 43
         '
@@ -1021,14 +1035,14 @@ Partial Class frmPendaftaran
         'grdKDKELASRAWAT
         '
         Me.grdKDKELASRAWAT.EnterMoveNextControl = True
-        Me.grdKDKELASRAWAT.Location = New System.Drawing.Point(636, 206)
+        Me.grdKDKELASRAWAT.Location = New System.Drawing.Point(633, 232)
         Me.grdKDKELASRAWAT.MenuManager = Me.barManager
         Me.grdKDKELASRAWAT.Name = "grdKDKELASRAWAT"
         Me.grdKDKELASRAWAT.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDKELASRAWAT.Properties.NullText = ""
         Me.grdKDKELASRAWAT.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdKDKELASRAWAT.Properties.View = Me.GridView2
-        Me.grdKDKELASRAWAT.Size = New System.Drawing.Size(281, 20)
+        Me.grdKDKELASRAWAT.Size = New System.Drawing.Size(284, 20)
         Me.grdKDKELASRAWAT.StyleController = Me.layoutControl
         Me.grdKDKELASRAWAT.TabIndex = 42
         '
@@ -1052,14 +1066,14 @@ Partial Class frmPendaftaran
         'grdKDCOB
         '
         Me.grdKDCOB.EnterMoveNextControl = True
-        Me.grdKDCOB.Location = New System.Drawing.Point(636, 158)
+        Me.grdKDCOB.Location = New System.Drawing.Point(633, 184)
         Me.grdKDCOB.MenuManager = Me.barManager
         Me.grdKDCOB.Name = "grdKDCOB"
         Me.grdKDCOB.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDCOB.Properties.NullText = ""
         Me.grdKDCOB.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdKDCOB.Properties.View = Me.GridView8
-        Me.grdKDCOB.Size = New System.Drawing.Size(151, 20)
+        Me.grdKDCOB.Size = New System.Drawing.Size(165, 20)
         Me.grdKDCOB.StyleController = Me.layoutControl
         Me.grdKDCOB.TabIndex = 41
         '
@@ -1083,14 +1097,14 @@ Partial Class frmPendaftaran
         'grdKDPPK
         '
         Me.grdKDPPK.EnterMoveNextControl = True
-        Me.grdKDPPK.Location = New System.Drawing.Point(800, 60)
+        Me.grdKDPPK.Location = New System.Drawing.Point(807, 60)
         Me.grdKDPPK.MenuManager = Me.barManager
         Me.grdKDPPK.Name = "grdKDPPK"
         Me.grdKDPPK.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDPPK.Properties.NullText = ""
         Me.grdKDPPK.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdKDPPK.Properties.View = Me.GridView5
-        Me.grdKDPPK.Size = New System.Drawing.Size(117, 20)
+        Me.grdKDPPK.Size = New System.Drawing.Size(110, 20)
         Me.grdKDPPK.StyleController = Me.layoutControl
         Me.grdKDPPK.TabIndex = 41
         '
@@ -1121,49 +1135,49 @@ Partial Class frmPendaftaran
         '
         'chkCOB
         '
-        Me.chkCOB.Location = New System.Drawing.Point(791, 158)
+        Me.chkCOB.Location = New System.Drawing.Point(802, 184)
         Me.chkCOB.MenuManager = Me.barManager
         Me.chkCOB.Name = "chkCOB"
         Me.chkCOB.Properties.Caption = "COB?"
-        Me.chkCOB.Size = New System.Drawing.Size(126, 19)
+        Me.chkCOB.Size = New System.Drawing.Size(115, 19)
         Me.chkCOB.StyleController = Me.layoutControl
         Me.chkCOB.TabIndex = 48
         '
         'txtNOMORSEP
         '
-        Me.txtNOMORSEP.Location = New System.Drawing.Point(636, 36)
+        Me.txtNOMORSEP.Location = New System.Drawing.Point(633, 36)
         Me.txtNOMORSEP.MenuManager = Me.barManager
         Me.txtNOMORSEP.Name = "txtNOMORSEP"
-        Me.txtNOMORSEP.Size = New System.Drawing.Size(281, 20)
+        Me.txtNOMORSEP.Size = New System.Drawing.Size(284, 20)
         Me.txtNOMORSEP.StyleController = Me.layoutControl
         Me.txtNOMORSEP.TabIndex = 47
         '
         'chkISKATARAK
         '
-        Me.chkISKATARAK.Location = New System.Drawing.Point(359, 327)
+        Me.chkISKATARAK.Location = New System.Drawing.Point(344, 327)
         Me.chkISKATARAK.MenuManager = Me.barManager
         Me.chkISKATARAK.Name = "chkISKATARAK"
         Me.chkISKATARAK.Properties.Caption = "Katarak?"
-        Me.chkISKATARAK.Size = New System.Drawing.Size(78, 19)
+        Me.chkISKATARAK.Size = New System.Drawing.Size(90, 19)
         Me.chkISKATARAK.StyleController = Me.layoutControl
         Me.chkISKATARAK.TabIndex = 47
         '
         'txtNOMORTELEPON
         '
-        Me.txtNOMORTELEPON.Location = New System.Drawing.Point(636, 182)
+        Me.txtNOMORTELEPON.Location = New System.Drawing.Point(633, 208)
         Me.txtNOMORTELEPON.MenuManager = Me.barManager
         Me.txtNOMORTELEPON.Name = "txtNOMORTELEPON"
-        Me.txtNOMORTELEPON.Size = New System.Drawing.Size(281, 20)
+        Me.txtNOMORTELEPON.Size = New System.Drawing.Size(284, 20)
         Me.txtNOMORTELEPON.StyleController = Me.layoutControl
         Me.txtNOMORTELEPON.TabIndex = 47
         '
         'txtNOMORSKDP
         '
-        Me.txtNOMORSKDP.Location = New System.Drawing.Point(636, 108)
+        Me.txtNOMORSKDP.Location = New System.Drawing.Point(633, 134)
         Me.txtNOMORSKDP.MenuManager = Me.barManager
         Me.txtNOMORSKDP.Name = "txtNOMORSKDP"
         Me.txtNOMORSKDP.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple
-        Me.txtNOMORSKDP.Size = New System.Drawing.Size(237, 20)
+        Me.txtNOMORSKDP.Size = New System.Drawing.Size(252, 20)
         Me.txtNOMORSKDP.StyleController = Me.layoutControl
         Me.txtNOMORSKDP.TabIndex = 45
         '
@@ -1171,33 +1185,33 @@ Partial Class frmPendaftaran
         '
         Me.deDATE_RUJUKAN.EditValue = Nothing
         Me.deDATE_RUJUKAN.EnterMoveNextControl = True
-        Me.deDATE_RUJUKAN.Location = New System.Drawing.Point(800, 84)
+        Me.deDATE_RUJUKAN.Location = New System.Drawing.Point(633, 108)
         Me.deDATE_RUJUKAN.MenuManager = Me.barManager
         Me.deDATE_RUJUKAN.Name = "deDATE_RUJUKAN"
         Me.deDATE_RUJUKAN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.deDATE_RUJUKAN.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.deDATE_RUJUKAN.Properties.Mask.EditMask = "dd/MM/yyyy"
         Me.deDATE_RUJUKAN.Properties.Mask.UseMaskAsDisplayFormat = True
-        Me.deDATE_RUJUKAN.Size = New System.Drawing.Size(117, 20)
+        Me.deDATE_RUJUKAN.Size = New System.Drawing.Size(188, 20)
         Me.deDATE_RUJUKAN.StyleController = Me.layoutControl
         Me.deDATE_RUJUKAN.TabIndex = 21
         '
         'cboASALRUJUKAN
         '
         Me.cboASALRUJUKAN.EditValue = "Faskes 1"
-        Me.cboASALRUJUKAN.Location = New System.Drawing.Point(636, 60)
+        Me.cboASALRUJUKAN.Location = New System.Drawing.Point(633, 60)
         Me.cboASALRUJUKAN.MenuManager = Me.barManager
         Me.cboASALRUJUKAN.Name = "cboASALRUJUKAN"
         Me.cboASALRUJUKAN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.cboASALRUJUKAN.Properties.Items.AddRange(New Object() {"Faskes 1", "Faskes 2 (RS)"})
         Me.cboASALRUJUKAN.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor
-        Me.cboASALRUJUKAN.Size = New System.Drawing.Size(55, 20)
+        Me.cboASALRUJUKAN.Size = New System.Drawing.Size(65, 20)
         Me.cboASALRUJUKAN.StyleController = Me.layoutControl
         Me.cboASALRUJUKAN.TabIndex = 45
         '
         'chkISEKSEKUTIF
         '
-        Me.chkISEKSEKUTIF.Location = New System.Drawing.Point(285, 327)
+        Me.chkISEKSEKUTIF.Location = New System.Drawing.Point(270, 327)
         Me.chkISEKSEKUTIF.MenuManager = Me.barManager
         Me.chkISEKSEKUTIF.Name = "chkISEKSEKUTIF"
         Me.chkISEKSEKUTIF.Properties.Caption = "Eksekutif?"
@@ -1207,16 +1221,16 @@ Partial Class frmPendaftaran
         '
         'txtCATATAN
         '
-        Me.txtCATATAN.Location = New System.Drawing.Point(636, 278)
+        Me.txtCATATAN.Location = New System.Drawing.Point(633, 304)
         Me.txtCATATAN.MenuManager = Me.barManager
         Me.txtCATATAN.Name = "txtCATATAN"
-        Me.txtCATATAN.Size = New System.Drawing.Size(281, 20)
+        Me.txtCATATAN.Size = New System.Drawing.Size(284, 20)
         Me.txtCATATAN.StyleController = Me.layoutControl
         Me.txtCATATAN.TabIndex = 46
         '
         'chkIsOfline
         '
-        Me.chkIsOfline.Location = New System.Drawing.Point(287, 86)
+        Me.chkIsOfline.Location = New System.Drawing.Point(258, 86)
         Me.chkIsOfline.MenuManager = Me.barManager
         Me.chkIsOfline.Name = "chkIsOfline"
         Me.chkIsOfline.Properties.Caption = "Ofline?"
@@ -1227,14 +1241,14 @@ Partial Class frmPendaftaran
         'grdKDDAFTAR_L3
         '
         Me.grdKDDAFTAR_L3.EnterMoveNextControl = True
-        Me.grdKDDAFTAR_L3.Location = New System.Drawing.Point(636, 254)
+        Me.grdKDDAFTAR_L3.Location = New System.Drawing.Point(633, 280)
         Me.grdKDDAFTAR_L3.MenuManager = Me.barManager
         Me.grdKDDAFTAR_L3.Name = "grdKDDAFTAR_L3"
         Me.grdKDDAFTAR_L3.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDDAFTAR_L3.Properties.NullText = ""
         Me.grdKDDAFTAR_L3.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdKDDAFTAR_L3.Properties.View = Me.grvKDDAFTAR_L3
-        Me.grdKDDAFTAR_L3.Size = New System.Drawing.Size(55, 20)
+        Me.grdKDDAFTAR_L3.Size = New System.Drawing.Size(65, 20)
         Me.grdKDDAFTAR_L3.StyleController = Me.layoutControl
         Me.grdKDDAFTAR_L3.TabIndex = 40
         '
@@ -1258,14 +1272,14 @@ Partial Class frmPendaftaran
         'grdKDDAFTAR_L2
         '
         Me.grdKDDAFTAR_L2.EnterMoveNextControl = True
-        Me.grdKDDAFTAR_L2.Location = New System.Drawing.Point(636, 230)
+        Me.grdKDDAFTAR_L2.Location = New System.Drawing.Point(633, 256)
         Me.grdKDDAFTAR_L2.MenuManager = Me.barManager
         Me.grdKDDAFTAR_L2.Name = "grdKDDAFTAR_L2"
         Me.grdKDDAFTAR_L2.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDDAFTAR_L2.Properties.NullText = ""
         Me.grdKDDAFTAR_L2.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdKDDAFTAR_L2.Properties.View = Me.grvKDDAFTAR_L2
-        Me.grdKDDAFTAR_L2.Size = New System.Drawing.Size(55, 20)
+        Me.grdKDDAFTAR_L2.Size = New System.Drawing.Size(65, 20)
         Me.grdKDDAFTAR_L2.StyleController = Me.layoutControl
         Me.grdKDDAFTAR_L2.TabIndex = 40
         '
@@ -1295,17 +1309,17 @@ Partial Class frmPendaftaran
         Me.cboCARI.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.cboCARI.Properties.Items.AddRange(New Object() {"No.Rekam Medis", "No.Rujukan", "No.Kartu BPJS(1 Record)", "No.Kartu BPJS(Multi Record)", "No.NIK", "Nama Pasien", "Alamat", "SKD", "Register Rawat Jalan"})
         Me.cboCARI.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor
-        Me.cboCARI.Size = New System.Drawing.Size(93, 20)
+        Me.cboCARI.Size = New System.Drawing.Size(81, 20)
         Me.cboCARI.StyleController = Me.layoutControl
         Me.cboCARI.TabIndex = 44
         '
         'txtCARI
         '
-        Me.txtCARI.Location = New System.Drawing.Point(276, 145)
+        Me.txtCARI.Location = New System.Drawing.Point(264, 145)
         Me.txtCARI.MenuManager = Me.barManager
         Me.txtCARI.Name = "txtCARI"
         Me.txtCARI.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple
-        Me.txtCARI.Size = New System.Drawing.Size(149, 20)
+        Me.txtCARI.Size = New System.Drawing.Size(158, 20)
         Me.txtCARI.StyleController = Me.layoutControl
         Me.txtCARI.TabIndex = 43
         '
@@ -1319,7 +1333,7 @@ Partial Class frmPendaftaran
         Me.grdKDDAFTAR_L1.Properties.NullText = ""
         Me.grdKDDAFTAR_L1.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdKDDAFTAR_L1.Properties.View = Me.grvKDDAFTAR_L1
-        Me.grdKDDAFTAR_L1.Size = New System.Drawing.Size(240, 20)
+        Me.grdKDDAFTAR_L1.Size = New System.Drawing.Size(237, 20)
         Me.grdKDDAFTAR_L1.StyleController = Me.layoutControl
         Me.grdKDDAFTAR_L1.TabIndex = 39
         '
@@ -1346,7 +1360,7 @@ Partial Class frmPendaftaran
         Me.rbCATEGORY.MenuManager = Me.barManager
         Me.rbCATEGORY.Name = "rbCATEGORY"
         Me.rbCATEGORY.Properties.Items.AddRange(New DevExpress.XtraEditors.Controls.RadioGroupItem() {New DevExpress.XtraEditors.Controls.RadioGroupItem(Nothing, "Rawat Jalan"), New DevExpress.XtraEditors.Controls.RadioGroupItem(Nothing, "Rawat Inap")})
-        Me.rbCATEGORY.Size = New System.Drawing.Size(86, 25)
+        Me.rbCATEGORY.Size = New System.Drawing.Size(57, 25)
         Me.rbCATEGORY.StyleController = Me.layoutControl
         Me.rbCATEGORY.TabIndex = 26
         '
@@ -1361,16 +1375,16 @@ Partial Class frmPendaftaran
         Me.deDATE.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.deDATE.Properties.Mask.EditMask = "dd/MM/yyyy HH:mm:ss"
         Me.deDATE.Properties.Mask.UseMaskAsDisplayFormat = True
-        Me.deDATE.Size = New System.Drawing.Size(240, 20)
+        Me.deDATE.Size = New System.Drawing.Size(237, 20)
         Me.deDATE.StyleController = Me.layoutControl
         Me.deDATE.TabIndex = 20
         '
         'tabControl
         '
-        Me.tabControl.Location = New System.Drawing.Point(12, 401)
+        Me.tabControl.Location = New System.Drawing.Point(12, 424)
         Me.tabControl.Name = "tabControl"
         Me.tabControl.SelectedTabPage = Me.tab1
-        Me.tabControl.Size = New System.Drawing.Size(905, 200)
+        Me.tabControl.Size = New System.Drawing.Size(905, 177)
         Me.tabControl.TabIndex = 18
         Me.tabControl.TabPages.AddRange(New DevExpress.XtraTab.XtraTabPage() {Me.tab1, Me.tab2, Me.tab3, Me.tab4, Me.tab5})
         '
@@ -1378,7 +1392,7 @@ Partial Class frmPendaftaran
         '
         Me.tab1.Controls.Add(Me.LayoutControl1)
         Me.tab1.Name = "tab1"
-        Me.tab1.Size = New System.Drawing.Size(899, 172)
+        Me.tab1.Size = New System.Drawing.Size(899, 149)
         Me.tab1.Text = "Informasi Pasien"
         '
         'LayoutControl1
@@ -1403,7 +1417,7 @@ Partial Class frmPendaftaran
         Me.LayoutControl1.Name = "LayoutControl1"
         Me.LayoutControl1.OptionsCustomizationForm.DesignTimeCustomizationFormPositionAndSize = New System.Drawing.Rectangle(902, 96, 250, 350)
         Me.LayoutControl1.Root = Me.LayoutControlGroup2
-        Me.LayoutControl1.Size = New System.Drawing.Size(899, 172)
+        Me.LayoutControl1.Size = New System.Drawing.Size(899, 149)
         Me.LayoutControl1.TabIndex = 0
         Me.LayoutControl1.Text = "LayoutControl1"
         '
@@ -2045,7 +2059,7 @@ Partial Class frmPendaftaran
         '
         Me.tab2.Controls.Add(Me.LayoutControl3)
         Me.tab2.Name = "tab2"
-        Me.tab2.Size = New System.Drawing.Size(1364, 447)
+        Me.tab2.Size = New System.Drawing.Size(899, 172)
         Me.tab2.Text = "Penanggung Jawab"
         '
         'LayoutControl3
@@ -2058,16 +2072,16 @@ Partial Class frmPendaftaran
         Me.LayoutControl3.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControl3.Name = "LayoutControl3"
         Me.LayoutControl3.Root = Me.LayoutControlGroup5
-        Me.LayoutControl3.Size = New System.Drawing.Size(1364, 447)
+        Me.LayoutControl3.Size = New System.Drawing.Size(899, 172)
         Me.LayoutControl3.TabIndex = 0
         Me.LayoutControl3.Text = "LayoutControl3"
         '
         'txtNOMORTELEPONPENANGGUNGJAWAB
         '
-        Me.txtNOMORTELEPONPENANGGUNGJAWAB.Location = New System.Drawing.Point(117, 415)
+        Me.txtNOMORTELEPONPENANGGUNGJAWAB.Location = New System.Drawing.Point(117, 140)
         Me.txtNOMORTELEPONPENANGGUNGJAWAB.MenuManager = Me.barManager
         Me.txtNOMORTELEPONPENANGGUNGJAWAB.Name = "txtNOMORTELEPONPENANGGUNGJAWAB"
-        Me.txtNOMORTELEPONPENANGGUNGJAWAB.Size = New System.Drawing.Size(1235, 20)
+        Me.txtNOMORTELEPONPENANGGUNGJAWAB.Size = New System.Drawing.Size(770, 20)
         Me.txtNOMORTELEPONPENANGGUNGJAWAB.StyleController = Me.LayoutControl3
         Me.txtNOMORTELEPONPENANGGUNGJAWAB.TabIndex = 46
         '
@@ -2080,7 +2094,7 @@ Partial Class frmPendaftaran
         Me.cboHUBUNGANPENANGGUNGJAWAB.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.cboHUBUNGANPENANGGUNGJAWAB.Properties.Items.AddRange(New Object() {"SUAMI/ISTRI", "AYAH/IBU", "SAUDARA", "KERABAT", "LAINNYA"})
         Me.cboHUBUNGANPENANGGUNGJAWAB.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor
-        Me.cboHUBUNGANPENANGGUNGJAWAB.Size = New System.Drawing.Size(1235, 20)
+        Me.cboHUBUNGANPENANGGUNGJAWAB.Size = New System.Drawing.Size(770, 20)
         Me.cboHUBUNGANPENANGGUNGJAWAB.StyleController = Me.LayoutControl3
         Me.cboHUBUNGANPENANGGUNGJAWAB.TabIndex = 45
         '
@@ -2089,7 +2103,7 @@ Partial Class frmPendaftaran
         Me.txtALAMATPENANGGUNGJAWAB.Location = New System.Drawing.Point(117, 60)
         Me.txtALAMATPENANGGUNGJAWAB.MenuManager = Me.barManager
         Me.txtALAMATPENANGGUNGJAWAB.Name = "txtALAMATPENANGGUNGJAWAB"
-        Me.txtALAMATPENANGGUNGJAWAB.Size = New System.Drawing.Size(1235, 351)
+        Me.txtALAMATPENANGGUNGJAWAB.Size = New System.Drawing.Size(770, 76)
         Me.txtALAMATPENANGGUNGJAWAB.StyleController = Me.LayoutControl3
         Me.txtALAMATPENANGGUNGJAWAB.TabIndex = 46
         '
@@ -2098,7 +2112,7 @@ Partial Class frmPendaftaran
         Me.txtNAMAPENANGGUNGJAWAB.Location = New System.Drawing.Point(117, 12)
         Me.txtNAMAPENANGGUNGJAWAB.MenuManager = Me.barManager
         Me.txtNAMAPENANGGUNGJAWAB.Name = "txtNAMAPENANGGUNGJAWAB"
-        Me.txtNAMAPENANGGUNGJAWAB.Size = New System.Drawing.Size(1235, 20)
+        Me.txtNAMAPENANGGUNGJAWAB.Size = New System.Drawing.Size(770, 20)
         Me.txtNAMAPENANGGUNGJAWAB.StyleController = Me.LayoutControl3
         Me.txtNAMAPENANGGUNGJAWAB.TabIndex = 45
         '
@@ -2109,7 +2123,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlGroup5.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem18, Me.LayoutControlItem19, Me.LayoutControlItem20, Me.LayoutControlItem21})
         Me.LayoutControlGroup5.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup5.Name = "LayoutControlGroup5"
-        Me.LayoutControlGroup5.Size = New System.Drawing.Size(1364, 447)
+        Me.LayoutControlGroup5.Size = New System.Drawing.Size(899, 172)
         Me.LayoutControlGroup5.TextVisible = False
         '
         'LayoutControlItem18
@@ -2119,7 +2133,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem18.Control = Me.txtNAMAPENANGGUNGJAWAB
         Me.LayoutControlItem18.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlItem18.Name = "LayoutControlItem18"
-        Me.LayoutControlItem18.Size = New System.Drawing.Size(1344, 24)
+        Me.LayoutControlItem18.Size = New System.Drawing.Size(879, 24)
         Me.LayoutControlItem18.Text = "Nama :"
         Me.LayoutControlItem18.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem18.TextSize = New System.Drawing.Size(100, 20)
@@ -2133,7 +2147,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem19.Control = Me.txtALAMATPENANGGUNGJAWAB
         Me.LayoutControlItem19.Location = New System.Drawing.Point(0, 48)
         Me.LayoutControlItem19.Name = "LayoutControlItem19"
-        Me.LayoutControlItem19.Size = New System.Drawing.Size(1344, 355)
+        Me.LayoutControlItem19.Size = New System.Drawing.Size(879, 80)
         Me.LayoutControlItem19.Text = "Alamat :"
         Me.LayoutControlItem19.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem19.TextSize = New System.Drawing.Size(100, 20)
@@ -2146,7 +2160,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem20.Control = Me.cboHUBUNGANPENANGGUNGJAWAB
         Me.LayoutControlItem20.Location = New System.Drawing.Point(0, 24)
         Me.LayoutControlItem20.Name = "LayoutControlItem20"
-        Me.LayoutControlItem20.Size = New System.Drawing.Size(1344, 24)
+        Me.LayoutControlItem20.Size = New System.Drawing.Size(879, 24)
         Me.LayoutControlItem20.Text = "Hubungan :"
         Me.LayoutControlItem20.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem20.TextSize = New System.Drawing.Size(100, 20)
@@ -2157,9 +2171,9 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem21.AppearanceItemCaption.Options.UseTextOptions = True
         Me.LayoutControlItem21.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem21.Control = Me.txtNOMORTELEPONPENANGGUNGJAWAB
-        Me.LayoutControlItem21.Location = New System.Drawing.Point(0, 403)
+        Me.LayoutControlItem21.Location = New System.Drawing.Point(0, 128)
         Me.LayoutControlItem21.Name = "LayoutControlItem21"
-        Me.LayoutControlItem21.Size = New System.Drawing.Size(1344, 24)
+        Me.LayoutControlItem21.Size = New System.Drawing.Size(879, 24)
         Me.LayoutControlItem21.Text = "Nomor Telepon :"
         Me.LayoutControlItem21.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem21.TextSize = New System.Drawing.Size(100, 20)
@@ -2169,7 +2183,7 @@ Partial Class frmPendaftaran
         '
         Me.tab3.Controls.Add(Me.LayoutControl2)
         Me.tab3.Name = "tab3"
-        Me.tab3.Size = New System.Drawing.Size(1364, 447)
+        Me.tab3.Size = New System.Drawing.Size(899, 172)
         Me.tab3.Text = "Suplesi Jasa Raharja"
         '
         'LayoutControl2
@@ -2193,48 +2207,48 @@ Partial Class frmPendaftaran
         Me.LayoutControl2.Name = "LayoutControl2"
         Me.LayoutControl2.OptionsCustomizationForm.DesignTimeCustomizationFormPositionAndSize = New System.Drawing.Rectangle(1070, 325, 250, 350)
         Me.LayoutControl2.Root = Me.LayoutControlGroup3
-        Me.LayoutControl2.Size = New System.Drawing.Size(1364, 447)
+        Me.LayoutControl2.Size = New System.Drawing.Size(899, 172)
         Me.LayoutControl2.TabIndex = 0
         Me.LayoutControl2.Text = "LayoutControl2"
         '
         'txtSUPLESI_KECAMATAN
         '
-        Me.txtSUPLESI_KECAMATAN.Location = New System.Drawing.Point(867, 131)
+        Me.txtSUPLESI_KECAMATAN.Location = New System.Drawing.Point(625, 131)
         Me.txtSUPLESI_KECAMATAN.MenuManager = Me.barManager
         Me.txtSUPLESI_KECAMATAN.Name = "txtSUPLESI_KECAMATAN"
-        Me.txtSUPLESI_KECAMATAN.Size = New System.Drawing.Size(485, 20)
+        Me.txtSUPLESI_KECAMATAN.Size = New System.Drawing.Size(262, 20)
         Me.txtSUPLESI_KECAMATAN.StyleController = Me.LayoutControl2
         Me.txtSUPLESI_KECAMATAN.TabIndex = 53
         '
         'txtSUPLESI_KABUPATEN
         '
-        Me.txtSUPLESI_KABUPATEN.Location = New System.Drawing.Point(867, 107)
+        Me.txtSUPLESI_KABUPATEN.Location = New System.Drawing.Point(625, 107)
         Me.txtSUPLESI_KABUPATEN.MenuManager = Me.barManager
         Me.txtSUPLESI_KABUPATEN.Name = "txtSUPLESI_KABUPATEN"
-        Me.txtSUPLESI_KABUPATEN.Size = New System.Drawing.Size(485, 20)
+        Me.txtSUPLESI_KABUPATEN.Size = New System.Drawing.Size(262, 20)
         Me.txtSUPLESI_KABUPATEN.StyleController = Me.LayoutControl2
         Me.txtSUPLESI_KABUPATEN.TabIndex = 54
         '
         'txtSUPLESI_PROPINSI
         '
-        Me.txtSUPLESI_PROPINSI.Location = New System.Drawing.Point(867, 83)
+        Me.txtSUPLESI_PROPINSI.Location = New System.Drawing.Point(625, 83)
         Me.txtSUPLESI_PROPINSI.MenuManager = Me.barManager
         Me.txtSUPLESI_PROPINSI.Name = "txtSUPLESI_PROPINSI"
-        Me.txtSUPLESI_PROPINSI.Size = New System.Drawing.Size(485, 20)
+        Me.txtSUPLESI_PROPINSI.Size = New System.Drawing.Size(262, 20)
         Me.txtSUPLESI_PROPINSI.StyleController = Me.LayoutControl2
         Me.txtSUPLESI_PROPINSI.TabIndex = 55
         '
         'grdSUPLESI
         '
         Me.grdSUPLESI.EnterMoveNextControl = True
-        Me.grdSUPLESI.Location = New System.Drawing.Point(1134, 35)
+        Me.grdSUPLESI.Location = New System.Drawing.Point(746, 35)
         Me.grdSUPLESI.MenuManager = Me.barManager
         Me.grdSUPLESI.Name = "grdSUPLESI"
         Me.grdSUPLESI.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdSUPLESI.Properties.NullText = ""
         Me.grdSUPLESI.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdSUPLESI.Properties.View = Me.grvSuplesi
-        Me.grdSUPLESI.Size = New System.Drawing.Size(218, 20)
+        Me.grdSUPLESI.Size = New System.Drawing.Size(141, 20)
         Me.grdSUPLESI.StyleController = Me.LayoutControl2
         Me.grdSUPLESI.TabIndex = 52
         '
@@ -2248,19 +2262,19 @@ Partial Class frmPendaftaran
         '
         'txtCARISUPLESI
         '
-        Me.txtCARISUPLESI.Location = New System.Drawing.Point(867, 35)
+        Me.txtCARISUPLESI.Location = New System.Drawing.Point(625, 35)
         Me.txtCARISUPLESI.MenuManager = Me.barManager
         Me.txtCARISUPLESI.Name = "txtCARISUPLESI"
-        Me.txtCARISUPLESI.Size = New System.Drawing.Size(263, 20)
+        Me.txtCARISUPLESI.Size = New System.Drawing.Size(117, 20)
         Me.txtCARISUPLESI.StyleController = Me.LayoutControl2
         Me.txtCARISUPLESI.TabIndex = 56
         '
         'txtPENJAMIN_SUPLESI_NOSEPSUPLESI
         '
-        Me.txtPENJAMIN_SUPLESI_NOSEPSUPLESI.Location = New System.Drawing.Point(867, 59)
+        Me.txtPENJAMIN_SUPLESI_NOSEPSUPLESI.Location = New System.Drawing.Point(625, 59)
         Me.txtPENJAMIN_SUPLESI_NOSEPSUPLESI.MenuManager = Me.barManager
         Me.txtPENJAMIN_SUPLESI_NOSEPSUPLESI.Name = "txtPENJAMIN_SUPLESI_NOSEPSUPLESI"
-        Me.txtPENJAMIN_SUPLESI_NOSEPSUPLESI.Size = New System.Drawing.Size(485, 20)
+        Me.txtPENJAMIN_SUPLESI_NOSEPSUPLESI.Size = New System.Drawing.Size(262, 20)
         Me.txtPENJAMIN_SUPLESI_NOSEPSUPLESI.StyleController = Me.LayoutControl2
         Me.txtPENJAMIN_SUPLESI_NOSEPSUPLESI.TabIndex = 48
         '
@@ -2269,47 +2283,47 @@ Partial Class frmPendaftaran
         Me.txtJAMINAN_PENJAMIN_KETERANGAN.Location = New System.Drawing.Point(167, 151)
         Me.txtJAMINAN_PENJAMIN_KETERANGAN.MenuManager = Me.barManager
         Me.txtJAMINAN_PENJAMIN_KETERANGAN.Name = "txtJAMINAN_PENJAMIN_KETERANGAN"
-        Me.txtJAMINAN_PENJAMIN_KETERANGAN.Size = New System.Drawing.Size(541, 284)
+        Me.txtJAMINAN_PENJAMIN_KETERANGAN.Size = New System.Drawing.Size(299, 20)
         Me.txtJAMINAN_PENJAMIN_KETERANGAN.StyleController = Me.LayoutControl2
         Me.txtJAMINAN_PENJAMIN_KETERANGAN.TabIndex = 51
         '
         'chkPenjamin4
         '
-        Me.chkPenjamin4.Location = New System.Drawing.Point(52, 104)
+        Me.chkPenjamin4.Location = New System.Drawing.Point(38, 104)
         Me.chkPenjamin4.MenuManager = Me.barManager
         Me.chkPenjamin4.Name = "chkPenjamin4"
         Me.chkPenjamin4.Properties.Caption = "ASABRI PT"
-        Me.chkPenjamin4.Size = New System.Drawing.Size(656, 19)
+        Me.chkPenjamin4.Size = New System.Drawing.Size(428, 19)
         Me.chkPenjamin4.StyleController = Me.LayoutControl2
         Me.chkPenjamin4.TabIndex = 50
         '
         'chkPenjamin3
         '
-        Me.chkPenjamin3.Location = New System.Drawing.Point(52, 81)
+        Me.chkPenjamin3.Location = New System.Drawing.Point(38, 81)
         Me.chkPenjamin3.MenuManager = Me.barManager
         Me.chkPenjamin3.Name = "chkPenjamin3"
         Me.chkPenjamin3.Properties.Caption = "TASPEN PT"
-        Me.chkPenjamin3.Size = New System.Drawing.Size(656, 19)
+        Me.chkPenjamin3.Size = New System.Drawing.Size(428, 19)
         Me.chkPenjamin3.StyleController = Me.LayoutControl2
         Me.chkPenjamin3.TabIndex = 50
         '
         'chkPenjamin2
         '
-        Me.chkPenjamin2.Location = New System.Drawing.Point(52, 58)
+        Me.chkPenjamin2.Location = New System.Drawing.Point(38, 58)
         Me.chkPenjamin2.MenuManager = Me.barManager
         Me.chkPenjamin2.Name = "chkPenjamin2"
         Me.chkPenjamin2.Properties.Caption = "BPJS Ketenagakerjaan"
-        Me.chkPenjamin2.Size = New System.Drawing.Size(656, 19)
+        Me.chkPenjamin2.Size = New System.Drawing.Size(428, 19)
         Me.chkPenjamin2.StyleController = Me.LayoutControl2
         Me.chkPenjamin2.TabIndex = 50
         '
         'chkPenjamin1
         '
-        Me.chkPenjamin1.Location = New System.Drawing.Point(52, 35)
+        Me.chkPenjamin1.Location = New System.Drawing.Point(38, 35)
         Me.chkPenjamin1.MenuManager = Me.barManager
         Me.chkPenjamin1.Name = "chkPenjamin1"
         Me.chkPenjamin1.Properties.Caption = "Jasa raharja PT"
-        Me.chkPenjamin1.Size = New System.Drawing.Size(656, 19)
+        Me.chkPenjamin1.Size = New System.Drawing.Size(428, 19)
         Me.chkPenjamin1.StyleController = Me.LayoutControl2
         Me.chkPenjamin1.TabIndex = 50
         '
@@ -2319,7 +2333,7 @@ Partial Class frmPendaftaran
         Me.chkLakaLantas.MenuManager = Me.barManager
         Me.chkLakaLantas.Name = "chkLakaLantas"
         Me.chkLakaLantas.Properties.Caption = "Penjamin KLL"
-        Me.chkLakaLantas.Size = New System.Drawing.Size(696, 19)
+        Me.chkLakaLantas.Size = New System.Drawing.Size(454, 19)
         Me.chkLakaLantas.StyleController = Me.LayoutControl2
         Me.chkLakaLantas.TabIndex = 49
         '
@@ -2334,17 +2348,17 @@ Partial Class frmPendaftaran
         Me.deDATE_PENJAMIN_TGLKEJADIAN.Properties.CalendarTimeProperties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
         Me.deDATE_PENJAMIN_TGLKEJADIAN.Properties.Mask.EditMask = "dd/MM/yyyy"
         Me.deDATE_PENJAMIN_TGLKEJADIAN.Properties.Mask.UseMaskAsDisplayFormat = True
-        Me.deDATE_PENJAMIN_TGLKEJADIAN.Size = New System.Drawing.Size(541, 20)
+        Me.deDATE_PENJAMIN_TGLKEJADIAN.Size = New System.Drawing.Size(299, 20)
         Me.deDATE_PENJAMIN_TGLKEJADIAN.StyleController = Me.LayoutControl2
         Me.deDATE_PENJAMIN_TGLKEJADIAN.TabIndex = 22
         '
         'chkISSUPLESI
         '
-        Me.chkISSUPLESI.Location = New System.Drawing.Point(712, 12)
+        Me.chkISSUPLESI.Location = New System.Drawing.Point(470, 12)
         Me.chkISSUPLESI.MenuManager = Me.barManager
         Me.chkISSUPLESI.Name = "chkISSUPLESI"
         Me.chkISSUPLESI.Properties.Caption = "Suplesi"
-        Me.chkISSUPLESI.Size = New System.Drawing.Size(640, 19)
+        Me.chkISSUPLESI.Size = New System.Drawing.Size(417, 19)
         Me.chkISSUPLESI.StyleController = Me.LayoutControl2
         Me.chkISSUPLESI.TabIndex = 48
         '
@@ -2355,42 +2369,42 @@ Partial Class frmPendaftaran
         Me.LayoutControlGroup3.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem13, Me.LayoutControlItem15, Me.LayoutControlItem16, Me.LayoutControlItem17, Me.EmptySpaceItem1, Me.LayoutControlItem12, Me.lTAB3_TGLKEJADIAN, Me.LayoutControlItem10, Me.lTAB3_NOSEPSUPLESI, Me.LayoutControlItem30, Me.lTAB3_KETERANGAN, Me.LayoutControlItem34, Me.LayoutControlItem33, Me.LayoutControlItem32, Me.LayoutControlItem31})
         Me.LayoutControlGroup3.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup3.Name = "Root"
-        Me.LayoutControlGroup3.Size = New System.Drawing.Size(1364, 447)
+        Me.LayoutControlGroup3.Size = New System.Drawing.Size(899, 183)
         Me.LayoutControlGroup3.TextVisible = False
         '
         'LayoutControlItem13
         '
         Me.LayoutControlItem13.Control = Me.chkPenjamin1
-        Me.LayoutControlItem13.Location = New System.Drawing.Point(40, 23)
+        Me.LayoutControlItem13.Location = New System.Drawing.Point(26, 23)
         Me.LayoutControlItem13.Name = "LayoutControlItem13"
-        Me.LayoutControlItem13.Size = New System.Drawing.Size(660, 23)
+        Me.LayoutControlItem13.Size = New System.Drawing.Size(432, 23)
         Me.LayoutControlItem13.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem13.TextVisible = False
         '
         'LayoutControlItem15
         '
         Me.LayoutControlItem15.Control = Me.chkPenjamin2
-        Me.LayoutControlItem15.Location = New System.Drawing.Point(40, 46)
+        Me.LayoutControlItem15.Location = New System.Drawing.Point(26, 46)
         Me.LayoutControlItem15.Name = "LayoutControlItem15"
-        Me.LayoutControlItem15.Size = New System.Drawing.Size(660, 23)
+        Me.LayoutControlItem15.Size = New System.Drawing.Size(432, 23)
         Me.LayoutControlItem15.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem15.TextVisible = False
         '
         'LayoutControlItem16
         '
         Me.LayoutControlItem16.Control = Me.chkPenjamin3
-        Me.LayoutControlItem16.Location = New System.Drawing.Point(40, 69)
+        Me.LayoutControlItem16.Location = New System.Drawing.Point(26, 69)
         Me.LayoutControlItem16.Name = "LayoutControlItem16"
-        Me.LayoutControlItem16.Size = New System.Drawing.Size(660, 23)
+        Me.LayoutControlItem16.Size = New System.Drawing.Size(432, 23)
         Me.LayoutControlItem16.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem16.TextVisible = False
         '
         'LayoutControlItem17
         '
         Me.LayoutControlItem17.Control = Me.chkPenjamin4
-        Me.LayoutControlItem17.Location = New System.Drawing.Point(40, 92)
+        Me.LayoutControlItem17.Location = New System.Drawing.Point(26, 92)
         Me.LayoutControlItem17.Name = "LayoutControlItem17"
-        Me.LayoutControlItem17.Size = New System.Drawing.Size(660, 23)
+        Me.LayoutControlItem17.Size = New System.Drawing.Size(432, 23)
         Me.LayoutControlItem17.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem17.TextVisible = False
         '
@@ -2399,7 +2413,7 @@ Partial Class frmPendaftaran
         Me.EmptySpaceItem1.AllowHotTrack = False
         Me.EmptySpaceItem1.Location = New System.Drawing.Point(0, 23)
         Me.EmptySpaceItem1.Name = "EmptySpaceItem1"
-        Me.EmptySpaceItem1.Size = New System.Drawing.Size(40, 92)
+        Me.EmptySpaceItem1.Size = New System.Drawing.Size(26, 92)
         Me.EmptySpaceItem1.TextSize = New System.Drawing.Size(0, 0)
         '
         'LayoutControlItem12
@@ -2407,7 +2421,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem12.Control = Me.chkLakaLantas
         Me.LayoutControlItem12.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlItem12.Name = "LayoutControlItem12"
-        Me.LayoutControlItem12.Size = New System.Drawing.Size(700, 23)
+        Me.LayoutControlItem12.Size = New System.Drawing.Size(458, 23)
         Me.LayoutControlItem12.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem12.TextVisible = False
         '
@@ -2419,7 +2433,7 @@ Partial Class frmPendaftaran
         Me.lTAB3_TGLKEJADIAN.Control = Me.deDATE_PENJAMIN_TGLKEJADIAN
         Me.lTAB3_TGLKEJADIAN.Location = New System.Drawing.Point(0, 115)
         Me.lTAB3_TGLKEJADIAN.Name = "lTAB3_TGLKEJADIAN"
-        Me.lTAB3_TGLKEJADIAN.Size = New System.Drawing.Size(700, 24)
+        Me.lTAB3_TGLKEJADIAN.Size = New System.Drawing.Size(458, 24)
         Me.lTAB3_TGLKEJADIAN.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lTAB3_TGLKEJADIAN.TextSize = New System.Drawing.Size(150, 20)
         Me.lTAB3_TGLKEJADIAN.TextToControlDistance = 5
@@ -2427,9 +2441,9 @@ Partial Class frmPendaftaran
         'LayoutControlItem10
         '
         Me.LayoutControlItem10.Control = Me.chkISSUPLESI
-        Me.LayoutControlItem10.Location = New System.Drawing.Point(700, 0)
+        Me.LayoutControlItem10.Location = New System.Drawing.Point(458, 0)
         Me.LayoutControlItem10.Name = "LayoutControlItem10"
-        Me.LayoutControlItem10.Size = New System.Drawing.Size(644, 23)
+        Me.LayoutControlItem10.Size = New System.Drawing.Size(421, 23)
         Me.LayoutControlItem10.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem10.TextVisible = False
         '
@@ -2439,9 +2453,9 @@ Partial Class frmPendaftaran
         Me.lTAB3_NOSEPSUPLESI.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lTAB3_NOSEPSUPLESI.AppearanceItemCaption.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Top
         Me.lTAB3_NOSEPSUPLESI.Control = Me.txtPENJAMIN_SUPLESI_NOSEPSUPLESI
-        Me.lTAB3_NOSEPSUPLESI.Location = New System.Drawing.Point(700, 47)
+        Me.lTAB3_NOSEPSUPLESI.Location = New System.Drawing.Point(458, 47)
         Me.lTAB3_NOSEPSUPLESI.Name = "lTAB3_NOSEPSUPLESI"
-        Me.lTAB3_NOSEPSUPLESI.Size = New System.Drawing.Size(644, 24)
+        Me.lTAB3_NOSEPSUPLESI.Size = New System.Drawing.Size(421, 24)
         Me.lTAB3_NOSEPSUPLESI.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lTAB3_NOSEPSUPLESI.TextSize = New System.Drawing.Size(150, 20)
         Me.lTAB3_NOSEPSUPLESI.TextToControlDistance = 5
@@ -2451,9 +2465,9 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem30.AppearanceItemCaption.Options.UseTextOptions = True
         Me.LayoutControlItem30.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem30.Control = Me.txtSUPLESI_KECAMATAN
-        Me.LayoutControlItem30.Location = New System.Drawing.Point(700, 119)
+        Me.LayoutControlItem30.Location = New System.Drawing.Point(458, 119)
         Me.LayoutControlItem30.Name = "LayoutControlItem30"
-        Me.LayoutControlItem30.Size = New System.Drawing.Size(644, 308)
+        Me.LayoutControlItem30.Size = New System.Drawing.Size(421, 44)
         Me.LayoutControlItem30.Text = "Kecamatan"
         Me.LayoutControlItem30.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem30.TextSize = New System.Drawing.Size(150, 20)
@@ -2467,7 +2481,7 @@ Partial Class frmPendaftaran
         Me.lTAB3_KETERANGAN.Control = Me.txtJAMINAN_PENJAMIN_KETERANGAN
         Me.lTAB3_KETERANGAN.Location = New System.Drawing.Point(0, 139)
         Me.lTAB3_KETERANGAN.Name = "lTAB3_KETERANGAN"
-        Me.lTAB3_KETERANGAN.Size = New System.Drawing.Size(700, 288)
+        Me.lTAB3_KETERANGAN.Size = New System.Drawing.Size(458, 24)
         Me.lTAB3_KETERANGAN.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lTAB3_KETERANGAN.TextSize = New System.Drawing.Size(150, 20)
         Me.lTAB3_KETERANGAN.TextToControlDistance = 5
@@ -2477,9 +2491,9 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem34.AppearanceItemCaption.Options.UseTextOptions = True
         Me.LayoutControlItem34.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem34.Control = Me.txtCARISUPLESI
-        Me.LayoutControlItem34.Location = New System.Drawing.Point(700, 23)
+        Me.LayoutControlItem34.Location = New System.Drawing.Point(458, 23)
         Me.LayoutControlItem34.Name = "LayoutControlItem34"
-        Me.LayoutControlItem34.Size = New System.Drawing.Size(422, 24)
+        Me.LayoutControlItem34.Size = New System.Drawing.Size(276, 24)
         Me.LayoutControlItem34.Text = "Cari No.Kartu Peserta :"
         Me.LayoutControlItem34.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem34.TextSize = New System.Drawing.Size(150, 20)
@@ -2488,9 +2502,9 @@ Partial Class frmPendaftaran
         'LayoutControlItem33
         '
         Me.LayoutControlItem33.Control = Me.grdSUPLESI
-        Me.LayoutControlItem33.Location = New System.Drawing.Point(1122, 23)
+        Me.LayoutControlItem33.Location = New System.Drawing.Point(734, 23)
         Me.LayoutControlItem33.Name = "LayoutControlItem33"
-        Me.LayoutControlItem33.Size = New System.Drawing.Size(222, 24)
+        Me.LayoutControlItem33.Size = New System.Drawing.Size(145, 24)
         Me.LayoutControlItem33.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem33.TextVisible = False
         '
@@ -2499,9 +2513,9 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem32.AppearanceItemCaption.Options.UseTextOptions = True
         Me.LayoutControlItem32.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem32.Control = Me.txtSUPLESI_PROPINSI
-        Me.LayoutControlItem32.Location = New System.Drawing.Point(700, 71)
+        Me.LayoutControlItem32.Location = New System.Drawing.Point(458, 71)
         Me.LayoutControlItem32.Name = "LayoutControlItem32"
-        Me.LayoutControlItem32.Size = New System.Drawing.Size(644, 24)
+        Me.LayoutControlItem32.Size = New System.Drawing.Size(421, 24)
         Me.LayoutControlItem32.Text = "Propinsi"
         Me.LayoutControlItem32.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem32.TextSize = New System.Drawing.Size(150, 20)
@@ -2512,9 +2526,9 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem31.AppearanceItemCaption.Options.UseTextOptions = True
         Me.LayoutControlItem31.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem31.Control = Me.txtSUPLESI_KABUPATEN
-        Me.LayoutControlItem31.Location = New System.Drawing.Point(700, 95)
+        Me.LayoutControlItem31.Location = New System.Drawing.Point(458, 95)
         Me.LayoutControlItem31.Name = "LayoutControlItem31"
-        Me.LayoutControlItem31.Size = New System.Drawing.Size(644, 24)
+        Me.LayoutControlItem31.Size = New System.Drawing.Size(421, 24)
         Me.LayoutControlItem31.Text = "Kabupaten"
         Me.LayoutControlItem31.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem31.TextSize = New System.Drawing.Size(150, 20)
@@ -2524,7 +2538,7 @@ Partial Class frmPendaftaran
         '
         Me.tab4.Controls.Add(Me.LayoutControl4)
         Me.tab4.Name = "tab4"
-        Me.tab4.Size = New System.Drawing.Size(1364, 447)
+        Me.tab4.Size = New System.Drawing.Size(899, 172)
         Me.tab4.Text = "Naik Kelas"
         '
         'LayoutControl4
@@ -2536,7 +2550,7 @@ Partial Class frmPendaftaran
         Me.LayoutControl4.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControl4.Name = "LayoutControl4"
         Me.LayoutControl4.Root = Me.LayoutControlGroup6
-        Me.LayoutControl4.Size = New System.Drawing.Size(1364, 447)
+        Me.LayoutControl4.Size = New System.Drawing.Size(899, 172)
         Me.LayoutControl4.TabIndex = 0
         Me.LayoutControl4.Text = "LayoutControl4"
         '
@@ -2546,7 +2560,7 @@ Partial Class frmPendaftaran
         Me.txtPENANGGUNGJAWAB.Location = New System.Drawing.Point(167, 60)
         Me.txtPENANGGUNGJAWAB.MenuManager = Me.barManager
         Me.txtPENANGGUNGJAWAB.Name = "txtPENANGGUNGJAWAB"
-        Me.txtPENANGGUNGJAWAB.Size = New System.Drawing.Size(1185, 20)
+        Me.txtPENANGGUNGJAWAB.Size = New System.Drawing.Size(720, 20)
         Me.txtPENANGGUNGJAWAB.StyleController = Me.LayoutControl4
         Me.txtPENANGGUNGJAWAB.TabIndex = 46
         '
@@ -2559,7 +2573,7 @@ Partial Class frmPendaftaran
         Me.cboPEMBIAYAAN.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.cboPEMBIAYAAN.Properties.Items.AddRange(New Object() {"Pribadi", "Pemberi Kerja", "Asuransi Kesehatan Tambahan"})
         Me.cboPEMBIAYAAN.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor
-        Me.cboPEMBIAYAAN.Size = New System.Drawing.Size(1185, 20)
+        Me.cboPEMBIAYAAN.Size = New System.Drawing.Size(720, 20)
         Me.cboPEMBIAYAAN.StyleController = Me.LayoutControl4
         Me.cboPEMBIAYAAN.TabIndex = 45
         '
@@ -2573,7 +2587,7 @@ Partial Class frmPendaftaran
         Me.grdNAIKKELAS.Properties.NullText = ""
         Me.grdNAIKKELAS.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdNAIKKELAS.Properties.View = Me.GridView1
-        Me.grdNAIKKELAS.Size = New System.Drawing.Size(1185, 20)
+        Me.grdNAIKKELAS.Size = New System.Drawing.Size(720, 20)
         Me.grdNAIKKELAS.StyleController = Me.LayoutControl4
         Me.grdNAIKKELAS.TabIndex = 43
         '
@@ -2601,7 +2615,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlGroup6.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem23, Me.LayoutControlItem24, Me.LayoutControlItem25})
         Me.LayoutControlGroup6.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup6.Name = "LayoutControlGroup6"
-        Me.LayoutControlGroup6.Size = New System.Drawing.Size(1364, 447)
+        Me.LayoutControlGroup6.Size = New System.Drawing.Size(899, 172)
         Me.LayoutControlGroup6.TextVisible = False
         '
         'LayoutControlItem23
@@ -2611,7 +2625,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem23.Control = Me.grdNAIKKELAS
         Me.LayoutControlItem23.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlItem23.Name = "LayoutControlItem23"
-        Me.LayoutControlItem23.Size = New System.Drawing.Size(1344, 24)
+        Me.LayoutControlItem23.Size = New System.Drawing.Size(879, 24)
         Me.LayoutControlItem23.Text = "Naik Kelas Rawat"
         Me.LayoutControlItem23.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem23.TextSize = New System.Drawing.Size(150, 20)
@@ -2624,7 +2638,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem24.Control = Me.cboPEMBIAYAAN
         Me.LayoutControlItem24.Location = New System.Drawing.Point(0, 24)
         Me.LayoutControlItem24.Name = "LayoutControlItem24"
-        Me.LayoutControlItem24.Size = New System.Drawing.Size(1344, 24)
+        Me.LayoutControlItem24.Size = New System.Drawing.Size(879, 24)
         Me.LayoutControlItem24.Text = "Pembiayaan"
         Me.LayoutControlItem24.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem24.TextSize = New System.Drawing.Size(150, 20)
@@ -2637,7 +2651,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem25.Control = Me.txtPENANGGUNGJAWAB
         Me.LayoutControlItem25.Location = New System.Drawing.Point(0, 48)
         Me.LayoutControlItem25.Name = "LayoutControlItem25"
-        Me.LayoutControlItem25.Size = New System.Drawing.Size(1344, 379)
+        Me.LayoutControlItem25.Size = New System.Drawing.Size(879, 104)
         Me.LayoutControlItem25.Text = "Penanggung Jawab"
         Me.LayoutControlItem25.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem25.TextSize = New System.Drawing.Size(150, 20)
@@ -2647,7 +2661,7 @@ Partial Class frmPendaftaran
         '
         Me.tab5.Controls.Add(Me.LayoutControl5)
         Me.tab5.Name = "tab5"
-        Me.tab5.Size = New System.Drawing.Size(1364, 447)
+        Me.tab5.Size = New System.Drawing.Size(899, 172)
         Me.tab5.Text = "SEP Internal"
         '
         'LayoutControl5
@@ -2663,7 +2677,7 @@ Partial Class frmPendaftaran
         Me.LayoutControl5.Name = "LayoutControl5"
         Me.LayoutControl5.OptionsCustomizationForm.DesignTimeCustomizationFormPositionAndSize = New System.Drawing.Rectangle(1021, 226, 250, 350)
         Me.LayoutControl5.Root = Me.LayoutControlGroup7
-        Me.LayoutControl5.Size = New System.Drawing.Size(1364, 447)
+        Me.LayoutControl5.Size = New System.Drawing.Size(899, 172)
         Me.LayoutControl5.TabIndex = 0
         Me.LayoutControl5.Text = "LayoutControl5"
         '
@@ -2672,7 +2686,7 @@ Partial Class frmPendaftaran
         Me.txtKODEPOLIINTERNAL.Location = New System.Drawing.Point(147, 86)
         Me.txtKODEPOLIINTERNAL.MenuManager = Me.barManager
         Me.txtKODEPOLIINTERNAL.Name = "txtKODEPOLIINTERNAL"
-        Me.txtKODEPOLIINTERNAL.Size = New System.Drawing.Size(496, 20)
+        Me.txtKODEPOLIINTERNAL.Size = New System.Drawing.Size(276, 20)
         Me.txtKODEPOLIINTERNAL.StyleController = Me.LayoutControl5
         Me.txtKODEPOLIINTERNAL.TabIndex = 61
         '
@@ -2680,7 +2694,7 @@ Partial Class frmPendaftaran
         '
         Me.btnHapusSEPInternal.Location = New System.Drawing.Point(12, 110)
         Me.btnHapusSEPInternal.Name = "btnHapusSEPInternal"
-        Me.btnHapusSEPInternal.Size = New System.Drawing.Size(241, 22)
+        Me.btnHapusSEPInternal.Size = New System.Drawing.Size(156, 22)
         Me.btnHapusSEPInternal.StyleController = Me.LayoutControl5
         Me.btnHapusSEPInternal.TabIndex = 63
         Me.btnHapusSEPInternal.Text = "Hapus SEP Internal"
@@ -2690,7 +2704,7 @@ Partial Class frmPendaftaran
         Me.txtTGLRUJUKANINTERNAL.Location = New System.Drawing.Point(147, 62)
         Me.txtTGLRUJUKANINTERNAL.MenuManager = Me.barManager
         Me.txtTGLRUJUKANINTERNAL.Name = "txtTGLRUJUKANINTERNAL"
-        Me.txtTGLRUJUKANINTERNAL.Size = New System.Drawing.Size(496, 20)
+        Me.txtTGLRUJUKANINTERNAL.Size = New System.Drawing.Size(276, 20)
         Me.txtTGLRUJUKANINTERNAL.StyleController = Me.LayoutControl5
         Me.txtTGLRUJUKANINTERNAL.TabIndex = 60
         '
@@ -2703,7 +2717,7 @@ Partial Class frmPendaftaran
         Me.grdNOMORSEURATSEP.Properties.NullText = ""
         Me.grdNOMORSEURATSEP.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdNOMORSEURATSEP.Properties.View = Me.grvNOMORSEURATSEP
-        Me.grdNOMORSEURATSEP.Size = New System.Drawing.Size(496, 20)
+        Me.grdNOMORSEURATSEP.Size = New System.Drawing.Size(276, 20)
         Me.grdNOMORSEURATSEP.StyleController = Me.LayoutControl5
         Me.grdNOMORSEURATSEP.TabIndex = 64
         '
@@ -2717,9 +2731,9 @@ Partial Class frmPendaftaran
         '
         'btnDataSEPInternal
         '
-        Me.btnDataSEPInternal.Location = New System.Drawing.Point(422, 12)
+        Me.btnDataSEPInternal.Location = New System.Drawing.Point(280, 12)
         Me.btnDataSEPInternal.Name = "btnDataSEPInternal"
-        Me.btnDataSEPInternal.Size = New System.Drawing.Size(221, 22)
+        Me.btnDataSEPInternal.Size = New System.Drawing.Size(143, 22)
         Me.btnDataSEPInternal.StyleController = Me.LayoutControl5
         Me.btnDataSEPInternal.TabIndex = 62
         Me.btnDataSEPInternal.Text = "Data SEP Internal"
@@ -2729,7 +2743,7 @@ Partial Class frmPendaftaran
         Me.txtSEPINTERNAL.Location = New System.Drawing.Point(147, 12)
         Me.txtSEPINTERNAL.MenuManager = Me.barManager
         Me.txtSEPINTERNAL.Name = "txtSEPINTERNAL"
-        Me.txtSEPINTERNAL.Size = New System.Drawing.Size(271, 20)
+        Me.txtSEPINTERNAL.Size = New System.Drawing.Size(129, 20)
         Me.txtSEPINTERNAL.StyleController = Me.LayoutControl5
         Me.txtSEPINTERNAL.TabIndex = 59
         '
@@ -2740,7 +2754,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlGroup7.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem35, Me.LayoutControlItem38, Me.LayoutControlItem39, Me.LayoutControlItem40, Me.LayoutControlItem36, Me.LayoutControlItem37, Me.EmptySpaceItem4, Me.EmptySpaceItem5})
         Me.LayoutControlGroup7.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup7.Name = "Root"
-        Me.LayoutControlGroup7.Size = New System.Drawing.Size(1364, 447)
+        Me.LayoutControlGroup7.Size = New System.Drawing.Size(899, 172)
         Me.LayoutControlGroup7.TextVisible = False
         '
         'LayoutControlItem35
@@ -2750,7 +2764,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem35.Control = Me.txtSEPINTERNAL
         Me.LayoutControlItem35.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlItem35.Name = "LayoutControlItem35"
-        Me.LayoutControlItem35.Size = New System.Drawing.Size(410, 26)
+        Me.LayoutControlItem35.Size = New System.Drawing.Size(268, 26)
         Me.LayoutControlItem35.Text = "No. SEP :"
         Me.LayoutControlItem35.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem35.TextSize = New System.Drawing.Size(130, 20)
@@ -2763,7 +2777,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem38.Control = Me.grdNOMORSEURATSEP
         Me.LayoutControlItem38.Location = New System.Drawing.Point(0, 26)
         Me.LayoutControlItem38.Name = "LayoutControlItem38"
-        Me.LayoutControlItem38.Size = New System.Drawing.Size(635, 24)
+        Me.LayoutControlItem38.Size = New System.Drawing.Size(415, 24)
         Me.LayoutControlItem38.Text = "Nomor Surat :"
         Me.LayoutControlItem38.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem38.TextSize = New System.Drawing.Size(130, 20)
@@ -2776,7 +2790,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem39.Control = Me.txtTGLRUJUKANINTERNAL
         Me.LayoutControlItem39.Location = New System.Drawing.Point(0, 50)
         Me.LayoutControlItem39.Name = "LayoutControlItem39"
-        Me.LayoutControlItem39.Size = New System.Drawing.Size(635, 24)
+        Me.LayoutControlItem39.Size = New System.Drawing.Size(415, 24)
         Me.LayoutControlItem39.Text = "Tgl Rujukan Internal :"
         Me.LayoutControlItem39.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem39.TextSize = New System.Drawing.Size(130, 20)
@@ -2789,7 +2803,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem40.Control = Me.txtKODEPOLIINTERNAL
         Me.LayoutControlItem40.Location = New System.Drawing.Point(0, 74)
         Me.LayoutControlItem40.Name = "LayoutControlItem40"
-        Me.LayoutControlItem40.Size = New System.Drawing.Size(635, 24)
+        Me.LayoutControlItem40.Size = New System.Drawing.Size(415, 24)
         Me.LayoutControlItem40.Text = "Kode Poli :"
         Me.LayoutControlItem40.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem40.TextSize = New System.Drawing.Size(130, 20)
@@ -2798,9 +2812,9 @@ Partial Class frmPendaftaran
         'LayoutControlItem36
         '
         Me.LayoutControlItem36.Control = Me.btnDataSEPInternal
-        Me.LayoutControlItem36.Location = New System.Drawing.Point(410, 0)
+        Me.LayoutControlItem36.Location = New System.Drawing.Point(268, 0)
         Me.LayoutControlItem36.Name = "LayoutControlItem36"
-        Me.LayoutControlItem36.Size = New System.Drawing.Size(225, 26)
+        Me.LayoutControlItem36.Size = New System.Drawing.Size(147, 26)
         Me.LayoutControlItem36.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem36.TextVisible = False
         '
@@ -2809,24 +2823,24 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem37.Control = Me.btnHapusSEPInternal
         Me.LayoutControlItem37.Location = New System.Drawing.Point(0, 98)
         Me.LayoutControlItem37.Name = "LayoutControlItem37"
-        Me.LayoutControlItem37.Size = New System.Drawing.Size(245, 329)
+        Me.LayoutControlItem37.Size = New System.Drawing.Size(160, 54)
         Me.LayoutControlItem37.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem37.TextVisible = False
         '
         'EmptySpaceItem4
         '
         Me.EmptySpaceItem4.AllowHotTrack = False
-        Me.EmptySpaceItem4.Location = New System.Drawing.Point(245, 98)
+        Me.EmptySpaceItem4.Location = New System.Drawing.Point(160, 98)
         Me.EmptySpaceItem4.Name = "EmptySpaceItem4"
-        Me.EmptySpaceItem4.Size = New System.Drawing.Size(390, 329)
+        Me.EmptySpaceItem4.Size = New System.Drawing.Size(255, 54)
         Me.EmptySpaceItem4.TextSize = New System.Drawing.Size(0, 0)
         '
         'EmptySpaceItem5
         '
         Me.EmptySpaceItem5.AllowHotTrack = False
-        Me.EmptySpaceItem5.Location = New System.Drawing.Point(635, 0)
+        Me.EmptySpaceItem5.Location = New System.Drawing.Point(415, 0)
         Me.EmptySpaceItem5.Name = "EmptySpaceItem5"
-        Me.EmptySpaceItem5.Size = New System.Drawing.Size(709, 427)
+        Me.EmptySpaceItem5.Size = New System.Drawing.Size(464, 152)
         Me.EmptySpaceItem5.TextSize = New System.Drawing.Size(0, 0)
         '
         'txtKDPENDAFTARAN
@@ -2836,7 +2850,7 @@ Partial Class frmPendaftaran
         Me.txtKDPENDAFTARAN.Location = New System.Drawing.Point(197, 38)
         Me.txtKDPENDAFTARAN.Name = "txtKDPENDAFTARAN"
         Me.txtKDPENDAFTARAN.Properties.ReadOnly = True
-        Me.txtKDPENDAFTARAN.Size = New System.Drawing.Size(148, 20)
+        Me.txtKDPENDAFTARAN.Size = New System.Drawing.Size(133, 20)
         Me.txtKDPENDAFTARAN.StyleController = Me.layoutControl
         Me.txtKDPENDAFTARAN.TabIndex = 9
         Me.txtKDPENDAFTARAN.TabStop = False
@@ -2850,7 +2864,7 @@ Partial Class frmPendaftaran
         Me.grdKDDEPARTMENT.Properties.NullText = ""
         Me.grdKDDEPARTMENT.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdKDDEPARTMENT.Properties.View = Me.SearchLookUpEdit1View
-        Me.grdKDDEPARTMENT.Size = New System.Drawing.Size(84, 20)
+        Me.grdKDDEPARTMENT.Size = New System.Drawing.Size(69, 20)
         Me.grdKDDEPARTMENT.StyleController = Me.layoutControl
         Me.grdKDDEPARTMENT.TabIndex = 42
         '
@@ -2888,7 +2902,7 @@ Partial Class frmPendaftaran
         Me.grdKDDIAGNOSA.Properties.NullText = ""
         Me.grdKDDIAGNOSA.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdKDDIAGNOSA.Properties.View = Me.GridView7
-        Me.grdKDDIAGNOSA.Size = New System.Drawing.Size(240, 20)
+        Me.grdKDDIAGNOSA.Size = New System.Drawing.Size(237, 20)
         Me.grdKDDIAGNOSA.StyleController = Me.layoutControl
         Me.grdKDDIAGNOSA.TabIndex = 40
         '
@@ -2918,7 +2932,7 @@ Partial Class frmPendaftaran
         Me.grdKDDOCTOR.Properties.NullText = ""
         Me.grdKDDOCTOR.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdKDDOCTOR.Properties.View = Me.GridView6
-        Me.grdKDDOCTOR.Size = New System.Drawing.Size(149, 20)
+        Me.grdKDDOCTOR.Size = New System.Drawing.Size(134, 20)
         Me.grdKDDOCTOR.StyleController = Me.layoutControl
         Me.grdKDDOCTOR.TabIndex = 39
         '
@@ -2941,14 +2955,14 @@ Partial Class frmPendaftaran
         '
         'grdKDDOCTOR_SKD
         '
-        Me.grdKDDOCTOR_SKD.Location = New System.Drawing.Point(636, 134)
+        Me.grdKDDOCTOR_SKD.Location = New System.Drawing.Point(633, 160)
         Me.grdKDDOCTOR_SKD.MenuManager = Me.barManager
         Me.grdKDDOCTOR_SKD.Name = "grdKDDOCTOR_SKD"
         Me.grdKDDOCTOR_SKD.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
         Me.grdKDDOCTOR_SKD.Properties.NullText = ""
         Me.grdKDDOCTOR_SKD.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdKDDOCTOR_SKD.Properties.View = Me.GridView4
-        Me.grdKDDOCTOR_SKD.Size = New System.Drawing.Size(281, 20)
+        Me.grdKDDOCTOR_SKD.Size = New System.Drawing.Size(284, 20)
         Me.grdKDDOCTOR_SKD.StyleController = Me.layoutControl
         Me.grdKDDOCTOR_SKD.TabIndex = 41
         '
@@ -2978,7 +2992,7 @@ Partial Class frmPendaftaran
         Me.grdPEMETAAN.Properties.NullText = ""
         Me.grdPEMETAAN.Properties.PopupFormMinSize = New System.Drawing.Size(900, 300)
         Me.grdPEMETAAN.Properties.View = Me.GridLookUpEdit1View
-        Me.grdPEMETAAN.Size = New System.Drawing.Size(240, 20)
+        Me.grdPEMETAAN.Size = New System.Drawing.Size(237, 20)
         Me.grdPEMETAAN.StyleController = Me.layoutControl
         Me.grdPEMETAAN.TabIndex = 40
         '
@@ -3044,7 +3058,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlGroup1.CustomizationFormText = "LayoutControlGroup1"
         Me.LayoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
         Me.LayoutControlGroup1.GroupBordersVisible = False
-        Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem5, Me.lCATEGORY, Me.lNOMORSEP, Me.lKDPENDAFATRAN, Me.lASALRUJUKAN, Me.lKDCOB, Me.lNOMORSKDP, Me.lKDDOCTOR_SKD, Me.lKDDEPARTMENT, Me.lKDDOCTOR, Me.lDATE, Me.lKDKELASRAWAT, Me.LayoutControlItem9, Me.lNOMORTELEPON, Me.lDAFTAR_L3, Me.lKDCUSTOMER, Me.lNOMORRUJUKAN, Me.LayoutControlItem3, Me.lNOKARTUBPJS, Me.lKTP, Me.LayoutControlItem8, Me.LayoutControlItem14, Me.lDAFTAR_L1, Me.lKDPENDAFTARAN_AWAL, Me.LayoutControlGroup4, Me.lDAFTAR_L2, Me.lCATATAN, Me.lKDDIAGNOSA, Me.lPEMETAAN, Me.lDAFTAR_L5, Me.lDAFTAR_L4, Me.lDATE_RUJUKAN, Me.lKDPPK, Me.LayoutControlItem26, Me.lFLAG, Me.lKODEKUNJUNGAN, Me.LayoutControlItem41, Me.lASESMEN, Me.LayoutControlItem27, Me.LayoutControlItem42, Me.LayoutControlItem28, Me.LayoutControlItem29, Me.LayoutControlItem43, Me.LayoutControlItem44, Me.LayoutControlItem45, Me.EmptySpaceItem3, Me.lGabungRegister})
+        Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem5, Me.lCATEGORY, Me.lNOMORSEP, Me.lKDPENDAFATRAN, Me.lASALRUJUKAN, Me.lKDCOB, Me.lNOMORSKDP, Me.lKDDOCTOR_SKD, Me.lKDDEPARTMENT, Me.lKDDOCTOR, Me.lDATE, Me.lKDKELASRAWAT, Me.LayoutControlItem9, Me.lNOMORTELEPON, Me.lDAFTAR_L3, Me.lKDCUSTOMER, Me.lNOMORRUJUKAN, Me.LayoutControlItem3, Me.lNOKARTUBPJS, Me.lKTP, Me.LayoutControlItem8, Me.LayoutControlItem14, Me.lDAFTAR_L1, Me.lKDPENDAFTARAN_AWAL, Me.LayoutControlGroup4, Me.lDAFTAR_L2, Me.lCATATAN, Me.lKDDIAGNOSA, Me.lPEMETAAN, Me.lDAFTAR_L5, Me.lDAFTAR_L4, Me.lKDPPK, Me.LayoutControlItem26, Me.lFLAG, Me.lKODEKUNJUNGAN, Me.LayoutControlItem41, Me.lASESMEN, Me.LayoutControlItem27, Me.LayoutControlItem42, Me.LayoutControlItem28, Me.LayoutControlItem29, Me.LayoutControlItem43, Me.LayoutControlItem44, Me.LayoutControlItem45, Me.EmptySpaceItem3, Me.lGabungRegister, Me.lDATE_RUJUKAN, Me.LayoutControlItem46})
         Me.LayoutControlGroup1.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup1.Name = "Root"
         Me.LayoutControlGroup1.Size = New System.Drawing.Size(929, 613)
@@ -3054,9 +3068,9 @@ Partial Class frmPendaftaran
         '
         Me.LayoutControlItem5.Control = Me.tabControl
         Me.LayoutControlItem5.CustomizationFormText = "LayoutControlItem5"
-        Me.LayoutControlItem5.Location = New System.Drawing.Point(0, 389)
+        Me.LayoutControlItem5.Location = New System.Drawing.Point(0, 412)
         Me.LayoutControlItem5.Name = "LayoutControlItem5"
-        Me.LayoutControlItem5.Size = New System.Drawing.Size(909, 204)
+        Me.LayoutControlItem5.Size = New System.Drawing.Size(909, 181)
         Me.LayoutControlItem5.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem5.TextVisible = False
         '
@@ -3067,7 +3081,7 @@ Partial Class frmPendaftaran
         Me.lCATEGORY.Control = Me.rbCATEGORY
         Me.lCATEGORY.Location = New System.Drawing.Point(0, 74)
         Me.lCATEGORY.Name = "lCATEGORY"
-        Me.lCATEGORY.Size = New System.Drawing.Size(275, 29)
+        Me.lCATEGORY.Size = New System.Drawing.Size(246, 29)
         Me.lCATEGORY.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lCATEGORY.TextSize = New System.Drawing.Size(180, 20)
         Me.lCATEGORY.TextToControlDistance = 5
@@ -3077,9 +3091,9 @@ Partial Class frmPendaftaran
         Me.lNOMORSEP.AppearanceItemCaption.Options.UseTextOptions = True
         Me.lNOMORSEP.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lNOMORSEP.Control = Me.txtNOMORSEP
-        Me.lNOMORSEP.Location = New System.Drawing.Point(439, 24)
+        Me.lNOMORSEP.Location = New System.Drawing.Point(436, 24)
         Me.lNOMORSEP.Name = "lNOMORSEP"
-        Me.lNOMORSEP.Size = New System.Drawing.Size(470, 24)
+        Me.lNOMORSEP.Size = New System.Drawing.Size(473, 24)
         Me.lNOMORSEP.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lNOMORSEP.TextSize = New System.Drawing.Size(180, 20)
         Me.lNOMORSEP.TextToControlDistance = 5
@@ -3092,7 +3106,7 @@ Partial Class frmPendaftaran
         Me.lKDPENDAFATRAN.CustomizationFormText = "Display Name * :"
         Me.lKDPENDAFATRAN.Location = New System.Drawing.Point(0, 26)
         Me.lKDPENDAFATRAN.Name = "lKDPENDAFATRAN"
-        Me.lKDPENDAFATRAN.Size = New System.Drawing.Size(337, 24)
+        Me.lKDPENDAFATRAN.Size = New System.Drawing.Size(322, 24)
         Me.lKDPENDAFATRAN.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lKDPENDAFATRAN.TextSize = New System.Drawing.Size(180, 20)
         Me.lKDPENDAFATRAN.TextToControlDistance = 5
@@ -3102,9 +3116,9 @@ Partial Class frmPendaftaran
         Me.lASALRUJUKAN.AppearanceItemCaption.Options.UseTextOptions = True
         Me.lASALRUJUKAN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lASALRUJUKAN.Control = Me.cboASALRUJUKAN
-        Me.lASALRUJUKAN.Location = New System.Drawing.Point(439, 48)
+        Me.lASALRUJUKAN.Location = New System.Drawing.Point(436, 48)
         Me.lASALRUJUKAN.Name = "lASALRUJUKAN"
-        Me.lASALRUJUKAN.Size = New System.Drawing.Size(244, 24)
+        Me.lASALRUJUKAN.Size = New System.Drawing.Size(254, 24)
         Me.lASALRUJUKAN.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lASALRUJUKAN.TextSize = New System.Drawing.Size(180, 20)
         Me.lASALRUJUKAN.TextToControlDistance = 5
@@ -3114,9 +3128,9 @@ Partial Class frmPendaftaran
         Me.lKDCOB.AppearanceItemCaption.Options.UseTextOptions = True
         Me.lKDCOB.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDCOB.Control = Me.grdKDCOB
-        Me.lKDCOB.Location = New System.Drawing.Point(439, 146)
+        Me.lKDCOB.Location = New System.Drawing.Point(436, 172)
         Me.lKDCOB.Name = "lKDCOB"
-        Me.lKDCOB.Size = New System.Drawing.Size(340, 24)
+        Me.lKDCOB.Size = New System.Drawing.Size(354, 24)
         Me.lKDCOB.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lKDCOB.TextSize = New System.Drawing.Size(180, 20)
         Me.lKDCOB.TextToControlDistance = 5
@@ -3126,9 +3140,9 @@ Partial Class frmPendaftaran
         Me.lNOMORSKDP.AppearanceItemCaption.Options.UseTextOptions = True
         Me.lNOMORSKDP.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lNOMORSKDP.Control = Me.txtNOMORSKDP
-        Me.lNOMORSKDP.Location = New System.Drawing.Point(439, 96)
+        Me.lNOMORSKDP.Location = New System.Drawing.Point(436, 122)
         Me.lNOMORSKDP.Name = "lNOMORSKDP"
-        Me.lNOMORSKDP.Size = New System.Drawing.Size(426, 26)
+        Me.lNOMORSKDP.Size = New System.Drawing.Size(441, 26)
         Me.lNOMORSKDP.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lNOMORSKDP.TextSize = New System.Drawing.Size(180, 20)
         Me.lNOMORSKDP.TextToControlDistance = 5
@@ -3139,9 +3153,9 @@ Partial Class frmPendaftaran
         Me.lKDDOCTOR_SKD.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDDOCTOR_SKD.AppearanceItemCaption.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap
         Me.lKDDOCTOR_SKD.Control = Me.grdKDDOCTOR_SKD
-        Me.lKDDOCTOR_SKD.Location = New System.Drawing.Point(439, 122)
+        Me.lKDDOCTOR_SKD.Location = New System.Drawing.Point(436, 148)
         Me.lKDDOCTOR_SKD.Name = "lKDDOCTOR_SKD"
-        Me.lKDDOCTOR_SKD.Size = New System.Drawing.Size(470, 24)
+        Me.lKDDOCTOR_SKD.Size = New System.Drawing.Size(473, 24)
         Me.lKDDOCTOR_SKD.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lKDDOCTOR_SKD.TextSize = New System.Drawing.Size(180, 20)
         Me.lKDDOCTOR_SKD.TextToControlDistance = 5
@@ -3153,7 +3167,7 @@ Partial Class frmPendaftaran
         Me.lKDDEPARTMENT.Control = Me.grdKDDEPARTMENT
         Me.lKDDEPARTMENT.Location = New System.Drawing.Point(0, 315)
         Me.lKDDEPARTMENT.Name = "lKDDEPARTMENT"
-        Me.lKDDEPARTMENT.Size = New System.Drawing.Size(273, 24)
+        Me.lKDDEPARTMENT.Size = New System.Drawing.Size(258, 24)
         Me.lKDDEPARTMENT.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lKDDEPARTMENT.TextSize = New System.Drawing.Size(180, 20)
         Me.lKDDEPARTMENT.TextToControlDistance = 5
@@ -3165,7 +3179,7 @@ Partial Class frmPendaftaran
         Me.lKDDOCTOR.Control = Me.grdKDDOCTOR
         Me.lKDDOCTOR.Location = New System.Drawing.Point(0, 339)
         Me.lKDDOCTOR.Name = "lKDDOCTOR"
-        Me.lKDDOCTOR.Size = New System.Drawing.Size(338, 26)
+        Me.lKDDOCTOR.Size = New System.Drawing.Size(323, 26)
         Me.lKDDOCTOR.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lKDDOCTOR.TextSize = New System.Drawing.Size(180, 20)
         Me.lKDDOCTOR.TextToControlDistance = 5
@@ -3178,7 +3192,7 @@ Partial Class frmPendaftaran
         Me.lDATE.CustomizationFormText = "Date :"
         Me.lDATE.Location = New System.Drawing.Point(0, 193)
         Me.lDATE.Name = "lDATE"
-        Me.lDATE.Size = New System.Drawing.Size(429, 24)
+        Me.lDATE.Size = New System.Drawing.Size(426, 24)
         Me.lDATE.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lDATE.TextSize = New System.Drawing.Size(180, 20)
         Me.lDATE.TextToControlDistance = 5
@@ -3188,9 +3202,9 @@ Partial Class frmPendaftaran
         Me.lKDKELASRAWAT.AppearanceItemCaption.Options.UseTextOptions = True
         Me.lKDKELASRAWAT.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDKELASRAWAT.Control = Me.grdKDKELASRAWAT
-        Me.lKDKELASRAWAT.Location = New System.Drawing.Point(439, 194)
+        Me.lKDKELASRAWAT.Location = New System.Drawing.Point(436, 220)
         Me.lKDKELASRAWAT.Name = "lKDKELASRAWAT"
-        Me.lKDKELASRAWAT.Size = New System.Drawing.Size(470, 24)
+        Me.lKDKELASRAWAT.Size = New System.Drawing.Size(473, 24)
         Me.lKDKELASRAWAT.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lKDKELASRAWAT.TextSize = New System.Drawing.Size(180, 20)
         Me.lKDKELASRAWAT.TextToControlDistance = 5
@@ -3198,9 +3212,9 @@ Partial Class frmPendaftaran
         'LayoutControlItem9
         '
         Me.LayoutControlItem9.Control = Me.chkCOB
-        Me.LayoutControlItem9.Location = New System.Drawing.Point(779, 146)
+        Me.LayoutControlItem9.Location = New System.Drawing.Point(790, 172)
         Me.LayoutControlItem9.Name = "LayoutControlItem9"
-        Me.LayoutControlItem9.Size = New System.Drawing.Size(130, 24)
+        Me.LayoutControlItem9.Size = New System.Drawing.Size(119, 24)
         Me.LayoutControlItem9.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem9.TextVisible = False
         '
@@ -3209,9 +3223,9 @@ Partial Class frmPendaftaran
         Me.lNOMORTELEPON.AppearanceItemCaption.Options.UseTextOptions = True
         Me.lNOMORTELEPON.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lNOMORTELEPON.Control = Me.txtNOMORTELEPON
-        Me.lNOMORTELEPON.Location = New System.Drawing.Point(439, 170)
+        Me.lNOMORTELEPON.Location = New System.Drawing.Point(436, 196)
         Me.lNOMORTELEPON.Name = "lNOMORTELEPON"
-        Me.lNOMORTELEPON.Size = New System.Drawing.Size(470, 24)
+        Me.lNOMORTELEPON.Size = New System.Drawing.Size(473, 24)
         Me.lNOMORTELEPON.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lNOMORTELEPON.TextSize = New System.Drawing.Size(180, 20)
         Me.lNOMORTELEPON.TextToControlDistance = 5
@@ -3221,9 +3235,9 @@ Partial Class frmPendaftaran
         Me.lDAFTAR_L3.AppearanceItemCaption.Options.UseTextOptions = True
         Me.lDAFTAR_L3.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lDAFTAR_L3.Control = Me.grdKDDAFTAR_L3
-        Me.lDAFTAR_L3.Location = New System.Drawing.Point(439, 242)
+        Me.lDAFTAR_L3.Location = New System.Drawing.Point(436, 268)
         Me.lDAFTAR_L3.Name = "lDAFTAR_L3"
-        Me.lDAFTAR_L3.Size = New System.Drawing.Size(244, 24)
+        Me.lDAFTAR_L3.Size = New System.Drawing.Size(254, 24)
         Me.lDAFTAR_L3.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lDAFTAR_L3.TextSize = New System.Drawing.Size(180, 20)
         Me.lDAFTAR_L3.TextToControlDistance = 5
@@ -3235,7 +3249,7 @@ Partial Class frmPendaftaran
         Me.lKDCUSTOMER.Control = Me.txtKDCUSTOMER
         Me.lKDCUSTOMER.Location = New System.Drawing.Point(0, 217)
         Me.lKDCUSTOMER.Name = "lKDCUSTOMER"
-        Me.lKDCUSTOMER.Size = New System.Drawing.Size(429, 24)
+        Me.lKDCUSTOMER.Size = New System.Drawing.Size(426, 24)
         Me.lKDCUSTOMER.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lKDCUSTOMER.TextSize = New System.Drawing.Size(180, 13)
         Me.lKDCUSTOMER.TextToControlDistance = 5
@@ -3245,9 +3259,9 @@ Partial Class frmPendaftaran
         Me.lNOMORRUJUKAN.AppearanceItemCaption.Options.UseTextOptions = True
         Me.lNOMORRUJUKAN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lNOMORRUJUKAN.Control = Me.txtNOMORRUJUKAN
-        Me.lNOMORRUJUKAN.Location = New System.Drawing.Point(439, 72)
+        Me.lNOMORRUJUKAN.Location = New System.Drawing.Point(436, 72)
         Me.lNOMORRUJUKAN.Name = "lNOMORRUJUKAN"
-        Me.lNOMORRUJUKAN.Size = New System.Drawing.Size(244, 24)
+        Me.lNOMORRUJUKAN.Size = New System.Drawing.Size(473, 24)
         Me.lNOMORRUJUKAN.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lNOMORRUJUKAN.TextSize = New System.Drawing.Size(180, 13)
         Me.lNOMORRUJUKAN.TextToControlDistance = 5
@@ -3255,7 +3269,7 @@ Partial Class frmPendaftaran
         'LayoutControlItem3
         '
         Me.LayoutControlItem3.Control = Me.chkIsOfline
-        Me.LayoutControlItem3.Location = New System.Drawing.Point(275, 74)
+        Me.LayoutControlItem3.Location = New System.Drawing.Point(246, 74)
         Me.LayoutControlItem3.Name = "LayoutControlItem3"
         Me.LayoutControlItem3.Size = New System.Drawing.Size(59, 29)
         Me.LayoutControlItem3.TextSize = New System.Drawing.Size(0, 0)
@@ -3268,7 +3282,7 @@ Partial Class frmPendaftaran
         Me.lNOKARTUBPJS.Control = Me.txtKARTUBPJS
         Me.lNOKARTUBPJS.Location = New System.Drawing.Point(0, 241)
         Me.lNOKARTUBPJS.Name = "lNOKARTUBPJS"
-        Me.lNOKARTUBPJS.Size = New System.Drawing.Size(326, 26)
+        Me.lNOKARTUBPJS.Size = New System.Drawing.Size(308, 26)
         Me.lNOKARTUBPJS.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lNOKARTUBPJS.TextSize = New System.Drawing.Size(180, 20)
         Me.lNOKARTUBPJS.TextToControlDistance = 5
@@ -3280,7 +3294,7 @@ Partial Class frmPendaftaran
         Me.lKTP.Control = Me.txtKTP
         Me.lKTP.Location = New System.Drawing.Point(0, 267)
         Me.lKTP.Name = "lKTP"
-        Me.lKTP.Size = New System.Drawing.Size(429, 24)
+        Me.lKTP.Size = New System.Drawing.Size(426, 24)
         Me.lKTP.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lKTP.TextSize = New System.Drawing.Size(180, 20)
         Me.lKTP.TextToControlDistance = 5
@@ -3288,7 +3302,7 @@ Partial Class frmPendaftaran
         'LayoutControlItem8
         '
         Me.LayoutControlItem8.Control = Me.chkISEKSEKUTIF
-        Me.LayoutControlItem8.Location = New System.Drawing.Point(273, 315)
+        Me.LayoutControlItem8.Location = New System.Drawing.Point(258, 315)
         Me.LayoutControlItem8.Name = "LayoutControlItem8"
         Me.LayoutControlItem8.Size = New System.Drawing.Size(74, 24)
         Me.LayoutControlItem8.TextSize = New System.Drawing.Size(0, 0)
@@ -3297,9 +3311,9 @@ Partial Class frmPendaftaran
         'LayoutControlItem14
         '
         Me.LayoutControlItem14.Control = Me.chkISKATARAK
-        Me.LayoutControlItem14.Location = New System.Drawing.Point(347, 315)
+        Me.LayoutControlItem14.Location = New System.Drawing.Point(332, 315)
         Me.LayoutControlItem14.Name = "LayoutControlItem14"
-        Me.LayoutControlItem14.Size = New System.Drawing.Size(82, 24)
+        Me.LayoutControlItem14.Size = New System.Drawing.Size(94, 24)
         Me.LayoutControlItem14.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem14.TextVisible = False
         '
@@ -3310,7 +3324,7 @@ Partial Class frmPendaftaran
         Me.lDAFTAR_L1.Control = Me.grdKDDAFTAR_L1
         Me.lDAFTAR_L1.Location = New System.Drawing.Point(0, 50)
         Me.lDAFTAR_L1.Name = "lDAFTAR_L1"
-        Me.lDAFTAR_L1.Size = New System.Drawing.Size(429, 24)
+        Me.lDAFTAR_L1.Size = New System.Drawing.Size(426, 24)
         Me.lDAFTAR_L1.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lDAFTAR_L1.TextSize = New System.Drawing.Size(180, 20)
         Me.lDAFTAR_L1.TextToControlDistance = 5
@@ -3320,9 +3334,9 @@ Partial Class frmPendaftaran
         Me.lKDPENDAFTARAN_AWAL.AppearanceItemCaption.Options.UseTextOptions = True
         Me.lKDPENDAFTARAN_AWAL.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDPENDAFTARAN_AWAL.Control = Me.txtKDPENDAFTARAN_AWAL
-        Me.lKDPENDAFTARAN_AWAL.Location = New System.Drawing.Point(337, 26)
+        Me.lKDPENDAFTARAN_AWAL.Location = New System.Drawing.Point(322, 26)
         Me.lKDPENDAFTARAN_AWAL.Name = "lKDPENDAFTARAN_AWAL"
-        Me.lKDPENDAFTARAN_AWAL.Size = New System.Drawing.Size(92, 24)
+        Me.lKDPENDAFTARAN_AWAL.Size = New System.Drawing.Size(104, 24)
         Me.lKDPENDAFTARAN_AWAL.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lKDPENDAFTARAN_AWAL.TextSize = New System.Drawing.Size(0, 0)
         Me.lKDPENDAFTARAN_AWAL.TextToControlDistance = 0
@@ -3333,7 +3347,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlGroup4.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.lCARI, Me.LayoutControlItem1, Me.LayoutControlItem11})
         Me.LayoutControlGroup4.Location = New System.Drawing.Point(0, 103)
         Me.LayoutControlGroup4.Name = "LayoutControlGroup4"
-        Me.LayoutControlGroup4.Size = New System.Drawing.Size(429, 90)
+        Me.LayoutControlGroup4.Size = New System.Drawing.Size(426, 90)
         Me.LayoutControlGroup4.Text = "Pencarian"
         '
         'lCARI
@@ -3343,7 +3357,7 @@ Partial Class frmPendaftaran
         Me.lCARI.Control = Me.cboCARI
         Me.lCARI.Location = New System.Drawing.Point(0, 0)
         Me.lCARI.Name = "lCARI"
-        Me.lCARI.Size = New System.Drawing.Size(252, 24)
+        Me.lCARI.Size = New System.Drawing.Size(240, 24)
         Me.lCARI.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lCARI.TextSize = New System.Drawing.Size(150, 20)
         Me.lCARI.TextToControlDistance = 5
@@ -3351,9 +3365,9 @@ Partial Class frmPendaftaran
         'LayoutControlItem1
         '
         Me.LayoutControlItem1.Control = Me.txtCARI
-        Me.LayoutControlItem1.Location = New System.Drawing.Point(252, 0)
+        Me.LayoutControlItem1.Location = New System.Drawing.Point(240, 0)
         Me.LayoutControlItem1.Name = "LayoutControlItem1"
-        Me.LayoutControlItem1.Size = New System.Drawing.Size(153, 24)
+        Me.LayoutControlItem1.Size = New System.Drawing.Size(162, 24)
         Me.LayoutControlItem1.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem1.TextVisible = False
         '
@@ -3362,7 +3376,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem11.Control = Me.grdCARI
         Me.LayoutControlItem11.Location = New System.Drawing.Point(0, 24)
         Me.LayoutControlItem11.Name = "LayoutControlItem11"
-        Me.LayoutControlItem11.Size = New System.Drawing.Size(405, 24)
+        Me.LayoutControlItem11.Size = New System.Drawing.Size(402, 24)
         Me.LayoutControlItem11.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem11.TextVisible = False
         '
@@ -3371,9 +3385,9 @@ Partial Class frmPendaftaran
         Me.lDAFTAR_L2.AppearanceItemCaption.Options.UseTextOptions = True
         Me.lDAFTAR_L2.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lDAFTAR_L2.Control = Me.grdKDDAFTAR_L2
-        Me.lDAFTAR_L2.Location = New System.Drawing.Point(439, 218)
+        Me.lDAFTAR_L2.Location = New System.Drawing.Point(436, 244)
         Me.lDAFTAR_L2.Name = "lDAFTAR_L2"
-        Me.lDAFTAR_L2.Size = New System.Drawing.Size(244, 24)
+        Me.lDAFTAR_L2.Size = New System.Drawing.Size(254, 24)
         Me.lDAFTAR_L2.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lDAFTAR_L2.TextSize = New System.Drawing.Size(180, 20)
         Me.lDAFTAR_L2.TextToControlDistance = 5
@@ -3383,9 +3397,9 @@ Partial Class frmPendaftaran
         Me.lCATATAN.AppearanceItemCaption.Options.UseTextOptions = True
         Me.lCATATAN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lCATATAN.Control = Me.txtCATATAN
-        Me.lCATATAN.Location = New System.Drawing.Point(439, 266)
+        Me.lCATATAN.Location = New System.Drawing.Point(436, 292)
         Me.lCATATAN.Name = "lCATATAN"
-        Me.lCATATAN.Size = New System.Drawing.Size(470, 24)
+        Me.lCATATAN.Size = New System.Drawing.Size(473, 24)
         Me.lCATATAN.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lCATATAN.TextSize = New System.Drawing.Size(180, 20)
         Me.lCATATAN.TextToControlDistance = 5
@@ -3397,7 +3411,7 @@ Partial Class frmPendaftaran
         Me.lKDDIAGNOSA.Control = Me.grdKDDIAGNOSA
         Me.lKDDIAGNOSA.Location = New System.Drawing.Point(0, 365)
         Me.lKDDIAGNOSA.Name = "lKDDIAGNOSA"
-        Me.lKDDIAGNOSA.Size = New System.Drawing.Size(429, 24)
+        Me.lKDDIAGNOSA.Size = New System.Drawing.Size(426, 47)
         Me.lKDDIAGNOSA.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lKDDIAGNOSA.TextSize = New System.Drawing.Size(180, 20)
         Me.lKDDIAGNOSA.TextToControlDistance = 5
@@ -3409,7 +3423,7 @@ Partial Class frmPendaftaran
         Me.lPEMETAAN.Control = Me.grdPEMETAAN
         Me.lPEMETAAN.Location = New System.Drawing.Point(0, 291)
         Me.lPEMETAAN.Name = "lPEMETAAN"
-        Me.lPEMETAAN.Size = New System.Drawing.Size(429, 24)
+        Me.lPEMETAAN.Size = New System.Drawing.Size(426, 24)
         Me.lPEMETAAN.Text = "Kode Pemetaan :"
         Me.lPEMETAAN.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lPEMETAAN.TextSize = New System.Drawing.Size(180, 20)
@@ -3420,9 +3434,9 @@ Partial Class frmPendaftaran
         Me.lDAFTAR_L5.AppearanceItemCaption.Options.UseTextOptions = True
         Me.lDAFTAR_L5.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lDAFTAR_L5.Control = Me.grdKDDAFTAR_L5
-        Me.lDAFTAR_L5.Location = New System.Drawing.Point(683, 218)
+        Me.lDAFTAR_L5.Location = New System.Drawing.Point(690, 244)
         Me.lDAFTAR_L5.Name = "lDAFTAR_L5"
-        Me.lDAFTAR_L5.Size = New System.Drawing.Size(226, 24)
+        Me.lDAFTAR_L5.Size = New System.Drawing.Size(219, 24)
         Me.lDAFTAR_L5.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lDAFTAR_L5.TextSize = New System.Drawing.Size(100, 20)
         Me.lDAFTAR_L5.TextToControlDistance = 5
@@ -3432,9 +3446,9 @@ Partial Class frmPendaftaran
         Me.lDAFTAR_L4.AppearanceItemCaption.Options.UseTextOptions = True
         Me.lDAFTAR_L4.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lDAFTAR_L4.Control = Me.grdKDDAFTAR_L4
-        Me.lDAFTAR_L4.Location = New System.Drawing.Point(683, 242)
+        Me.lDAFTAR_L4.Location = New System.Drawing.Point(690, 268)
         Me.lDAFTAR_L4.Name = "lDAFTAR_L4"
-        Me.lDAFTAR_L4.Size = New System.Drawing.Size(226, 24)
+        Me.lDAFTAR_L4.Size = New System.Drawing.Size(219, 24)
         Me.lDAFTAR_L4.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lDAFTAR_L4.TextSize = New System.Drawing.Size(100, 20)
         Me.lDAFTAR_L4.TextToControlDistance = 5
@@ -3444,11 +3458,11 @@ Partial Class frmPendaftaran
         Me.lDATE_RUJUKAN.AppearanceItemCaption.Options.UseTextOptions = True
         Me.lDATE_RUJUKAN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lDATE_RUJUKAN.Control = Me.deDATE_RUJUKAN
-        Me.lDATE_RUJUKAN.Location = New System.Drawing.Point(683, 72)
+        Me.lDATE_RUJUKAN.Location = New System.Drawing.Point(436, 96)
         Me.lDATE_RUJUKAN.Name = "lDATE_RUJUKAN"
-        Me.lDATE_RUJUKAN.Size = New System.Drawing.Size(226, 24)
+        Me.lDATE_RUJUKAN.Size = New System.Drawing.Size(377, 26)
         Me.lDATE_RUJUKAN.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
-        Me.lDATE_RUJUKAN.TextSize = New System.Drawing.Size(100, 20)
+        Me.lDATE_RUJUKAN.TextSize = New System.Drawing.Size(180, 13)
         Me.lDATE_RUJUKAN.TextToControlDistance = 5
         '
         'lKDPPK
@@ -3456,9 +3470,9 @@ Partial Class frmPendaftaran
         Me.lKDPPK.AppearanceItemCaption.Options.UseTextOptions = True
         Me.lKDPPK.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKDPPK.Control = Me.grdKDPPK
-        Me.lKDPPK.Location = New System.Drawing.Point(683, 48)
+        Me.lKDPPK.Location = New System.Drawing.Point(690, 48)
         Me.lKDPPK.Name = "lKDPPK"
-        Me.lKDPPK.Size = New System.Drawing.Size(226, 24)
+        Me.lKDPPK.Size = New System.Drawing.Size(219, 24)
         Me.lKDPPK.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lKDPPK.TextSize = New System.Drawing.Size(100, 20)
         Me.lKDPPK.TextToControlDistance = 5
@@ -3468,9 +3482,9 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem26.AppearanceItemCaption.Options.UseTextOptions = True
         Me.LayoutControlItem26.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem26.Control = Me.cboTUJUANKUNJUNGAN
-        Me.LayoutControlItem26.Location = New System.Drawing.Point(439, 290)
+        Me.LayoutControlItem26.Location = New System.Drawing.Point(436, 316)
         Me.LayoutControlItem26.Name = "LayoutControlItem26"
-        Me.LayoutControlItem26.Size = New System.Drawing.Size(470, 24)
+        Me.LayoutControlItem26.Size = New System.Drawing.Size(473, 24)
         Me.LayoutControlItem26.Text = "Tujuan Kunjungan"
         Me.LayoutControlItem26.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem26.TextSize = New System.Drawing.Size(180, 20)
@@ -3481,9 +3495,9 @@ Partial Class frmPendaftaran
         Me.lFLAG.AppearanceItemCaption.Options.UseTextOptions = True
         Me.lFLAG.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lFLAG.Control = Me.cboFLAGPROCEDURE
-        Me.lFLAG.Location = New System.Drawing.Point(439, 338)
+        Me.lFLAG.Location = New System.Drawing.Point(436, 364)
         Me.lFLAG.Name = "lFLAG"
-        Me.lFLAG.Size = New System.Drawing.Size(470, 24)
+        Me.lFLAG.Size = New System.Drawing.Size(473, 24)
         Me.lFLAG.Text = "Flag Procedure"
         Me.lFLAG.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lFLAG.TextSize = New System.Drawing.Size(180, 20)
@@ -3494,9 +3508,9 @@ Partial Class frmPendaftaran
         Me.lKODEKUNJUNGAN.AppearanceItemCaption.Options.UseTextOptions = True
         Me.lKODEKUNJUNGAN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lKODEKUNJUNGAN.Control = Me.cboKODEKUNJUNGAN
-        Me.lKODEKUNJUNGAN.Location = New System.Drawing.Point(439, 362)
+        Me.lKODEKUNJUNGAN.Location = New System.Drawing.Point(436, 388)
         Me.lKODEKUNJUNGAN.Name = "lKODEKUNJUNGAN"
-        Me.lKODEKUNJUNGAN.Size = New System.Drawing.Size(470, 27)
+        Me.lKODEKUNJUNGAN.Size = New System.Drawing.Size(473, 24)
         Me.lKODEKUNJUNGAN.Text = "Kode Kunjungan"
         Me.lKODEKUNJUNGAN.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lKODEKUNJUNGAN.TextSize = New System.Drawing.Size(180, 20)
@@ -3505,9 +3519,9 @@ Partial Class frmPendaftaran
         'LayoutControlItem41
         '
         Me.LayoutControlItem41.Control = Me.btnFinger
-        Me.LayoutControlItem41.Location = New System.Drawing.Point(326, 241)
+        Me.LayoutControlItem41.Location = New System.Drawing.Point(308, 241)
         Me.LayoutControlItem41.Name = "LayoutControlItem41"
-        Me.LayoutControlItem41.Size = New System.Drawing.Size(103, 26)
+        Me.LayoutControlItem41.Size = New System.Drawing.Size(118, 26)
         Me.LayoutControlItem41.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem41.TextVisible = False
         '
@@ -3516,9 +3530,9 @@ Partial Class frmPendaftaran
         Me.lASESMEN.AppearanceItemCaption.Options.UseTextOptions = True
         Me.lASESMEN.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.lASESMEN.Control = Me.cboASESMENPELAYANAN
-        Me.lASESMEN.Location = New System.Drawing.Point(439, 314)
+        Me.lASESMEN.Location = New System.Drawing.Point(436, 340)
         Me.lASESMEN.Name = "lASESMEN"
-        Me.lASESMEN.Size = New System.Drawing.Size(470, 24)
+        Me.lASESMEN.Size = New System.Drawing.Size(473, 24)
         Me.lASESMEN.Text = "Asesmen Pelayanan"
         Me.lASESMEN.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lASESMEN.TextSize = New System.Drawing.Size(180, 20)
@@ -3527,18 +3541,18 @@ Partial Class frmPendaftaran
         'LayoutControlItem27
         '
         Me.LayoutControlItem27.Control = Me.SimpleButton2
-        Me.LayoutControlItem27.Location = New System.Drawing.Point(865, 96)
+        Me.LayoutControlItem27.Location = New System.Drawing.Point(877, 122)
         Me.LayoutControlItem27.Name = "LayoutControlItem27"
-        Me.LayoutControlItem27.Size = New System.Drawing.Size(44, 26)
+        Me.LayoutControlItem27.Size = New System.Drawing.Size(32, 26)
         Me.LayoutControlItem27.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem27.TextVisible = False
         '
         'LayoutControlItem42
         '
         Me.LayoutControlItem42.Control = Me.btnIcare
-        Me.LayoutControlItem42.Location = New System.Drawing.Point(338, 339)
+        Me.LayoutControlItem42.Location = New System.Drawing.Point(323, 339)
         Me.LayoutControlItem42.Name = "LayoutControlItem42"
-        Me.LayoutControlItem42.Size = New System.Drawing.Size(91, 26)
+        Me.LayoutControlItem42.Size = New System.Drawing.Size(103, 26)
         Me.LayoutControlItem42.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem42.TextVisible = False
         '
@@ -3551,7 +3565,7 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem28.Control = Me.txtKDBOOKING
         Me.LayoutControlItem28.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlItem28.Name = "LayoutControlItem28"
-        Me.LayoutControlItem28.Size = New System.Drawing.Size(273, 26)
+        Me.LayoutControlItem28.Size = New System.Drawing.Size(244, 26)
         Me.LayoutControlItem28.Text = "Kode Booking :"
         Me.LayoutControlItem28.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem28.TextSize = New System.Drawing.Size(180, 20)
@@ -3560,9 +3574,9 @@ Partial Class frmPendaftaran
         'LayoutControlItem29
         '
         Me.LayoutControlItem29.Control = Me.chkAntrian
-        Me.LayoutControlItem29.Location = New System.Drawing.Point(807, 0)
+        Me.LayoutControlItem29.Location = New System.Drawing.Point(802, 0)
         Me.LayoutControlItem29.Name = "LayoutControlItem29"
-        Me.LayoutControlItem29.Size = New System.Drawing.Size(102, 24)
+        Me.LayoutControlItem29.Size = New System.Drawing.Size(107, 24)
         Me.LayoutControlItem29.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem29.TextVisible = False
         '
@@ -3573,9 +3587,9 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem43.AppearanceItemCaption.Options.UseTextOptions = True
         Me.LayoutControlItem43.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
         Me.LayoutControlItem43.Control = Me.txtANTRIANPOLI
-        Me.LayoutControlItem43.Location = New System.Drawing.Point(439, 0)
+        Me.LayoutControlItem43.Location = New System.Drawing.Point(436, 0)
         Me.LayoutControlItem43.Name = "LayoutControlItem43"
-        Me.LayoutControlItem43.Size = New System.Drawing.Size(368, 24)
+        Me.LayoutControlItem43.Size = New System.Drawing.Size(366, 24)
         Me.LayoutControlItem43.Text = "Nomor Antrian Poli :"
         Me.LayoutControlItem43.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem43.TextSize = New System.Drawing.Size(180, 20)
@@ -3584,9 +3598,9 @@ Partial Class frmPendaftaran
         'LayoutControlItem44
         '
         Me.LayoutControlItem44.Control = Me.btnKodeBookingHD
-        Me.LayoutControlItem44.Location = New System.Drawing.Point(393, 0)
+        Me.LayoutControlItem44.Location = New System.Drawing.Point(364, 0)
         Me.LayoutControlItem44.Name = "LayoutControlItem44"
-        Me.LayoutControlItem44.Size = New System.Drawing.Size(36, 26)
+        Me.LayoutControlItem44.Size = New System.Drawing.Size(62, 26)
         Me.LayoutControlItem44.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem44.TextVisible = False
         Me.LayoutControlItem44.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never
@@ -3594,7 +3608,7 @@ Partial Class frmPendaftaran
         'LayoutControlItem45
         '
         Me.LayoutControlItem45.Control = Me.btnKodeBookingThalasemi
-        Me.LayoutControlItem45.Location = New System.Drawing.Point(273, 0)
+        Me.LayoutControlItem45.Location = New System.Drawing.Point(244, 0)
         Me.LayoutControlItem45.Name = "LayoutControlItem45"
         Me.LayoutControlItem45.Size = New System.Drawing.Size(120, 26)
         Me.LayoutControlItem45.TextSize = New System.Drawing.Size(0, 0)
@@ -3603,10 +3617,20 @@ Partial Class frmPendaftaran
         'EmptySpaceItem3
         '
         Me.EmptySpaceItem3.AllowHotTrack = False
-        Me.EmptySpaceItem3.Location = New System.Drawing.Point(429, 0)
+        Me.EmptySpaceItem3.Location = New System.Drawing.Point(426, 0)
         Me.EmptySpaceItem3.Name = "EmptySpaceItem3"
-        Me.EmptySpaceItem3.Size = New System.Drawing.Size(10, 389)
+        Me.EmptySpaceItem3.Size = New System.Drawing.Size(10, 412)
         Me.EmptySpaceItem3.TextSize = New System.Drawing.Size(0, 0)
+        '
+        'lGabungRegister
+        '
+        Me.lGabungRegister.Control = Me.chkGabung
+        Me.lGabungRegister.Location = New System.Drawing.Point(305, 74)
+        Me.lGabungRegister.Name = "lGabungRegister"
+        Me.lGabungRegister.Size = New System.Drawing.Size(121, 29)
+        Me.lGabungRegister.TextSize = New System.Drawing.Size(0, 0)
+        Me.lGabungRegister.TextVisible = False
+        Me.lGabungRegister.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never
         '
         'GridColumn6
         '
@@ -3631,25 +3655,23 @@ Partial Class frmPendaftaran
         Me.LayoutControlItem4.Size = New System.Drawing.Size(197, 24)
         Me.LayoutControlItem4.TextSize = New System.Drawing.Size(50, 20)
         '
-        'chkGabung
+        'btnRujukanKusus
         '
-        Me.chkGabung.Location = New System.Drawing.Point(346, 86)
-        Me.chkGabung.MenuManager = Me.barManager
-        Me.chkGabung.Name = "chkGabung"
-        Me.chkGabung.Properties.Caption = "Gabung Rajal?"
-        Me.chkGabung.Size = New System.Drawing.Size(91, 19)
-        Me.chkGabung.StyleController = Me.layoutControl
-        Me.chkGabung.TabIndex = 62
+        Me.btnRujukanKusus.Location = New System.Drawing.Point(825, 108)
+        Me.btnRujukanKusus.Name = "btnRujukanKusus"
+        Me.btnRujukanKusus.Size = New System.Drawing.Size(92, 22)
+        Me.btnRujukanKusus.StyleController = Me.layoutControl
+        Me.btnRujukanKusus.TabIndex = 63
+        Me.btnRujukanKusus.Text = "Rujukan Khusus"
         '
-        'lGabungRegister
+        'LayoutControlItem46
         '
-        Me.lGabungRegister.Control = Me.chkGabung
-        Me.lGabungRegister.Location = New System.Drawing.Point(334, 74)
-        Me.lGabungRegister.Name = "lGabungRegister"
-        Me.lGabungRegister.Size = New System.Drawing.Size(95, 29)
-        Me.lGabungRegister.TextSize = New System.Drawing.Size(0, 0)
-        Me.lGabungRegister.TextVisible = False
-        Me.lGabungRegister.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never
+        Me.LayoutControlItem46.Control = Me.btnRujukanKusus
+        Me.LayoutControlItem46.Location = New System.Drawing.Point(813, 96)
+        Me.LayoutControlItem46.Name = "LayoutControlItem46"
+        Me.LayoutControlItem46.Size = New System.Drawing.Size(96, 26)
+        Me.LayoutControlItem46.TextSize = New System.Drawing.Size(0, 0)
+        Me.LayoutControlItem46.TextVisible = False
         '
         'frmPendaftaran
         '
@@ -3671,10 +3693,11 @@ Partial Class frmPendaftaran
         Me.WindowState = System.Windows.Forms.FormWindowState.Maximized
         CType(Me.layoutControl, System.ComponentModel.ISupportInitialize).EndInit()
         Me.layoutControl.ResumeLayout(False)
-        CType(Me.txtANTRIANPOLI.Properties, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.chkGabung.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.barManager, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.progressBarSave, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.progressSave, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtANTRIANPOLI.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.chkAntrian.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.txtKDBOOKING.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.cboASESMENPELAYANAN.Properties, System.ComponentModel.ISupportInitialize).EndInit()
@@ -3908,9 +3931,9 @@ Partial Class frmPendaftaran
         CType(Me.LayoutControlItem44, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.LayoutControlItem45, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.EmptySpaceItem3, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem4, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.chkGabung.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.lGabungRegister, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.LayoutControlItem4, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.LayoutControlItem46, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout
 
@@ -4208,4 +4231,6 @@ End Sub
     Friend WithEvents LayoutControlItem45 As DevExpress.XtraLayout.LayoutControlItem
     Friend WithEvents chkGabung As DevExpress.XtraEditors.CheckEdit
     Friend WithEvents lGabungRegister As DevExpress.XtraLayout.LayoutControlItem
+    Friend WithEvents btnRujukanKusus As DevExpress.XtraEditors.SimpleButton
+    Friend WithEvents LayoutControlItem46 As DevExpress.XtraLayout.LayoutControlItem
 End Class

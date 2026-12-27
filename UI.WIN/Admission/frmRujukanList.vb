@@ -287,22 +287,22 @@ Public Class frmRujukanList
     Private Sub picRefresh_Click() Handles picRefresh.Click
         fn_LoadSecurity()
     End Sub
-    Private Sub ColumnChooserToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ColumnChooserToolStripMenuItem.Click
-        If grv.GetFocusedRowCellValue("KDRUJUKAN") Is Nothing Then
-            Exit Sub
-        End If
-        Dim frmRujukanKhusus As New frmRujukanKhusus
-        Try
-            frmRujukanKhusus.LoadMe(FORM_MODE.FORM_MODE_ADD, grv.GetFocusedRowCellValue("KDRUJUKAN"))
-            frmRujukanKhusus.ShowDialog(Me)
-            fn_LoadSecurity()
-        Catch oErr As Exception
-            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-        Finally
-            If Not frmRujukanKhusus Is Nothing Then frmRujukanKhusus.Dispose()
-            frmRujukanKhusus = Nothing
-        End Try
-    End Sub
+    'Private Sub ColumnChooserToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ColumnChooserToolStripMenuItem.Click
+    '    If grv.GetFocusedRowCellValue("KDRUJUKAN") Is Nothing Then
+    '        Exit Sub
+    '    End If
+    '    Dim frmRujukanKhusus As New frmRujukanKhusus
+    '    Try
+    '        frmRujukanKhusus.LoadMe(FORM_MODE.FORM_MODE_ADD, grv.GetFocusedRowCellValue("KDRUJUKAN"))
+    '        frmRujukanKhusus.ShowDialog(Me)
+    '        fn_LoadSecurity()
+    '    Catch oErr As Exception
+    '        MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+    '    Finally
+    '        If Not frmRujukanKhusus Is Nothing Then frmRujukanKhusus.Dispose()
+    '        frmRujukanKhusus = Nothing
+    '    End Try
+    'End Sub
     Private Sub DeleteRujukanKhususToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles DeleteRujukanKhususToolStripMenuItem.Click
         If grv.GetFocusedRowCellValue("KDRUJUKAN") Is Nothing Then
             Exit Sub

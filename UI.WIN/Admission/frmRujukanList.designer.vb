@@ -54,7 +54,6 @@ Partial Class frmRujukanList
         '
         'grd
         '
-        Me.grd.ContextMenuStrip = Me.mnuStrip
         Me.grd.Dock = System.Windows.Forms.DockStyle.Fill
         Me.grd.EmbeddedNavigator.Buttons.Append.Visible = False
         Me.grd.EmbeddedNavigator.Buttons.CancelEdit.Visible = False
@@ -73,7 +72,7 @@ Partial Class frmRujukanList
         '
         Me.mnuStrip.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ColumnChooserToolStripMenuItem, Me.DeleteRujukanKhususToolStripMenuItem})
         Me.mnuStrip.Name = "mnuStrip"
-        Me.mnuStrip.Size = New System.Drawing.Size(195, 70)
+        Me.mnuStrip.Size = New System.Drawing.Size(195, 48)
         '
         'ColumnChooserToolStripMenuItem
         '

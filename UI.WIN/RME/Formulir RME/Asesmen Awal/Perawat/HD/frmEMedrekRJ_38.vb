@@ -1110,7 +1110,13 @@ Public Class frmEMedrekRJ_38
                 .SDIGITALRJ38_224 = ""
                 .SDIGITALRJ38_225 = ""
                 .SDIGITALRJ38_226 = ""
-                .SDIGITALRJ38_227 = ""
+
+                Try
+                    'delete
+                    .SDIGITALRJ38_227 = oS_DIGITAL_RJ_38.GetData(sNoid).SDIGITALRJ38_227
+                Catch ex As Exception
+                    .SDIGITALRJ38_227 = ""
+                End Try
 
                 .SDIGITALRJ38_228 = MemoEdit41.Text
                 .SDIGITALRJ38_229 = MemoEdit40.Text
@@ -1169,7 +1175,7 @@ Public Class frmEMedrekRJ_38
                 .SDIGITALRJ38_282 = MemoEdit63.Text
 
                 .DOKTER_KODE = TextEdit63.EditValue
-                .DOKTER_NAMEDISPLAY = ""
+                .DOKTER_NAMEDISPLAY = TextEdit63.Text
 
                 Try
                     .CETAK = oS_DIGITAL_RJ_38.GetData(sNoid).CETAK
@@ -1179,6 +1185,8 @@ Public Class frmEMedrekRJ_38
 
                 .KDUSER = sUserID
                 .KDUSER_SIGNATURE = txtNOMORRM.Text
+
+                .SEQ = 0
 
                 'Try
                 '    If sIsOtority = True Then
@@ -1224,7 +1232,12 @@ Public Class frmEMedrekRJ_38
 
             If oFormMode = FORM_MODE.FORM_MODE_ADD Then
                 Try
-                    fn_Save = oS_DIGITAL_RJ_38.InsertData(ds,arrDetail)
+                    sNoid = oS_DIGITAL_RJ_38.InsertData(ds, arrDetail)
+                    If sNoid = "" Then
+                        fn_Save = False
+                    Else
+                        fn_Save = True
+                    End If
                 Catch ex As Exception
                     MsgBox("Simpan Data : " & vbCrLf & ex.Message, MsgBoxStyle.Exclamation, Me.Text)
                 End Try
@@ -1407,7 +1420,7 @@ Public Class frmEMedrekRJ_38
 
             SQL = "SELECT "
             SQL &= "TANGGAL = A.DATE "
-            SQL &= ",A.KDKUNJUNGAN "
+            SQL &= ",KDKUNJUNGAN = A.KDKUNJUNGAN "
             SQL &= ",EVALUASI = A.SDIGITALRJ38_276 "
             SQL &= "FROM "
             SQL &= "DATABASERME..S_DIGITAL_RJ_38 A "

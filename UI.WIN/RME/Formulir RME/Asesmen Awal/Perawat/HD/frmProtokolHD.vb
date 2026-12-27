@@ -12,15 +12,17 @@ Public Class frmProtokolHD
     Private sNoid As String
     Private sKodeIdentitas As Integer
     Private sKDDOCTOR As String
+    Private sRekamMedis As String
 
 #End Region
 #Region "Function"
-    Public Sub LoadMe(ByVal FormMode As Integer, ByVal KDDOCTOR As String, ByVal KodeIdentitas As Integer, ByVal NoId As String)
+    Public Sub LoadMe(ByVal FormMode As Integer, ByVal KDDOCTOR As String, ByVal RekamMedis As String, ByVal KodeIdentitas As Integer, ByVal NoId As String)
         oFormMode = FormMode
 
         sKodeIdentitas = KodeIdentitas
         sNoid = NoId
         sKDDOCTOR = KDDOCTOR
+        sRekamMedis = RekamMedis
     End Sub
     Private Sub Form_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         Me.Text = "PROTOKOL HEMODIALISA"
@@ -62,7 +64,9 @@ Public Class frmProtokolHD
         txtPEMERIKSAANFISIK.Properties.ReadOnly = Status
         txtDIAGNOSA.Properties.ReadOnly = Status
         txtTATALAKSANA.Properties.ReadOnly = Status
-
+        grdDOKTERPJ.Properties.ReadOnly = Status
+        grdDOKTERPELAKSANA.Properties.ReadOnly = Status
+        grdDOKTERSUPERVISOR.Properties.ReadOnly = Status
     End Sub
     Private Sub fn_EmptyMe()
         'txtCODE.Text = "<--- AUTO --->"
@@ -83,7 +87,9 @@ Public Class frmProtokolHD
         'If dsKunjungan IsNot Nothing Then
         '    fn_LoadDataSKD(dsKunjungan.KDPENDAFTARAN)
         'End If
-
+        grdDOKTERPJ.Text = sKDDOCTOR
+        grdDOKTERPELAKSANA.ResetText()
+        grdDOKTERSUPERVISOR.ResetText()
     End Sub
     Private Sub fn_LoadData()
         Try
@@ -91,13 +97,14 @@ Public Class frmProtokolHD
             Dim ds = oS_DIGITAL_PROTOKOLHD.GetData(sNoid)
 
             With ds
+                deDATE.DateTime = .DATE
                 txtANAMNESA.Text = .ANAMNESA
                 txtPEMERIKSAANFISIK.Text = .PEMERIKSAANFISIK
                 txtDIAGNOSA.Text = .DIAGNOSA
                 txtTATALAKSANA.Text = .TATALAKSANA
-                grdDOKTERPJ.EditValue = .KDDOKTERPJ
-                grdDOKTERPELAKSANA.EditValue = .KDDOKTERPELAKSANA
-                grdDOKTERSUPERVISOR.EditValue = .KDDOKTERSUPERVISOR
+                grdDOKTERPJ.Text = .KDDOKTERPJ
+                grdDOKTERPELAKSANA.Text = .KDDOKTERPELAKSANA
+                grdDOKTERSUPERVISOR.Text = .KDDOKTERSUPERVISOR
             End With
         Catch oErr As Exception
             MsgBox("Load List Data : " & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
@@ -136,9 +143,9 @@ Public Class frmProtokolHD
                 .NAMADOKTERPELAKSANA = grdDOKTERPELAKSANA.Text
                 .KDDOKTERSUPERVISOR = grdDOKTERSUPERVISOR.EditValue
                 .NAMADOKTERSUPERVISOR = grdDOKTERSUPERVISOR.Text
-                .NAMADOKTERPJ = txtDOKTERPJ.Text
-                .NAMADOKTERPELAKSANA = txtDOKTERPELAKSANA.Text
-                .NAMADOKTERSUPERVISOR = txtSUPERVISOR.Text
+                '.NAMADOKTERPJ = txtDOKTERPJ.Text
+                '.NAMADOKTERPELAKSANA = txtDOKTERPELAKSANA.Text
+                '.NAMADOKTERSUPERVISOR = txtSUPERVISOR.Text
 
                 Try
                     .CETAK = oS_DIGITAL_PROTOKOLHD.GetData(sNoid).CETAK
@@ -328,13 +335,13 @@ Public Class frmProtokolHD
             grdDOKTERSUPERVISOR.Properties.ValueMember = "KDDOCTOR"
             grdDOKTERSUPERVISOR.Properties.DisplayMember = "NAME_DISPLAY"
 
-            txtDOKTERPJ.Properties.DataSource = dsList.ToList()
-            txtDOKTERPJ.Properties.ValueMember = "KDDOCTOR"
-            txtDOKTERPJ.Properties.DisplayMember = "NAME_DISPLAY"
+            'txtDOKTERPJ.Properties.DataSource = dsList.ToList()
+            'txtDOKTERPJ.Properties.ValueMember = "KDDOCTOR"
+            'txtDOKTERPJ.Properties.DisplayMember = "NAME_DISPLAY"
 
-            txtDOKTERPELAKSANA.Properties.DataSource = dsList.ToList()
-            txtDOKTERPELAKSANA.Properties.ValueMember = "KDDOCTOR"
-            txtDOKTERPELAKSANA.Properties.DisplayMember = "NAME_DISPLAY"
+            'txtDOKTERPELAKSANA.Properties.DataSource = dsList.ToList()
+            'txtDOKTERPELAKSANA.Properties.ValueMember = "KDDOCTOR"
+            'txtDOKTERPELAKSANA.Properties.DisplayMember = "NAME_DISPLAY"
 
         Catch oErr As Exception
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
@@ -344,6 +351,32 @@ Public Class frmProtokolHD
         If sNoid <> "" Then
             fn_LoadResumeRawatJalanAwal(sNoid)
         End If
+    End Sub
+
+    Private Sub btnRiwayat_Click(sender As Object, e As EventArgs) Handles btnRiwayat.Click
+        Dim frmRiwayatProtokolHD As New frmRiwayatProtokolHD
+        Try
+            frmRiwayatProtokolHD.Fn_LoadRM(sRekamMedis)
+            frmRiwayatProtokolHD.ShowDialog(Me)
+        Catch ex As Exception
+            MsgBox("Load Form Detail : " & vbCrLf & ex.Message, MsgBoxStyle.Exclamation, Me.Text)
+        Finally
+            If Not frmRiwayatProtokolHD Is Nothing Then frmRiwayatProtokolHD.Dispose()
+            frmRiwayatProtokolHD = Nothing
+
+            If CopyKodeProtocolHD <> "" Then
+                Dim ds = oS_DIGITAL_PROTOKOLHD.GetData(CopyKodeProtocolHD)
+                If ds IsNot Nothing Then
+                    txtANAMNESA.Text = ds.ANAMNESA
+                    txtPEMERIKSAANFISIK.Text = ds.PEMERIKSAANFISIK
+                    txtDIAGNOSA.Text = ds.DIAGNOSA
+                    txtTATALAKSANA.Text = ds.TATALAKSANA
+                    grdDOKTERPJ.EditValue = ds.KDDOKTERPJ
+                    grdDOKTERPELAKSANA.EditValue = ds.KDDOKTERPELAKSANA
+                    grdDOKTERSUPERVISOR.EditValue = ds.KDDOKTERSUPERVISOR
+                End If
+            End If
+        End Try
     End Sub
 #End Region
 End Class

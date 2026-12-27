@@ -6896,7 +6896,7 @@ Public Class frmErmList
                         pnlAsesmenPerawat_Transaksi.Controls.Add(frmProtokolHD)
 
                         ' Tampilkan form anak
-                        frmProtokolHD.LoadMe(FORM_MODE.FORM_MODE_ADD, dsIdentitas.KDDOCTOR, dsIdentitas.KDIDENTITAS, dsIdentitas.KDKUNJUNGAN)
+                        frmProtokolHD.LoadMe(FORM_MODE.FORM_MODE_ADD, dsIdentitas.KDDOCTOR, dsIdentitas.KDCUSTOMER, dsIdentitas.KDIDENTITAS, dsIdentitas.KDKUNJUNGAN)
                         frmProtokolHD.Show()
                     End If
                 Catch ex As Exception
@@ -7178,7 +7178,7 @@ Public Class frmErmList
                     pnlAsesmenPerawat_Transaksi.Controls.Add(frmProtokolHD)
 
                     ' Tampilkan form anak
-                    frmProtokolHD.LoadMe(FORM_MODE.FORM_MODE_EDIT, dsDigital.A_IDENTITASPASIEN_LIST.KDDOCTOR, dsDigital.KDIDENTITAS, dsDigital.KDKUNJUNGAN)
+                    frmProtokolHD.LoadMe(FORM_MODE.FORM_MODE_EDIT, dsDigital.A_IDENTITASPASIEN_LIST.KDDOCTOR, dsDigital.A_IDENTITASPASIEN_LIST.KDCUSTOMER, dsDigital.KDIDENTITAS, dsDigital.KDKUNJUNGAN)
                     frmProtokolHD.Show()
                 Catch ex As Exception
                     MsgBox("Load Form Detail : " & vbCrLf & ex.Message, MsgBoxStyle.Exclamation, Me.Text)

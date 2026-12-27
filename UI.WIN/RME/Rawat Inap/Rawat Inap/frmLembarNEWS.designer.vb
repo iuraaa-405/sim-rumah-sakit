@@ -42,9 +42,10 @@ Partial Class frmLembarNEWS
         Me.LayoutControlGroup1 = New DevExpress.XtraLayout.LayoutControlGroup()
         Me.LayoutControlItem4 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.LayoutControlItem9 = New DevExpress.XtraLayout.LayoutControlItem()
-        Me.LayoutControlItem2 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.LayoutControlItem3 = New DevExpress.XtraLayout.LayoutControlItem()
+        Me.LayoutControlItem2 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.lTanggal = New DevExpress.XtraLayout.LayoutControlItem()
+        Me.EmptySpaceItem1 = New DevExpress.XtraLayout.EmptySpaceItem()
         Me.ContextMenuStrip1 = New System.Windows.Forms.ContextMenuStrip(Me.components)
         Me.ResetGambarToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.CheckEdit42 = New DevExpress.XtraEditors.CheckEdit()
@@ -318,7 +319,6 @@ Partial Class frmLembarNEWS
         Me.LayoutControlItem18 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.LayoutControlItem7 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.PanelControl1 = New DevExpress.XtraEditors.PanelControl()
-        Me.EmptySpaceItem1 = New DevExpress.XtraLayout.EmptySpaceItem()
         CType(Me.barManager, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.progressBarSave, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.progressSave, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -335,9 +335,10 @@ Partial Class frmLembarNEWS
         CType(Me.LayoutControlGroup1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.LayoutControlItem4, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.LayoutControlItem9, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.LayoutControlItem2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.lTanggal, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.EmptySpaceItem1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.ContextMenuStrip1.SuspendLayout()
         CType(Me.CheckEdit42.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
@@ -570,7 +571,6 @@ Partial Class frmLembarNEWS
         CType(Me.LayoutControlItem7, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PanelControl1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.PanelControl1.SuspendLayout()
-        CType(Me.EmptySpaceItem1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'barManager
@@ -776,6 +776,19 @@ Partial Class frmLembarNEWS
         Me.LayoutControlItem9.TextSize = New System.Drawing.Size(100, 20)
         Me.LayoutControlItem9.TextToControlDistance = 5
         '
+        'LayoutControlItem3
+        '
+        Me.LayoutControlItem3.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem3.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
+        Me.LayoutControlItem3.Control = Me.txtNamaPasien
+        Me.LayoutControlItem3.Location = New System.Drawing.Point(0, 24)
+        Me.LayoutControlItem3.Name = "LayoutControlItem3"
+        Me.LayoutControlItem3.Size = New System.Drawing.Size(410, 30)
+        Me.LayoutControlItem3.Text = "Nama :"
+        Me.LayoutControlItem3.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
+        Me.LayoutControlItem3.TextSize = New System.Drawing.Size(100, 20)
+        Me.LayoutControlItem3.TextToControlDistance = 5
+        '
         'LayoutControlItem2
         '
         Me.LayoutControlItem2.AppearanceItemCaption.Options.UseTextOptions = True
@@ -790,19 +803,6 @@ Partial Class frmLembarNEWS
         Me.LayoutControlItem2.TextSize = New System.Drawing.Size(100, 20)
         Me.LayoutControlItem2.TextToControlDistance = 5
         '
-        'LayoutControlItem3
-        '
-        Me.LayoutControlItem3.AppearanceItemCaption.Options.UseTextOptions = True
-        Me.LayoutControlItem3.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
-        Me.LayoutControlItem3.Control = Me.txtNamaPasien
-        Me.LayoutControlItem3.Location = New System.Drawing.Point(0, 24)
-        Me.LayoutControlItem3.Name = "LayoutControlItem3"
-        Me.LayoutControlItem3.Size = New System.Drawing.Size(410, 30)
-        Me.LayoutControlItem3.Text = "Nama :"
-        Me.LayoutControlItem3.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
-        Me.LayoutControlItem3.TextSize = New System.Drawing.Size(100, 20)
-        Me.LayoutControlItem3.TextToControlDistance = 5
-        '
         'lTanggal
         '
         Me.lTanggal.AppearanceItemCaption.Options.UseTextOptions = True
@@ -815,6 +815,14 @@ Partial Class frmLembarNEWS
         Me.lTanggal.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lTanggal.TextSize = New System.Drawing.Size(100, 20)
         Me.lTanggal.TextToControlDistance = 5
+        '
+        'EmptySpaceItem1
+        '
+        Me.EmptySpaceItem1.AllowHotTrack = False
+        Me.EmptySpaceItem1.Location = New System.Drawing.Point(610, 24)
+        Me.EmptySpaceItem1.Name = "EmptySpaceItem1"
+        Me.EmptySpaceItem1.Size = New System.Drawing.Size(580, 30)
+        Me.EmptySpaceItem1.TextSize = New System.Drawing.Size(0, 0)
         '
         'ContextMenuStrip1
         '
@@ -3714,14 +3722,6 @@ Partial Class frmLembarNEWS
         Me.PanelControl1.Size = New System.Drawing.Size(1214, 539)
         Me.PanelControl1.TabIndex = 37
         '
-        'EmptySpaceItem1
-        '
-        Me.EmptySpaceItem1.AllowHotTrack = False
-        Me.EmptySpaceItem1.Location = New System.Drawing.Point(610, 24)
-        Me.EmptySpaceItem1.Name = "EmptySpaceItem1"
-        Me.EmptySpaceItem1.Size = New System.Drawing.Size(580, 30)
-        Me.EmptySpaceItem1.TextSize = New System.Drawing.Size(0, 0)
-        '
         'frmLembarNEWS
         '
         Me.Appearance.BackColor = System.Drawing.Color.FromArgb(CType(CType(235, Byte), Integer), CType(CType(236, Byte), Integer), CType(CType(239, Byte), Integer))
@@ -3758,9 +3758,10 @@ Partial Class frmLembarNEWS
         CType(Me.LayoutControlGroup1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.LayoutControlItem4, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.LayoutControlItem9, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.LayoutControlItem2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.lTanggal, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.EmptySpaceItem1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ContextMenuStrip1.ResumeLayout(False)
         CType(Me.CheckEdit42.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel1.ResumeLayout(False)
@@ -3995,7 +3996,6 @@ Partial Class frmLembarNEWS
         CType(Me.LayoutControlItem7, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PanelControl1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.PanelControl1.ResumeLayout(False)
-        CType(Me.EmptySpaceItem1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout
 

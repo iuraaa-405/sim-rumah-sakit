@@ -162,43 +162,43 @@ Public Class SatusehatAuth
     '        If http IsNot Nothing Then Marshal.ReleaseComObject(http)
     '    End Try
     'End Function
-    'Public Shared Function CreatePatient(production As Boolean, accessToken As String, jsonPatientData As String) As String
-    '    Dim http As New WinHttp.WinHttpRequest()
+    Public Shared Function CreatePatient(production As Boolean, accessToken As String, jsonPatientData As String) As String
+        Dim http As New WinHttp.WinHttpRequest()
 
-    '    Try
-    '        ' Endpoint untuk create patient
-    '        Dim url As String = String.Empty
+        Try
+            ' Endpoint untuk create patient
+            Dim url As String = String.Empty
 
-    '        If production = False Then
-    '            url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Patient"
-    '        Else
-    '            url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Patient"
-    '        End If
+            If production = False Then
+                url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Patient"
+            Else
+                url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Patient"
+            End If
 
-    '        ' Setup request
-    '        http.Open("POST", url, False)
-    '        http.SetRequestHeader("Authorization", $"Bearer {accessToken}")
-    '        http.SetRequestHeader("Content-Type", "application/json")
+            ' Setup request
+            http.Open("POST", url, False)
+            http.SetRequestHeader("Authorization", $"Bearer {accessToken}")
+            http.SetRequestHeader("Content-Type", "application/json")
 
-    '        ' Kirim data JSON
-    '        http.Send(jsonPatientData)
+            ' Kirim data JSON
+            http.Send(jsonPatientData)
 
-    '        ' Cek response
-    '        'If http.Status = 200 Or http.Status = 201 Then
-    '        '    Return http.ResponseText
-    '        'Else
-    '        '    'Return http.ResponseText
-    '        '    Return $"Error {http.Status}: {http.ResponseText}"
-    '        'End If
+            ' Cek response
+            'If http.Status = 200 Or http.Status = 201 Then
+            '    Return http.ResponseText
+            'Else
+            '    'Return http.ResponseText
+            '    Return $"Error {http.Status}: {http.ResponseText}"
+            'End If
 
-    '        Return $"{http.Status}: {http.ResponseText}"
+            Return $"{http.Status}: {http.ResponseText}"
 
-    '    Catch ex As Exception
-    '        Return $"Exception: {ex.Message}"
-    '    Finally
-    '        If http IsNot Nothing Then Marshal.ReleaseComObject(http)
-    '    End Try
-    'End Function
+        Catch ex As Exception
+            Return $"Exception: {ex.Message}"
+        Finally
+            If http IsNot Nothing Then Marshal.ReleaseComObject(http)
+        End Try
+    End Function
     'Public Shared Function PatchPatient(production As Boolean, accessToken As String, idsatusehat As String, ByVal jsonPatientData As String) As String
     '    Dim http As New WinHttp.WinHttpRequest()
 
@@ -1064,6 +1064,124 @@ Public Class SatusehatAuth
         End Try
     End Function
 #End Region
+#Region "Master data"
+    Public Shared Function GetProvincesV2(ByVal production As Boolean, ByVal accessToken As String, ByVal currentPage As Integer, Optional ByVal codes As String = "") As String
+
+        Dim http As New WinHttp.WinHttpRequest()
+
+        Try
+            Dim url As String
+
+            If production = False Then
+                url = "https://api-satusehat-stg.dto.kemkes.go.id/masterdata/v2/provinces?current_page=" & currentPage.ToString()
+            Else
+                url = "https://api-satusehat.kemkes.go.id/masterdata/v2/provinces?current_page=" & currentPage.ToString()
+            End If
+
+            ' Tambahkan filter codes jika diisi
+            If Not String.IsNullOrEmpty(codes) Then
+                url &= "&codes=" & Uri.EscapeDataString(codes)
+            End If
+
+            ' Jangan EscapeUriString seluruh URL karena akan merusak query string
+            ' (tanda ? dan & bisa ikut ter-encode). Cukup escape nilai parameter.
+
+            http.Open("GET", url, False)
+
+            http.SetRequestHeader("Authorization", $"Bearer {accessToken}")
+            http.SetRequestHeader("Content-Type", "application/json")
+            http.SetRequestHeader("Cache-Control", "no-cache")
+            http.SetRequestHeader("Accept", "*/*")
+
+            http.Send()
+
+            Return $"{http.Status}: {http.ResponseText}"
+
+        Catch ex As Exception
+            Return $"Exception: {ex.Message}"
+        Finally
+            If http IsNot Nothing Then Marshal.ReleaseComObject(http)
+        End Try
+    End Function
+    Public Shared Function Getcities1(ByVal production As Boolean, ByVal accessToken As String, ByVal province_codes As Integer) As String
+
+        Dim http As New WinHttp.WinHttpRequest()
+
+        Try
+            Dim url As String
+
+            url = "https://api-satusehat.kemkes.go.id/masterdata/v1/cities?province_codes=" & province_codes.ToString()
+
+            http.Open("GET", url, False)
+
+            http.SetRequestHeader("Authorization", $"Bearer {accessToken}")
+            http.SetRequestHeader("Content-Type", "application/json")
+            http.SetRequestHeader("Cache-Control", "no-cache")
+            http.SetRequestHeader("Accept", "*/*")
+
+            http.Send()
+
+            Return $"{http.Status}: {http.ResponseText}"
+
+        Catch ex As Exception
+            Return $"Exception: {ex.Message}"
+        Finally
+            If http IsNot Nothing Then Marshal.ReleaseComObject(http)
+        End Try
+    End Function
+    Public Shared Function Getdistricts1(ByVal production As Boolean, ByVal accessToken As String, ByVal city_codes As Integer) As String
+
+        Dim http As New WinHttp.WinHttpRequest()
+
+        Try
+            Dim url As String
+
+            url = "https://api-satusehat.kemkes.go.id/masterdata/v1/districts?city_codes=" & city_codes.ToString()
+
+            http.Open("GET", url, False)
+
+            http.SetRequestHeader("Authorization", $"Bearer {accessToken}")
+            http.SetRequestHeader("Content-Type", "application/json")
+            http.SetRequestHeader("Cache-Control", "no-cache")
+            http.SetRequestHeader("Accept", "*/*")
+
+            http.Send()
+
+            Return $"{http.Status}: {http.ResponseText}"
+
+        Catch ex As Exception
+            Return $"Exception: {ex.Message}"
+        Finally
+            If http IsNot Nothing Then Marshal.ReleaseComObject(http)
+        End Try
+    End Function
+    Public Shared Function Getsubdistricts1(ByVal production As Boolean, ByVal accessToken As String, ByVal district_codes As Integer) As String
+
+        Dim http As New WinHttp.WinHttpRequest()
+
+        Try
+            Dim url As String
+
+            url = "https://api-satusehat.kemkes.go.id/masterdata/v1/sub-districts?district_codes=" & district_codes.ToString()
+
+            http.Open("GET", url, False)
+
+            http.SetRequestHeader("Authorization", $"Bearer {accessToken}")
+            http.SetRequestHeader("Content-Type", "application/json")
+            http.SetRequestHeader("Cache-Control", "no-cache")
+            http.SetRequestHeader("Accept", "*/*")
+
+            http.Send()
+
+            Return $"{http.Status}: {http.ResponseText}"
+
+        Catch ex As Exception
+            Return $"Exception: {ex.Message}"
+        Finally
+            If http IsNot Nothing Then Marshal.ReleaseComObject(http)
+        End Try
+    End Function
+#End Region
 #Region "01. Mencari Data Pasien dan Nakes"
     Public Shared Function PatientByID(production As Boolean, accessToken As String, parameter As String) As String
         Dim http As New WinHttp.WinHttpRequest()
@@ -1108,20 +1226,20 @@ Public Class SatusehatAuth
             If http IsNot Nothing Then Marshal.ReleaseComObject(http)
         End Try
     End Function
-    Public Shared Function PatientByNIK(production As Boolean, accessToken As String, parameter As String) As String
+    Public Shared Function PatientByNIK(production As Boolean, accessToken As String, nik As String) As String
         Dim http As New WinHttp.WinHttpRequest()
 
         Try
-            Dim url As String = ""
+            ' URL Encode parameter
+            Dim Url As String = String.Empty
 
             If production = False Then
-                url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Patient?identifier=https://fhir.kemkes.go.id/id/nik|" & parameter
+                Url = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Patient?identifier=https://fhir.kemkes.go.id/id/nik|" & nik
             Else
-                url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Patient?identifier=https://fhir.kemkes.go.id/id/nik|" & parameter
+                Url = "https://api-satusehat.kemkes.go.id/fhir-r4/v1/Patient?identifier=https://fhir.kemkes.go.id/id/nik|" & nik
             End If
 
-            ' URL Encode parameter
-            url = Uri.EscapeUriString(url)
+            Url = Uri.EscapeUriString(url)
 
             ' Buat request
             http.Open("GET", url, False)

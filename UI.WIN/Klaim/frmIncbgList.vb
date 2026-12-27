@@ -1247,11 +1247,29 @@ Public Class frmIncbgList
                             End If
                         Next
 
-                        Dim alamatasesmenhemodialisa As String = xtraReportAsesmenHemodialisa(dsPendaftaran.KDPENDAFTARAN, FolderSimpan & "5.1" & dsPendaftaran.KDPENDAFTARAN & Now.ToString("yyyyMMdd HHmmss") & ".pdf")
+                        For Each xloop In listKDIDENTITASKODE_1
+                            For Each yloop In oDigitalAsesmenHemodialisa.GetDataByKodeIdentitas(xloop)
+                                If yloop.SDIGITALRJ38_227 <> "DELETE" Then
+                                    Dim alamatasesmenhemodialisa As String = xtraReportAsesmenHemodialisa(yloop.KDKUNJUNGAN, FolderSimpan & "5.1" & yloop.KDKUNJUNGAN & Now.ToString("yyyyMMdd HHmmss") & ".pdf")
 
-                        If FileIO.FileSystem.FileExists(alamatasesmenhemodialisa) Then
-                            dataList.Add(File.ReadAllBytes(alamatasesmenhemodialisa))
-                        End If
+                                    If FileIO.FileSystem.FileExists(alamatasesmenhemodialisa) Then
+                                        dataList.Add(File.ReadAllBytes(alamatasesmenhemodialisa))
+                                    End If
+                                End If
+                            Next
+                        Next
+
+                        For Each xloop In listKDIDENTITASKODE_2
+                            For Each yloop In oDigitalAsesmenHemodialisa.GetDataByKodeIdentitas(xloop)
+                                If yloop.SDIGITALRJ38_227 <> "DELETE" Then
+                                    Dim alamatasesmenhemodialisa As String = xtraReportAsesmenHemodialisa(yloop.KDKUNJUNGAN, FolderSimpan & "5.1" & yloop.KDKUNJUNGAN & Now.ToString("yyyyMMdd HHmmss") & ".pdf")
+
+                                    If FileIO.FileSystem.FileExists(alamatasesmenhemodialisa) Then
+                                        dataList.Add(File.ReadAllBytes(alamatasesmenhemodialisa))
+                                    End If
+                                End If
+                            Next
+                        Next
 
                         Dim alamatasesmenDischarge1 As String = xtraReportDischaregPlanning(dsPendaftaran.KDPENDAFTARAN, FolderSimpan & "6" & dsPendaftaran.KDPENDAFTARAN & Now.ToString("yyyyMMdd HHmmss") & ".pdf")
 
@@ -1292,12 +1310,6 @@ Public Class frmIncbgList
                                     dataList.Add(File.ReadAllBytes(alamatasesmen))
                                 End If
                             Next
-
-                            Dim alamatasesmenhemodialisa2 As String = xtraReportAsesmenHemodialisa(dsPendaftaran.KDPENDAFTARAN_AWAL, FolderSimpan & "5.1" & dsPendaftaran.KDPENDAFTARAN_AWAL & Now.ToString("yyyyMMdd HHmmss") & ".pdf")
-
-                            If FileIO.FileSystem.FileExists(alamatasesmenhemodialisa2) Then
-                                dataList.Add(File.ReadAllBytes(alamatasesmenhemodialisa2))
-                            End If
 
                             Dim alamatasesmenDischarge2 As String = xtraReportDischaregPlanning(dsPendaftaran.KDPENDAFTARAN_AWAL, FolderSimpan & "6" & dsPendaftaran.KDPENDAFTARAN & Now.ToString("yyyyMMdd HHmmss") & ".pdf")
 

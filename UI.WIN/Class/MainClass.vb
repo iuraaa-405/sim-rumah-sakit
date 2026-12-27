@@ -9,6 +9,7 @@ Module MainClass
         FORM_MODE_EDIT = 2
     End Enum
 
+    Public CopyKodeProtocolHD As String = String.Empty
     Public menggunkanQR As Boolean = False
     Public listNoInvoiceAmbil As New List(Of String)
     'ByVal url As String, ByVal client_id As String, ByVal client_secret As String
@@ -16,7 +17,7 @@ Module MainClass
     Public sTanggalCPPT As DateTime = Now
     Public sTempatTTD As String = String.Empty
     Public SatuSehat_Production As Boolean = False
-    Public SatuSehat_token As String = String.Empty
+    'Public SatuSehat_token As String = String.Empty
     'Public SatuSehat_Url As String = String.Empty
     Public SatuSehat_Organisasi As String = String.Empty
     Public SatuSehat_client_id As String = String.Empty

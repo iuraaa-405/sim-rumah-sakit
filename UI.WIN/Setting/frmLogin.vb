@@ -259,10 +259,10 @@ Public Class frmLogin
 
                             Dim oToken As New Setting.clsSatuSehatKoneksiToken
 
-                            Dim dsToken = oToken.GetDataSEQ(dsSatuSehatKoneksi.KDKONEKSI)
-                            If dsToken IsNot Nothing Then
-                                SatuSehat_token = dsToken.GENERATETOKEN
-                            End If
+                            'Dim dsToken = oToken.GetDataSEQ(dsSatuSehatKoneksi.KDKONEKSI)
+                            'If dsToken IsNot Nothing Then
+                            '    SatuSehat_token = dsToken.GENERATETOKEN
+                            'End If
 
                             If dsSatuSehatKoneksi.KDKONEKSI = "SANDBOX" Then
                                 SatuSehat_Production = False

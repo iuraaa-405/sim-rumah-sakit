@@ -39,6 +39,27 @@ Namespace Reference
             End If
             GetData = oConnection.db.M_KECAMATANs.OrderBy(Function(x) x.MEMO).ToList()
         End Function
+        Public Function GetDataByKodeKabupaten(ByVal KodeKabupaten As String) As List(Of M_KECAMATAN)
+            If Not oConnection.GetConnection() Then
+                GetDataByKodeKabupaten = Nothing
+                Exit Function
+            End If
+            GetDataByKodeKabupaten = oConnection.db.M_KECAMATANs.Where(Function(x) x.KDKABUPATEN = KodeKabupaten).OrderBy(Function(x) x.MEMO).ToList()
+        End Function
+        Public Function GetDataByKodeSatuSehatKecamatan(ByVal sKDSATUSEHATKECAMATAN As String) As M_KECAMATAN
+            If Not oConnection.GetConnection() Then
+                GetDataByKodeSatuSehatKecamatan = Nothing
+                Exit Function
+            End If
+            GetDataByKodeSatuSehatKecamatan = oConnection.db.M_KECAMATANs.FirstOrDefault(Function(x) x.KDSATUSEHAT = sKDSATUSEHATKECAMATAN)
+        End Function
+        Public Function GetDataByKodeBPJSKecamatan(ByVal sVCLAIM_KODEKECAMATAN As String) As M_KECAMATAN
+            If Not oConnection.GetConnection() Then
+                GetDataByKodeBPJSKecamatan = Nothing
+                Exit Function
+            End If
+            GetDataByKodeBPJSKecamatan = oConnection.db.M_KECAMATANs.FirstOrDefault(Function(x) x.VCLAIM_KODE = sVCLAIM_KODEKECAMATAN)
+        End Function
         Public Function GetData(ByVal sKDKECAMATAN As String) As M_KECAMATAN
             If Not oConnection.GetConnection() Then
                 GetData = Nothing
@@ -231,6 +252,24 @@ Namespace Reference
                 CheckDefault = True
             Catch ex As Exception
                 CheckDefault = False
+                Throw ex
+            End Try
+        End Function
+        Public Function Default_Kecamatan() As String
+            Try
+                If Not oConnection.GetConnection() Then
+                    Default_Kecamatan = String.Empty
+                    Exit Function
+                End If
+
+                Dim ds = oConnection.db.M_KECAMATANs.FirstOrDefault(Function(x) x.ISDEFAULT = True)
+                If ds IsNot Nothing Then
+                    Default_Kecamatan = ds.KDKECAMATAN
+                Else
+                    Default_Kecamatan = String.Empty
+                End If
+            Catch ex As Exception
+                Default_Kecamatan = String.Empty
                 Throw ex
             End Try
         End Function

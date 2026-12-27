@@ -46,6 +46,13 @@ Namespace Reference
             End If
             GetData = oConnection.db.M_KELURAHANs.FirstOrDefault(Function(x) x.KDKELURAHAN = sKDKELURAHAN)
         End Function
+        Public Function GetDataByKodeSatuSehatKelurahan(ByVal sKDSATUSEHATKELURAHAN As String) As M_KELURAHAN
+            If Not oConnection.GetConnection() Then
+                GetDataByKodeSatuSehatKelurahan = Nothing
+                Exit Function
+            End If
+            GetDataByKodeSatuSehatKelurahan = oConnection.db.M_KELURAHANs.FirstOrDefault(Function(x) x.KDSATUSEHAT = sKDSATUSEHATKELURAHAN)
+        End Function
         Public Function GetDataSync() As List(Of M_KELURAHAN)
             If Not oConnection.GetConnection() Then
                 GetDataSync = Nothing

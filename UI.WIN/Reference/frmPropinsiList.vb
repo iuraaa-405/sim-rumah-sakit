@@ -79,7 +79,7 @@ Public Class frmPropinsiList
     Private Sub fn_LoadData()
         Try
             Dim ds = From x In oPROPINSI.GetData
-                     Select x.KDPROPINSI, x.MEMO, x.ISACTIVE, x.ISDEFAULT
+                     Select x.KDPROPINSI, KodeVcalim = x.VCLAIM_KODE, KodeSatuSehat = x.KDSATUSEHAT, x.MEMO, x.ISACTIVE, x.ISDEFAULT
 
             grd.DataSource = ds.ToList
 

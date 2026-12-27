@@ -27,7 +27,6 @@ Partial Class frmReportKirimRMEBPJS
         Me.ContextMenuStrip3 = New System.Windows.Forms.ContextMenuStrip(Me.components)
         Me.SatuSehatToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.CekPasienToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.UpdateIdToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
         Me.EncounterToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
         Me.ConditionDiagnosisToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.ConditionMeninggalkanFaskesToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
@@ -283,26 +282,20 @@ Partial Class frmReportKirimRMEBPJS
         Me.ContextMenuStrip3.ImageScalingSize = New System.Drawing.Size(24, 24)
         Me.ContextMenuStrip3.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.SatuSehatToolStripMenuItem})
         Me.ContextMenuStrip3.Name = "ContextMenuStrip1"
-        Me.ContextMenuStrip3.Size = New System.Drawing.Size(130, 26)
+        Me.ContextMenuStrip3.Size = New System.Drawing.Size(153, 48)
         '
         'SatuSehatToolStripMenuItem
         '
-        Me.SatuSehatToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CekPasienToolStripMenuItem, Me.UpdateIdToolStripMenuItem1, Me.EncounterToolStripMenuItem1, Me.ConditionDiagnosisToolStripMenuItem, Me.ConditionMeninggalkanFaskesToolStripMenuItem, Me.ConditionKeluhanUtamaToolStripMenuItem, Me.ObservationSistolikToolStripMenuItem, Me.ObservationDiastolikToolStripMenuItem, Me.ObservationSuhuTubuhToolStripMenuItem, Me.ObservationDenyutJantungToolStripMenuItem, Me.ObservationPernapasanToolStripMenuItem, Me.ObservationTingkatKesadaranToolStripMenuItem, Me.ObservationTinggiBadanToolStripMenuItem, Me.ObservationBeratBadanToolStripMenuItem, Me.ProcedureToolStripMenuItem})
+        Me.SatuSehatToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CekPasienToolStripMenuItem, Me.EncounterToolStripMenuItem1, Me.ConditionDiagnosisToolStripMenuItem, Me.ConditionMeninggalkanFaskesToolStripMenuItem, Me.ConditionKeluhanUtamaToolStripMenuItem, Me.ObservationSistolikToolStripMenuItem, Me.ObservationDiastolikToolStripMenuItem, Me.ObservationSuhuTubuhToolStripMenuItem, Me.ObservationDenyutJantungToolStripMenuItem, Me.ObservationPernapasanToolStripMenuItem, Me.ObservationTingkatKesadaranToolStripMenuItem, Me.ObservationTinggiBadanToolStripMenuItem, Me.ObservationBeratBadanToolStripMenuItem, Me.ProcedureToolStripMenuItem})
         Me.SatuSehatToolStripMenuItem.Name = "SatuSehatToolStripMenuItem"
-        Me.SatuSehatToolStripMenuItem.Size = New System.Drawing.Size(129, 22)
+        Me.SatuSehatToolStripMenuItem.Size = New System.Drawing.Size(152, 22)
         Me.SatuSehatToolStripMenuItem.Text = "Satu Sehat"
         '
         'CekPasienToolStripMenuItem
         '
         Me.CekPasienToolStripMenuItem.Name = "CekPasienToolStripMenuItem"
         Me.CekPasienToolStripMenuItem.Size = New System.Drawing.Size(251, 22)
-        Me.CekPasienToolStripMenuItem.Text = "Cek Pasien"
-        '
-        'UpdateIdToolStripMenuItem1
-        '
-        Me.UpdateIdToolStripMenuItem1.Name = "UpdateIdToolStripMenuItem1"
-        Me.UpdateIdToolStripMenuItem1.Size = New System.Drawing.Size(251, 22)
-        Me.UpdateIdToolStripMenuItem1.Text = "Update Id"
+        Me.CekPasienToolStripMenuItem.Text = "Cek Pasien (NIK)"
         '
         'EncounterToolStripMenuItem1
         '
@@ -746,18 +739,18 @@ Partial Class frmReportKirimRMEBPJS
         Me.ContextMenuStrip2.ImageScalingSize = New System.Drawing.Size(24, 24)
         Me.ContextMenuStrip2.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.PasienToolStripMenuItem, Me.SendToolStripMenuItem})
         Me.ContextMenuStrip2.Name = "ContextMenuStrip1"
-        Me.ContextMenuStrip2.Size = New System.Drawing.Size(153, 70)
+        Me.ContextMenuStrip2.Size = New System.Drawing.Size(109, 48)
         '
         'PasienToolStripMenuItem
         '
         Me.PasienToolStripMenuItem.Name = "PasienToolStripMenuItem"
-        Me.PasienToolStripMenuItem.Size = New System.Drawing.Size(152, 22)
+        Me.PasienToolStripMenuItem.Size = New System.Drawing.Size(108, 22)
         Me.PasienToolStripMenuItem.Text = "Pasien"
         '
         'SendToolStripMenuItem
         '
         Me.SendToolStripMenuItem.Name = "SendToolStripMenuItem"
-        Me.SendToolStripMenuItem.Size = New System.Drawing.Size(152, 22)
+        Me.SendToolStripMenuItem.Size = New System.Drawing.Size(108, 22)
         Me.SendToolStripMenuItem.Text = "Send"
         '
         'frmReportKirimRMEBPJS
@@ -859,7 +852,6 @@ Partial Class frmReportKirimRMEBPJS
     Friend WithEvents ContextMenuStrip3 As ContextMenuStrip
     Friend WithEvents SatuSehatToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents CekPasienToolStripMenuItem As ToolStripMenuItem
-    Friend WithEvents UpdateIdToolStripMenuItem1 As ToolStripMenuItem
     Friend WithEvents EncounterToolStripMenuItem1 As ToolStripMenuItem
     Friend WithEvents ConditionDiagnosisToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents ConditionMeninggalkanFaskesToolStripMenuItem As ToolStripMenuItem

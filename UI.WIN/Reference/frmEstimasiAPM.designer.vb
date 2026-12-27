@@ -21,6 +21,7 @@ Partial Class frmEstimasiAPM
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
         Me.layoutControl = New DevExpress.XtraLayout.LayoutControl()
+        Me.txtWAKTUESTIMASIMENIT = New DevExpress.XtraEditors.TextEdit()
         Me.barManager = New DevExpress.XtraBars.BarManager(Me.components)
         Me.barTop = New DevExpress.XtraBars.Bar()
         Me.btnSaveNew = New DevExpress.XtraBars.BarButtonItem()
@@ -32,29 +33,28 @@ Partial Class frmEstimasiAPM
         Me.barDockControlRight = New DevExpress.XtraBars.BarDockControl()
         Me.progressBarSave = New DevExpress.XtraEditors.Repository.RepositoryItemMarqueeProgressBar()
         Me.progressSave = New DevExpress.XtraEditors.Repository.RepositoryItemMarqueeProgressBar()
+        Me.chkISDEFAULT = New DevExpress.XtraEditors.CheckEdit()
         Me.chkISACTIVE = New DevExpress.XtraEditors.CheckEdit()
         Me.txtMEMO = New DevExpress.XtraEditors.MemoEdit()
         Me.LayoutControlGroup1 = New DevExpress.XtraLayout.LayoutControlGroup()
         Me.lMEMO = New DevExpress.XtraLayout.LayoutControlItem()
         Me.LayoutControlItem1 = New DevExpress.XtraLayout.LayoutControlItem()
-        Me.txtWAKTUESTIMASIMENIT = New DevExpress.XtraEditors.TextEdit()
-        Me.LayoutControlItem3 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.LayoutControlItem2 = New DevExpress.XtraLayout.LayoutControlItem()
-        Me.chkISDEFAULT = New DevExpress.XtraEditors.CheckEdit()
+        Me.LayoutControlItem3 = New DevExpress.XtraLayout.LayoutControlItem()
         CType(Me.layoutControl, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.layoutControl.SuspendLayout()
+        CType(Me.txtWAKTUESTIMASIMENIT.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.barManager, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.progressBarSave, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.progressSave, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.chkISDEFAULT.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.chkISACTIVE.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtMEMO.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.LayoutControlGroup1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.lMEMO, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.LayoutControlItem1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtWAKTUESTIMASIMENIT.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.LayoutControlItem2, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.chkISDEFAULT.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'layoutControl
@@ -71,6 +71,15 @@ Partial Class frmEstimasiAPM
         Me.layoutControl.Size = New System.Drawing.Size(590, 401)
         Me.layoutControl.TabIndex = 0
         Me.layoutControl.Text = "LayoutControl1"
+        '
+        'txtWAKTUESTIMASIMENIT
+        '
+        Me.txtWAKTUESTIMASIMENIT.Location = New System.Drawing.Point(117, 12)
+        Me.txtWAKTUESTIMASIMENIT.MenuManager = Me.barManager
+        Me.txtWAKTUESTIMASIMENIT.Name = "txtWAKTUESTIMASIMENIT"
+        Me.txtWAKTUESTIMASIMENIT.Size = New System.Drawing.Size(284, 20)
+        Me.txtWAKTUESTIMASIMENIT.StyleController = Me.layoutControl
+        Me.txtWAKTUESTIMASIMENIT.TabIndex = 16
         '
         'barManager
         '
@@ -154,6 +163,19 @@ Partial Class frmEstimasiAPM
         Me.progressSave.Name = "progressSave"
         Me.progressSave.Paused = True
         '
+        'chkISDEFAULT
+        '
+        Me.chkISDEFAULT.EnterMoveNextControl = True
+        Me.chkISDEFAULT.Location = New System.Drawing.Point(405, 36)
+        Me.chkISDEFAULT.MenuManager = Me.barManager
+        Me.chkISDEFAULT.Name = "chkISDEFAULT"
+        Me.chkISDEFAULT.Properties.Caption = "Default?"
+        Me.chkISDEFAULT.Size = New System.Drawing.Size(173, 19)
+        Me.chkISDEFAULT.StyleController = Me.layoutControl
+        Me.chkISDEFAULT.TabIndex = 15
+        Me.chkISDEFAULT.TabStop = False
+        Me.chkISDEFAULT.Visible = False
+        '
         'chkISACTIVE
         '
         Me.chkISACTIVE.EnterMoveNextControl = True
@@ -212,14 +234,16 @@ Partial Class frmEstimasiAPM
         Me.LayoutControlItem1.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem1.TextVisible = False
         '
-        'txtWAKTUESTIMASIMENIT
+        'LayoutControlItem2
         '
-        Me.txtWAKTUESTIMASIMENIT.Location = New System.Drawing.Point(117, 12)
-        Me.txtWAKTUESTIMASIMENIT.MenuManager = Me.barManager
-        Me.txtWAKTUESTIMASIMENIT.Name = "txtWAKTUESTIMASIMENIT"
-        Me.txtWAKTUESTIMASIMENIT.Size = New System.Drawing.Size(284, 20)
-        Me.txtWAKTUESTIMASIMENIT.StyleController = Me.layoutControl
-        Me.txtWAKTUESTIMASIMENIT.TabIndex = 16
+        Me.LayoutControlItem2.Control = Me.chkISDEFAULT
+        Me.LayoutControlItem2.CustomizationFormText = "LayoutControlItem2"
+        Me.LayoutControlItem2.Location = New System.Drawing.Point(393, 24)
+        Me.LayoutControlItem2.Name = "LayoutControlItem2"
+        Me.LayoutControlItem2.Size = New System.Drawing.Size(177, 357)
+        Me.LayoutControlItem2.TextSize = New System.Drawing.Size(0, 0)
+        Me.LayoutControlItem2.TextVisible = False
+        Me.LayoutControlItem2.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never
         '
         'LayoutControlItem3
         '
@@ -233,29 +257,6 @@ Partial Class frmEstimasiAPM
         Me.LayoutControlItem3.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem3.TextSize = New System.Drawing.Size(100, 20)
         Me.LayoutControlItem3.TextToControlDistance = 5
-        '
-        'LayoutControlItem2
-        '
-        Me.LayoutControlItem2.Control = Me.chkISDEFAULT
-        Me.LayoutControlItem2.CustomizationFormText = "LayoutControlItem2"
-        Me.LayoutControlItem2.Location = New System.Drawing.Point(393, 24)
-        Me.LayoutControlItem2.Name = "LayoutControlItem2"
-        Me.LayoutControlItem2.Size = New System.Drawing.Size(177, 357)
-        Me.LayoutControlItem2.TextSize = New System.Drawing.Size(0, 0)
-        Me.LayoutControlItem2.TextVisible = False
-        '
-        'chkISDEFAULT
-        '
-        Me.chkISDEFAULT.EnterMoveNextControl = True
-        Me.chkISDEFAULT.Location = New System.Drawing.Point(405, 36)
-        Me.chkISDEFAULT.MenuManager = Me.barManager
-        Me.chkISDEFAULT.Name = "chkISDEFAULT"
-        Me.chkISDEFAULT.Properties.Caption = "Default?"
-        Me.chkISDEFAULT.Size = New System.Drawing.Size(173, 19)
-        Me.chkISDEFAULT.StyleController = Me.layoutControl
-        Me.chkISDEFAULT.TabIndex = 15
-        Me.chkISDEFAULT.TabStop = False
-        Me.chkISDEFAULT.Visible = False
         '
         'frmEstimasiAPM
         '
@@ -276,18 +277,18 @@ Partial Class frmEstimasiAPM
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         CType(Me.layoutControl, System.ComponentModel.ISupportInitialize).EndInit()
         Me.layoutControl.ResumeLayout(False)
+        CType(Me.txtWAKTUESTIMASIMENIT.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.barManager, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.progressBarSave, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.progressSave, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.chkISDEFAULT.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.chkISACTIVE.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.txtMEMO.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.LayoutControlGroup1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.lMEMO, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.LayoutControlItem1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtWAKTUESTIMASIMENIT.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.LayoutControlItem2, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.chkISDEFAULT.Properties, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

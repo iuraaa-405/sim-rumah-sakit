@@ -5970,7 +5970,7 @@ Public Class frmRawatInapList
             Dim ds = oRINGKASANKELUAR.GetData(lblRegister.Text)
             'lblRuangan
             With ds
-                'deTANGGALMASUK.DateTime = .TANGGALMASUK
+                deTANGGALMASUK.DateTime = .TANGGALMASUK
                 deTANGGALPULANG.DateTime = .TANGGALPULANG
                 txtKeluhanUtama.Text = .KELUHANUTAMA
                 txtAnamnesa.Text = .ANAMNESA

@@ -2958,5 +2958,17 @@ Public Class frmMain
         ' 4. ✅ Lolos
         Return True
     End Function
+
+    Private Sub mnuAdmissionRujukanKhusus_ItemClick(sender As Object, e As DevExpress.XtraBars.ItemClickEventArgs) Handles mnuAdmissionRujukanKhusus.ItemClick
+        For Each iLoop In Me.MdiChildren
+            If iLoop.Name = frmRujukanKhususList.Name Then
+                iLoop.Activate()
+                Exit Sub
+            End If
+        Next
+
+        frmRujukanKhususList.MdiParent = Me
+        frmRujukanKhususList.Show()
+    End Sub
 #End Region
 End Class

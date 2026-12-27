@@ -55,6 +55,20 @@ Namespace EMedrek
             End If
             GetDataByRM = oConnection.dbRME.S_DIGITAL_RJ_38s.Where(Function(x) x.A_IDENTITASPASIEN_LIST.KDCUSTOMER = kdcustomer).OrderByDescending(Function(x) x.KDKUNJUNGAN).ToList()
         End Function
+        Public Function GetDataByKunjungan(ByVal sKDKUNJUNGAN As String) As List(Of S_DIGITAL_RJ_38)
+            If Not oConnection.GetConnectionRME() Then
+                GetDataByKunjungan = Nothing
+                Exit Function
+            End If
+            GetDataByKunjungan = oConnection.dbRME.S_DIGITAL_RJ_38s.Where(Function(x) x.KDKUNJUNGAN = sKDKUNJUNGAN).OrderByDescending(Function(x) x.DATECREATED).ToList()
+        End Function
+        Public Function GetDataByKodeIdentitas(ByVal sKDIDENTITAS As Integer) As List(Of S_DIGITAL_RJ_38)
+            If Not oConnection.GetConnectionRME() Then
+                GetDataByKodeIdentitas = Nothing
+                Exit Function
+            End If
+            GetDataByKodeIdentitas = oConnection.dbRME.S_DIGITAL_RJ_38s.Where(Function(x) x.KDIDENTITAS = sKDIDENTITAS).OrderByDescending(Function(x) x.DATECREATED).ToList()
+        End Function
         Public Function GetData(ByVal Parameter As String) As S_DIGITAL_RJ_38
             If Not oConnection.GetConnectionRME() Then
                 GetData = Nothing
@@ -62,6 +76,20 @@ Namespace EMedrek
             End If
             GetData = oConnection.dbRME.S_DIGITAL_RJ_38s.FirstOrDefault(Function(x) x.KDKUNJUNGAN = Parameter)
         End Function
+        'Public Function GetDatadanSeq(ByVal Parameter As String) As S_DIGITAL_RJ_38
+        '    If Not oConnection.GetConnectionRME() Then
+        '        GetDatadanSeq = Nothing
+        '        Exit Function
+        '    End If
+        '    GetDatadanSeq = oConnection.dbRME.S_DIGITAL_RJ_38s.FirstOrDefault(Function(x) x.KDKUNJUNGAN & x.SEQ = Parameter)
+        'End Function
+        'Public Function GetDataSeq(ByVal Parameter As String) As S_DIGITAL_RJ_38
+        '    If Not oConnection.GetConnectionRME() Then
+        '        GetDataSeq = Nothing
+        '        Exit Function
+        '    End If
+        '    GetDataSeq = oConnection.dbRME.S_DIGITAL_RJ_38s.Where(Function(x) x.KDKUNJUNGAN = Parameter).OrderByDescending(Function(x) x.SEQ).FirstOrDefault()
+        'End Function
         Public Function GetDataDetail(ByVal Parameter As String) As List(Of S_DIGITAL_RJ_38_DETIL)
             If Not oConnection.GetConnectionRME Then
                 GetDataDetail = Nothing
@@ -69,10 +97,10 @@ Namespace EMedrek
             End If
             GetDataDetail = oConnection.dbRME.S_DIGITAL_RJ_38_DETILs.Where(Function(x) x.KDKUNJUNGAN = Parameter).ToList()
         End Function
-        Public Function InsertData(ByVal entity As S_DIGITAL_RJ_38, ByVal entityDetail As List(Of S_DIGITAL_RJ_38_DETIL)) As Boolean
+        Public Function InsertData(ByVal entity As S_DIGITAL_RJ_38, ByVal entityDetail As List(Of S_DIGITAL_RJ_38_DETIL)) As String
             Try
                 If Not oConnection.GetConnectionRME() Then
-                    InsertData = False
+                    InsertData = ""
                     Exit Function
                 End If
 
@@ -91,7 +119,6 @@ Namespace EMedrek
                     End If
 
                     entity.KDKUNJUNGAN = AutoNumber(sMODUL, sLASTNUMBER + 1, entity.DATE)
-
                 Catch ex As Exception
                     oError.InsertData(sMODUL, sSTATUS, ex.ToString, sREFERENCE)
                     Throw ex
@@ -123,7 +150,7 @@ Namespace EMedrek
                     Throw ex
                 End Try
 
-                InsertData = True
+                InsertData = entity.KDKUNJUNGAN
             Catch ex As Exception
                 InsertData = False
                 oError.InsertData(sMODUL, sSTATUS, ex.ToString, sREFERENCE)
@@ -172,7 +199,7 @@ Namespace EMedrek
                 Throw ex
             End Try
         End Function
-        Public Function DeleteData(ByVal Parameter As String, ByVal sUser As String) As Boolean
+        Public Function DeleteData(ByVal Parameter As String) As Boolean
             Try
                 If Not oConnection.GetConnectionRME Then
                     DeleteData = False
@@ -181,15 +208,14 @@ Namespace EMedrek
 
                 DeleteData = True
 
-                Dim ds = oConnection.dbRME.S_DIGITAL_RJ_38s.FirstOrDefault(Function(x) x.KDUSER = Parameter)
+                Dim ds = oConnection.dbRME.S_DIGITAL_RJ_38s.FirstOrDefault(Function(x) x.KDKUNJUNGAN = Parameter)
                 Dim oData As New Grouper.clsR_Identitas_Grouper_Data
 
                 If ds IsNot Nothing Then
                     Dim WaktuServer As DateTime = oData.fn_LoadWaktuServer()
                     ds.DATEUPDATED = WaktuServer
-
+                    ds.SDIGITALRJ38_227 = "DELETE"
                     oConnection.dbRME.SubmitChanges()
-
                 End If
 
             Catch ex As Exception

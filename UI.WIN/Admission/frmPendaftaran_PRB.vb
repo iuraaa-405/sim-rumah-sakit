@@ -169,6 +169,7 @@ Public Class frmPendaftaran_PRB
                     Exit Function
                 End If
             End If
+
             grvDetail.UpdateCurrentRow()
 
             If grvDetail.RowCount < 2 Then

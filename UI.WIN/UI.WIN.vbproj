@@ -299,6 +299,12 @@
     <Compile Include="Admission\frmRujukanKhusus.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Admission\frmRujukanKhususList.designer.vb">
+      <DependentUpon>frmRujukanKhususList.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Admission\frmRujukanKhususList.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Admission\frmRujukanList.designer.vb">
       <DependentUpon>frmRujukanList.vb</DependentUpon>
     </Compile>
@@ -931,6 +937,12 @@
     </Compile>
     <Compile Include="Report\RME\E Medrek\xtraReportAsmedRajal.vb">
       <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\RME\frmRiwayatProtokolHD.designer.vb">
+      <DependentUpon>frmRiwayatProtokolHD.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Report\RME\frmRiwayatProtokolHD.vb">
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Report\RME\frmReportRME.designer.vb">
       <DependentUpon>frmReportRME.vb</DependentUpon>
@@ -4673,6 +4685,9 @@
     <EmbeddedResource Include="Admission\frmRujukanKhusus.resx">
       <DependentUpon>frmRujukanKhusus.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Admission\frmRujukanKhususList.resx">
+      <DependentUpon>frmRujukanKhususList.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Admission\frmRujukanList.resx">
       <DependentUpon>frmRujukanList.vb</DependentUpon>
     </EmbeddedResource>
@@ -5002,6 +5017,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Report\RME\E Medrek\xtraReportAsmedRajal.resx">
       <DependentUpon>xtraReportAsmedRajal.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\RME\frmRiwayatProtokolHD.resx">
+      <DependentUpon>frmRiwayatProtokolHD.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Report\RME\frmReportRME.resx">
       <DependentUpon>frmReportRME.vb</DependentUpon>

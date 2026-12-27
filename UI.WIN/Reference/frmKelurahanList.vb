@@ -1,18 +1,22 @@
 ﻿Imports DataAccess
 Imports UI.WIN.MAIN.My.Resources
 Imports System.Linq
+Imports System.Data.SqlClient
 
 Public Class frmKelurahanList
     Implements ILanguage
 
     Private oFormMode As FORM_MODE = FORM_MODE.FORM_MODE_VIEW
     Private oKELURAHAN As New Reference.clsKelurahan
+    Private isLoad As Boolean = False
 
 #Region "Function"
     Private Sub Me_Load() Handles Me.Load
         Me.Text = Kelurahan.TITLE
 
         fn_LoadSecurity()
+
+        isLoad = True
 
         Try
             grv.RestoreLayoutFromRegistry("HKEY_CURRENT_USER\Software\SIMRS\SW\" & sUserID & "\" & Me.Text)
@@ -47,8 +51,12 @@ Public Class frmKelurahanList
                 picRefresh.Enabled = ds.ISVIEW
 
                 If ds.ISVIEW = True Then
+                    fn_LoadKDPROPINSI()
                     fn_LoadData()
-                    fn_LoadLanguage()
+
+                    If grdKDKECAMATAN.Text <> "" Then
+                        fn_LoadLanguage()
+                    End If
                 End If
             Catch oErr As Exception
                 MsgBox(Statement.SecurityNotInstalled, MsgBoxStyle.Exclamation, Me.Text)
@@ -81,13 +89,78 @@ Public Class frmKelurahanList
         End Try
     End Sub
     Private Sub fn_LoadData()
-        Try
-            Dim ds = From x In oKELURAHAN.GetData
-                     Select x.KDKELURAHAN, PROPINSI = x.M_KECAMATAN.M_KABUPATEN.M_PROPINSI.MEMO, KABUPATEN = x.M_KECAMATAN.M_KABUPATEN.MEMO, KECAMATAN = x.M_KECAMATAN.MEMO, x.KODEPOS, x.MEMO, x.ISACTIVE, x.ISDEFAULT
+        'Try
+        '    Dim ds = From x In oKELURAHAN.GetData
+        '             Select x.KDKELURAHAN, KodeSatuSehat = x.KDSATUSEHAT, PROPINSI = x.M_KECAMATAN.M_KABUPATEN.M_PROPINSI.MEMO, KABUPATEN = x.M_KECAMATAN.M_KABUPATEN.MEMO, KECAMATAN = x.M_KECAMATAN.MEMO, x.KODEPOS, x.MEMO, x.ISACTIVE, x.ISDEFAULT
 
-            grd.DataSource = ds.ToList
+        '    grd.DataSource = ds.ToList
+
+        '    fn_LoadFormatData()
+        'Catch oErr As Exception
+        '    MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+        'End Try
+
+        Try
+            If grdKDKECAMATAN.Text = "" Then Exit Sub
+            If grdKDKECAMATAN.Text = "[EditValue is null]" Then Exit Sub
+
+            Dim oConn As New SqlConnection
+            Dim oComm As New SqlCommand
+            Dim da As SqlDataAdapter
+            Dim ds As New DataSet
+            Dim SQL As String
+
+            Dim sConn As String = Decrypt(My.Computer.Registry.GetValue("HKEY_CURRENT_USER\Software\SIMRS\SW\", "Database", "").ToString())
+
+            oConn = New SqlConnection(sConn)
+            If oConn.State = ConnectionState.Closed Then
+                oConn.Open()
+            End If
+
+            SQL = "SELECT  "
+
+            'If chkTop1000.Checked = True Then
+            '    SQL &=  "TOP 1000  "
+            'End If
+
+            SQL &= "A.KDKELURAHAN "
+            SQL &= ", KodeSatuSehat = A.KDSATUSEHAT "
+            SQL &= ", PROPINSI = D.MEMO "
+            SQL &= ", KABUPATEN = C.MEMO "
+            SQL &= ", KECAMATAN = B.MEMO "
+            SQL &= ", A.KODEPOS "
+            SQL &= ", A.MEMO "
+            SQL &= ", A.ISACTIVE "
+            SQL &= ", A.ISDEFAULT "
+            SQL &= "FROM "
+            SQL &= "M_KELURAHAN A "
+            SQL &= "INNER JOIN M_KECAMATAN B "
+            SQL &= "ON A.KDKECAMATAN = B.KDKECAMATAN "
+            SQL &= "INNER JOIN M_KABUPATEN C "
+            SQL &= "ON B.KDKABUPATEN = C.KDKABUPATEN "
+            SQL &= "INNER JOIN M_PROPINSI D "
+            SQL &= "ON C.KDPROPINSI = D.KDPROPINSI "
+            SQL &= "WHERE "
+            SQL &= "A.KDKECAMATAN = '" & grdKDKECAMATAN.EditValue & "' "
+
+            oComm.Connection = oConn
+            oComm.CommandText = SQL
+            oComm.CommandTimeout = 120
+            oComm.CommandType = CommandType.Text
+
+            da = New SqlDataAdapter(oComm)
+            da.Fill(ds, "HISTORY")
+
+            grd.MainView = grv
+            grd.DataSource = ds.Tables("HISTORY")
+            grd.ForceInitialize()
 
             fn_LoadFormatData()
+
+            If oConn.State = ConnectionState.Open Then
+                oConn.Close()
+            End If
+
         Catch oErr As Exception
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
         End Try
@@ -238,6 +311,68 @@ Public Class frmKelurahanList
     End Sub
     Private Sub picRefresh_Click() Handles picRefresh.Click
         fn_LoadSecurity()
+    End Sub
+    Private Sub grdKDPROPINSI_EditValueChanged(sender As Object, e As EventArgs) Handles grdKDPROPINSI.EditValueChanged
+        'If isLoad = False Then Exit Sub
+        If grdKDPROPINSI.Text <> "" Then
+            fn_LoadKDKABUPATEN(grdKDPROPINSI.EditValue)
+        End If
+    End Sub
+    Private Sub grdKDKABUPATEN_EditValueChanged(sender As Object, e As EventArgs) Handles grdKDKABUPATEN.EditValueChanged
+        'If isLoad = False Then Exit Sub
+        If grdKDKABUPATEN.Text <> "" Then
+            fn_LoadKECAMATAN(grdKDKABUPATEN.EditValue)
+        End If
+    End Sub
+    Private Sub grdKDKECAMATAN_EditValueChanged(sender As Object, e As EventArgs) Handles grdKDKECAMATAN.EditValueChanged
+        'If isLoad = False Then Exit Sub
+        If grdKDKECAMATAN.Text <> "" Then
+            fn_LoadData()
+        End If
+    End Sub
+    Private Sub fn_LoadKDPROPINSI()
+        Dim oPRONISI As New Reference.clsPropinsi
+        Try
+            grdKDPROPINSI.Properties.DataSource = oPRONISI.GetData.Where(Function(x) x.ISACTIVE = True).ToList()
+            grdKDPROPINSI.Properties.ValueMember = "KDPROPINSI"
+            grdKDPROPINSI.Properties.DisplayMember = "MEMO"
+
+            grdKDPROPINSI.Text = oPRONISI.Default_Propinsi()
+        Catch oErr As Exception
+            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+        End Try
+    End Sub
+    Private Sub fn_LoadKDKABUPATEN(ByVal KodePropinsi As String)
+        Dim oKABUPATEN As New Reference.clsKabupaten
+        Try
+            Dim dsKABUPATEN = From x In oKABUPATEN.GetDataByKodePropinsi(KodePropinsi)
+                              Where x.ISACTIVE = True
+                              Select x.KDKABUPATEN, PROPINSI = x.M_PROPINSI.MEMO, x.MEMO
+
+            grdKDKABUPATEN.Properties.DataSource = dsKABUPATEN.ToList()
+            grdKDKABUPATEN.Properties.ValueMember = "KDKABUPATEN"
+            grdKDKABUPATEN.Properties.DisplayMember = "MEMO"
+
+            grdKDKABUPATEN.Text = oKABUPATEN.Default_Kabupaten()
+        Catch oErr As Exception
+            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+        End Try
+    End Sub
+    Private Sub fn_LoadKECAMATAN(ByVal KodeKabupaten As String)
+        Dim oKECAMATAN As New Reference.clsKecamatan
+        Try
+            Dim dsKABUPATEN = From x In oKECAMATAN.GetDataByKodeKabupaten(KodeKabupaten)
+                              Where x.ISACTIVE = True
+                              Select x.KDKECAMATAN, PROPINSI = x.M_KABUPATEN.M_PROPINSI.MEMO, KABUPATEN = x.M_KABUPATEN.MEMO, x.MEMO
+
+            grdKDKECAMATAN.Properties.DataSource = dsKABUPATEN.ToList()
+            grdKDKECAMATAN.Properties.ValueMember = "KDKECAMATAN"
+            grdKDKECAMATAN.Properties.DisplayMember = "MEMO"
+
+            grdKDKECAMATAN.Text = oKECAMATAN.Default_Kecamatan()
+        Catch oErr As Exception
+            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+        End Try
     End Sub
 #End Region
 End Class

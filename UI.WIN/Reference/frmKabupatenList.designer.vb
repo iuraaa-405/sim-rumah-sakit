@@ -39,6 +39,12 @@ Partial Class frmKabupatenList
         Me.BarButtonItem1 = New DevExpress.XtraBars.BarButtonItem()
         Me.BarButtonItem2 = New DevExpress.XtraBars.BarButtonItem()
         Me.BarButtonItem3 = New DevExpress.XtraBars.BarButtonItem()
+        Me.LayoutControl1 = New DevExpress.XtraLayout.LayoutControl()
+        Me.grdKDPROPINSI = New DevExpress.XtraEditors.GridLookUpEdit()
+        Me.GridView2 = New DevExpress.XtraGrid.Views.Grid.GridView()
+        Me.GridColumn5 = New DevExpress.XtraGrid.Columns.GridColumn()
+        Me.LayoutControlGroup1 = New DevExpress.XtraLayout.LayoutControlGroup()
+        Me.LayoutControlItem1 = New DevExpress.XtraLayout.LayoutControlItem()
         CType(Me.grd, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.mnuStrip.SuspendLayout()
         CType(Me.grv, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -49,6 +55,12 @@ Partial Class frmKabupatenList
         CType(Me.picUpdate.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.picDelete.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.picPrint.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.LayoutControl1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.LayoutControl1.SuspendLayout()
+        CType(Me.grdKDPROPINSI.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.GridView2, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.LayoutControlGroup1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.LayoutControlItem1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'grd
@@ -60,10 +72,10 @@ Partial Class frmKabupatenList
         Me.grd.EmbeddedNavigator.Buttons.Edit.Visible = False
         Me.grd.EmbeddedNavigator.Buttons.EndEdit.Visible = False
         Me.grd.EmbeddedNavigator.Buttons.Remove.Visible = False
-        Me.grd.Location = New System.Drawing.Point(0, 82)
+        Me.grd.Location = New System.Drawing.Point(0, 182)
         Me.grd.MainView = Me.grv
         Me.grd.Name = "grd"
-        Me.grd.Size = New System.Drawing.Size(792, 491)
+        Me.grd.Size = New System.Drawing.Size(792, 391)
         Me.grd.TabIndex = 0
         Me.grd.UseEmbeddedNavigator = True
         Me.grd.ViewCollection.AddRange(New DevExpress.XtraGrid.Views.Base.BaseView() {Me.grv})
@@ -72,12 +84,12 @@ Partial Class frmKabupatenList
         '
         Me.mnuStrip.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ColumnChooserToolStripMenuItem})
         Me.mnuStrip.Name = "mnuStrip"
-        Me.mnuStrip.Size = New System.Drawing.Size(153, 48)
+        Me.mnuStrip.Size = New System.Drawing.Size(165, 26)
         '
         'ColumnChooserToolStripMenuItem
         '
         Me.ColumnChooserToolStripMenuItem.Name = "ColumnChooserToolStripMenuItem"
-        Me.ColumnChooserToolStripMenuItem.Size = New System.Drawing.Size(152, 22)
+        Me.ColumnChooserToolStripMenuItem.Size = New System.Drawing.Size(164, 22)
         Me.ColumnChooserToolStripMenuItem.Text = "Column Chooser"
         '
         'grv
@@ -95,6 +107,7 @@ Partial Class frmKabupatenList
         '
         'PanelControl1
         '
+        Me.PanelControl1.Controls.Add(Me.LayoutControl1)
         Me.PanelControl1.Controls.Add(Me.LabelControl6)
         Me.PanelControl1.Controls.Add(Me.picAdd)
         Me.PanelControl1.Controls.Add(Me.LabelControl7)
@@ -108,7 +121,7 @@ Partial Class frmKabupatenList
         Me.PanelControl1.Dock = System.Windows.Forms.DockStyle.Top
         Me.PanelControl1.Location = New System.Drawing.Point(0, 0)
         Me.PanelControl1.Name = "PanelControl1"
-        Me.PanelControl1.Size = New System.Drawing.Size(792, 82)
+        Me.PanelControl1.Size = New System.Drawing.Size(792, 182)
         Me.PanelControl1.TabIndex = 1
         '
         'LabelControl6
@@ -234,6 +247,70 @@ Partial Class frmKabupatenList
         Me.BarButtonItem3.Id = 2
         Me.BarButtonItem3.Name = "BarButtonItem3"
         '
+        'LayoutControl1
+        '
+        Me.LayoutControl1.Controls.Add(Me.grdKDPROPINSI)
+        Me.LayoutControl1.Location = New System.Drawing.Point(31, 79)
+        Me.LayoutControl1.Name = "LayoutControl1"
+        Me.LayoutControl1.Root = Me.LayoutControlGroup1
+        Me.LayoutControl1.Size = New System.Drawing.Size(418, 95)
+        Me.LayoutControl1.TabIndex = 31
+        Me.LayoutControl1.Text = "LayoutControl1"
+        '
+        'grdKDPROPINSI
+        '
+        Me.grdKDPROPINSI.EditValue = ""
+        Me.grdKDPROPINSI.EnterMoveNextControl = True
+        Me.grdKDPROPINSI.Location = New System.Drawing.Point(137, 12)
+        Me.grdKDPROPINSI.Name = "grdKDPROPINSI"
+        Me.grdKDPROPINSI.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)})
+        Me.grdKDPROPINSI.Properties.NullText = ""
+        Me.grdKDPROPINSI.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
+        Me.grdKDPROPINSI.Properties.View = Me.GridView2
+        Me.grdKDPROPINSI.Size = New System.Drawing.Size(269, 20)
+        Me.grdKDPROPINSI.StyleController = Me.LayoutControl1
+        Me.grdKDPROPINSI.TabIndex = 28
+        '
+        'GridView2
+        '
+        Me.GridView2.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.GridColumn5})
+        Me.GridView2.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus
+        Me.GridView2.Name = "GridView2"
+        Me.GridView2.OptionsSelection.EnableAppearanceFocusedCell = False
+        Me.GridView2.OptionsView.ShowAutoFilterRow = True
+        Me.GridView2.OptionsView.ShowGroupPanel = False
+        '
+        'GridColumn5
+        '
+        Me.GridColumn5.Caption = "Name Display"
+        Me.GridColumn5.FieldName = "MEMO"
+        Me.GridColumn5.Name = "GridColumn5"
+        Me.GridColumn5.Visible = True
+        Me.GridColumn5.VisibleIndex = 0
+        '
+        'LayoutControlGroup1
+        '
+        Me.LayoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
+        Me.LayoutControlGroup1.GroupBordersVisible = False
+        Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.LayoutControlItem1})
+        Me.LayoutControlGroup1.Location = New System.Drawing.Point(0, 0)
+        Me.LayoutControlGroup1.Name = "LayoutControlGroup1"
+        Me.LayoutControlGroup1.Size = New System.Drawing.Size(418, 95)
+        Me.LayoutControlGroup1.TextVisible = False
+        '
+        'LayoutControlItem1
+        '
+        Me.LayoutControlItem1.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem1.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
+        Me.LayoutControlItem1.Control = Me.grdKDPROPINSI
+        Me.LayoutControlItem1.Location = New System.Drawing.Point(0, 0)
+        Me.LayoutControlItem1.Name = "LayoutControlItem1"
+        Me.LayoutControlItem1.Size = New System.Drawing.Size(398, 75)
+        Me.LayoutControlItem1.Text = "Provinsi :"
+        Me.LayoutControlItem1.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
+        Me.LayoutControlItem1.TextSize = New System.Drawing.Size(120, 20)
+        Me.LayoutControlItem1.TextToControlDistance = 5
+        '
         'frmKabupatenList
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -255,6 +332,12 @@ Partial Class frmKabupatenList
         CType(Me.picUpdate.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.picDelete.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.picPrint.Properties, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.LayoutControl1, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.LayoutControl1.ResumeLayout(False)
+        CType(Me.grdKDPROPINSI.Properties, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.GridView2, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.LayoutControlGroup1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.LayoutControlItem1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
     End Sub
@@ -276,4 +359,10 @@ Partial Class frmKabupatenList
     Friend WithEvents picAdd As DevExpress.XtraEditors.PictureEdit
     Friend WithEvents mnuStrip As System.Windows.Forms.ContextMenuStrip
     Friend WithEvents ColumnChooserToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents LayoutControl1 As DevExpress.XtraLayout.LayoutControl
+    Friend WithEvents grdKDPROPINSI As DevExpress.XtraEditors.GridLookUpEdit
+    Friend WithEvents GridView2 As DevExpress.XtraGrid.Views.Grid.GridView
+    Friend WithEvents GridColumn5 As DevExpress.XtraGrid.Columns.GridColumn
+    Friend WithEvents LayoutControlGroup1 As DevExpress.XtraLayout.LayoutControlGroup
+    Friend WithEvents LayoutControlItem1 As DevExpress.XtraLayout.LayoutControlItem
 End Class

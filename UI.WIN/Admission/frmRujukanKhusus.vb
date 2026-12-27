@@ -7,13 +7,14 @@ Public Class frmRujukanKhusus
 #Region "Declaration"
     Private oFormMode As FORM_MODE = FORM_MODE.FORM_MODE_VIEW
     Private isLoad As Boolean = False
-    Private oRujukan As New Admission.clsRujukan
+    Private oRujukan As New Admission.clsRujukanKhusus
+    Private sNoid As String
 
 #End Region
 #Region "Function"
-    Public Sub LoadMe(ByVal FormMode As Integer, ByVal NoId As String)
+    Public Sub LoadMe(ByVal FormMode As Integer, Optional ByVal NoId As String = "")
         oFormMode = FormMode
-        txtCODE.Text = NoId
+        sNoid = NoId
     End Sub
     Private Sub Form_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         fn_ChangeFormState()
@@ -24,7 +25,7 @@ Public Class frmRujukanKhusus
         Try
             Me.Text = Rujukan.TITLE
 
-            lKDRUJUKAN.Text = Rujukan.KDRUJUKAN
+            lKDRUJUKANKHUSUS.Text = Rujukan.KDRUJUKAN
 
             btnSaveNew.Caption = Caption.FormSaveNew
             btnSaveClose.Caption = Caption.FormSaveClose
@@ -58,23 +59,36 @@ Public Class frmRujukanKhusus
         btnSaveNew.Enabled = Not Status
         btnSaveClose.Enabled = Not Status
 
+        txtNOMORRUJUKAN.Properties.ReadOnly = Status
+        txtDATERUJUKANAWAL.Properties.ReadOnly = True
+        txtDATERUJUKANAKHIR.Properties.ReadOnly = True
+        txtKDCUSTOMER.Properties.ReadOnly = True
         grvDetail_Diagnosa.OptionsBehavior.ReadOnly = Status
         grvDetail_Prosedur.OptionsBehavior.ReadOnly = Status
+
     End Sub
     Private Sub fn_EmptyMe()
-        'txtCODE.Text = "<--- AUTO --->"
+        txtCODE.Text = "<--- AUTO --->"
+        txtNOMORRUJUKAN.ResetText()
+        txtKDCUSTOMER.ResetText()
+        txtDATERUJUKANAWAL.ResetText()
+        txtDATERUJUKANAKHIR.ResetText()
     End Sub
     Private Sub fn_LoadData()
         Try
-            Dim ds = oRujukan.GetData(txtCODE.Text)
+            Dim ds = oRujukan.GetData(sNoid)
 
             With ds
-                txtCODE.Text = txtCODE.Text
+                txtCODE.Text = .KDRUJUKANKHUSUS
+                txtNOMORRUJUKAN.Text = .NOMORRUJUKAN
+                txtKDCUSTOMER.Text = .KDCUSTOMER
+                txtDATERUJUKANAWAL.Text = .DATE_RUJUKANAWAL
+                txtDATERUJUKANAKHIR.Text = .DATE_RUJUKANAKHIR
 
-                BindingSource1.DataSource = oRujukan.GetDataDetail1.Where(Function(x) x.KDRUJUKAN = txtCODE.Text).OrderBy(Function(x) x.SEQ).ToList()
+                BindingSource1.DataSource = oRujukan.GetDataDetail1.Where(Function(x) x.KDRUJUKANKHUSUS = .KDRUJUKANKHUSUS).OrderBy(Function(x) x.SEQ).ToList()
                 grdDetail_Diagnosa.DataSource = BindingSource1
 
-                BindingSource2.DataSource = oRujukan.GetDataDetail2.Where(Function(x) x.KDRUJUKAN = txtCODE.Text).OrderBy(Function(x) x.SEQ).ToList()
+                BindingSource2.DataSource = oRujukan.GetDataDetail2.Where(Function(x) x.KDRUJUKANKHUSUS = .KDRUJUKANKHUSUS).OrderBy(Function(x) x.SEQ).ToList()
                 grdDetail_Prosedur.DataSource = BindingSource2
 
             End With
@@ -85,11 +99,19 @@ Public Class frmRujukanKhusus
     Private Function fn_Validate() As Boolean
         Try
             fn_Validate = True
-            If txtCODE.Text = String.Empty Then
-                txtCODE.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
-                txtCODE.ErrorText = Statement.ErrorRequired
+            If txtKDCUSTOMER.Text = String.Empty Then
+                txtKDCUSTOMER.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
+                txtKDCUSTOMER.ErrorText = Statement.ErrorRequired
 
-                txtCODE.Focus()
+                txtKDCUSTOMER.Focus()
+                fn_Validate = False
+                Exit Function
+            End If
+            If txtNOMORRUJUKAN.Text = String.Empty Then
+                txtNOMORRUJUKAN.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
+                txtNOMORRUJUKAN.ErrorText = Statement.ErrorRequired
+
+                txtNOMORRUJUKAN.Focus()
                 fn_Validate = False
                 Exit Function
             End If
@@ -114,7 +136,11 @@ Public Class frmRujukanKhusus
             Dim listDiagnosa As New List(Of String)
 
             For i As Integer = 0 To grvDetail_Diagnosa.RowCount - 2
-                listDiagnosa.Add(" { " & """kode"": """ & grvDetail_Diagnosa.GetRowCellValue(i, colKDDIAGNOSA) & """ } ")
+                If i = 0 Then
+                    listDiagnosa.Add(" { " & """kode"": """ & "P;" & grvDetail_Diagnosa.GetRowCellValue(i, colKDDIAGNOSA) & """ } ")
+                Else
+                    listDiagnosa.Add(" { " & """kode"": """ & "S;" & grvDetail_Diagnosa.GetRowCellValue(i, colKDDIAGNOSA) & """ } ")
+                End If
             Next
 
             Dim listProsedur As New List(Of String)
@@ -137,7 +163,8 @@ Public Class frmRujukanKhusus
 
             jsonRequest &= String.Join(",", listProsedur.ToArray)
 
-            jsonRequest &= "] "
+            jsonRequest &= "], "
+            jsonRequest &= """user"": """ & sUserID & """ "
 
             jsonRequest &= "} "
 
@@ -151,8 +178,10 @@ Public Class frmRujukanKhusus
     Private Function fn_InsertRujukanKhusus(ByVal jsonRequest As String, ByVal uTime As Integer) As String
         Try
             Dim oSetKoneksi As New Brigging.clsSetKoneksi
-            If sVclaim_ConsId <> "" Then
-                Dim dsSetKoneksi = oSetKoneksi.InsertRujukanKhusus(sVclaim_Url, sVclaim_ConsId, sVclaim_SecreatKey, sVclaim_UserKey, uTime, jsonRequest)
+            Dim dsDataSetKoneksi = oSetKoneksi.GetData().FirstOrDefault(Function(x) x.ISACTIVE = True And x.NAME_DISPLAY = "VCLAIM")
+
+            If dsDataSetKoneksi IsNot Nothing Then
+                Dim dsSetKoneksi = oSetKoneksi.InsertRujukanKhusus(dsDataSetKoneksi.ALAMATWEB, dsDataSetKoneksi.CONSID, dsDataSetKoneksi.SECREATKEY, dsDataSetKoneksi.USER_KEY, uTime, jsonRequest)
 
                 If dsSetKoneksi <> "" Then
                     Dim allData = JObject.Parse(dsSetKoneksi)
@@ -190,13 +219,15 @@ Public Class frmRujukanKhusus
             Dim oSetKoneksi As New Brigging.clsSetKoneksi
             Dim uTime As Integer = (DateTime.UtcNow - New DateTime(1970, 1, 1, 0, 0, 0)).TotalSeconds
 
-            jsonRequest = fn_RequestInsertRujukanKhusus(txtCODE.Text)
+            jsonRequest = fn_RequestInsertRujukanKhusus(txtNOMORRUJUKAN.Text)
 
             If jsonRequest <> "" Then
                 jsonResponse = fn_InsertRujukanKhusus(jsonRequest, uTime)
                 If jsonResponse <> "" Then
-                    Dim DataDecrypt = JObject.Parse(oSetKoneksi.Decrypt(jsonResponse, sVclaim_ConsId & sVclaim_SecreatKey & uTime))
-                    txtCODE.Text = DataDecrypt.Item("rujukan")("norujukan").ToString()
+                    Dim dsDataSetKoneksi = oSetKoneksi.GetData().FirstOrDefault(Function(x) x.ISACTIVE = True And x.NAME_DISPLAY = "VCLAIM")
+                    Dim DataDecrypt = JObject.Parse(oSetKoneksi.Decrypt(jsonResponse, dsDataSetKoneksi.CONSID & dsDataSetKoneksi.SECREATKEY & uTime))
+                    txtDATERUJUKANAWAL.Text = DataDecrypt.Item("rujukan")("tglrujukan_awal").ToString()
+                    txtDATERUJUKANAKHIR.Text = DataDecrypt.Item("rujukan")("tglrujukan_berakhir").ToString()
                 Else
                     fn_Save = False
                     Exit Function
@@ -206,14 +237,39 @@ Public Class frmRujukanKhusus
                 Exit Function
             End If
 
+            ' ***** HEADER *****
+            Dim ds = oRujukan.GetStructureHeader
+            With ds
+                Try
+                    .DATECREATED = oRujukan.GetData(sNoid).DATECREATED
+                Catch oErr As Exception
+                    .DATECREATED = Now
+                End Try
+
+                .DATEUPDATED = Now
+                .KDRUJUKANKHUSUS = sNoid
+                .KDCUSTOMER = txtKDCUSTOMER.Text
+                .NOMORRUJUKAN = txtNOMORRUJUKAN.Text
+                .MEMO = jsonRequest
+                .KDUSER = sUserID
+                .DATE_RUJUKANAWAL = txtDATERUJUKANAWAL.Text
+                .DATE_RUJUKANAKHIR = txtDATERUJUKANAKHIR.Text
+                Try
+                    .RESPON = oRujukan.GetData(sNoid).RESPON
+                Catch oErr As Exception
+                    .RESPON = jsonResponse
+                End Try
+
+            End With
+
             Dim arrDetail1 = oRujukan.GetStructureDetail1List
             For i As Integer = 0 To grvDetail_Diagnosa.RowCount - 2
                 Dim dsDetail = oRujukan.GetStructureDetail1
                 With dsDetail
                     .SEQ = i
-                    .KDRUJUKAN = txtCODE.Text
+                    .KDRUJUKANKHUSUS = ds.KDRUJUKANKHUSUS
                     .KDDIAGNOSA = grvDetail_Diagnosa.GetRowCellValue(i, colKDDIAGNOSA)
-                    .REMARKS = jsonRequest & vbCrLf & jsonResponse
+                    .REMARKS = ""
                 End With
                 arrDetail1.Add(dsDetail)
             Next
@@ -223,28 +279,22 @@ Public Class frmRujukanKhusus
                 Dim dsDetail = oRujukan.GetStructureDetail2
                 With dsDetail
                     .SEQ = i
-                    .KDRUJUKAN = txtCODE.Text
+                    .KDRUJUKANKHUSUS = ds.KDRUJUKANKHUSUS
                     .KDPROSEDUR = grvDetail_Prosedur.GetRowCellValue(i, colKDPROSEDUR)
-                    .REMARKS = jsonRequest & vbCrLf & jsonResponse
+                    .REMARKS = ""
                 End With
                 arrDetail2.Add(dsDetail)
             Next
             If oFormMode = FORM_MODE.FORM_MODE_ADD Then
                 Try
-                    txtCODE.Text = oRujukan.InsertDataDetail(txtCODE.Text, arrDetail1, arrDetail2)
-                    If txtCODE.Text = "" Then
-                        fn_Save = False
-                    Else
-                        fn_Save = True
-                        CetakRegister(txtCODE.Text)
-                    End If
+                    fn_Save = oRujukan.InsertData(ds, arrDetail1, arrDetail2)
                 Catch oErr As Exception
                     MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
                 End Try
             ElseIf oFormMode = FORM_MODE.FORM_MODE_EDIT Then
                 Try
-                    fn_Save = oRujukan.UpdateDataDetail(txtCODE.Text, arrDetail1, arrDetail2)
-                    CetakRegister(txtCODE.Text)
+                    fn_Save = oRujukan.UpdateData(ds, arrDetail1, arrDetail2)
+                    'CetakRegister(txtCODE.Text)
                 Catch oErr As Exception
                     MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
                 End Try
@@ -254,10 +304,10 @@ Public Class frmRujukanKhusus
             fn_Save = False
         End Try
     End Function
-    Private Sub CetakRegister(ByVal KDRujukan As String)
+    Private Sub CetakRegister(ByVal KDRUJUKANKHUSUS As String)
         'Dim rpt As New xtraRujukan
 
-        'Dim ds = oRujukan.GetData(KDRujukan)
+        'Dim ds = oRujukan.GetData(KDRUJUKANKHUSUS)
         'rpt.bindingSource.DataSource = ds
         'Dim printTool As New DevExpress.XtraReports.UI.ReportPrintTool(rpt)
         'printTool.PrintDialog()
@@ -335,6 +385,34 @@ Public Class frmRujukanKhusus
         Catch oErr As Exception
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
         End Try
+    End Sub
+    Private Sub txtCARIRM_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtCARIRM.KeyPress
+        If Asc(e.KeyChar) = 13 Then
+            fn_LoadKDCUSTOMER(txtCARIRM.Text)
+        End If
+    End Sub
+    Private Sub fn_LoadKDCUSTOMER(ByVal Parameter As String)
+        'Dim oDEPARTMENT As New Reference.clsDepartment
+        Try
+            Dim oRM As New Reference.clsCustomer
+
+            Dim dsRM = (From x In oRM.GetDataList(Parameter, 0)
+                        Select x.KDCUSTOMER, x.NAME_DISPLAY, x.TANGGALLAHIR, JENISKELAMIN = IIf(x.KDJENISKELAMIN = 1, "Laki-laki", "Perempuan")).OrderByDescending(Function(x) x.NAME_DISPLAY)
+
+            grdKDCUSTOMER.Properties.DataSource = dsRM.ToList()
+            grdKDCUSTOMER.Properties.ValueMember = "KDCUSTOMER"
+            grdKDCUSTOMER.Properties.DisplayMember = "NAME_DISPLAY"
+
+            grdKDCUSTOMER.ShowPopup()
+
+        Catch oErr As Exception
+            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+        End Try
+    End Sub
+    Private Sub grdKDCUSTOMER_KeyPress(sender As Object, e As KeyPressEventArgs) Handles grdKDCUSTOMER.KeyPress
+        If Asc(e.KeyChar) = 13 Then
+            txtKDCUSTOMER.Text = grdKDCUSTOMER.EditValue
+        End If
     End Sub
 #End Region
 End Class

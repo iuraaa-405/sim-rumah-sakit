@@ -33,6 +33,7 @@ Partial Class frmDigital_A_Dokumen
         Me.progressSave = New DevExpress.XtraEditors.Repository.RepositoryItemMarqueeProgressBar()
         Me.txtMEMO = New DevExpress.XtraRichEdit.RichEditControl()
         Me.LayoutControl1 = New DevExpress.XtraLayout.LayoutControl()
+        Me.chkISACTIVE = New DevExpress.XtraEditors.CheckEdit()
         Me.txtNAMADOKUMEN = New DevExpress.XtraEditors.TextEdit()
         Me.grdKDDOKUMEN = New DevExpress.XtraEditors.GridLookUpEdit()
         Me.GridView10 = New DevExpress.XtraGrid.Views.Grid.GridView()
@@ -43,13 +44,13 @@ Partial Class frmDigital_A_Dokumen
         Me.LayoutControlItem3 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.LayoutControlItem2 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.LayoutControlItem4 = New DevExpress.XtraLayout.LayoutControlItem()
-        Me.chkISACTIVE = New DevExpress.XtraEditors.CheckEdit()
         Me.LayoutControlItem5 = New DevExpress.XtraLayout.LayoutControlItem()
         CType(Me.barManager, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.progressBarSave, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.progressSave, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.LayoutControl1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.LayoutControl1.SuspendLayout()
+        CType(Me.chkISACTIVE.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtNAMADOKUMEN.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.grdKDDOKUMEN.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.GridView10, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -58,7 +59,6 @@ Partial Class frmDigital_A_Dokumen
         CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.LayoutControlItem2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.LayoutControlItem4, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.chkISACTIVE.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.LayoutControlItem5, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -170,6 +170,19 @@ Partial Class frmDigital_A_Dokumen
         Me.LayoutControl1.TabIndex = 9
         Me.LayoutControl1.Text = "LayoutControl1"
         '
+        'chkISACTIVE
+        '
+        Me.chkISACTIVE.EnterMoveNextControl = True
+        Me.chkISACTIVE.Location = New System.Drawing.Point(584, 62)
+        Me.chkISACTIVE.MenuManager = Me.barManager
+        Me.chkISACTIVE.Name = "chkISACTIVE"
+        Me.chkISACTIVE.Properties.Caption = "Tanpa Logo?"
+        Me.chkISACTIVE.Properties.NullStyle = DevExpress.XtraEditors.Controls.StyleIndeterminate.Unchecked
+        Me.chkISACTIVE.Size = New System.Drawing.Size(104, 19)
+        Me.chkISACTIVE.StyleController = Me.LayoutControl1
+        Me.chkISACTIVE.TabIndex = 15
+        Me.chkISACTIVE.TabStop = False
+        '
         'txtNAMADOKUMEN
         '
         Me.txtNAMADOKUMEN.Location = New System.Drawing.Point(117, 62)
@@ -274,19 +287,6 @@ Partial Class frmDigital_A_Dokumen
         Me.LayoutControlItem4.TextSize = New System.Drawing.Size(100, 20)
         Me.LayoutControlItem4.TextToControlDistance = 5
         '
-        'chkISACTIVE
-        '
-        Me.chkISACTIVE.EnterMoveNextControl = True
-        Me.chkISACTIVE.Location = New System.Drawing.Point(584, 62)
-        Me.chkISACTIVE.MenuManager = Me.barManager
-        Me.chkISACTIVE.Name = "chkISACTIVE"
-        Me.chkISACTIVE.Properties.Caption = "Tanpa Logo?"
-        Me.chkISACTIVE.Properties.NullStyle = DevExpress.XtraEditors.Controls.StyleIndeterminate.Unchecked
-        Me.chkISACTIVE.Size = New System.Drawing.Size(104, 19)
-        Me.chkISACTIVE.StyleController = Me.LayoutControl1
-        Me.chkISACTIVE.TabIndex = 15
-        Me.chkISACTIVE.TabStop = False
-        '
         'LayoutControlItem5
         '
         Me.LayoutControlItem5.Control = Me.chkISACTIVE
@@ -318,6 +318,7 @@ Partial Class frmDigital_A_Dokumen
         CType(Me.progressSave, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.LayoutControl1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.LayoutControl1.ResumeLayout(False)
+        CType(Me.chkISACTIVE.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.txtNAMADOKUMEN.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.grdKDDOKUMEN.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.GridView10, System.ComponentModel.ISupportInitialize).EndInit()
@@ -326,7 +327,6 @@ Partial Class frmDigital_A_Dokumen
         CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.LayoutControlItem2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.LayoutControlItem4, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.chkISACTIVE.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.LayoutControlItem5, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()

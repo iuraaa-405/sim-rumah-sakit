@@ -1489,10 +1489,28 @@ Partial Public Class DataMainDataContext
     End Sub
   Partial Private Sub DeleteM_ESTIMASIAPM(instance As M_ESTIMASIAPM)
     End Sub
+  Partial Private Sub InsertS_RUJUKANKHUSUS_D1(instance As S_RUJUKANKHUSUS_D1)
+    End Sub
+  Partial Private Sub UpdateS_RUJUKANKHUSUS_D1(instance As S_RUJUKANKHUSUS_D1)
+    End Sub
+  Partial Private Sub DeleteS_RUJUKANKHUSUS_D1(instance As S_RUJUKANKHUSUS_D1)
+    End Sub
+  Partial Private Sub InsertS_RUJUKANKHUSUS_H(instance As S_RUJUKANKHUSUS_H)
+    End Sub
+  Partial Private Sub UpdateS_RUJUKANKHUSUS_H(instance As S_RUJUKANKHUSUS_H)
+    End Sub
+  Partial Private Sub DeleteS_RUJUKANKHUSUS_H(instance As S_RUJUKANKHUSUS_H)
+    End Sub
+  Partial Private Sub InsertS_RUJUKANKHUSUS_D2(instance As S_RUJUKANKHUSUS_D2)
+    End Sub
+  Partial Private Sub UpdateS_RUJUKANKHUSUS_D2(instance As S_RUJUKANKHUSUS_D2)
+    End Sub
+  Partial Private Sub DeleteS_RUJUKANKHUSUS_D2(instance As S_RUJUKANKHUSUS_D2)
+    End Sub
   #End Region
 	
 	Public Sub New()
-		MyBase.New(Global.DataAccess.My.MySettings.Default.DATABASERSConnectionString1, mappingSource)
+		MyBase.New(Global.DataAccess.My.MySettings.Default.DATABASERSConnectionString, mappingSource)
 		OnCreated
 	End Sub
 	
@@ -2977,6 +2995,24 @@ Partial Public Class DataMainDataContext
 	Public ReadOnly Property M_ESTIMASIAPMs() As System.Data.Linq.Table(Of M_ESTIMASIAPM)
 		Get
 			Return Me.GetTable(Of M_ESTIMASIAPM)
+		End Get
+	End Property
+	
+	Public ReadOnly Property S_RUJUKANKHUSUS_D1s() As System.Data.Linq.Table(Of S_RUJUKANKHUSUS_D1)
+		Get
+			Return Me.GetTable(Of S_RUJUKANKHUSUS_D1)
+		End Get
+	End Property
+	
+	Public ReadOnly Property S_RUJUKANKHUSUS_Hs() As System.Data.Linq.Table(Of S_RUJUKANKHUSUS_H)
+		Get
+			Return Me.GetTable(Of S_RUJUKANKHUSUS_H)
+		End Get
+	End Property
+	
+	Public ReadOnly Property S_RUJUKANKHUSUS_D2s() As System.Data.Linq.Table(Of S_RUJUKANKHUSUS_D2)
+		Get
+			Return Me.GetTable(Of S_RUJUKANKHUSUS_D2)
 		End Get
 	End Property
 End Class
@@ -19900,6 +19936,8 @@ Partial Public Class M_DIAGNOSA
 	
 	Private _M_DIAGNOSA_SNOMED_CT As EntityRef(Of M_DIAGNOSA_SNOMED_CT)
 	
+	Private _S_RUJUKANKHUSUS_D1s As EntitySet(Of S_RUJUKANKHUSUS_D1)
+	
     #Region "Extensibility Method Definitions"
     Partial Private Sub OnLoaded()
     End Sub
@@ -19952,6 +19990,7 @@ Partial Public Class M_DIAGNOSA
 		Me._S_PENDAFTARAN_RUJUKANs = New EntitySet(Of S_PENDAFTARAN_RUJUKAN)(AddressOf Me.attach_S_PENDAFTARAN_RUJUKANs, AddressOf Me.detach_S_PENDAFTARAN_RUJUKANs)
 		Me._S_PENDAFTARAN_RUJUKAN_D1s = New EntitySet(Of S_PENDAFTARAN_RUJUKAN_D1)(AddressOf Me.attach_S_PENDAFTARAN_RUJUKAN_D1s, AddressOf Me.detach_S_PENDAFTARAN_RUJUKAN_D1s)
 		Me._M_DIAGNOSA_SNOMED_CT = CType(Nothing, EntityRef(Of M_DIAGNOSA_SNOMED_CT))
+		Me._S_RUJUKANKHUSUS_D1s = New EntitySet(Of S_RUJUKANKHUSUS_D1)(AddressOf Me.attach_S_RUJUKANKHUSUS_D1s, AddressOf Me.detach_S_RUJUKANKHUSUS_D1s)
 		OnCreated
 	End Sub
 	
@@ -20239,6 +20278,16 @@ Partial Public Class M_DIAGNOSA
 		End Set
 	End Property
 	
+	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="M_DIAGNOSA_S_RUJUKANKHUSUS_D1", Storage:="_S_RUJUKANKHUSUS_D1s", ThisKey:="KDDIAGNOSA", OtherKey:="KDDIAGNOSA")>  _
+	Public Property S_RUJUKANKHUSUS_D1s() As EntitySet(Of S_RUJUKANKHUSUS_D1)
+		Get
+			Return Me._S_RUJUKANKHUSUS_D1s
+		End Get
+		Set
+			Me._S_RUJUKANKHUSUS_D1s.Assign(value)
+		End Set
+	End Property
+	
 	Public Event PropertyChanging As PropertyChangingEventHandler Implements System.ComponentModel.INotifyPropertyChanging.PropertyChanging
 	
 	Public Event PropertyChanged As PropertyChangedEventHandler Implements System.ComponentModel.INotifyPropertyChanged.PropertyChanged
@@ -20413,6 +20462,16 @@ Partial Public Class M_DIAGNOSA
 	End Sub
 	
 	Private Sub detach_S_PENDAFTARAN_RUJUKAN_D1s(ByVal entity As S_PENDAFTARAN_RUJUKAN_D1)
+		Me.SendPropertyChanging
+		entity.M_DIAGNOSA = Nothing
+	End Sub
+	
+	Private Sub attach_S_RUJUKANKHUSUS_D1s(ByVal entity As S_RUJUKANKHUSUS_D1)
+		Me.SendPropertyChanging
+		entity.M_DIAGNOSA = Me
+	End Sub
+	
+	Private Sub detach_S_RUJUKANKHUSUS_D1s(ByVal entity As S_RUJUKANKHUSUS_D1)
 		Me.SendPropertyChanging
 		entity.M_DIAGNOSA = Nothing
 	End Sub
@@ -27364,6 +27423,10 @@ Partial Public Class M_KABUPATEN
 	
 	Private _VCLAIM_KODE As String
 	
+	Private _KDSATUSEHAT As String
+	
+	Private _KDSATUSEHAT_PARENT As String
+	
 	Private _M_KECAMATANs As EntitySet(Of M_KECAMATAN)
 	
 	Private _M_PROPINSI As EntityRef(Of M_PROPINSI)
@@ -27406,6 +27469,14 @@ Partial Public Class M_KABUPATEN
     Partial Private Sub OnVCLAIM_KODEChanging(value As String)
     End Sub
     Partial Private Sub OnVCLAIM_KODEChanged()
+    End Sub
+    Partial Private Sub OnKDSATUSEHATChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDSATUSEHATChanged()
+    End Sub
+    Partial Private Sub OnKDSATUSEHAT_PARENTChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDSATUSEHAT_PARENTChanged()
     End Sub
     #End Region
 	
@@ -27551,6 +27622,38 @@ Partial Public Class M_KABUPATEN
 		End Set
 	End Property
 	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDSATUSEHAT", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property KDSATUSEHAT() As String
+		Get
+			Return Me._KDSATUSEHAT
+		End Get
+		Set
+			If (String.Equals(Me._KDSATUSEHAT, value) = false) Then
+				Me.OnKDSATUSEHATChanging(value)
+				Me.SendPropertyChanging
+				Me._KDSATUSEHAT = value
+				Me.SendPropertyChanged("KDSATUSEHAT")
+				Me.OnKDSATUSEHATChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDSATUSEHAT_PARENT", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property KDSATUSEHAT_PARENT() As String
+		Get
+			Return Me._KDSATUSEHAT_PARENT
+		End Get
+		Set
+			If (String.Equals(Me._KDSATUSEHAT_PARENT, value) = false) Then
+				Me.OnKDSATUSEHAT_PARENTChanging(value)
+				Me.SendPropertyChanging
+				Me._KDSATUSEHAT_PARENT = value
+				Me.SendPropertyChanged("KDSATUSEHAT_PARENT")
+				Me.OnKDSATUSEHAT_PARENTChanged
+			End If
+		End Set
+	End Property
+	
 	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="M_KABUPATEN_M_KECAMATAN", Storage:="_M_KECAMATANs", ThisKey:="KDKABUPATEN", OtherKey:="KDKABUPATEN")>  _
 	Public Property M_KECAMATANs() As EntitySet(Of M_KECAMATAN)
 		Get
@@ -27642,6 +27745,10 @@ Partial Public Class M_KECAMATAN
 	
 	Private _KDPROPINSI As String
 	
+	Private _KDSATUSEHAT As String
+	
+	Private _KDSATUSEHAT_PARENT As String
+	
 	Private _M_KELURAHANs As EntitySet(Of M_KELURAHAN)
 	
 	Private _M_KABUPATEN As EntityRef(Of M_KABUPATEN)
@@ -27688,6 +27795,14 @@ Partial Public Class M_KECAMATAN
     Partial Private Sub OnKDPROPINSIChanging(value As String)
     End Sub
     Partial Private Sub OnKDPROPINSIChanged()
+    End Sub
+    Partial Private Sub OnKDSATUSEHATChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDSATUSEHATChanged()
+    End Sub
+    Partial Private Sub OnKDSATUSEHAT_PARENTChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDSATUSEHAT_PARENTChanged()
     End Sub
     #End Region
 	
@@ -27845,6 +27960,38 @@ Partial Public Class M_KECAMATAN
 				Me._KDPROPINSI = value
 				Me.SendPropertyChanged("KDPROPINSI")
 				Me.OnKDPROPINSIChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDSATUSEHAT", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property KDSATUSEHAT() As String
+		Get
+			Return Me._KDSATUSEHAT
+		End Get
+		Set
+			If (String.Equals(Me._KDSATUSEHAT, value) = false) Then
+				Me.OnKDSATUSEHATChanging(value)
+				Me.SendPropertyChanging
+				Me._KDSATUSEHAT = value
+				Me.SendPropertyChanged("KDSATUSEHAT")
+				Me.OnKDSATUSEHATChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDSATUSEHAT_PARENT", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property KDSATUSEHAT_PARENT() As String
+		Get
+			Return Me._KDSATUSEHAT_PARENT
+		End Get
+		Set
+			If (String.Equals(Me._KDSATUSEHAT_PARENT, value) = false) Then
+				Me.OnKDSATUSEHAT_PARENTChanging(value)
+				Me.SendPropertyChanging
+				Me._KDSATUSEHAT_PARENT = value
+				Me.SendPropertyChanged("KDSATUSEHAT_PARENT")
+				Me.OnKDSATUSEHAT_PARENTChanged
 			End If
 		End Set
 	End Property
@@ -28748,6 +28895,10 @@ Partial Public Class M_KELURAHAN
 	
 	Private _KODEPOS As String
 	
+	Private _KDSATUSEHAT As String
+	
+	Private _KDSATUSEHAT_PARENT As String
+	
 	Private _M_CUSTOMERs As EntitySet(Of M_CUSTOMER)
 	
 	Private _M_KECAMATAN As EntityRef(Of M_KECAMATAN)
@@ -28790,6 +28941,14 @@ Partial Public Class M_KELURAHAN
     Partial Private Sub OnKODEPOSChanging(value As String)
     End Sub
     Partial Private Sub OnKODEPOSChanged()
+    End Sub
+    Partial Private Sub OnKDSATUSEHATChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDSATUSEHATChanged()
+    End Sub
+    Partial Private Sub OnKDSATUSEHAT_PARENTChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDSATUSEHAT_PARENTChanged()
     End Sub
     #End Region
 	
@@ -28931,6 +29090,38 @@ Partial Public Class M_KELURAHAN
 				Me._KODEPOS = value
 				Me.SendPropertyChanged("KODEPOS")
 				Me.OnKODEPOSChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDSATUSEHAT", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property KDSATUSEHAT() As String
+		Get
+			Return Me._KDSATUSEHAT
+		End Get
+		Set
+			If (String.Equals(Me._KDSATUSEHAT, value) = false) Then
+				Me.OnKDSATUSEHATChanging(value)
+				Me.SendPropertyChanging
+				Me._KDSATUSEHAT = value
+				Me.SendPropertyChanged("KDSATUSEHAT")
+				Me.OnKDSATUSEHATChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDSATUSEHAT_PARENT", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property KDSATUSEHAT_PARENT() As String
+		Get
+			Return Me._KDSATUSEHAT_PARENT
+		End Get
+		Set
+			If (String.Equals(Me._KDSATUSEHAT_PARENT, value) = false) Then
+				Me.OnKDSATUSEHAT_PARENTChanging(value)
+				Me.SendPropertyChanging
+				Me._KDSATUSEHAT_PARENT = value
+				Me.SendPropertyChanged("KDSATUSEHAT_PARENT")
+				Me.OnKDSATUSEHAT_PARENTChanged
 			End If
 		End Set
 	End Property
@@ -32825,6 +33016,8 @@ Partial Public Class M_PROPINSI
 	
 	Private _VCLAIM_KODE As String
 	
+	Private _KDSATUSEHAT As String
+	
 	Private _M_KABUPATENs As EntitySet(Of M_KABUPATEN)
 	
     #Region "Extensibility Method Definitions"
@@ -32861,6 +33054,10 @@ Partial Public Class M_PROPINSI
     Partial Private Sub OnVCLAIM_KODEChanging(value As String)
     End Sub
     Partial Private Sub OnVCLAIM_KODEChanged()
+    End Sub
+    Partial Private Sub OnKDSATUSEHATChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDSATUSEHATChanged()
     End Sub
     #End Region
 	
@@ -32986,6 +33183,22 @@ Partial Public Class M_PROPINSI
 		End Set
 	End Property
 	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDSATUSEHAT", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property KDSATUSEHAT() As String
+		Get
+			Return Me._KDSATUSEHAT
+		End Get
+		Set
+			If (String.Equals(Me._KDSATUSEHAT, value) = false) Then
+				Me.OnKDSATUSEHATChanging(value)
+				Me.SendPropertyChanging
+				Me._KDSATUSEHAT = value
+				Me.SendPropertyChanged("KDSATUSEHAT")
+				Me.OnKDSATUSEHATChanged
+			End If
+		End Set
+	End Property
+	
 	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="M_PROPINSI_M_KABUPATEN", Storage:="_M_KABUPATENs", ThisKey:="KDPROPINSI", OtherKey:="KDPROPINSI")>  _
 	Public Property M_KABUPATENs() As EntitySet(Of M_KABUPATEN)
 		Get
@@ -33071,6 +33284,8 @@ Partial Public Class M_PROSEDUR
 	
 	Private _S_PENDAFTARAN_RUJUKAN_D2s As EntitySet(Of S_PENDAFTARAN_RUJUKAN_D2)
 	
+	Private _S_RUJUKANKHUSUS_D2s As EntitySet(Of S_RUJUKANKHUSUS_D2)
+	
     #Region "Extensibility Method Definitions"
     Partial Private Sub OnLoaded()
     End Sub
@@ -33120,6 +33335,7 @@ Partial Public Class M_PROSEDUR
 		Me._S_PENDAFTARAN_DIAGNOSA_MASTERs5 = New EntitySet(Of S_PENDAFTARAN_DIAGNOSA_MASTER)(AddressOf Me.attach_S_PENDAFTARAN_DIAGNOSA_MASTERs5, AddressOf Me.detach_S_PENDAFTARAN_DIAGNOSA_MASTERs5)
 		Me._S_PENDAFTARAN_LPK_D2s = New EntitySet(Of S_PENDAFTARAN_LPK_D2)(AddressOf Me.attach_S_PENDAFTARAN_LPK_D2s, AddressOf Me.detach_S_PENDAFTARAN_LPK_D2s)
 		Me._S_PENDAFTARAN_RUJUKAN_D2s = New EntitySet(Of S_PENDAFTARAN_RUJUKAN_D2)(AddressOf Me.attach_S_PENDAFTARAN_RUJUKAN_D2s, AddressOf Me.detach_S_PENDAFTARAN_RUJUKAN_D2s)
+		Me._S_RUJUKANKHUSUS_D2s = New EntitySet(Of S_RUJUKANKHUSUS_D2)(AddressOf Me.attach_S_RUJUKANKHUSUS_D2s, AddressOf Me.detach_S_RUJUKANKHUSUS_D2s)
 		OnCreated
 	End Sub
 	
@@ -33363,6 +33579,16 @@ Partial Public Class M_PROSEDUR
 		End Set
 	End Property
 	
+	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="M_PROSEDUR_S_RUJUKANKHUSUS_D2", Storage:="_S_RUJUKANKHUSUS_D2s", ThisKey:="KDPROSEDUR", OtherKey:="KDPROSEDUR")>  _
+	Public Property S_RUJUKANKHUSUS_D2s() As EntitySet(Of S_RUJUKANKHUSUS_D2)
+		Get
+			Return Me._S_RUJUKANKHUSUS_D2s
+		End Get
+		Set
+			Me._S_RUJUKANKHUSUS_D2s.Assign(value)
+		End Set
+	End Property
+	
 	Public Event PropertyChanging As PropertyChangingEventHandler Implements System.ComponentModel.INotifyPropertyChanging.PropertyChanging
 	
 	Public Event PropertyChanged As PropertyChangedEventHandler Implements System.ComponentModel.INotifyPropertyChanged.PropertyChanged
@@ -33517,6 +33743,16 @@ Partial Public Class M_PROSEDUR
 	End Sub
 	
 	Private Sub detach_S_PENDAFTARAN_RUJUKAN_D2s(ByVal entity As S_PENDAFTARAN_RUJUKAN_D2)
+		Me.SendPropertyChanging
+		entity.M_PROSEDUR = Nothing
+	End Sub
+	
+	Private Sub attach_S_RUJUKANKHUSUS_D2s(ByVal entity As S_RUJUKANKHUSUS_D2)
+		Me.SendPropertyChanging
+		entity.M_PROSEDUR = Me
+	End Sub
+	
+	Private Sub detach_S_RUJUKANKHUSUS_D2s(ByVal entity As S_RUJUKANKHUSUS_D2)
 		Me.SendPropertyChanging
 		entity.M_PROSEDUR = Nothing
 	End Sub
@@ -88701,6 +88937,8 @@ Partial Public Class M_CUSTOMER
 	
 	Private _KDCUSTOMER_LAMA As String
 	
+	Private _KTP_IBU As String
+	
 	Private _I_JASA_Hs As EntitySet(Of I_JASA_H)
 	
 	Private _S_PENDAFTARAN_Hs As EntitySet(Of S_PENDAFTARAN_H)
@@ -88710,6 +88948,8 @@ Partial Public Class M_CUSTOMER
 	Private _M_CUSTOMER_SATUSEHAT As EntityRef(Of M_CUSTOMER_SATUSEHAT)
 	
 	Private _M_CUSTOMER_BPJSRME As EntityRef(Of M_CUSTOMER_BPJSRME)
+	
+	Private _S_RUJUKANKHUSUS_Hs As EntitySet(Of S_RUJUKANKHUSUS_H)
 	
 	Private _A_COA As EntityRef(Of A_COA)
 	
@@ -88898,6 +89138,10 @@ Partial Public Class M_CUSTOMER
     End Sub
     Partial Private Sub OnKDCUSTOMER_LAMAChanged()
     End Sub
+    Partial Private Sub OnKTP_IBUChanging(value As String)
+    End Sub
+    Partial Private Sub OnKTP_IBUChanged()
+    End Sub
     #End Region
 	
 	Public Sub New()
@@ -88907,6 +89151,7 @@ Partial Public Class M_CUSTOMER
 		Me._T_APPROVAL_PENJAMIN_SEPs = New EntitySet(Of T_APPROVAL_PENJAMIN_SEP)(AddressOf Me.attach_T_APPROVAL_PENJAMIN_SEPs, AddressOf Me.detach_T_APPROVAL_PENJAMIN_SEPs)
 		Me._M_CUSTOMER_SATUSEHAT = CType(Nothing, EntityRef(Of M_CUSTOMER_SATUSEHAT))
 		Me._M_CUSTOMER_BPJSRME = CType(Nothing, EntityRef(Of M_CUSTOMER_BPJSRME))
+		Me._S_RUJUKANKHUSUS_Hs = New EntitySet(Of S_RUJUKANKHUSUS_H)(AddressOf Me.attach_S_RUJUKANKHUSUS_Hs, AddressOf Me.detach_S_RUJUKANKHUSUS_Hs)
 		Me._A_COA = CType(Nothing, EntityRef(Of A_COA))
 		Me._M_AGAMA = CType(Nothing, EntityRef(Of M_AGAMA))
 		Me._M_GOLONGAN = CType(Nothing, EntityRef(Of M_GOLONGAN))
@@ -89591,6 +89836,22 @@ Partial Public Class M_CUSTOMER
 		End Set
 	End Property
 	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KTP_IBU", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property KTP_IBU() As String
+		Get
+			Return Me._KTP_IBU
+		End Get
+		Set
+			If (String.Equals(Me._KTP_IBU, value) = false) Then
+				Me.OnKTP_IBUChanging(value)
+				Me.SendPropertyChanging
+				Me._KTP_IBU = value
+				Me.SendPropertyChanged("KTP_IBU")
+				Me.OnKTP_IBUChanged
+			End If
+		End Set
+	End Property
+	
 	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="M_CUSTOMER_I_JASA_H", Storage:="_I_JASA_Hs", ThisKey:="KDCUSTOMER", OtherKey:="KDCUSTOMER")>  _
 	Public Property I_JASA_Hs() As EntitySet(Of I_JASA_H)
 		Get
@@ -89666,6 +89927,16 @@ Partial Public Class M_CUSTOMER
 				End If
 				Me.SendPropertyChanged("M_CUSTOMER_BPJSRME")
 			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="M_CUSTOMER_S_RUJUKANKHUSUS_H", Storage:="_S_RUJUKANKHUSUS_Hs", ThisKey:="KDCUSTOMER", OtherKey:="KDCUSTOMER")>  _
+	Public Property S_RUJUKANKHUSUS_Hs() As EntitySet(Of S_RUJUKANKHUSUS_H)
+		Get
+			Return Me._S_RUJUKANKHUSUS_Hs
+		End Get
+		Set
+			Me._S_RUJUKANKHUSUS_Hs.Assign(value)
 		End Set
 	End Property
 	
@@ -90049,6 +90320,16 @@ Partial Public Class M_CUSTOMER
 	End Sub
 	
 	Private Sub detach_T_APPROVAL_PENJAMIN_SEPs(ByVal entity As T_APPROVAL_PENJAMIN_SEP)
+		Me.SendPropertyChanging
+		entity.M_CUSTOMER = Nothing
+	End Sub
+	
+	Private Sub attach_S_RUJUKANKHUSUS_Hs(ByVal entity As S_RUJUKANKHUSUS_H)
+		Me.SendPropertyChanging
+		entity.M_CUSTOMER = Me
+	End Sub
+	
+	Private Sub detach_S_RUJUKANKHUSUS_Hs(ByVal entity As S_RUJUKANKHUSUS_H)
 		Me.SendPropertyChanging
 		entity.M_CUSTOMER = Nothing
 	End Sub
@@ -98272,6 +98553,739 @@ Partial Public Class M_ESTIMASIAPM
 				Me._WAKTUESTIMASIMENIT = value
 				Me.SendPropertyChanged("WAKTUESTIMASIMENIT")
 				Me.OnWAKTUESTIMASIMENITChanged
+			End If
+		End Set
+	End Property
+	
+	Public Event PropertyChanging As PropertyChangingEventHandler Implements System.ComponentModel.INotifyPropertyChanging.PropertyChanging
+	
+	Public Event PropertyChanged As PropertyChangedEventHandler Implements System.ComponentModel.INotifyPropertyChanged.PropertyChanged
+	
+	Protected Overridable Sub SendPropertyChanging()
+		If ((Me.PropertyChangingEvent Is Nothing)  _
+					= false) Then
+			RaiseEvent PropertyChanging(Me, emptyChangingEventArgs)
+		End If
+	End Sub
+	
+	Protected Overridable Sub SendPropertyChanged(ByVal propertyName As [String])
+		If ((Me.PropertyChangedEvent Is Nothing)  _
+					= false) Then
+			RaiseEvent PropertyChanged(Me, New PropertyChangedEventArgs(propertyName))
+		End If
+	End Sub
+End Class
+
+<Global.System.Data.Linq.Mapping.TableAttribute(Name:="dbo.S_RUJUKANKHUSUS_D1")>  _
+Partial Public Class S_RUJUKANKHUSUS_D1
+	Implements System.ComponentModel.INotifyPropertyChanging, System.ComponentModel.INotifyPropertyChanged
+	
+	Private Shared emptyChangingEventArgs As PropertyChangingEventArgs = New PropertyChangingEventArgs(String.Empty)
+	
+	Private _KDRUJUKANKHUSUS As String
+	
+	Private _SEQ As Integer
+	
+	Private _KDDIAGNOSA As String
+	
+	Private _REMARKS As String
+	
+	Private _M_DIAGNOSA As EntityRef(Of M_DIAGNOSA)
+	
+	Private _S_RUJUKANKHUSUS_H As EntityRef(Of S_RUJUKANKHUSUS_H)
+	
+    #Region "Extensibility Method Definitions"
+    Partial Private Sub OnLoaded()
+    End Sub
+    Partial Private Sub OnValidate(action As System.Data.Linq.ChangeAction)
+    End Sub
+    Partial Private Sub OnCreated()
+    End Sub
+    Partial Private Sub OnKDRUJUKANKHUSUSChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDRUJUKANKHUSUSChanged()
+    End Sub
+    Partial Private Sub OnSEQChanging(value As Integer)
+    End Sub
+    Partial Private Sub OnSEQChanged()
+    End Sub
+    Partial Private Sub OnKDDIAGNOSAChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDDIAGNOSAChanged()
+    End Sub
+    Partial Private Sub OnREMARKSChanging(value As String)
+    End Sub
+    Partial Private Sub OnREMARKSChanged()
+    End Sub
+    #End Region
+	
+	Public Sub New()
+		MyBase.New
+		Me._M_DIAGNOSA = CType(Nothing, EntityRef(Of M_DIAGNOSA))
+		Me._S_RUJUKANKHUSUS_H = CType(Nothing, EntityRef(Of S_RUJUKANKHUSUS_H))
+		OnCreated
+	End Sub
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDRUJUKANKHUSUS", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false, IsPrimaryKey:=true)>  _
+	Public Property KDRUJUKANKHUSUS() As String
+		Get
+			Return Me._KDRUJUKANKHUSUS
+		End Get
+		Set
+			If (String.Equals(Me._KDRUJUKANKHUSUS, value) = false) Then
+				If Me._S_RUJUKANKHUSUS_H.HasLoadedOrAssignedValue Then
+					Throw New System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException()
+				End If
+				Me.OnKDRUJUKANKHUSUSChanging(value)
+				Me.SendPropertyChanging
+				Me._KDRUJUKANKHUSUS = value
+				Me.SendPropertyChanged("KDRUJUKANKHUSUS")
+				Me.OnKDRUJUKANKHUSUSChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SEQ", DbType:="Int NOT NULL", IsPrimaryKey:=true)>  _
+	Public Property SEQ() As Integer
+		Get
+			Return Me._SEQ
+		End Get
+		Set
+			If ((Me._SEQ = value)  _
+						= false) Then
+				Me.OnSEQChanging(value)
+				Me.SendPropertyChanging
+				Me._SEQ = value
+				Me.SendPropertyChanged("SEQ")
+				Me.OnSEQChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDDIAGNOSA", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property KDDIAGNOSA() As String
+		Get
+			Return Me._KDDIAGNOSA
+		End Get
+		Set
+			If (String.Equals(Me._KDDIAGNOSA, value) = false) Then
+				If Me._M_DIAGNOSA.HasLoadedOrAssignedValue Then
+					Throw New System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException()
+				End If
+				Me.OnKDDIAGNOSAChanging(value)
+				Me.SendPropertyChanging
+				Me._KDDIAGNOSA = value
+				Me.SendPropertyChanged("KDDIAGNOSA")
+				Me.OnKDDIAGNOSAChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_REMARKS", DbType:="NVarChar(MAX) NOT NULL", CanBeNull:=false)>  _
+	Public Property REMARKS() As String
+		Get
+			Return Me._REMARKS
+		End Get
+		Set
+			If (String.Equals(Me._REMARKS, value) = false) Then
+				Me.OnREMARKSChanging(value)
+				Me.SendPropertyChanging
+				Me._REMARKS = value
+				Me.SendPropertyChanged("REMARKS")
+				Me.OnREMARKSChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="M_DIAGNOSA_S_RUJUKANKHUSUS_D1", Storage:="_M_DIAGNOSA", ThisKey:="KDDIAGNOSA", OtherKey:="KDDIAGNOSA", IsForeignKey:=true)>  _
+	Public Property M_DIAGNOSA() As M_DIAGNOSA
+		Get
+			Return Me._M_DIAGNOSA.Entity
+		End Get
+		Set
+			Dim previousValue As M_DIAGNOSA = Me._M_DIAGNOSA.Entity
+			If ((Object.Equals(previousValue, value) = false)  _
+						OrElse (Me._M_DIAGNOSA.HasLoadedOrAssignedValue = false)) Then
+				Me.SendPropertyChanging
+				If ((previousValue Is Nothing)  _
+							= false) Then
+					Me._M_DIAGNOSA.Entity = Nothing
+					previousValue.S_RUJUKANKHUSUS_D1s.Remove(Me)
+				End If
+				Me._M_DIAGNOSA.Entity = value
+				If ((value Is Nothing)  _
+							= false) Then
+					value.S_RUJUKANKHUSUS_D1s.Add(Me)
+					Me._KDDIAGNOSA = value.KDDIAGNOSA
+				Else
+					Me._KDDIAGNOSA = CType(Nothing, String)
+				End If
+				Me.SendPropertyChanged("M_DIAGNOSA")
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="S_RUJUKANKHUSUS_H_S_RUJUKANKHUSUS_D1", Storage:="_S_RUJUKANKHUSUS_H", ThisKey:="KDRUJUKANKHUSUS", OtherKey:="KDRUJUKANKHUSUS", IsForeignKey:=true)>  _
+	Public Property S_RUJUKANKHUSUS_H() As S_RUJUKANKHUSUS_H
+		Get
+			Return Me._S_RUJUKANKHUSUS_H.Entity
+		End Get
+		Set
+			Dim previousValue As S_RUJUKANKHUSUS_H = Me._S_RUJUKANKHUSUS_H.Entity
+			If ((Object.Equals(previousValue, value) = false)  _
+						OrElse (Me._S_RUJUKANKHUSUS_H.HasLoadedOrAssignedValue = false)) Then
+				Me.SendPropertyChanging
+				If ((previousValue Is Nothing)  _
+							= false) Then
+					Me._S_RUJUKANKHUSUS_H.Entity = Nothing
+					previousValue.S_RUJUKANKHUSUS_D1s.Remove(Me)
+				End If
+				Me._S_RUJUKANKHUSUS_H.Entity = value
+				If ((value Is Nothing)  _
+							= false) Then
+					value.S_RUJUKANKHUSUS_D1s.Add(Me)
+					Me._KDRUJUKANKHUSUS = value.KDRUJUKANKHUSUS
+				Else
+					Me._KDRUJUKANKHUSUS = CType(Nothing, String)
+				End If
+				Me.SendPropertyChanged("S_RUJUKANKHUSUS_H")
+			End If
+		End Set
+	End Property
+	
+	Public Event PropertyChanging As PropertyChangingEventHandler Implements System.ComponentModel.INotifyPropertyChanging.PropertyChanging
+	
+	Public Event PropertyChanged As PropertyChangedEventHandler Implements System.ComponentModel.INotifyPropertyChanged.PropertyChanged
+	
+	Protected Overridable Sub SendPropertyChanging()
+		If ((Me.PropertyChangingEvent Is Nothing)  _
+					= false) Then
+			RaiseEvent PropertyChanging(Me, emptyChangingEventArgs)
+		End If
+	End Sub
+	
+	Protected Overridable Sub SendPropertyChanged(ByVal propertyName As [String])
+		If ((Me.PropertyChangedEvent Is Nothing)  _
+					= false) Then
+			RaiseEvent PropertyChanged(Me, New PropertyChangedEventArgs(propertyName))
+		End If
+	End Sub
+End Class
+
+<Global.System.Data.Linq.Mapping.TableAttribute(Name:="dbo.S_RUJUKANKHUSUS_H")>  _
+Partial Public Class S_RUJUKANKHUSUS_H
+	Implements System.ComponentModel.INotifyPropertyChanging, System.ComponentModel.INotifyPropertyChanged
+	
+	Private Shared emptyChangingEventArgs As PropertyChangingEventArgs = New PropertyChangingEventArgs(String.Empty)
+	
+	Private _DATECREATED As Date
+	
+	Private _DATEUPDATED As Date
+	
+	Private _KDRUJUKANKHUSUS As String
+	
+	Private _KDCUSTOMER As String
+	
+	Private _NOMORRUJUKAN As String
+	
+	Private _MEMO As String
+	
+	Private _KDUSER As String
+	
+	Private _RESPON As String
+	
+	Private _DATE_RUJUKANAWAL As String
+	
+	Private _DATE_RUJUKANAKHIR As String
+	
+	Private _S_RUJUKANKHUSUS_D1s As EntitySet(Of S_RUJUKANKHUSUS_D1)
+	
+	Private _S_RUJUKANKHUSUS_D2s As EntitySet(Of S_RUJUKANKHUSUS_D2)
+	
+	Private _M_CUSTOMER As EntityRef(Of M_CUSTOMER)
+	
+    #Region "Extensibility Method Definitions"
+    Partial Private Sub OnLoaded()
+    End Sub
+    Partial Private Sub OnValidate(action As System.Data.Linq.ChangeAction)
+    End Sub
+    Partial Private Sub OnCreated()
+    End Sub
+    Partial Private Sub OnDATECREATEDChanging(value As Date)
+    End Sub
+    Partial Private Sub OnDATECREATEDChanged()
+    End Sub
+    Partial Private Sub OnDATEUPDATEDChanging(value As Date)
+    End Sub
+    Partial Private Sub OnDATEUPDATEDChanged()
+    End Sub
+    Partial Private Sub OnKDRUJUKANKHUSUSChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDRUJUKANKHUSUSChanged()
+    End Sub
+    Partial Private Sub OnKDCUSTOMERChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDCUSTOMERChanged()
+    End Sub
+    Partial Private Sub OnNOMORRUJUKANChanging(value As String)
+    End Sub
+    Partial Private Sub OnNOMORRUJUKANChanged()
+    End Sub
+    Partial Private Sub OnMEMOChanging(value As String)
+    End Sub
+    Partial Private Sub OnMEMOChanged()
+    End Sub
+    Partial Private Sub OnKDUSERChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDUSERChanged()
+    End Sub
+    Partial Private Sub OnRESPONChanging(value As String)
+    End Sub
+    Partial Private Sub OnRESPONChanged()
+    End Sub
+    Partial Private Sub OnDATE_RUJUKANAWALChanging(value As String)
+    End Sub
+    Partial Private Sub OnDATE_RUJUKANAWALChanged()
+    End Sub
+    Partial Private Sub OnDATE_RUJUKANAKHIRChanging(value As String)
+    End Sub
+    Partial Private Sub OnDATE_RUJUKANAKHIRChanged()
+    End Sub
+    #End Region
+	
+	Public Sub New()
+		MyBase.New
+		Me._S_RUJUKANKHUSUS_D1s = New EntitySet(Of S_RUJUKANKHUSUS_D1)(AddressOf Me.attach_S_RUJUKANKHUSUS_D1s, AddressOf Me.detach_S_RUJUKANKHUSUS_D1s)
+		Me._S_RUJUKANKHUSUS_D2s = New EntitySet(Of S_RUJUKANKHUSUS_D2)(AddressOf Me.attach_S_RUJUKANKHUSUS_D2s, AddressOf Me.detach_S_RUJUKANKHUSUS_D2s)
+		Me._M_CUSTOMER = CType(Nothing, EntityRef(Of M_CUSTOMER))
+		OnCreated
+	End Sub
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DATECREATED", DbType:="SmallDateTime NOT NULL")>  _
+	Public Property DATECREATED() As Date
+		Get
+			Return Me._DATECREATED
+		End Get
+		Set
+			If ((Me._DATECREATED = value)  _
+						= false) Then
+				Me.OnDATECREATEDChanging(value)
+				Me.SendPropertyChanging
+				Me._DATECREATED = value
+				Me.SendPropertyChanged("DATECREATED")
+				Me.OnDATECREATEDChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DATEUPDATED", DbType:="SmallDateTime NOT NULL")>  _
+	Public Property DATEUPDATED() As Date
+		Get
+			Return Me._DATEUPDATED
+		End Get
+		Set
+			If ((Me._DATEUPDATED = value)  _
+						= false) Then
+				Me.OnDATEUPDATEDChanging(value)
+				Me.SendPropertyChanging
+				Me._DATEUPDATED = value
+				Me.SendPropertyChanged("DATEUPDATED")
+				Me.OnDATEUPDATEDChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDRUJUKANKHUSUS", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false, IsPrimaryKey:=true)>  _
+	Public Property KDRUJUKANKHUSUS() As String
+		Get
+			Return Me._KDRUJUKANKHUSUS
+		End Get
+		Set
+			If (String.Equals(Me._KDRUJUKANKHUSUS, value) = false) Then
+				Me.OnKDRUJUKANKHUSUSChanging(value)
+				Me.SendPropertyChanging
+				Me._KDRUJUKANKHUSUS = value
+				Me.SendPropertyChanged("KDRUJUKANKHUSUS")
+				Me.OnKDRUJUKANKHUSUSChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDCUSTOMER", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property KDCUSTOMER() As String
+		Get
+			Return Me._KDCUSTOMER
+		End Get
+		Set
+			If (String.Equals(Me._KDCUSTOMER, value) = false) Then
+				If Me._M_CUSTOMER.HasLoadedOrAssignedValue Then
+					Throw New System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException()
+				End If
+				Me.OnKDCUSTOMERChanging(value)
+				Me.SendPropertyChanging
+				Me._KDCUSTOMER = value
+				Me.SendPropertyChanged("KDCUSTOMER")
+				Me.OnKDCUSTOMERChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NOMORRUJUKAN", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property NOMORRUJUKAN() As String
+		Get
+			Return Me._NOMORRUJUKAN
+		End Get
+		Set
+			If (String.Equals(Me._NOMORRUJUKAN, value) = false) Then
+				Me.OnNOMORRUJUKANChanging(value)
+				Me.SendPropertyChanging
+				Me._NOMORRUJUKAN = value
+				Me.SendPropertyChanged("NOMORRUJUKAN")
+				Me.OnNOMORRUJUKANChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_MEMO", DbType:="NVarChar(MAX) NOT NULL", CanBeNull:=false)>  _
+	Public Property MEMO() As String
+		Get
+			Return Me._MEMO
+		End Get
+		Set
+			If (String.Equals(Me._MEMO, value) = false) Then
+				Me.OnMEMOChanging(value)
+				Me.SendPropertyChanging
+				Me._MEMO = value
+				Me.SendPropertyChanged("MEMO")
+				Me.OnMEMOChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDUSER", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property KDUSER() As String
+		Get
+			Return Me._KDUSER
+		End Get
+		Set
+			If (String.Equals(Me._KDUSER, value) = false) Then
+				Me.OnKDUSERChanging(value)
+				Me.SendPropertyChanging
+				Me._KDUSER = value
+				Me.SendPropertyChanged("KDUSER")
+				Me.OnKDUSERChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_RESPON", DbType:="NVarChar(MAX) NOT NULL", CanBeNull:=false)>  _
+	Public Property RESPON() As String
+		Get
+			Return Me._RESPON
+		End Get
+		Set
+			If (String.Equals(Me._RESPON, value) = false) Then
+				Me.OnRESPONChanging(value)
+				Me.SendPropertyChanging
+				Me._RESPON = value
+				Me.SendPropertyChanged("RESPON")
+				Me.OnRESPONChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DATE_RUJUKANAWAL", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property DATE_RUJUKANAWAL() As String
+		Get
+			Return Me._DATE_RUJUKANAWAL
+		End Get
+		Set
+			If (String.Equals(Me._DATE_RUJUKANAWAL, value) = false) Then
+				Me.OnDATE_RUJUKANAWALChanging(value)
+				Me.SendPropertyChanging
+				Me._DATE_RUJUKANAWAL = value
+				Me.SendPropertyChanged("DATE_RUJUKANAWAL")
+				Me.OnDATE_RUJUKANAWALChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DATE_RUJUKANAKHIR", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property DATE_RUJUKANAKHIR() As String
+		Get
+			Return Me._DATE_RUJUKANAKHIR
+		End Get
+		Set
+			If (String.Equals(Me._DATE_RUJUKANAKHIR, value) = false) Then
+				Me.OnDATE_RUJUKANAKHIRChanging(value)
+				Me.SendPropertyChanging
+				Me._DATE_RUJUKANAKHIR = value
+				Me.SendPropertyChanged("DATE_RUJUKANAKHIR")
+				Me.OnDATE_RUJUKANAKHIRChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="S_RUJUKANKHUSUS_H_S_RUJUKANKHUSUS_D1", Storage:="_S_RUJUKANKHUSUS_D1s", ThisKey:="KDRUJUKANKHUSUS", OtherKey:="KDRUJUKANKHUSUS")>  _
+	Public Property S_RUJUKANKHUSUS_D1s() As EntitySet(Of S_RUJUKANKHUSUS_D1)
+		Get
+			Return Me._S_RUJUKANKHUSUS_D1s
+		End Get
+		Set
+			Me._S_RUJUKANKHUSUS_D1s.Assign(value)
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="S_RUJUKANKHUSUS_H_S_RUJUKANKHUSUS_D2", Storage:="_S_RUJUKANKHUSUS_D2s", ThisKey:="KDRUJUKANKHUSUS", OtherKey:="KDRUJUKANKHUSUS")>  _
+	Public Property S_RUJUKANKHUSUS_D2s() As EntitySet(Of S_RUJUKANKHUSUS_D2)
+		Get
+			Return Me._S_RUJUKANKHUSUS_D2s
+		End Get
+		Set
+			Me._S_RUJUKANKHUSUS_D2s.Assign(value)
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="M_CUSTOMER_S_RUJUKANKHUSUS_H", Storage:="_M_CUSTOMER", ThisKey:="KDCUSTOMER", OtherKey:="KDCUSTOMER", IsForeignKey:=true)>  _
+	Public Property M_CUSTOMER() As M_CUSTOMER
+		Get
+			Return Me._M_CUSTOMER.Entity
+		End Get
+		Set
+			Dim previousValue As M_CUSTOMER = Me._M_CUSTOMER.Entity
+			If ((Object.Equals(previousValue, value) = false)  _
+						OrElse (Me._M_CUSTOMER.HasLoadedOrAssignedValue = false)) Then
+				Me.SendPropertyChanging
+				If ((previousValue Is Nothing)  _
+							= false) Then
+					Me._M_CUSTOMER.Entity = Nothing
+					previousValue.S_RUJUKANKHUSUS_Hs.Remove(Me)
+				End If
+				Me._M_CUSTOMER.Entity = value
+				If ((value Is Nothing)  _
+							= false) Then
+					value.S_RUJUKANKHUSUS_Hs.Add(Me)
+					Me._KDCUSTOMER = value.KDCUSTOMER
+				Else
+					Me._KDCUSTOMER = CType(Nothing, String)
+				End If
+				Me.SendPropertyChanged("M_CUSTOMER")
+			End If
+		End Set
+	End Property
+	
+	Public Event PropertyChanging As PropertyChangingEventHandler Implements System.ComponentModel.INotifyPropertyChanging.PropertyChanging
+	
+	Public Event PropertyChanged As PropertyChangedEventHandler Implements System.ComponentModel.INotifyPropertyChanged.PropertyChanged
+	
+	Protected Overridable Sub SendPropertyChanging()
+		If ((Me.PropertyChangingEvent Is Nothing)  _
+					= false) Then
+			RaiseEvent PropertyChanging(Me, emptyChangingEventArgs)
+		End If
+	End Sub
+	
+	Protected Overridable Sub SendPropertyChanged(ByVal propertyName As [String])
+		If ((Me.PropertyChangedEvent Is Nothing)  _
+					= false) Then
+			RaiseEvent PropertyChanged(Me, New PropertyChangedEventArgs(propertyName))
+		End If
+	End Sub
+	
+	Private Sub attach_S_RUJUKANKHUSUS_D1s(ByVal entity As S_RUJUKANKHUSUS_D1)
+		Me.SendPropertyChanging
+		entity.S_RUJUKANKHUSUS_H = Me
+	End Sub
+	
+	Private Sub detach_S_RUJUKANKHUSUS_D1s(ByVal entity As S_RUJUKANKHUSUS_D1)
+		Me.SendPropertyChanging
+		entity.S_RUJUKANKHUSUS_H = Nothing
+	End Sub
+	
+	Private Sub attach_S_RUJUKANKHUSUS_D2s(ByVal entity As S_RUJUKANKHUSUS_D2)
+		Me.SendPropertyChanging
+		entity.S_RUJUKANKHUSUS_H = Me
+	End Sub
+	
+	Private Sub detach_S_RUJUKANKHUSUS_D2s(ByVal entity As S_RUJUKANKHUSUS_D2)
+		Me.SendPropertyChanging
+		entity.S_RUJUKANKHUSUS_H = Nothing
+	End Sub
+End Class
+
+<Global.System.Data.Linq.Mapping.TableAttribute(Name:="dbo.S_RUJUKANKHUSUS_D2")>  _
+Partial Public Class S_RUJUKANKHUSUS_D2
+	Implements System.ComponentModel.INotifyPropertyChanging, System.ComponentModel.INotifyPropertyChanged
+	
+	Private Shared emptyChangingEventArgs As PropertyChangingEventArgs = New PropertyChangingEventArgs(String.Empty)
+	
+	Private _KDRUJUKANKHUSUS As String
+	
+	Private _SEQ As Integer
+	
+	Private _KDPROSEDUR As String
+	
+	Private _REMARKS As String
+	
+	Private _M_PROSEDUR As EntityRef(Of M_PROSEDUR)
+	
+	Private _S_RUJUKANKHUSUS_H As EntityRef(Of S_RUJUKANKHUSUS_H)
+	
+    #Region "Extensibility Method Definitions"
+    Partial Private Sub OnLoaded()
+    End Sub
+    Partial Private Sub OnValidate(action As System.Data.Linq.ChangeAction)
+    End Sub
+    Partial Private Sub OnCreated()
+    End Sub
+    Partial Private Sub OnKDRUJUKANKHUSUSChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDRUJUKANKHUSUSChanged()
+    End Sub
+    Partial Private Sub OnSEQChanging(value As Integer)
+    End Sub
+    Partial Private Sub OnSEQChanged()
+    End Sub
+    Partial Private Sub OnKDPROSEDURChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDPROSEDURChanged()
+    End Sub
+    Partial Private Sub OnREMARKSChanging(value As String)
+    End Sub
+    Partial Private Sub OnREMARKSChanged()
+    End Sub
+    #End Region
+	
+	Public Sub New()
+		MyBase.New
+		Me._M_PROSEDUR = CType(Nothing, EntityRef(Of M_PROSEDUR))
+		Me._S_RUJUKANKHUSUS_H = CType(Nothing, EntityRef(Of S_RUJUKANKHUSUS_H))
+		OnCreated
+	End Sub
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDRUJUKANKHUSUS", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false, IsPrimaryKey:=true)>  _
+	Public Property KDRUJUKANKHUSUS() As String
+		Get
+			Return Me._KDRUJUKANKHUSUS
+		End Get
+		Set
+			If (String.Equals(Me._KDRUJUKANKHUSUS, value) = false) Then
+				If Me._S_RUJUKANKHUSUS_H.HasLoadedOrAssignedValue Then
+					Throw New System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException()
+				End If
+				Me.OnKDRUJUKANKHUSUSChanging(value)
+				Me.SendPropertyChanging
+				Me._KDRUJUKANKHUSUS = value
+				Me.SendPropertyChanged("KDRUJUKANKHUSUS")
+				Me.OnKDRUJUKANKHUSUSChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SEQ", DbType:="Int NOT NULL", IsPrimaryKey:=true)>  _
+	Public Property SEQ() As Integer
+		Get
+			Return Me._SEQ
+		End Get
+		Set
+			If ((Me._SEQ = value)  _
+						= false) Then
+				Me.OnSEQChanging(value)
+				Me.SendPropertyChanging
+				Me._SEQ = value
+				Me.SendPropertyChanged("SEQ")
+				Me.OnSEQChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDPROSEDUR", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property KDPROSEDUR() As String
+		Get
+			Return Me._KDPROSEDUR
+		End Get
+		Set
+			If (String.Equals(Me._KDPROSEDUR, value) = false) Then
+				If Me._M_PROSEDUR.HasLoadedOrAssignedValue Then
+					Throw New System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException()
+				End If
+				Me.OnKDPROSEDURChanging(value)
+				Me.SendPropertyChanging
+				Me._KDPROSEDUR = value
+				Me.SendPropertyChanged("KDPROSEDUR")
+				Me.OnKDPROSEDURChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_REMARKS", DbType:="NVarChar(MAX) NOT NULL", CanBeNull:=false)>  _
+	Public Property REMARKS() As String
+		Get
+			Return Me._REMARKS
+		End Get
+		Set
+			If (String.Equals(Me._REMARKS, value) = false) Then
+				Me.OnREMARKSChanging(value)
+				Me.SendPropertyChanging
+				Me._REMARKS = value
+				Me.SendPropertyChanged("REMARKS")
+				Me.OnREMARKSChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="M_PROSEDUR_S_RUJUKANKHUSUS_D2", Storage:="_M_PROSEDUR", ThisKey:="KDPROSEDUR", OtherKey:="KDPROSEDUR", IsForeignKey:=true)>  _
+	Public Property M_PROSEDUR() As M_PROSEDUR
+		Get
+			Return Me._M_PROSEDUR.Entity
+		End Get
+		Set
+			Dim previousValue As M_PROSEDUR = Me._M_PROSEDUR.Entity
+			If ((Object.Equals(previousValue, value) = false)  _
+						OrElse (Me._M_PROSEDUR.HasLoadedOrAssignedValue = false)) Then
+				Me.SendPropertyChanging
+				If ((previousValue Is Nothing)  _
+							= false) Then
+					Me._M_PROSEDUR.Entity = Nothing
+					previousValue.S_RUJUKANKHUSUS_D2s.Remove(Me)
+				End If
+				Me._M_PROSEDUR.Entity = value
+				If ((value Is Nothing)  _
+							= false) Then
+					value.S_RUJUKANKHUSUS_D2s.Add(Me)
+					Me._KDPROSEDUR = value.KDPROSEDUR
+				Else
+					Me._KDPROSEDUR = CType(Nothing, String)
+				End If
+				Me.SendPropertyChanged("M_PROSEDUR")
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="S_RUJUKANKHUSUS_H_S_RUJUKANKHUSUS_D2", Storage:="_S_RUJUKANKHUSUS_H", ThisKey:="KDRUJUKANKHUSUS", OtherKey:="KDRUJUKANKHUSUS", IsForeignKey:=true)>  _
+	Public Property S_RUJUKANKHUSUS_H() As S_RUJUKANKHUSUS_H
+		Get
+			Return Me._S_RUJUKANKHUSUS_H.Entity
+		End Get
+		Set
+			Dim previousValue As S_RUJUKANKHUSUS_H = Me._S_RUJUKANKHUSUS_H.Entity
+			If ((Object.Equals(previousValue, value) = false)  _
+						OrElse (Me._S_RUJUKANKHUSUS_H.HasLoadedOrAssignedValue = false)) Then
+				Me.SendPropertyChanging
+				If ((previousValue Is Nothing)  _
+							= false) Then
+					Me._S_RUJUKANKHUSUS_H.Entity = Nothing
+					previousValue.S_RUJUKANKHUSUS_D2s.Remove(Me)
+				End If
+				Me._S_RUJUKANKHUSUS_H.Entity = value
+				If ((value Is Nothing)  _
+							= false) Then
+					value.S_RUJUKANKHUSUS_D2s.Add(Me)
+					Me._KDRUJUKANKHUSUS = value.KDRUJUKANKHUSUS
+				Else
+					Me._KDRUJUKANKHUSUS = CType(Nothing, String)
+				End If
+				Me.SendPropertyChanged("S_RUJUKANKHUSUS_H")
 			End If
 		End Set
 	End Property

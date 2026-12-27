@@ -244,7 +244,7 @@ Public Class frmSatuSehatKoneksiToken
 
                     txtMEMO.Text = IIf(token.Contains("Error"), token, FormatJson(token))
 
-                    SatuSehat_token = txtGENERATETOKEN.Text
+                    'SatuSehat_token = txtGENERATETOKEN.Text
                     'MsgBox("✓ Token berhasil didapatkan!" & vbCrLf & txtGENERATETOKEN.Text, MsgBoxStyle.Exclamation, Me.Text)
 
                     'Dim frmPesanSatuSehat As New frmPesanSatuSehat

@@ -770,13 +770,13 @@ Partial Public Class xtraReportProtokolHD
         'ReportFooter
         '
         Me.ReportFooter.Controls.AddRange(New DevExpress.XtraReports.UI.XRControl() {Me.pic3, Me.pic2, Me.pic1, Me.XrLabel7, Me.XrLabel6, Me.XrLabel5, Me.XrLabel4, Me.XrLabel3, Me.XrLabel2})
-        Me.ReportFooter.HeightF = 312.0415!
+        Me.ReportFooter.HeightF = 318.2498!
         Me.ReportFooter.Name = "ReportFooter"
         '
         'pic3
         '
         Me.pic3.Borders = DevExpress.XtraPrinting.BorderSide.None
-        Me.pic3.LocationFloat = New DevExpress.Utils.PointFloat(312.5!, 180.9166!)
+        Me.pic3.LocationFloat = New DevExpress.Utils.PointFloat(312.5!, 187.1249!)
         Me.pic3.Name = "pic3"
         Me.pic3.SizeF = New System.Drawing.SizeF(130.7216!, 108.1249!)
         Me.pic3.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage
@@ -785,7 +785,7 @@ Partial Public Class xtraReportProtokolHD
         'pic2
         '
         Me.pic2.Borders = DevExpress.XtraPrinting.BorderSide.None
-        Me.pic2.LocationFloat = New DevExpress.Utils.PointFloat(552.0833!, 32.99999!)
+        Me.pic2.LocationFloat = New DevExpress.Utils.PointFloat(513.2495!, 32.99999!)
         Me.pic2.Name = "pic2"
         Me.pic2.SizeF = New System.Drawing.SizeF(130.7216!, 108.1249!)
         Me.pic2.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage
@@ -794,7 +794,7 @@ Partial Public Class xtraReportProtokolHD
         'pic1
         '
         Me.pic1.Borders = DevExpress.XtraPrinting.BorderSide.None
-        Me.pic1.LocationFloat = New DevExpress.Utils.PointFloat(65.625!, 32.99999!)
+        Me.pic1.LocationFloat = New DevExpress.Utils.PointFloat(132.2917!, 32.99999!)
         Me.pic1.Name = "pic1"
         Me.pic1.SizeF = New System.Drawing.SizeF(130.7216!, 108.1249!)
         Me.pic1.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage
@@ -804,10 +804,10 @@ Partial Public Class xtraReportProtokolHD
         '
         Me.XrLabel7.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "NAMADOKTERSUPERVISOR")})
         Me.XrLabel7.Font = New System.Drawing.Font("Arial", 9.75!)
-        Me.XrLabel7.LocationFloat = New DevExpress.Utils.PointFloat(251.6666!, 289.0415!)
+        Me.XrLabel7.LocationFloat = New DevExpress.Utils.PointFloat(0!, 295.2498!)
         Me.XrLabel7.Name = "XrLabel7"
         Me.XrLabel7.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel7.SizeF = New System.Drawing.SizeF(259.7917!, 23.0!)
+        Me.XrLabel7.SizeF = New System.Drawing.SizeF(767.0001!, 23.0!)
         Me.XrLabel7.StylePriority.UseFont = False
         Me.XrLabel7.StylePriority.UseTextAlignment = False
         Me.XrLabel7.Text = "DR.dr.Rudi S,M.Kes,SpPD.KGH.Finasim"
@@ -817,10 +817,10 @@ Partial Public Class xtraReportProtokolHD
         '
         Me.XrLabel6.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "NAMADOKTERPELAKSANA")})
         Me.XrLabel6.Font = New System.Drawing.Font("Arial", 9.75!)
-        Me.XrLabel6.LocationFloat = New DevExpress.Utils.PointFloat(473.5417!, 141.1249!)
+        Me.XrLabel6.LocationFloat = New DevExpress.Utils.PointFloat(379.1667!, 141.1249!)
         Me.XrLabel6.Name = "XrLabel6"
         Me.XrLabel6.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel6.SizeF = New System.Drawing.SizeF(283.4584!, 22.99999!)
+        Me.XrLabel6.SizeF = New System.Drawing.SizeF(387.8335!, 22.99998!)
         Me.XrLabel6.StylePriority.UseFont = False
         Me.XrLabel6.StylePriority.UseTextAlignment = False
         Me.XrLabel6.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter
@@ -832,7 +832,7 @@ Partial Public Class xtraReportProtokolHD
         Me.XrLabel5.LocationFloat = New DevExpress.Utils.PointFloat(0!, 141.1249!)
         Me.XrLabel5.Name = "XrLabel5"
         Me.XrLabel5.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel5.SizeF = New System.Drawing.SizeF(261.4583!, 22.99999!)
+        Me.XrLabel5.SizeF = New System.Drawing.SizeF(379.1667!, 22.99998!)
         Me.XrLabel5.StylePriority.UseFont = False
         Me.XrLabel5.StylePriority.UseTextAlignment = False
         Me.XrLabel5.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter
@@ -840,22 +840,22 @@ Partial Public Class xtraReportProtokolHD
         'XrLabel4
         '
         Me.XrLabel4.Font = New System.Drawing.Font("Arial", 9.75!)
-        Me.XrLabel4.LocationFloat = New DevExpress.Utils.PointFloat(295.8333!, 157.9166!)
+        Me.XrLabel4.LocationFloat = New DevExpress.Utils.PointFloat(0!, 164.1249!)
         Me.XrLabel4.Name = "XrLabel4"
         Me.XrLabel4.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel4.SizeF = New System.Drawing.SizeF(159.375!, 23.0!)
+        Me.XrLabel4.SizeF = New System.Drawing.SizeF(766.9999!, 23.0!)
         Me.XrLabel4.StylePriority.UseFont = False
         Me.XrLabel4.StylePriority.UseTextAlignment = False
-        Me.XrLabel4.Text = "Supervisor KGH"
+        Me.XrLabel4.Text = "Dokter Supervisor KGH"
         Me.XrLabel4.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter
         '
         'XrLabel3
         '
         Me.XrLabel3.Font = New System.Drawing.Font("Arial", 9.75!)
-        Me.XrLabel3.LocationFloat = New DevExpress.Utils.PointFloat(535.4167!, 9.999974!)
+        Me.XrLabel3.LocationFloat = New DevExpress.Utils.PointFloat(383.5!, 9.999974!)
         Me.XrLabel3.Name = "XrLabel3"
         Me.XrLabel3.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel3.SizeF = New System.Drawing.SizeF(159.375!, 23.0!)
+        Me.XrLabel3.SizeF = New System.Drawing.SizeF(383.5!, 23.0!)
         Me.XrLabel3.StylePriority.UseFont = False
         Me.XrLabel3.StylePriority.UseTextAlignment = False
         Me.XrLabel3.Text = "Dokter Pelaksana"
@@ -864,10 +864,10 @@ Partial Public Class xtraReportProtokolHD
         'XrLabel2
         '
         Me.XrLabel2.Font = New System.Drawing.Font("Arial", 9.75!)
-        Me.XrLabel2.LocationFloat = New DevExpress.Utils.PointFloat(52.0833!, 9.999974!)
+        Me.XrLabel2.LocationFloat = New DevExpress.Utils.PointFloat(9.450531!, 9.999974!)
         Me.XrLabel2.Name = "XrLabel2"
         Me.XrLabel2.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel2.SizeF = New System.Drawing.SizeF(159.375!, 23.0!)
+        Me.XrLabel2.SizeF = New System.Drawing.SizeF(374.0495!, 23.0!)
         Me.XrLabel2.StylePriority.UseFont = False
         Me.XrLabel2.StylePriority.UseTextAlignment = False
         Me.XrLabel2.Text = "Dokter Penanggung Jawab"

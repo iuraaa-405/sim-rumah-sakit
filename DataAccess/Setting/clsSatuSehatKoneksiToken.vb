@@ -180,5 +180,27 @@
                 Throw ex
             End Try
         End Function
+        Public Function UpdateTokenIsactive(ByVal kdkoneksi As String, ByVal seq As Integer) As Boolean
+            Try
+                If Not oConnection.GetConnection Then
+                    UpdateTokenIsactive = False
+                    Exit Function
+                End If
+
+                UpdateTokenIsactive = True
+
+                Dim ds = oConnection.db.SET_SATUSEHAT_KONEKSI_TOKENs.FirstOrDefault(Function(x) x.KDKONEKSI = kdkoneksi And x.SEQ = seq)
+
+                If ds IsNot Nothing Then
+                    ds.DATEUPDATED = Now
+                    ds.ISACTIVE = False
+                    oConnection.db.SubmitChanges()
+                End If
+
+            Catch ex As Exception
+                UpdateTokenIsactive = False
+                Throw ex
+            End Try
+        End Function
     End Class
 End Namespace

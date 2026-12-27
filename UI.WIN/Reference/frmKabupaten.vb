@@ -65,6 +65,8 @@ Public Class frmKabupaten
         chkISACTIVE.Properties.ReadOnly = Status
         chkISDEFAULT.Properties.ReadOnly = Status
         txtVCLAIM_KODE.Properties.ReadOnly = True
+        txtKDSATUSEHAT.Properties.ReadOnly = True
+        txtKDSATUSEHAT_PARENT.Properties.ReadOnly = True
 
         If oFormMode = FORM_MODE.FORM_MODE_ADD Then
             txtKDKABUPATEN.Properties.ReadOnly = False
@@ -80,6 +82,8 @@ Public Class frmKabupaten
         chkISDEFAULT.Checked = False
         txtVCLAIM_KODE.ResetText()
         txtMEMO.ResetText()
+        txtKDSATUSEHAT.ResetText()
+        txtKDSATUSEHAT_PARENT.ResetText()
     End Sub
     Private Sub fn_LoadData()
         Try
@@ -91,6 +95,8 @@ Public Class frmKabupaten
                 chkISACTIVE.Checked = .ISACTIVE
                 chkISDEFAULT.Checked = .ISDEFAULT
                 txtVCLAIM_KODE.Text = .VCLAIM_KODE
+                txtKDSATUSEHAT.Text = .KDSATUSEHAT
+                txtKDSATUSEHAT_PARENT.Text = .KDSATUSEHAT_PARENT
             End With
         Catch oErr As Exception
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
@@ -144,6 +150,30 @@ Public Class frmKabupaten
             '        End If
             '    End If
             'End If
+            If txtKDSATUSEHAT.Text <> "" Then
+                Dim dsCek = oKABUPATEN.GetDataByKodeSatuSehatKabupaten(txtKDSATUSEHAT.Text)
+                If dsCek IsNot Nothing Then
+                    MsgBox("Sudah ada kode satu sehat kabupaten " & dsCek.MEMO, MsgBoxStyle.Exclamation, Me.Text)
+                    txtKDSATUSEHAT.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
+                    txtKDSATUSEHAT.ErrorText = Statement.ErrorRequired
+
+                    txtKDSATUSEHAT.Focus()
+                    fn_Validate = False
+                    Exit Function
+                End If
+            End If
+            If txtVCLAIM_KODE.Text <> "" Then
+                Dim dsCek = oKABUPATEN.GetDataByKodeBPJSKabupaten(txtVCLAIM_KODE.Text)
+                If dsCek IsNot Nothing Then
+                    MsgBox("Sudah ada kode BPJS kabupaten " & dsCek.MEMO, MsgBoxStyle.Exclamation, Me.Text)
+                    txtVCLAIM_KODE.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
+                    txtVCLAIM_KODE.ErrorText = Statement.ErrorRequired
+
+                    txtVCLAIM_KODE.Focus()
+                    fn_Validate = False
+                    Exit Function
+                End If
+            End If
         Catch oErr As Exception
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
         End Try
@@ -165,7 +195,9 @@ Public Class frmKabupaten
                 .MEMO = txtMEMO.Text
                 .ISACTIVE = chkISACTIVE.Checked
                 .ISDEFAULT = chkISDEFAULT.Checked
-                .VCLAIM_KODE = txtVCLAIM_KODE.Text.Trim.ToUpper
+                .VCLAIM_KODE = txtVCLAIM_KODE.Text.Trim
+                .KDSATUSEHAT = txtKDSATUSEHAT.Text.Trim
+                .KDSATUSEHAT_PARENT = txtKDSATUSEHAT_PARENT.Text.Trim
             End With
 
             If oFormMode = FORM_MODE.FORM_MODE_ADD Then
@@ -295,6 +327,117 @@ Public Class frmKabupaten
             txtVCLAIM_KODE.Text = grdKABUPATEN.EditValue
             txtMEMO.Text = grdKABUPATEN.Text
         End If
+    End Sub
+    Private Sub SimpleButton1_Click(sender As Object, e As EventArgs) Handles SimpleButton1.Click
+        If grdKDPROPINSI.Text <> "" Then
+            Try
+                Dim oPropinsi As New Reference.clsPropinsi
+                Dim dsProinsi = oPropinsi.GetData(grdKDPROPINSI.EditValue)
+                Dim KodeParent As String = String.Empty
+
+                If dsProinsi IsNot Nothing Then
+                    KodeParent = dsProinsi.KDSATUSEHAT
+                End If
+
+                If KodeParent = "" Then
+                    MsgBox("Propinsi Parent Kosong", MsgBoxStyle.Exclamation, Me.Text)
+                    Exit Sub
+                End If
+
+                Dim SatuSehat_token As String = frmReportKirimRMEBPJS.GetTokenAccessUpdate()
+
+                Dim table As New DataTable("M_TABEL")
+                table.Columns.Add("CODE", GetType(String))
+                table.Columns.Add("PARENT_CODE", GetType(String))
+                table.Columns.Add("BPS_CODE", GetType(String))
+                table.Columns.Add("NAME", GetType(String))
+
+                ' 1. Ambil respons mentah dari GetProvincesV2 (format "status: json")
+                Dim res As String = SatusehatAuth.Getcities1(SatuSehat_Production, SatuSehat_token, CInt(KodeParent))
+
+                ' 2. Pisahkan status dan body JSON
+                Dim separatorIndex As Integer = res.IndexOf(":")
+                If separatorIndex < 0 Then
+                    Throw New Exception("Respons tidak valid: " & res)
+                End If
+
+                Dim statusCode As String = res.Substring(0, separatorIndex).Trim()
+                Dim jsonBody As String = res.Substring(separatorIndex + 1).Trim()
+
+                ' 3. Parse JSON sekali saja
+                Dim ds As JObject = JObject.Parse(jsonBody)
+
+                ' 4. Cek error
+                If ds("error").Value(Of Boolean)() Then
+                    Throw New Exception(ds("message").Value(Of String)())
+                End If
+
+                ' 5. Isi DataTable (perhatikan nama field huruf kecil)
+                For Each item In ds("data")
+                    table.Rows.Add(New String() {
+                item("code").Value(Of String)(),
+                item("parent_code").Value(Of String)(),
+                item("bps_code").Value(Of String)(),
+                item("name").Value(Of String)()
+            })
+                Next
+
+                ' 6. Bind ke LookUpEdit
+                grdKDSATUSEHAT.Properties.DataSource = table
+                grdKDSATUSEHAT.Properties.ValueMember = "CODE"
+                grdKDSATUSEHAT.Properties.DisplayMember = "NAME"
+
+                grdKDSATUSEHAT.ShowPopup()
+
+            Catch ex As Exception
+                MessageBox.Show("Gagal memuat data: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            End Try
+        Else
+            MsgBox("Propinsi Kosong", MsgBoxStyle.Exclamation, Me.Text)
+        End If
+    End Sub
+    Private Sub SimpleButton2_Click(sender As Object, e As EventArgs) Handles SimpleButton2.Click
+        If grdKDPROPINSI.Text <> "" Then
+            Dim oPropinsi As New Reference.clsPropinsi
+            fn_LoadKabupaten(oPropinsi.GetData(grdKDPROPINSI.EditValue).VCLAIM_KODE)
+        Else
+            MsgBox("Propinsi Kosong", MsgBoxStyle.Exclamation, Me.Text)
+        End If
+    End Sub
+    Private Sub grdKDSATUSEHAT_EditValueChanged(sender As Object, e As EventArgs) Handles grdKDSATUSEHAT.EditValueChanged
+        If isLoad = True Then
+            If grvKDSATUSEHAT.GetFocusedRowCellValue("PARENT_CODE") Is Nothing Then
+                Exit Sub
+            End If
+
+            txtKDSATUSEHAT.Text = grdKDSATUSEHAT.EditValue
+            txtKDSATUSEHAT_PARENT.Text = grvKDSATUSEHAT.GetFocusedRowCellValue("PARENT_CODE")
+        End If
+    End Sub
+
+    Private Sub grdKABUPATEN_EditValueChanged(sender As Object, e As EventArgs) Handles grdKABUPATEN.EditValueChanged
+        If isLoad = True Then
+            If grdKABUPATEN.Text = String.Empty Then Exit Sub
+            txtVCLAIM_KODE.Text = grdKABUPATEN.EditValue
+            txtMEMO.Text = grdKABUPATEN.Text
+        End If
+    End Sub
+    Private Sub SimpleButton3_Click(sender As Object, e As EventArgs) Handles SimpleButton3.Click
+        If grdKDPROPINSI.Text = "" Then
+            MsgBox("Provinsi Kosong", MsgBoxStyle.Exclamation, Me.Text)
+            Exit Sub
+        End If
+
+        Dim frmPropinsi As New frmPropinsi
+        Try
+            frmPropinsi.LoadMe(FORM_MODE.FORM_MODE_EDIT, grdKDPROPINSI.EditValue)
+            frmPropinsi.ShowDialog(Me)
+        Catch oErr As Exception
+            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+        Finally
+            If Not frmPropinsi Is Nothing Then frmPropinsi.Dispose()
+            frmPropinsi = Nothing
+        End Try
     End Sub
 #End Region
 End Class

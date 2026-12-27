@@ -80,7 +80,6 @@ Partial Class frmPendaftaran_PRB
         Me.LayoutControlItem5 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.LayoutControlItem3 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.lKDDIAGNOSA_PRB = New DevExpress.XtraLayout.LayoutControlItem()
-        Me.EmptySpaceItem2 = New DevExpress.XtraLayout.EmptySpaceItem()
         Me.lEMAIL = New DevExpress.XtraLayout.LayoutControlItem()
         Me.lKDDOCTOR = New DevExpress.XtraLayout.LayoutControlItem()
         Me.lKETERANGAN = New DevExpress.XtraLayout.LayoutControlItem()
@@ -134,7 +133,6 @@ Partial Class frmPendaftaran_PRB
         CType(Me.LayoutControlItem5, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.lKDDIAGNOSA_PRB, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.EmptySpaceItem2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.lEMAIL, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.lKDDOCTOR, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.lKETERANGAN, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -473,7 +471,7 @@ Partial Class frmPendaftaran_PRB
         Me.tabControl.Location = New System.Drawing.Point(12, 294)
         Me.tabControl.Name = "tabControl"
         Me.tabControl.SelectedTabPage = Me.tab1
-        Me.tabControl.Size = New System.Drawing.Size(766, 196)
+        Me.tabControl.Size = New System.Drawing.Size(766, 243)
         Me.tabControl.TabIndex = 18
         Me.tabControl.TabPages.AddRange(New DevExpress.XtraTab.XtraTabPage() {Me.tab1})
         '
@@ -481,7 +479,7 @@ Partial Class frmPendaftaran_PRB
         '
         Me.tab1.Controls.Add(Me.grdDetail)
         Me.tab1.Name = "tab1"
-        Me.tab1.Size = New System.Drawing.Size(760, 168)
+        Me.tab1.Size = New System.Drawing.Size(760, 215)
         Me.tab1.Text = "Detail Information"
         '
         'grdDetail
@@ -494,7 +492,7 @@ Partial Class frmPendaftaran_PRB
         Me.grdDetail.MenuManager = Me.barManager
         Me.grdDetail.Name = "grdDetail"
         Me.grdDetail.RepositoryItems.AddRange(New DevExpress.XtraEditors.Repository.RepositoryItem() {Me.grdKDITEM, Me.grdKDUOM, Me.txtREMARKS})
-        Me.grdDetail.Size = New System.Drawing.Size(760, 168)
+        Me.grdDetail.Size = New System.Drawing.Size(760, 215)
         Me.grdDetail.TabIndex = 18
         Me.grdDetail.ViewCollection.AddRange(New DevExpress.XtraGrid.Views.Base.BaseView() {Me.grvDetail})
         '
@@ -679,7 +677,7 @@ Partial Class frmPendaftaran_PRB
         Me.LayoutControlGroup1.CustomizationFormText = "LayoutControlGroup1"
         Me.LayoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
         Me.LayoutControlGroup1.GroupBordersVisible = False
-        Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.lKDPendaftaran_PRB, Me.LayoutControlItem5, Me.LayoutControlItem3, Me.lKDDIAGNOSA_PRB, Me.EmptySpaceItem2, Me.lEMAIL, Me.lKDDOCTOR, Me.lKETERANGAN, Me.lSARAN, Me.LayoutControlGroup2, Me.LayoutControlItem6, Me.LayoutControlItem7, Me.lKDPENDAFTARAN})
+        Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.lKDPendaftaran_PRB, Me.LayoutControlItem5, Me.LayoutControlItem3, Me.lKDDIAGNOSA_PRB, Me.lEMAIL, Me.lKDDOCTOR, Me.lKETERANGAN, Me.lSARAN, Me.LayoutControlGroup2, Me.LayoutControlItem6, Me.LayoutControlItem7, Me.lKDPENDAFTARAN})
         Me.LayoutControlGroup1.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup1.Name = "Root"
         Me.LayoutControlGroup1.Size = New System.Drawing.Size(790, 549)
@@ -705,7 +703,7 @@ Partial Class frmPendaftaran_PRB
         Me.LayoutControlItem5.CustomizationFormText = "LayoutControlItem5"
         Me.LayoutControlItem5.Location = New System.Drawing.Point(0, 282)
         Me.LayoutControlItem5.Name = "LayoutControlItem5"
-        Me.LayoutControlItem5.Size = New System.Drawing.Size(770, 200)
+        Me.LayoutControlItem5.Size = New System.Drawing.Size(770, 247)
         Me.LayoutControlItem5.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem5.TextVisible = False
         '
@@ -731,15 +729,6 @@ Partial Class frmPendaftaran_PRB
         Me.lKDDIAGNOSA_PRB.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lKDDIAGNOSA_PRB.TextSize = New System.Drawing.Size(100, 20)
         Me.lKDDIAGNOSA_PRB.TextToControlDistance = 5
-        '
-        'EmptySpaceItem2
-        '
-        Me.EmptySpaceItem2.AllowHotTrack = False
-        Me.EmptySpaceItem2.CustomizationFormText = "EmptySpaceItem2"
-        Me.EmptySpaceItem2.Location = New System.Drawing.Point(0, 482)
-        Me.EmptySpaceItem2.Name = "EmptySpaceItem2"
-        Me.EmptySpaceItem2.Size = New System.Drawing.Size(770, 47)
-        Me.EmptySpaceItem2.TextSize = New System.Drawing.Size(0, 0)
         '
         'lEMAIL
         '
@@ -924,7 +913,6 @@ Partial Class frmPendaftaran_PRB
         CType(Me.LayoutControlItem5, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.LayoutControlItem3, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.lKDDIAGNOSA_PRB, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.EmptySpaceItem2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.lEMAIL, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.lKDDOCTOR, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.lKETERANGAN, System.ComponentModel.ISupportInitialize).EndInit()
@@ -981,7 +969,6 @@ Partial Class frmPendaftaran_PRB
     Friend WithEvents GridColumn2 As DevExpress.XtraGrid.Columns.GridColumn
     Friend WithEvents GridColumn5 As DevExpress.XtraGrid.Columns.GridColumn
     Friend WithEvents GridColumn6 As DevExpress.XtraGrid.Columns.GridColumn
-    Friend WithEvents EmptySpaceItem2 As DevExpress.XtraLayout.EmptySpaceItem
     Friend WithEvents GridColumn7 As DevExpress.XtraGrid.Columns.GridColumn
     Friend WithEvents txtSARAN As DevExpress.XtraEditors.TextEdit
     Friend WithEvents txtKETERANGAN As DevExpress.XtraEditors.TextEdit

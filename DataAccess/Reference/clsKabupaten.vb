@@ -39,12 +39,33 @@ Namespace Reference
             End If
             GetData = oConnection.db.M_KABUPATENs.OrderBy(Function(x) x.MEMO).ToList()
         End Function
+        Public Function GetDataByKodePropinsi(ByVal KodePropinsi As String) As List(Of M_KABUPATEN)
+            If Not oConnection.GetConnection() Then
+                GetDataByKodePropinsi = Nothing
+                Exit Function
+            End If
+            GetDataByKodePropinsi = oConnection.db.M_KABUPATENs.Where(Function(x) x.KDPROPINSI = KodePropinsi).OrderBy(Function(x) x.MEMO).ToList()
+        End Function
         Public Function GetData(ByVal sKDKABUPATEN As String) As M_KABUPATEN
             If Not oConnection.GetConnection() Then
                 GetData = Nothing
                 Exit Function
             End If
             GetData = oConnection.db.M_KABUPATENs.FirstOrDefault(Function(x) x.KDKABUPATEN = sKDKABUPATEN)
+        End Function
+        Public Function GetDataByKodeSatuSehatKabupaten(ByVal sKDSATUSEHATKABUPATEN As String) As M_KABUPATEN
+            If Not oConnection.GetConnection() Then
+                GetDataByKodeSatuSehatKabupaten = Nothing
+                Exit Function
+            End If
+            GetDataByKodeSatuSehatKabupaten = oConnection.db.M_KABUPATENs.FirstOrDefault(Function(x) x.KDSATUSEHAT = sKDSATUSEHATKABUPATEN)
+        End Function
+        Public Function GetDataByKodeBPJSKabupaten(ByVal sVCLAIM_KODEKABUPATEN As String) As M_KABUPATEN
+            If Not oConnection.GetConnection() Then
+                GetDataByKodeBPJSKabupaten = Nothing
+                Exit Function
+            End If
+            GetDataByKodeBPJSKabupaten = oConnection.db.M_KABUPATENs.FirstOrDefault(Function(x) x.VCLAIM_KODE = sVCLAIM_KODEKABUPATEN)
         End Function
         Public Function GetDataSync() As List(Of M_KABUPATEN)
             If Not oConnection.GetConnection() Then
@@ -229,6 +250,24 @@ Namespace Reference
                 CheckDefault = True
             Catch ex As Exception
                 CheckDefault = False
+                Throw ex
+            End Try
+        End Function
+        Public Function Default_Kabupaten() As String
+            Try
+                If Not oConnection.GetConnection() Then
+                    Default_Kabupaten = String.Empty
+                    Exit Function
+                End If
+
+                Dim ds = oConnection.db.M_KABUPATENs.FirstOrDefault(Function(x) x.ISDEFAULT = True)
+                If ds IsNot Nothing Then
+                    Default_Kabupaten = ds.KDKABUPATEN
+                Else
+                    Default_Kabupaten = String.Empty
+                End If
+            Catch ex As Exception
+                Default_Kabupaten = String.Empty
                 Throw ex
             End Try
         End Function

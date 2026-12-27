@@ -2,6 +2,7 @@
     Public Class clsEstimasiAPM
         Public oConnection As Setting.clsConnectionMain = Nothing
         Public oError As Setting.clsError = Nothing
+        Public oCounter As Setting.clsCounter = Nothing
 
         Public sMODUL As String = ""
         Public sREFERENCE As String = ""
@@ -12,9 +13,11 @@
             If sConnection = "" Then
                 oConnection = New Setting.clsConnectionMain
                 oError = New Setting.clsError
+                oCounter = New Setting.clsCounter
             Else
                 oConnection = New Setting.clsConnectionMain("TAX")
                 oError = New Setting.clsError("TAX")
+                oCounter = New Setting.clsCounter
             End If
 
             sMODUL = "ESTIMASIAPM"
@@ -62,6 +65,23 @@
                 sSTATUS = "INSERT"
 
                 Try
+                    sLASTNUMBER = oCounter.GetLastNumber(sMODUL, entity.DATECREATED)
+                    If sLASTNUMBER = 0 Then
+                        Try
+                            oCounter.InsertData(sMODUL, entity.DATECREATED)
+                            sLASTNUMBER = oCounter.GetLastNumber(sMODUL, entity.DATECREATED)
+                        Catch ex As Exception
+                            sLASTNUMBER = 0
+                        End Try
+                    End If
+
+                    entity.KDESTIMASIAPM = AutoNumber(sMODUL, sLASTNUMBER + 1, entity.DATECREATED)
+
+                Catch ex As Exception
+                    oError.InsertData(sMODUL, sSTATUS, ex.ToString, sREFERENCE)
+                    Throw ex
+                End Try
+                Try
                     oConnection.db.M_ESTIMASIAPMs.InsertOnSubmit(entity)
                 Catch ex As Exception
                     oError.InsertData(sMODUL, sSTATUS, ex.ToString, sREFERENCE)
@@ -76,6 +96,13 @@
                 End Try
 
                 InsertData = True
+
+                Try
+                    oCounter.UpdateData(sMODUL, sLASTNUMBER + 1, Month(entity.DATECREATED), Year(entity.DATECREATED))
+                Catch ex As Exception
+                    oError.InsertData(sMODUL, sSTATUS, ex.ToString, sREFERENCE)
+                    Throw ex
+                End Try
             Catch ex As Exception
                 InsertData = False
                 oError.InsertData(sMODUL, sSTATUS, ex.ToString, sREFERENCE)
@@ -135,7 +162,7 @@
                         Throw ex
                     End Try
                     Try
-                        oConnection.dbRME.SubmitChanges()
+                        oConnection.db.SubmitChanges()
                     Catch ex As Exception
                         oError.InsertData(sMODUL, sSTATUS, ex.ToString, sREFERENCE)
                         Throw ex

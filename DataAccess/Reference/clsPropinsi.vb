@@ -46,6 +46,20 @@ Namespace Reference
             End If
             GetData = oConnection.db.M_PROPINSIs.FirstOrDefault(Function(x) x.KDPROPINSI = sKDPROPINSI)
         End Function
+        Public Function GetDataByKodeSatuSehatProvinsi(ByVal sKDSATUSEHATPROPVINSI As String) As M_PROPINSI
+            If Not oConnection.GetConnection() Then
+                GetDataByKodeSatuSehatProvinsi = Nothing
+                Exit Function
+            End If
+            GetDataByKodeSatuSehatProvinsi = oConnection.db.M_PROPINSIs.FirstOrDefault(Function(x) x.KDSATUSEHAT = sKDSATUSEHATPROPVINSI)
+        End Function
+        Public Function GetDataByKodeBPJSProvinsi(ByVal sVCLAIM_KODEPROVINSI As String) As M_PROPINSI
+            If Not oConnection.GetConnection() Then
+                GetDataByKodeBPJSProvinsi = Nothing
+                Exit Function
+            End If
+            GetDataByKodeBPJSProvinsi = oConnection.db.M_PROPINSIs.FirstOrDefault(Function(x) x.VCLAIM_KODE = sVCLAIM_KODEPROVINSI)
+        End Function
         Public Function GetDataSync() As List(Of M_PROPINSI)
             If Not oConnection.GetConnection() Then
                 GetDataSync = Nothing

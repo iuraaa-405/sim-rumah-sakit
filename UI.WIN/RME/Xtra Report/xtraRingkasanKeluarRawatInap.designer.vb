@@ -218,6 +218,7 @@ Partial Public Class xtraRingkasanKeluarRawatInap
         Me.sHari = New DevExpress.XtraReports.UI.CalculatedField()
         Me.sNAMA = New DevExpress.XtraReports.UI.CalculatedField()
         Me.GroupFooter1 = New DevExpress.XtraReports.UI.GroupFooterBand()
+        Me.picQR = New DevExpress.XtraReports.UI.XRPictureBox()
         Me.picTTD = New DevExpress.XtraReports.UI.XRPictureBox()
         Me.XrTable14 = New DevExpress.XtraReports.UI.XRTable()
         Me.XrTableRow36 = New DevExpress.XtraReports.UI.XRTableRow()
@@ -238,7 +239,6 @@ Partial Public Class xtraRingkasanKeluarRawatInap
         Me.sFrekuensiNafas = New DevExpress.XtraReports.UI.CalculatedField()
         Me.sBeratBadan = New DevExpress.XtraReports.UI.CalculatedField()
         Me.bindingSource = New System.Windows.Forms.BindingSource(Me.components)
-        Me.picQR = New DevExpress.XtraReports.UI.XRPictureBox()
         CType(Me.XrTable2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.XrTable1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.XrTable5, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -1992,6 +1992,13 @@ Partial Public Class xtraRingkasanKeluarRawatInap
         Me.GroupFooter1.HeightF = 164.1698!
         Me.GroupFooter1.Name = "GroupFooter1"
         '
+        'picQR
+        '
+        Me.picQR.LocationFloat = New DevExpress.Utils.PointFloat(536.2863!, 45.99997!)
+        Me.picQR.Name = "picQR"
+        Me.picQR.SizeF = New System.Drawing.SizeF(100.0!, 88.1944!)
+        Me.picQR.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage
+        '
         'picTTD
         '
         Me.picTTD.Borders = DevExpress.XtraPrinting.BorderSide.None
@@ -2165,13 +2172,6 @@ Partial Public Class xtraRingkasanKeluarRawatInap
         'bindingSource
         '
         Me.bindingSource.DataSource = GetType(DataAccess.S_RINGKASANKELUARRAWATINAP)
-        '
-        'picQR
-        '
-        Me.picQR.LocationFloat = New DevExpress.Utils.PointFloat(536.2863!, 45.99997!)
-        Me.picQR.Name = "picQR"
-        Me.picQR.SizeF = New System.Drawing.SizeF(100.0!, 88.1944!)
-        Me.picQR.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage
         '
         'xtraRingkasanKeluarRawatInap
         '

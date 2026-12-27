@@ -93,6 +93,7 @@
     <Compile Include="Admission\clsPendaftaran_Kunjungan.vb" />
     <Compile Include="Admission\clsPendaftaran_PRB.vb" />
     <Compile Include="Admission\clsRujukan.vb" />
+    <Compile Include="Admission\clsRujukanKhusus.vb" />
     <Compile Include="Admission\clsUpdate_Tanggal_Pulang.vb" />
     <Compile Include="Admission\clsApproval_Penjaminan_SEP.vb" />
     <Compile Include="Admission\clsSKD.vb" />
@@ -193,6 +194,8 @@
     <Compile Include="Reference\clsSimpanPACS.vb" />
     <Compile Include="RME\clsDiet.vb" />
     <Compile Include="RME\clsCppt_Verifikasi.vb" />
+    <Compile Include="RME\clsDigital_ProtokolHDTemplate.vb" />
+    <Compile Include="RME\clsDIGITAL_RI_38.vb" />
     <Compile Include="RME\clsDigital_SURATKETKEMATIAN.vb" />
     <Compile Include="RME\clsGeneralICU.vb" />
     <Compile Include="RME\clsCrossmatch.vb" />
@@ -237,7 +240,6 @@
     <Compile Include="RME\clsDigital_RJ_18.vb" />
     <Compile Include="RME\clsFisioterafi_3.vb" />
     <Compile Include="RME\clsFisioterafi_2.vb" />
-    <Compile Include="RME\clsDIGITAL_RI_38.vb" />
     <Compile Include="RME\clsDigital_RJ_30.vb" />
     <Compile Include="RME\clsDigital_RJ_35.vb" />
     <Compile Include="RME\clsDigital_RJ_ASMEDNEURO.vb" />

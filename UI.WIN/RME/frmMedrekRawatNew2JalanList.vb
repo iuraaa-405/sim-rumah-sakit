@@ -8328,15 +8328,14 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= ",NAMADOKUMEN = 'ASESMEN KEPERAWATAN PASIEN HEMODIALISA' "
             SQL &= ",KODE = A.KDKUNJUNGAN "
             SQL &= ",TANGGAL = A.DATE "
-            SQL &= ",TUJUAN = C.NAME_DISPLAY "
+            SQL &= ",TUJUAN = B.KDDEPARTMENT_NAMA "
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
             SQL &= "S_DIGITAL_RJ_38 A "
-            SQL &= "INNER JOIN DATABASERS..S_PENDAFTARAN_H B "
-            SQL &= "ON A.KDKUNJUNGAN = B.KDPENDAFTARAN "
-            SQL &= "INNER JOIN DATABASERS..M_DEPARTMENT C "
-            SQL &= "ON B.KDDEPARTMENT = C.KDDEPARTMENT "
-            SQL &= "WHERE A.KDUSER_SIGNATURE = '" & NoRM & "' "
+            SQL &= "INNER JOIN A_IDENTITASPASIEN_LIST B "
+            SQL &= "ON A.KDIDENTITAS = B.KDIDENTITAS "
+            SQL &= "WHERE B.KDCUSTOMER = '" & NoRM & "' "
+            SQL &= "AND A.SDIGITALRJ38_227 <> 'DELETE' "
 
             SQL &= "UNION "
 
@@ -8384,6 +8383,24 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= "WHERE B.KDCUSTOMER = '" & NoRM & "' "
             SQL &= "AND A.KDDKUMEN NOT LIKE '%MEDIS%' "
             SQL &= "AND A.ISDELETE = 0 "
+
+            SQL &= "UNION "
+
+            SQL &= "SELECT "
+            SQL &= "FORMULIR = 'LEMBAR EWS NEWS' "
+            SQL &= ",NAMADOKUMEN = 'LEMBAR EWS NEWS' "
+            SQL &= ",KODE = A.KDPENDAFTARAN + CONVERT(NVARCHAR(50), A.KODE) "
+            SQL &= ",TANGGAL = A.DATECREATED "
+            SQL &= ",TUJUAN = C.NAME_DISPLAY "
+            SQL &= ",A.KDUSER "
+            SQL &= "FROM "
+            SQL &= "S_DIGITAL_LEMBARNEWS_H A "
+            SQL &= "INNER JOIN S_PENDAFTARAN_H B "
+            SQL &= "ON A.KDPENDAFTARAN = B.KDPENDAFTARAN "
+            SQL &= "INNER JOIN M_DEPARTMENT C "
+            SQL &= "ON B.KDDEPARTMENT = C.KDDEPARTMENT "
+            SQL &= "WHERE A.KDCUSTOMER = '" & NoRM & "' "
+
 
             oComm.Connection = oConn
             oComm.CommandText = SQL
@@ -8572,7 +8589,10 @@ Public Class frmMedrekRawatNew2JalanList
             SQL &= ",A.KDUSER "
             SQL &= "FROM "
             SQL &= "S_DIGITAL_RJ_38 A "
-            SQL &= "WHERE A.KDUSER_SIGNATURE = '" & NoRM & "' "
+            SQL &= "INNER JOIN A_IDENTITASPASIEN_LIST B "
+            SQL &= "ON A.KDIDENTITAS = B.KDIDENTITAS "
+            SQL &= "WHERE B.KDCUSTOMER = '" & NoRM & "' "
+            SQL &= "AND A.SDIGITALRJ38_227 <> 'DELETE' "
 
             SQL &= "UNION "
 
@@ -9460,7 +9480,7 @@ Public Class frmMedrekRawatNew2JalanList
                         pnlAsesmenPerawat_Transaksi.Controls.Add(frmProtokolHD)
 
                         ' Tampilkan form anak
-                        frmProtokolHD.LoadMe(FORM_MODE.FORM_MODE_ADD, dsIdentitas.KDDOCTOR, dsIdentitas.KDIDENTITAS, dsIdentitas.KDKUNJUNGAN)
+                        frmProtokolHD.LoadMe(FORM_MODE.FORM_MODE_ADD, dsIdentitas.KDDOCTOR, dsIdentitas.KDCUSTOMER, dsIdentitas.KDIDENTITAS, dsIdentitas.KDKUNJUNGAN)
                         frmProtokolHD.Show()
                     Else
                         MsgBox("Identitas Tidak diTemukan", MsgBoxStyle.Information, Me.Text)
@@ -9500,53 +9520,92 @@ Public Class frmMedrekRawatNew2JalanList
                     Dim dsIdentitas = oDataGrouper.GetDatabyKodeKunjungan(txtKDKUNJUNGAN.Text)
 
                     If dsIdentitas IsNot Nothing Then
-                        Dim oS_DIGITAL_IGD_02_NEW As New EMedrek.clsDigital_RJ_38
+                        If MsgBox("Tekan Yes Tidak Ke Panel", MsgBoxStyle.Exclamation + MsgBoxStyle.YesNo, Me.Text) = MsgBoxResult.No Then
 
-                        Dim dsDigital = oS_DIGITAL_IGD_02_NEW.GetData(ds.KDPENDAFTARAN)
+                            ' Bersihkan konten panel
+                            pnlAsesmenPerawat_Transaksi.Controls.Clear()
 
-                        If dsDigital Is Nothing Then
-                            If MsgBox("Tekan Yes Tidak Ke Panel", MsgBoxStyle.Exclamation + MsgBoxStyle.YesNo, Me.Text) = MsgBoxResult.No Then
+                            ' Set properti form anak
+                            frmEMedrekRJ_38.TopLevel = False
+                            frmEMedrekRJ_38.FormBorderStyle = FormBorderStyle.None
+                            frmEMedrekRJ_38.Dock = DockStyle.Fill
 
-                                ' Bersihkan konten panel
-                                pnlAsesmenPerawat_Transaksi.Controls.Clear()
+                            ' Tambahkan form anak ke panel
+                            pnlAsesmenPerawat_Transaksi.Controls.Add(frmEMedrekRJ_38)
 
-                                ' Set properti form anak
-                                frmEMedrekRJ_38.TopLevel = False
-                                frmEMedrekRJ_38.FormBorderStyle = FormBorderStyle.None
-                                frmEMedrekRJ_38.Dock = DockStyle.Fill
-
-                                ' Tambahkan form anak ke panel
-                                pnlAsesmenPerawat_Transaksi.Controls.Add(frmEMedrekRJ_38)
-
-                                ' Tampilkan form anak
-                                frmEMedrekRJ_38.fn_KeluarAuoto(False)
-                                frmEMedrekRJ_38.LoadMe(FORM_MODE.FORM_MODE_ADD, dsIdentitas.KDPENDAFTARAN, dsIdentitas.KDIDENTITAS, "")
-                                frmEMedrekRJ_38.Show()
-                            Else
-                                Dim frmEMedrekRJ_38 As New frmEMedrekRJ_38
-                                Try
-                                    frmEMedrekRJ_38.fn_KeluarAuoto(True)
-                                    frmEMedrekRJ_38.LoadMe(FORM_MODE.FORM_MODE_ADD, dsIdentitas.KDPENDAFTARAN, dsIdentitas.KDIDENTITAS, "")
-                                    frmEMedrekRJ_38.ShowDialog(Me)
-                                Catch oErr As Exception
-                                    MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-                                Finally
-                                    If Not frmEMedrekRJ_38 Is Nothing Then frmEMedrekRJ_38.Dispose()
-                                    frmEMedrekRJ_38 = Nothing
-
-                                    pnlAsesmenKeperawatan_pic.Dock = DockStyle.Top
-
-                                    tabControlDokumen_SelectedPageChanged()
-                                    lAsesmenPerawat_grd.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Always
-                                    lAsesmenPerawat_pnl.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never
-                                    lAsesmenKeperawatan_btnBack.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never
-
-                                    ClearFormAsesmenNakes()
-                                End Try
-                            End If
+                            ' Tampilkan form anak
+                            frmEMedrekRJ_38.fn_KeluarAuoto(False)
+                            frmEMedrekRJ_38.LoadMe(FORM_MODE.FORM_MODE_ADD, dsIdentitas.KDPENDAFTARAN, dsIdentitas.KDIDENTITAS, "")
+                            frmEMedrekRJ_38.Show()
                         Else
-                            MsgBox("Formulir Sudah dibuatkan, Silahkan lakukan Edit untuk memperbaiki", MsgBoxStyle.Exclamation, Me.Text)
+                            Dim frmEMedrekRJ_38 As New frmEMedrekRJ_38
+                            Try
+                                frmEMedrekRJ_38.fn_KeluarAuoto(True)
+                                frmEMedrekRJ_38.LoadMe(FORM_MODE.FORM_MODE_ADD, dsIdentitas.KDPENDAFTARAN, dsIdentitas.KDIDENTITAS, "")
+                                frmEMedrekRJ_38.ShowDialog(Me)
+                            Catch oErr As Exception
+                                MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+                            Finally
+                                If Not frmEMedrekRJ_38 Is Nothing Then frmEMedrekRJ_38.Dispose()
+                                frmEMedrekRJ_38 = Nothing
+
+                                pnlAsesmenKeperawatan_pic.Dock = DockStyle.Top
+
+                                tabControlDokumen_SelectedPageChanged()
+                                lAsesmenPerawat_grd.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Always
+                                lAsesmenPerawat_pnl.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never
+                                lAsesmenKeperawatan_btnBack.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never
+
+                                ClearFormAsesmenNakes()
+                            End Try
                         End If
+                        'Dim oS_DIGITAL_IGD_02_NEW As New EMedrek.clsDigital_RJ_38
+
+                        'Dim dsDigital = oS_DIGITAL_IGD_02_NEW.GetData(ds.KDPENDAFTARAN)
+
+                        'If dsDigital Is Nothing Then
+                        '    If MsgBox("Tekan Yes Tidak Ke Panel", MsgBoxStyle.Exclamation + MsgBoxStyle.YesNo, Me.Text) = MsgBoxResult.No Then
+
+                        '        ' Bersihkan konten panel
+                        '        pnlAsesmenPerawat_Transaksi.Controls.Clear()
+
+                        '        ' Set properti form anak
+                        '        frmEMedrekRJ_38.TopLevel = False
+                        '        frmEMedrekRJ_38.FormBorderStyle = FormBorderStyle.None
+                        '        frmEMedrekRJ_38.Dock = DockStyle.Fill
+
+                        '        ' Tambahkan form anak ke panel
+                        '        pnlAsesmenPerawat_Transaksi.Controls.Add(frmEMedrekRJ_38)
+
+                        '        ' Tampilkan form anak
+                        '        frmEMedrekRJ_38.fn_KeluarAuoto(False)
+                        '        frmEMedrekRJ_38.LoadMe(FORM_MODE.FORM_MODE_ADD, dsIdentitas.KDPENDAFTARAN, dsIdentitas.KDIDENTITAS, "")
+                        '        frmEMedrekRJ_38.Show()
+                        '    Else
+                        '        Dim frmEMedrekRJ_38 As New frmEMedrekRJ_38
+                        '        Try
+                        '            frmEMedrekRJ_38.fn_KeluarAuoto(True)
+                        '            frmEMedrekRJ_38.LoadMe(FORM_MODE.FORM_MODE_ADD, dsIdentitas.KDPENDAFTARAN, dsIdentitas.KDIDENTITAS, "")
+                        '            frmEMedrekRJ_38.ShowDialog(Me)
+                        '        Catch oErr As Exception
+                        '            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+                        '        Finally
+                        '            If Not frmEMedrekRJ_38 Is Nothing Then frmEMedrekRJ_38.Dispose()
+                        '            frmEMedrekRJ_38 = Nothing
+
+                        '            pnlAsesmenKeperawatan_pic.Dock = DockStyle.Top
+
+                        '            tabControlDokumen_SelectedPageChanged()
+                        '            lAsesmenPerawat_grd.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Always
+                        '            lAsesmenPerawat_pnl.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never
+                        '            lAsesmenKeperawatan_btnBack.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never
+
+                        '            ClearFormAsesmenNakes()
+                        '        End Try
+                        '    End If
+                        'Else
+                        '    MsgBox("Formulir Sudah dibuatkan, Silahkan lakukan Edit untuk memperbaiki", MsgBoxStyle.Exclamation, Me.Text)
+                        'End If
                     Else
                         MsgBox("Kunjungan Tidak di Temukan", MsgBoxStyle.Exclamation, Me.Text)
                     End If
@@ -9962,7 +10021,7 @@ Public Class frmMedrekRawatNew2JalanList
                     pnlAsesmenPerawat_Transaksi.Controls.Add(frmProtokolHD)
 
                     ' Tampilkan form anak
-                    frmProtokolHD.LoadMe(FORM_MODE.FORM_MODE_EDIT, dsDigital.A_IDENTITASPASIEN_LIST.KDDOCTOR, dsDigital.KDIDENTITAS, dsDigital.KDKUNJUNGAN)
+                    frmProtokolHD.LoadMe(FORM_MODE.FORM_MODE_EDIT, dsDigital.A_IDENTITASPASIEN_LIST.KDDOCTOR, dsDigital.A_IDENTITASPASIEN_LIST.KDCUSTOMER, dsDigital.KDIDENTITAS, dsDigital.KDKUNJUNGAN)
                     frmProtokolHD.Show()
                 Catch ex As Exception
                     MsgBox("Load Form Detail : " & vbCrLf & ex.Message, MsgBoxStyle.Exclamation, Me.Text)
@@ -10018,13 +10077,13 @@ Public Class frmMedrekRawatNew2JalanList
 
                     ' Tampilkan form anak
                     frmEMedrekRJ_38.fn_KeluarAuoto(False)
-                    frmEMedrekRJ_38.LoadMe(FORM_MODE.FORM_MODE_EDIT, dsDigital.KDKUNJUNGAN, dsDigital.KDIDENTITAS, dsDigital.KDKUNJUNGAN)
+                    frmEMedrekRJ_38.LoadMe(FORM_MODE.FORM_MODE_EDIT, dsDigital.A_IDENTITASPASIEN_LIST.KDPENDAFTARAN, dsDigital.KDIDENTITAS, dsDigital.KDKUNJUNGAN)
                     frmEMedrekRJ_38.Show()
                 Else
                     Dim frmEMedrekRJ_38 As New frmEMedrekRJ_38
                     Try
                         frmEMedrekRJ_38.fn_KeluarAuoto(True)
-                        frmEMedrekRJ_38.LoadMe(FORM_MODE.FORM_MODE_EDIT, dsDigital.KDKUNJUNGAN, dsDigital.KDIDENTITAS, dsDigital.KDKUNJUNGAN)
+                        frmEMedrekRJ_38.LoadMe(FORM_MODE.FORM_MODE_EDIT, dsDigital.A_IDENTITASPASIEN_LIST.KDPENDAFTARAN, dsDigital.KDIDENTITAS, dsDigital.KDKUNJUNGAN)
                         frmEMedrekRJ_38.ShowDialog(Me)
                     Catch oErr As Exception
                         MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
@@ -10205,6 +10264,16 @@ Public Class frmMedrekRawatNew2JalanList
             If sPesanHapus <> "XXXXXBATALXXXXX" Then
                 Dim oDigital As New Digital.clsDigital_A_Dokumen
                 oDigital.DeleteData(grvAsesmenPerawat_Transaksi.GetFocusedRowCellValue("KODE"), sUserID)
+                XtraTabControl1_SelectedPageChanged()
+                tabControlList_SelectedPageChanged()
+            End If
+        ElseIf grvAsesmenPerawat_Transaksi.GetFocusedRowCellValue("FORMULIR") = "ASESMEN KEPERAWATAN PASIEN HEMODIALISA" Then
+            Dim frmPesanDelete As New frmPesanDelete
+            frmPesanDelete.ShowDialog(Me)
+
+            If sPesanHapus <> "XXXXXBATALXXXXX" Then
+                Dim oDigital As New EMedrek.clsDigital_RJ_38
+                oDigital.DeleteData(grvAsesmenPerawat_Transaksi.GetFocusedRowCellValue("KODE"))
                 XtraTabControl1_SelectedPageChanged()
                 tabControlList_SelectedPageChanged()
             End If

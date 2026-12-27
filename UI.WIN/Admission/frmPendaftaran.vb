@@ -6058,5 +6058,14 @@ Public Class frmPendaftaran
             'Create_KodeBooking = False
         End Try
     End Sub
+    Private Sub btnRujukanKusus_Click(sender As Object, e As EventArgs) Handles btnRujukanKusus.Click
+        Dim oRujukanKhusus As New Admission.clsRujukanKhusus
+        Dim dsRujukanKhusus = oRujukanKhusus.GetDataByNomorRujukan(txtNOMORRUJUKAN.Text)
+        If dsRujukanKhusus IsNot Nothing Then
+            deDATE_RUJUKAN.DateTime = dsRujukanKhusus.DATE_RUJUKANAKHIR
+        Else
+            MsgBox("silahkan simpan terlebih dahulu di SIMRS untuk rujukan Khsusus", MsgBoxStyle.Exclamation, Me.Text)
+        End If
+    End Sub
 #End Region
 End Class

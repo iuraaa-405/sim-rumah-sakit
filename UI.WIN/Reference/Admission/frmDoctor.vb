@@ -511,7 +511,7 @@ Public Class frmDoctor
                             txtOTHER.Focus()
                             Exit Function
                         End If
-
+                        Dim SatuSehat_token As String = frmReportKirimRMEBPJS.GetTokenAccessUpdate()
                         Dim respon As String = SatusehatAuth.PractitionerByNIK(SatuSehat_Production, SatuSehat_token, txtOTHER.Text)
 
                         If Not String.IsNullOrEmpty(respon) Then
@@ -543,11 +543,8 @@ Public Class frmDoctor
                                 Else
                                     Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
                                     If cektoken = "invalid-access-token" Then
-                                        Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
-
-                                        SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
-
                                         Dim oToken As New Setting.clsSatuSehatKoneksiToken
+                                        SatuSehat_token = frmReportKirimRMEBPJS.GetTokenAccessUpdate()
 
                                         Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
 

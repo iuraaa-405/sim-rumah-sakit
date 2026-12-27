@@ -201,6 +201,8 @@ Public Class frmSatuSehatKoneksi
     Private Sub btnCEKORGANISASI_ID_Click(sender As Object, e As EventArgs) Handles btnCEKORGANISASI_ID.Click
         Try
             If SatuSehat_Organisasi <> "" Then
+                Dim SatuSehat_token As String = frmReportKirimRMEBPJS.GetTokenAccessUpdate()
+
                 Dim respon As String = SatusehatAuth.OrganizationByID(SatuSehat_Production, SatuSehat_token, TextEdit1.Text)
 
                 If Not String.IsNullOrEmpty(respon) Then
@@ -220,6 +222,8 @@ Public Class frmSatuSehatKoneksi
     Private Sub SimpleButton1_Click(sender As Object, e As EventArgs) Handles SimpleButton1.Click
         Try
             If SatuSehat_Organisasi <> "" Then
+                Dim SatuSehat_token As String = frmReportKirimRMEBPJS.GetTokenAccessUpdate()
+
                 Dim respon As String = SatusehatAuth.OrganizationSearchbyName(SatuSehat_Production, SatuSehat_token, TextEdit1.Text)
 
                 If Not String.IsNullOrEmpty(respon) Then

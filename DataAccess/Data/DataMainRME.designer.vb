@@ -529,12 +529,6 @@ Partial Public Class DataMainRMEDataContext
     End Sub
   Partial Private Sub DeleteS_DIGITAL_RJ_36(instance As S_DIGITAL_RJ_36)
     End Sub
-  Partial Private Sub InsertS_DIGITAL_RJ_38(instance As S_DIGITAL_RJ_38)
-    End Sub
-  Partial Private Sub UpdateS_DIGITAL_RJ_38(instance As S_DIGITAL_RJ_38)
-    End Sub
-  Partial Private Sub DeleteS_DIGITAL_RJ_38(instance As S_DIGITAL_RJ_38)
-    End Sub
   Partial Private Sub InsertS_DIGITAL_RJ_38_DETIL(instance As S_DIGITAL_RJ_38_DETIL)
     End Sub
   Partial Private Sub UpdateS_DIGITAL_RJ_38_DETIL(instance As S_DIGITAL_RJ_38_DETIL)
@@ -1219,10 +1213,22 @@ Partial Public Class DataMainRMEDataContext
     End Sub
   Partial Private Sub DeleteA_DOKUMEN(instance As A_DOKUMEN)
     End Sub
+  Partial Private Sub InsertS_DIGITAL_PROTOKOLHD_TEMPLATE(instance As S_DIGITAL_PROTOKOLHD_TEMPLATE)
+    End Sub
+  Partial Private Sub UpdateS_DIGITAL_PROTOKOLHD_TEMPLATE(instance As S_DIGITAL_PROTOKOLHD_TEMPLATE)
+    End Sub
+  Partial Private Sub DeleteS_DIGITAL_PROTOKOLHD_TEMPLATE(instance As S_DIGITAL_PROTOKOLHD_TEMPLATE)
+    End Sub
+  Partial Private Sub InsertS_DIGITAL_RJ_38(instance As S_DIGITAL_RJ_38)
+    End Sub
+  Partial Private Sub UpdateS_DIGITAL_RJ_38(instance As S_DIGITAL_RJ_38)
+    End Sub
+  Partial Private Sub DeleteS_DIGITAL_RJ_38(instance As S_DIGITAL_RJ_38)
+    End Sub
   #End Region
 	
 	Public Sub New()
-		MyBase.New(Global.DataAccess.My.MySettings.Default.DATABASERMEConnectionString, mappingSource)
+		MyBase.New(Global.DataAccess.My.MySettings.Default.DATABASERMEConnectionString1, mappingSource)
 		OnCreated
 	End Sub
 	
@@ -1741,12 +1747,6 @@ Partial Public Class DataMainRMEDataContext
 	Public ReadOnly Property S_DIGITAL_RJ_36s() As System.Data.Linq.Table(Of S_DIGITAL_RJ_36)
 		Get
 			Return Me.GetTable(Of S_DIGITAL_RJ_36)
-		End Get
-	End Property
-	
-	Public ReadOnly Property S_DIGITAL_RJ_38s() As System.Data.Linq.Table(Of S_DIGITAL_RJ_38)
-		Get
-			Return Me.GetTable(Of S_DIGITAL_RJ_38)
 		End Get
 	End Property
 	
@@ -2433,6 +2433,18 @@ Partial Public Class DataMainRMEDataContext
 			Return Me.GetTable(Of A_DOKUMEN)
 		End Get
 	End Property
+	
+	Public ReadOnly Property S_DIGITAL_PROTOKOLHD_TEMPLATEs() As System.Data.Linq.Table(Of S_DIGITAL_PROTOKOLHD_TEMPLATE)
+		Get
+			Return Me.GetTable(Of S_DIGITAL_PROTOKOLHD_TEMPLATE)
+		End Get
+	End Property
+	
+	Public ReadOnly Property S_DIGITAL_RJ_38s() As System.Data.Linq.Table(Of S_DIGITAL_RJ_38)
+		Get
+			Return Me.GetTable(Of S_DIGITAL_RJ_38)
+		End Get
+	End Property
 End Class
 
 <Global.System.Data.Linq.Mapping.TableAttribute(Name:="dbo.A_IDENTITASPASIEN_LIST")>  _
@@ -2549,8 +2561,6 @@ Partial Public Class A_IDENTITASPASIEN_LIST
 	
 	Private _S_DIGITAL_RJ_36s As EntitySet(Of S_DIGITAL_RJ_36)
 	
-	Private _S_DIGITAL_RJ_38s As EntitySet(Of S_DIGITAL_RJ_38)
-	
 	Private _S_DIGITAL_RJ_41s As EntitySet(Of S_DIGITAL_RJ_41)
 	
 	Private _S_DIGITAL_SUKET_HDs As EntitySet(Of S_DIGITAL_SUKET_HD)
@@ -2584,6 +2594,8 @@ Partial Public Class A_IDENTITASPASIEN_LIST
 	Private _S_DIGITAL_KETERANGANKEMATIANs As EntitySet(Of S_DIGITAL_KETERANGANKEMATIAN)
 	
 	Private _A_DOKUMENs As EntitySet(Of A_DOKUMEN)
+	
+	Private _S_DIGITAL_RJ_38s As EntitySet(Of S_DIGITAL_RJ_38)
 	
     #Region "Extensibility Method Definitions"
     Partial Private Sub OnLoaded()
@@ -2731,7 +2743,6 @@ Partial Public Class A_IDENTITASPASIEN_LIST
 		Me._S_DIGITAL_RJ_34s = New EntitySet(Of S_DIGITAL_RJ_34)(AddressOf Me.attach_S_DIGITAL_RJ_34s, AddressOf Me.detach_S_DIGITAL_RJ_34s)
 		Me._S_DIGITAL_RJ_35s = New EntitySet(Of S_DIGITAL_RJ_35)(AddressOf Me.attach_S_DIGITAL_RJ_35s, AddressOf Me.detach_S_DIGITAL_RJ_35s)
 		Me._S_DIGITAL_RJ_36s = New EntitySet(Of S_DIGITAL_RJ_36)(AddressOf Me.attach_S_DIGITAL_RJ_36s, AddressOf Me.detach_S_DIGITAL_RJ_36s)
-		Me._S_DIGITAL_RJ_38s = New EntitySet(Of S_DIGITAL_RJ_38)(AddressOf Me.attach_S_DIGITAL_RJ_38s, AddressOf Me.detach_S_DIGITAL_RJ_38s)
 		Me._S_DIGITAL_RJ_41s = New EntitySet(Of S_DIGITAL_RJ_41)(AddressOf Me.attach_S_DIGITAL_RJ_41s, AddressOf Me.detach_S_DIGITAL_RJ_41s)
 		Me._S_DIGITAL_SUKET_HDs = New EntitySet(Of S_DIGITAL_SUKET_HD)(AddressOf Me.attach_S_DIGITAL_SUKET_HDs, AddressOf Me.detach_S_DIGITAL_SUKET_HDs)
 		Me._S_FISIOTERAFI_4s = New EntitySet(Of S_FISIOTERAFI_4)(AddressOf Me.attach_S_FISIOTERAFI_4s, AddressOf Me.detach_S_FISIOTERAFI_4s)
@@ -2749,6 +2760,7 @@ Partial Public Class A_IDENTITASPASIEN_LIST
 		Me._R_CPPTs = New EntitySet(Of R_CPPT)(AddressOf Me.attach_R_CPPTs, AddressOf Me.detach_R_CPPTs)
 		Me._S_DIGITAL_KETERANGANKEMATIANs = New EntitySet(Of S_DIGITAL_KETERANGANKEMATIAN)(AddressOf Me.attach_S_DIGITAL_KETERANGANKEMATIANs, AddressOf Me.detach_S_DIGITAL_KETERANGANKEMATIANs)
 		Me._A_DOKUMENs = New EntitySet(Of A_DOKUMEN)(AddressOf Me.attach_A_DOKUMENs, AddressOf Me.detach_A_DOKUMENs)
+		Me._S_DIGITAL_RJ_38s = New EntitySet(Of S_DIGITAL_RJ_38)(AddressOf Me.attach_S_DIGITAL_RJ_38s, AddressOf Me.detach_S_DIGITAL_RJ_38s)
 		OnCreated
 	End Sub
 	
@@ -3458,16 +3470,6 @@ Partial Public Class A_IDENTITASPASIEN_LIST
 		End Set
 	End Property
 	
-	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="A_IDENTITASPASIEN_LIST_S_DIGITAL_RJ_38", Storage:="_S_DIGITAL_RJ_38s", ThisKey:="KDIDENTITAS", OtherKey:="KDIDENTITAS")>  _
-	Public Property S_DIGITAL_RJ_38s() As EntitySet(Of S_DIGITAL_RJ_38)
-		Get
-			Return Me._S_DIGITAL_RJ_38s
-		End Get
-		Set
-			Me._S_DIGITAL_RJ_38s.Assign(value)
-		End Set
-	End Property
-	
 	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="A_IDENTITASPASIEN_LIST_S_DIGITAL_RJ_41", Storage:="_S_DIGITAL_RJ_41s", ThisKey:="KDIDENTITAS", OtherKey:="KDIDENTITAS")>  _
 	Public Property S_DIGITAL_RJ_41s() As EntitySet(Of S_DIGITAL_RJ_41)
 		Get
@@ -3635,6 +3637,16 @@ Partial Public Class A_IDENTITASPASIEN_LIST
 		End Get
 		Set
 			Me._A_DOKUMENs.Assign(value)
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="A_IDENTITASPASIEN_LIST_S_DIGITAL_RJ_38", Storage:="_S_DIGITAL_RJ_38s", ThisKey:="KDIDENTITAS", OtherKey:="KDIDENTITAS")>  _
+	Public Property S_DIGITAL_RJ_38s() As EntitySet(Of S_DIGITAL_RJ_38)
+		Get
+			Return Me._S_DIGITAL_RJ_38s
+		End Get
+		Set
+			Me._S_DIGITAL_RJ_38s.Assign(value)
 		End Set
 	End Property
 	
@@ -3926,16 +3938,6 @@ Partial Public Class A_IDENTITASPASIEN_LIST
 		entity.A_IDENTITASPASIEN_LIST = Nothing
 	End Sub
 	
-	Private Sub attach_S_DIGITAL_RJ_38s(ByVal entity As S_DIGITAL_RJ_38)
-		Me.SendPropertyChanging
-		entity.A_IDENTITASPASIEN_LIST = Me
-	End Sub
-	
-	Private Sub detach_S_DIGITAL_RJ_38s(ByVal entity As S_DIGITAL_RJ_38)
-		Me.SendPropertyChanging
-		entity.A_IDENTITASPASIEN_LIST = Nothing
-	End Sub
-	
 	Private Sub attach_S_DIGITAL_RJ_41s(ByVal entity As S_DIGITAL_RJ_41)
 		Me.SendPropertyChanging
 		entity.A_IDENTITASPASIEN_LIST = Me
@@ -4102,6 +4104,16 @@ Partial Public Class A_IDENTITASPASIEN_LIST
 	End Sub
 	
 	Private Sub detach_A_DOKUMENs(ByVal entity As A_DOKUMEN)
+		Me.SendPropertyChanging
+		entity.A_IDENTITASPASIEN_LIST = Nothing
+	End Sub
+	
+	Private Sub attach_S_DIGITAL_RJ_38s(ByVal entity As S_DIGITAL_RJ_38)
+		Me.SendPropertyChanging
+		entity.A_IDENTITASPASIEN_LIST = Me
+	End Sub
+	
+	Private Sub detach_S_DIGITAL_RJ_38s(ByVal entity As S_DIGITAL_RJ_38)
 		Me.SendPropertyChanging
 		entity.A_IDENTITASPASIEN_LIST = Nothing
 	End Sub
@@ -158295,6686 +158307,6 @@ Partial Public Class S_DIGITAL_RJ_36
 	End Sub
 End Class
 
-<Global.System.Data.Linq.Mapping.TableAttribute(Name:="dbo.S_DIGITAL_RJ_38")>  _
-Partial Public Class S_DIGITAL_RJ_38
-	Implements System.ComponentModel.INotifyPropertyChanging, System.ComponentModel.INotifyPropertyChanged
-	
-	Private Shared emptyChangingEventArgs As PropertyChangingEventArgs = New PropertyChangingEventArgs(String.Empty)
-	
-	Private _KDIDENTITAS As Integer
-	
-	Private _KDKUNJUNGAN As String
-	
-	Private _DATECREATED As Date
-	
-	Private _DATEUPDATED As Date
-	
-	Private _DATE As Date
-	
-	Private _SDIGITALRJ38_1 As String
-	
-	Private _SDIGITALRJ38_2 As String
-	
-	Private _SDIGITALRJ38_3 As String
-	
-	Private _SDIGITALRJ38_4 As String
-	
-	Private _SDIGITALRJ38_5 As String
-	
-	Private _SDIGITALRJ38_6 As String
-	
-	Private _SDIGITALRJ38_7 As String
-	
-	Private _SDIGITALRJ38_8 As String
-	
-	Private _SDIGITALRJ38_9 As String
-	
-	Private _SDIGITALRJ38_10 As String
-	
-	Private _SDIGITALRJ38_11 As String
-	
-	Private _SDIGITALRJ38_12 As String
-	
-	Private _SDIGITALRJ38_13 As String
-	
-	Private _SDIGITALRJ38_14 As String
-	
-	Private _SDIGITALRJ38_15 As String
-	
-	Private _SDIGITALRJ38_16 As Boolean
-	
-	Private _SDIGITALRJ38_17 As Boolean
-	
-	Private _SDIGITALRJ38_18 As Boolean
-	
-	Private _SDIGITALRJ38_19 As Boolean
-	
-	Private _SDIGITALRJ38_20 As String
-	
-	Private _SDIGITALRJ38_21 As Boolean
-	
-	Private _SDIGITALRJ38_22 As Boolean
-	
-	Private _SDIGITALRJ38_23 As Boolean
-	
-	Private _SDIGITALRJ38_24 As Boolean
-	
-	Private _SDIGITALRJ38_25 As Boolean
-	
-	Private _SDIGITALRJ38_26 As Boolean
-	
-	Private _SDIGITALRJ38_27 As Boolean
-	
-	Private _SDIGITALRJ38_28 As Boolean
-	
-	Private _SDIGITALRJ38_29 As Boolean
-	
-	Private _SDIGITALRJ38_30 As Boolean
-	
-	Private _SDIGITALRJ38_31 As String
-	
-	Private _SDIGITALRJ38_32 As String
-	
-	Private _SDIGITALRJ38_33 As Boolean
-	
-	Private _SDIGITALRJ38_34 As Boolean
-	
-	Private _SDIGITALRJ38_35 As Boolean
-	
-	Private _SDIGITALRJ38_36 As String
-	
-	Private _SDIGITALRJ38_37 As String
-	
-	Private _SDIGITALRJ38_38 As String
-	
-	Private _SDIGITALRJ38_39 As Boolean
-	
-	Private _SDIGITALRJ38_40 As Boolean
-	
-	Private _SDIGITALRJ38_41 As String
-	
-	Private _SDIGITALRJ38_42 As Boolean
-	
-	Private _SDIGITALRJ38_43 As Boolean
-	
-	Private _SDIGITALRJ38_44 As String
-	
-	Private _SDIGITALRJ38_45 As Boolean
-	
-	Private _SDIGITALRJ38_46 As Boolean
-	
-	Private _SDIGITALRJ38_47 As Boolean
-	
-	Private _SDIGITALRJ38_48 As Boolean
-	
-	Private _SDIGITALRJ38_49 As Boolean
-	
-	Private _SDIGITALRJ38_50 As String
-	
-	Private _SDIGITALRJ38_51 As Boolean
-	
-	Private _SDIGITALRJ38_52 As Boolean
-	
-	Private _SDIGITALRJ38_53 As Boolean
-	
-	Private _SDIGITALRJ38_54 As String
-	
-	Private _SDIGITALRJ38_55 As Boolean
-	
-	Private _SDIGITALRJ38_56 As Boolean
-	
-	Private _SDIGITALRJ38_57 As Boolean
-	
-	Private _SDIGITALRJ38_58 As Boolean
-	
-	Private _SDIGITALRJ38_59 As Boolean
-	
-	Private _SDIGITALRJ38_60 As String
-	
-	Private _SDIGITALRJ38_61 As String
-	
-	Private _SDIGITALRJ38_62 As String
-	
-	Private _SDIGITALRJ38_63 As String
-	
-	Private _SDIGITALRJ38_64 As Boolean
-	
-	Private _SDIGITALRJ38_65 As Boolean
-	
-	Private _SDIGITALRJ38_66 As Boolean
-	
-	Private _SDIGITALRJ38_67 As Boolean
-	
-	Private _SDIGITALRJ38_68 As Boolean
-	
-	Private _SDIGITALRJ38_69 As String
-	
-	Private _SDIGITALRJ38_70 As Boolean
-	
-	Private _SDIGITALRJ38_71 As Boolean
-	
-	Private _SDIGITALRJ38_72 As Boolean
-	
-	Private _SDIGITALRJ38_73 As Boolean
-	
-	Private _SDIGITALRJ38_74 As Boolean
-	
-	Private _SDIGITALRJ38_75 As Boolean
-	
-	Private _SDIGITALRJ38_76 As Boolean
-	
-	Private _SDIGITALRJ38_77 As Boolean
-	
-	Private _SDIGITALRJ38_78 As Boolean
-	
-	Private _SDIGITALRJ38_79 As Boolean
-	
-	Private _SDIGITALRJ38_80 As Boolean
-	
-	Private _SDIGITALRJ38_81 As Boolean
-	
-	Private _SDIGITALRJ38_82 As Boolean
-	
-	Private _SDIGITALRJ38_83 As Boolean
-	
-	Private _SDIGITALRJ38_84 As Boolean
-	
-	Private _SDIGITALRJ38_85 As Boolean
-	
-	Private _SDIGITALRJ38_86 As Boolean
-	
-	Private _SDIGITALRJ38_87 As Boolean
-	
-	Private _SDIGITALRJ38_88 As Boolean
-	
-	Private _SDIGITALRJ38_89 As Boolean
-	
-	Private _SDIGITALRJ38_90 As Boolean
-	
-	Private _SDIGITALRJ38_91 As Boolean
-	
-	Private _SDIGITALRJ38_92 As Boolean
-	
-	Private _SDIGITALRJ38_93 As Boolean
-	
-	Private _SDIGITALRJ38_94 As Boolean
-	
-	Private _SDIGITALRJ38_95 As Boolean
-	
-	Private _SDIGITALRJ38_96 As Boolean
-	
-	Private _SDIGITALRJ38_97 As Boolean
-	
-	Private _SDIGITALRJ38_98 As Boolean
-	
-	Private _SDIGITALRJ38_99 As Boolean
-	
-	Private _SDIGITALRJ38_100 As Boolean
-	
-	Private _SDIGITALRJ38_101 As String
-	
-	Private _SDIGITALRJ38_102 As String
-	
-	Private _SDIGITALRJ38_103 As Date
-	
-	Private _SDIGITALRJ38_104 As Boolean
-	
-	Private _SDIGITALRJ38_105 As String
-	
-	Private _SDIGITALRJ38_106 As Boolean
-	
-	Private _SDIGITALRJ38_107 As Boolean
-	
-	Private _SDIGITALRJ38_108 As Boolean
-	
-	Private _SDIGITALRJ38_109 As String
-	
-	Private _SDIGITALRJ38_110 As Boolean
-	
-	Private _SDIGITALRJ38_111 As Boolean
-	
-	Private _SDIGITALRJ38_112 As Boolean
-	
-	Private _SDIGITALRJ38_113 As Boolean
-	
-	Private _SDIGITALRJ38_114 As String
-	
-	Private _SDIGITALRJ38_115 As Boolean
-	
-	Private _SDIGITALRJ38_116 As Boolean
-	
-	Private _SDIGITALRJ38_117 As String
-	
-	Private _SDIGITALRJ38_118 As Boolean
-	
-	Private _SDIGITALRJ38_119 As Boolean
-	
-	Private _SDIGITALRJ38_120 As Boolean
-	
-	Private _SDIGITALRJ38_121 As Boolean
-	
-	Private _SDIGITALRJ38_122 As Boolean
-	
-	Private _SDIGITALRJ38_123 As String
-	
-	Private _SDIGITALRJ38_124 As Boolean
-	
-	Private _SDIGITALRJ38_125 As Boolean
-	
-	Private _SDIGITALRJ38_126 As Boolean
-	
-	Private _SDIGITALRJ38_127 As Boolean
-	
-	Private _SDIGITALRJ38_128 As Boolean
-	
-	Private _SDIGITALRJ38_129 As Boolean
-	
-	Private _SDIGITALRJ38_130 As Boolean
-	
-	Private _SDIGITALRJ38_131 As String
-	
-	Private _SDIGITALRJ38_132 As Boolean
-	
-	Private _SDIGITALRJ38_133 As Boolean
-	
-	Private _SDIGITALRJ38_134 As String
-	
-	Private _SDIGITALRJ38_135 As Boolean
-	
-	Private _SDIGITALRJ38_136 As Boolean
-	
-	Private _SDIGITALRJ38_137 As Boolean
-	
-	Private _SDIGITALRJ38_138 As Boolean
-	
-	Private _SDIGITALRJ38_139 As Boolean
-	
-	Private _SDIGITALRJ38_140 As Boolean
-	
-	Private _SDIGITALRJ38_141 As Boolean
-	
-	Private _SDIGITALRJ38_142 As Boolean
-	
-	Private _SDIGITALRJ38_143 As Boolean
-	
-	Private _SDIGITALRJ38_144 As String
-	
-	Private _SDIGITALRJ38_145 As Boolean
-	
-	Private _SDIGITALRJ38_146 As Boolean
-	
-	Private _SDIGITALRJ38_147 As Boolean
-	
-	Private _SDIGITALRJ38_148 As Boolean
-	
-	Private _SDIGITALRJ38_149 As Boolean
-	
-	Private _SDIGITALRJ38_150 As String
-	
-	Private _SDIGITALRJ38_151 As Boolean
-	
-	Private _SDIGITALRJ38_152 As Boolean
-	
-	Private _SDIGITALRJ38_153 As Boolean
-	
-	Private _SDIGITALRJ38_154 As Boolean
-	
-	Private _SDIGITALRJ38_155 As Boolean
-	
-	Private _SDIGITALRJ38_156 As Boolean
-	
-	Private _SDIGITALRJ38_157 As Boolean
-	
-	Private _SDIGITALRJ38_158 As Boolean
-	
-	Private _SDIGITALRJ38_159 As Boolean
-	
-	Private _SDIGITALRJ38_160 As Boolean
-	
-	Private _SDIGITALRJ38_161 As Boolean
-	
-	Private _SDIGITALRJ38_162 As Boolean
-	
-	Private _SDIGITALRJ38_163 As Boolean
-	
-	Private _SDIGITALRJ38_164 As Boolean
-	
-	Private _SDIGITALRJ38_165 As Boolean
-	
-	Private _SDIGITALRJ38_166 As Boolean
-	
-	Private _SDIGITALRJ38_167 As String
-	
-	Private _SDIGITALRJ38_168 As String
-	
-	Private _SDIGITALRJ38_169 As String
-	
-	Private _SDIGITALRJ38_170 As String
-	
-	Private _SDIGITALRJ38_171 As String
-	
-	Private _SDIGITALRJ38_172 As Boolean
-	
-	Private _SDIGITALRJ38_173 As String
-	
-	Private _SDIGITALRJ38_174 As Boolean
-	
-	Private _SDIGITALRJ38_175 As String
-	
-	Private _SDIGITALRJ38_176 As Boolean
-	
-	Private _SDIGITALRJ38_177 As String
-	
-	Private _SDIGITALRJ38_178 As Boolean
-	
-	Private _SDIGITALRJ38_179 As Boolean
-	
-	Private _SDIGITALRJ38_180 As Boolean
-	
-	Private _SDIGITALRJ38_181 As String
-	
-	Private _SDIGITALRJ38_182 As Boolean
-	
-	Private _SDIGITALRJ38_183 As String
-	
-	Private _SDIGITALRJ38_184 As Boolean
-	
-	Private _SDIGITALRJ38_185 As String
-	
-	Private _SDIGITALRJ38_186 As Boolean
-	
-	Private _SDIGITALRJ38_187 As String
-	
-	Private _SDIGITALRJ38_188 As Boolean
-	
-	Private _SDIGITALRJ38_189 As Boolean
-	
-	Private _SDIGITALRJ38_190 As String
-	
-	Private _SDIGITALRJ38_191 As Boolean
-	
-	Private _SDIGITALRJ38_192 As String
-	
-	Private _SDIGITALRJ38_193 As Boolean
-	
-	Private _SDIGITALRJ38_194 As String
-	
-	Private _SDIGITALRJ38_195 As Boolean
-	
-	Private _SDIGITALRJ38_196 As String
-	
-	Private _SDIGITALRJ38_197 As Boolean
-	
-	Private _SDIGITALRJ38_198 As String
-	
-	Private _SDIGITALRJ38_199 As String
-	
-	Private _SDIGITALRJ38_200 As String
-	
-	Private _SDIGITALRJ38_201 As String
-	
-	Private _SDIGITALRJ38_202 As String
-	
-	Private _SDIGITALRJ38_203 As String
-	
-	Private _SDIGITALRJ38_204 As String
-	
-	Private _SDIGITALRJ38_205 As String
-	
-	Private _SDIGITALRJ38_206 As String
-	
-	Private _SDIGITALRJ38_207 As String
-	
-	Private _SDIGITALRJ38_208 As String
-	
-	Private _SDIGITALRJ38_209 As String
-	
-	Private _SDIGITALRJ38_210 As String
-	
-	Private _SDIGITALRJ38_211 As String
-	
-	Private _SDIGITALRJ38_212 As String
-	
-	Private _SDIGITALRJ38_213 As String
-	
-	Private _SDIGITALRJ38_214 As String
-	
-	Private _SDIGITALRJ38_215 As String
-	
-	Private _SDIGITALRJ38_216 As String
-	
-	Private _SDIGITALRJ38_217 As String
-	
-	Private _SDIGITALRJ38_218 As String
-	
-	Private _SDIGITALRJ38_219 As String
-	
-	Private _SDIGITALRJ38_220 As String
-	
-	Private _SDIGITALRJ38_221 As String
-	
-	Private _SDIGITALRJ38_222 As String
-	
-	Private _SDIGITALRJ38_223 As String
-	
-	Private _SDIGITALRJ38_224 As String
-	
-	Private _SDIGITALRJ38_225 As String
-	
-	Private _SDIGITALRJ38_226 As String
-	
-	Private _SDIGITALRJ38_227 As String
-	
-	Private _SDIGITALRJ38_228 As String
-	
-	Private _SDIGITALRJ38_229 As String
-	
-	Private _SDIGITALRJ38_230 As String
-	
-	Private _SDIGITALRJ38_231 As String
-	
-	Private _SDIGITALRJ38_232 As String
-	
-	Private _SDIGITALRJ38_233 As String
-	
-	Private _SDIGITALRJ38_234 As String
-	
-	Private _SDIGITALRJ38_235 As String
-	
-	Private _SDIGITALRJ38_236 As String
-	
-	Private _SDIGITALRJ38_237 As String
-	
-	Private _SDIGITALRJ38_238 As String
-	
-	Private _SDIGITALRJ38_239 As String
-	
-	Private _SDIGITALRJ38_240 As String
-	
-	Private _SDIGITALRJ38_241 As String
-	
-	Private _SDIGITALRJ38_242 As String
-	
-	Private _SDIGITALRJ38_243 As String
-	
-	Private _SDIGITALRJ38_244 As String
-	
-	Private _SDIGITALRJ38_245 As String
-	
-	Private _SDIGITALRJ38_246 As String
-	
-	Private _SDIGITALRJ38_247 As String
-	
-	Private _SDIGITALRJ38_248 As String
-	
-	Private _SDIGITALRJ38_249 As String
-	
-	Private _SDIGITALRJ38_250 As String
-	
-	Private _SDIGITALRJ38_251 As String
-	
-	Private _SDIGITALRJ38_252 As String
-	
-	Private _SDIGITALRJ38_253 As String
-	
-	Private _SDIGITALRJ38_254 As String
-	
-	Private _SDIGITALRJ38_255 As String
-	
-	Private _SDIGITALRJ38_256 As String
-	
-	Private _SDIGITALRJ38_257 As String
-	
-	Private _SDIGITALRJ38_258 As String
-	
-	Private _SDIGITALRJ38_259 As String
-	
-	Private _SDIGITALRJ38_260 As Boolean
-	
-	Private _SDIGITALRJ38_261 As Boolean
-	
-	Private _SDIGITALRJ38_262 As Boolean
-	
-	Private _SDIGITALRJ38_263 As Boolean
-	
-	Private _SDIGITALRJ38_264 As Boolean
-	
-	Private _SDIGITALRJ38_265 As Boolean
-	
-	Private _SDIGITALRJ38_266 As Boolean
-	
-	Private _SDIGITALRJ38_267 As Boolean
-	
-	Private _SDIGITALRJ38_268 As Boolean
-	
-	Private _SDIGITALRJ38_269 As Boolean
-	
-	Private _SDIGITALRJ38_270 As Boolean
-	
-	Private _SDIGITALRJ38_271 As Boolean
-	
-	Private _SDIGITALRJ38_272 As Boolean
-	
-	Private _SDIGITALRJ38_273 As Boolean
-	
-	Private _SDIGITALRJ38_274 As Boolean
-	
-	Private _SDIGITALRJ38_275 As String
-	
-	Private _SDIGITALRJ38_276 As String
-	
-	Private _SDIGITALRJ38_277 As String
-	
-	Private _SDIGITALRJ38_278 As String
-	
-	Private _SDIGITALRJ38_279 As String
-	
-	Private _SDIGITALRJ38_280 As String
-	
-	Private _SDIGITALRJ38_281 As String
-	
-	Private _SDIGITALRJ38_282 As String
-	
-	Private _DOKTER_KODE As String
-	
-	Private _DOKTER_NAMEDISPLAY As String
-	
-	Private _CETAK As Integer
-	
-	Private _KDUSER As String
-	
-	Private _KDUSER_SIGNATURE As String
-	
-	Private _S_DIGITAL_RJ_38_DETILs As EntitySet(Of S_DIGITAL_RJ_38_DETIL)
-	
-	Private _A_IDENTITASPASIEN_LIST As EntityRef(Of A_IDENTITASPASIEN_LIST)
-	
-    #Region "Extensibility Method Definitions"
-    Partial Private Sub OnLoaded()
-    End Sub
-    Partial Private Sub OnValidate(action As System.Data.Linq.ChangeAction)
-    End Sub
-    Partial Private Sub OnCreated()
-    End Sub
-    Partial Private Sub OnKDIDENTITASChanging(value As Integer)
-    End Sub
-    Partial Private Sub OnKDIDENTITASChanged()
-    End Sub
-    Partial Private Sub OnKDKUNJUNGANChanging(value As String)
-    End Sub
-    Partial Private Sub OnKDKUNJUNGANChanged()
-    End Sub
-    Partial Private Sub OnDATECREATEDChanging(value As Date)
-    End Sub
-    Partial Private Sub OnDATECREATEDChanged()
-    End Sub
-    Partial Private Sub OnDATEUPDATEDChanging(value As Date)
-    End Sub
-    Partial Private Sub OnDATEUPDATEDChanged()
-    End Sub
-    Partial Private Sub OnDATEChanging(value As Date)
-    End Sub
-    Partial Private Sub OnDATEChanged()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_1Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_1Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_2Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_2Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_3Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_3Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_4Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_4Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_5Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_5Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_6Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_6Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_7Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_7Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_8Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_8Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_9Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_9Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_10Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_10Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_11Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_11Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_12Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_12Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_13Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_13Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_14Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_14Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_15Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_15Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_16Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_16Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_17Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_17Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_18Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_18Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_19Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_19Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_20Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_20Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_21Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_21Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_22Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_22Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_23Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_23Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_24Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_24Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_25Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_25Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_26Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_26Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_27Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_27Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_28Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_28Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_29Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_29Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_30Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_30Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_31Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_31Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_32Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_32Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_33Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_33Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_34Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_34Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_35Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_35Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_36Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_36Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_37Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_37Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_38Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_38Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_39Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_39Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_40Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_40Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_41Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_41Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_42Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_42Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_43Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_43Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_44Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_44Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_45Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_45Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_46Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_46Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_47Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_47Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_48Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_48Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_49Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_49Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_50Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_50Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_51Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_51Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_52Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_52Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_53Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_53Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_54Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_54Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_55Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_55Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_56Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_56Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_57Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_57Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_58Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_58Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_59Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_59Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_60Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_60Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_61Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_61Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_62Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_62Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_63Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_63Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_64Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_64Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_65Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_65Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_66Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_66Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_67Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_67Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_68Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_68Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_69Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_69Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_70Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_70Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_71Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_71Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_72Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_72Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_73Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_73Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_74Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_74Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_75Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_75Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_76Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_76Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_77Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_77Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_78Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_78Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_79Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_79Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_80Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_80Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_81Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_81Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_82Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_82Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_83Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_83Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_84Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_84Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_85Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_85Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_86Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_86Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_87Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_87Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_88Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_88Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_89Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_89Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_90Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_90Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_91Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_91Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_92Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_92Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_93Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_93Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_94Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_94Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_95Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_95Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_96Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_96Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_97Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_97Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_98Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_98Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_99Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_99Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_100Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_100Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_101Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_101Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_102Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_102Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_103Changing(value As Date)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_103Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_104Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_104Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_105Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_105Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_106Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_106Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_107Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_107Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_108Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_108Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_109Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_109Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_110Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_110Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_111Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_111Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_112Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_112Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_113Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_113Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_114Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_114Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_115Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_115Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_116Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_116Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_117Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_117Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_118Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_118Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_119Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_119Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_120Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_120Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_121Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_121Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_122Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_122Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_123Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_123Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_124Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_124Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_125Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_125Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_126Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_126Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_127Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_127Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_128Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_128Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_129Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_129Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_130Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_130Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_131Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_131Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_132Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_132Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_133Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_133Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_134Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_134Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_135Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_135Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_136Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_136Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_137Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_137Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_138Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_138Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_139Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_139Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_140Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_140Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_141Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_141Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_142Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_142Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_143Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_143Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_144Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_144Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_145Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_145Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_146Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_146Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_147Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_147Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_148Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_148Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_149Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_149Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_150Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_150Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_151Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_151Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_152Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_152Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_153Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_153Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_154Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_154Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_155Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_155Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_156Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_156Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_157Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_157Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_158Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_158Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_159Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_159Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_160Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_160Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_161Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_161Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_162Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_162Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_163Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_163Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_164Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_164Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_165Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_165Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_166Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_166Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_167Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_167Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_168Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_168Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_169Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_169Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_170Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_170Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_171Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_171Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_172Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_172Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_173Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_173Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_174Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_174Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_175Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_175Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_176Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_176Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_177Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_177Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_178Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_178Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_179Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_179Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_180Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_180Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_181Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_181Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_182Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_182Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_183Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_183Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_184Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_184Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_185Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_185Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_186Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_186Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_187Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_187Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_188Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_188Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_189Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_189Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_190Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_190Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_191Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_191Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_192Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_192Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_193Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_193Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_194Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_194Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_195Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_195Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_196Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_196Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_197Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_197Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_198Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_198Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_199Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_199Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_200Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_200Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_201Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_201Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_202Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_202Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_203Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_203Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_204Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_204Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_205Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_205Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_206Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_206Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_207Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_207Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_208Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_208Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_209Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_209Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_210Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_210Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_211Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_211Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_212Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_212Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_213Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_213Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_214Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_214Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_215Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_215Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_216Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_216Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_217Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_217Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_218Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_218Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_219Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_219Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_220Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_220Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_221Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_221Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_222Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_222Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_223Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_223Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_224Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_224Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_225Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_225Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_226Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_226Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_227Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_227Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_228Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_228Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_229Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_229Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_230Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_230Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_231Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_231Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_232Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_232Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_233Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_233Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_234Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_234Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_235Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_235Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_236Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_236Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_237Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_237Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_238Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_238Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_239Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_239Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_240Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_240Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_241Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_241Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_242Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_242Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_243Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_243Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_244Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_244Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_245Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_245Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_246Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_246Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_247Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_247Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_248Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_248Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_249Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_249Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_250Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_250Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_251Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_251Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_252Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_252Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_253Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_253Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_254Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_254Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_255Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_255Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_256Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_256Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_257Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_257Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_258Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_258Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_259Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_259Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_260Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_260Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_261Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_261Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_262Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_262Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_263Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_263Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_264Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_264Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_265Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_265Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_266Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_266Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_267Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_267Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_268Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_268Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_269Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_269Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_270Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_270Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_271Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_271Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_272Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_272Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_273Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_273Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_274Changing(value As Boolean)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_274Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_275Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_275Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_276Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_276Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_277Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_277Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_278Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_278Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_279Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_279Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_280Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_280Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_281Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_281Changed()
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_282Changing(value As String)
-    End Sub
-    Partial Private Sub OnSDIGITALRJ38_282Changed()
-    End Sub
-    Partial Private Sub OnDOKTER_KODEChanging(value As String)
-    End Sub
-    Partial Private Sub OnDOKTER_KODEChanged()
-    End Sub
-    Partial Private Sub OnDOKTER_NAMEDISPLAYChanging(value As String)
-    End Sub
-    Partial Private Sub OnDOKTER_NAMEDISPLAYChanged()
-    End Sub
-    Partial Private Sub OnCETAKChanging(value As Integer)
-    End Sub
-    Partial Private Sub OnCETAKChanged()
-    End Sub
-    Partial Private Sub OnKDUSERChanging(value As String)
-    End Sub
-    Partial Private Sub OnKDUSERChanged()
-    End Sub
-    Partial Private Sub OnKDUSER_SIGNATUREChanging(value As String)
-    End Sub
-    Partial Private Sub OnKDUSER_SIGNATUREChanged()
-    End Sub
-    #End Region
-	
-	Public Sub New()
-		MyBase.New
-		Me._S_DIGITAL_RJ_38_DETILs = New EntitySet(Of S_DIGITAL_RJ_38_DETIL)(AddressOf Me.attach_S_DIGITAL_RJ_38_DETILs, AddressOf Me.detach_S_DIGITAL_RJ_38_DETILs)
-		Me._A_IDENTITASPASIEN_LIST = CType(Nothing, EntityRef(Of A_IDENTITASPASIEN_LIST))
-		OnCreated
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDIDENTITAS", DbType:="Int NOT NULL")>  _
-	Public Property KDIDENTITAS() As Integer
-		Get
-			Return Me._KDIDENTITAS
-		End Get
-		Set
-			If ((Me._KDIDENTITAS = value)  _
-						= false) Then
-				If Me._A_IDENTITASPASIEN_LIST.HasLoadedOrAssignedValue Then
-					Throw New System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException()
-				End If
-				Me.OnKDIDENTITASChanging(value)
-				Me.SendPropertyChanging
-				Me._KDIDENTITAS = value
-				Me.SendPropertyChanged("KDIDENTITAS")
-				Me.OnKDIDENTITASChanged
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDKUNJUNGAN", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false, IsPrimaryKey:=true)>  _
-	Public Property KDKUNJUNGAN() As String
-		Get
-			Return Me._KDKUNJUNGAN
-		End Get
-		Set
-			If (String.Equals(Me._KDKUNJUNGAN, value) = false) Then
-				Me.OnKDKUNJUNGANChanging(value)
-				Me.SendPropertyChanging
-				Me._KDKUNJUNGAN = value
-				Me.SendPropertyChanged("KDKUNJUNGAN")
-				Me.OnKDKUNJUNGANChanged
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DATECREATED", DbType:="SmallDateTime NOT NULL")>  _
-	Public Property DATECREATED() As Date
-		Get
-			Return Me._DATECREATED
-		End Get
-		Set
-			If ((Me._DATECREATED = value)  _
-						= false) Then
-				Me.OnDATECREATEDChanging(value)
-				Me.SendPropertyChanging
-				Me._DATECREATED = value
-				Me.SendPropertyChanged("DATECREATED")
-				Me.OnDATECREATEDChanged
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DATEUPDATED", DbType:="SmallDateTime NOT NULL")>  _
-	Public Property DATEUPDATED() As Date
-		Get
-			Return Me._DATEUPDATED
-		End Get
-		Set
-			If ((Me._DATEUPDATED = value)  _
-						= false) Then
-				Me.OnDATEUPDATEDChanging(value)
-				Me.SendPropertyChanging
-				Me._DATEUPDATED = value
-				Me.SendPropertyChanged("DATEUPDATED")
-				Me.OnDATEUPDATEDChanged
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Name:="DATE", Storage:="_DATE", DbType:="SmallDateTime NOT NULL")>  _
-	Public Property [DATE]() As Date
-		Get
-			Return Me._DATE
-		End Get
-		Set
-			If ((Me._DATE = value)  _
-						= false) Then
-				Me.OnDATEChanging(value)
-				Me.SendPropertyChanging
-				Me._DATE = value
-				Me.SendPropertyChanged("[DATE]")
-				Me.OnDATEChanged
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_1", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_1() As String
-		Get
-			Return Me._SDIGITALRJ38_1
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_1, value) = false) Then
-				Me.OnSDIGITALRJ38_1Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_1 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_1")
-				Me.OnSDIGITALRJ38_1Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_2", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_2() As String
-		Get
-			Return Me._SDIGITALRJ38_2
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_2, value) = false) Then
-				Me.OnSDIGITALRJ38_2Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_2 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_2")
-				Me.OnSDIGITALRJ38_2Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_3", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_3() As String
-		Get
-			Return Me._SDIGITALRJ38_3
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_3, value) = false) Then
-				Me.OnSDIGITALRJ38_3Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_3 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_3")
-				Me.OnSDIGITALRJ38_3Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_4", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_4() As String
-		Get
-			Return Me._SDIGITALRJ38_4
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_4, value) = false) Then
-				Me.OnSDIGITALRJ38_4Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_4 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_4")
-				Me.OnSDIGITALRJ38_4Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_5", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_5() As String
-		Get
-			Return Me._SDIGITALRJ38_5
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_5, value) = false) Then
-				Me.OnSDIGITALRJ38_5Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_5 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_5")
-				Me.OnSDIGITALRJ38_5Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_6", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_6() As String
-		Get
-			Return Me._SDIGITALRJ38_6
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_6, value) = false) Then
-				Me.OnSDIGITALRJ38_6Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_6 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_6")
-				Me.OnSDIGITALRJ38_6Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_7", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_7() As String
-		Get
-			Return Me._SDIGITALRJ38_7
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_7, value) = false) Then
-				Me.OnSDIGITALRJ38_7Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_7 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_7")
-				Me.OnSDIGITALRJ38_7Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_8", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_8() As String
-		Get
-			Return Me._SDIGITALRJ38_8
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_8, value) = false) Then
-				Me.OnSDIGITALRJ38_8Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_8 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_8")
-				Me.OnSDIGITALRJ38_8Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_9", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_9() As String
-		Get
-			Return Me._SDIGITALRJ38_9
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_9, value) = false) Then
-				Me.OnSDIGITALRJ38_9Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_9 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_9")
-				Me.OnSDIGITALRJ38_9Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_10", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_10() As String
-		Get
-			Return Me._SDIGITALRJ38_10
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_10, value) = false) Then
-				Me.OnSDIGITALRJ38_10Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_10 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_10")
-				Me.OnSDIGITALRJ38_10Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_11", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_11() As String
-		Get
-			Return Me._SDIGITALRJ38_11
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_11, value) = false) Then
-				Me.OnSDIGITALRJ38_11Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_11 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_11")
-				Me.OnSDIGITALRJ38_11Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_12", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_12() As String
-		Get
-			Return Me._SDIGITALRJ38_12
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_12, value) = false) Then
-				Me.OnSDIGITALRJ38_12Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_12 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_12")
-				Me.OnSDIGITALRJ38_12Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_13", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_13() As String
-		Get
-			Return Me._SDIGITALRJ38_13
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_13, value) = false) Then
-				Me.OnSDIGITALRJ38_13Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_13 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_13")
-				Me.OnSDIGITALRJ38_13Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_14", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_14() As String
-		Get
-			Return Me._SDIGITALRJ38_14
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_14, value) = false) Then
-				Me.OnSDIGITALRJ38_14Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_14 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_14")
-				Me.OnSDIGITALRJ38_14Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_15", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_15() As String
-		Get
-			Return Me._SDIGITALRJ38_15
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_15, value) = false) Then
-				Me.OnSDIGITALRJ38_15Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_15 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_15")
-				Me.OnSDIGITALRJ38_15Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_16", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_16() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_16
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_16 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_16Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_16 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_16")
-				Me.OnSDIGITALRJ38_16Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_17", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_17() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_17
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_17 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_17Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_17 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_17")
-				Me.OnSDIGITALRJ38_17Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_18", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_18() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_18
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_18 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_18Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_18 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_18")
-				Me.OnSDIGITALRJ38_18Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_19", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_19() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_19
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_19 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_19Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_19 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_19")
-				Me.OnSDIGITALRJ38_19Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_20", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_20() As String
-		Get
-			Return Me._SDIGITALRJ38_20
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_20, value) = false) Then
-				Me.OnSDIGITALRJ38_20Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_20 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_20")
-				Me.OnSDIGITALRJ38_20Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_21", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_21() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_21
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_21 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_21Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_21 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_21")
-				Me.OnSDIGITALRJ38_21Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_22", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_22() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_22
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_22 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_22Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_22 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_22")
-				Me.OnSDIGITALRJ38_22Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_23", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_23() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_23
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_23 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_23Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_23 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_23")
-				Me.OnSDIGITALRJ38_23Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_24", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_24() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_24
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_24 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_24Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_24 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_24")
-				Me.OnSDIGITALRJ38_24Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_25", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_25() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_25
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_25 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_25Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_25 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_25")
-				Me.OnSDIGITALRJ38_25Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_26", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_26() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_26
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_26 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_26Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_26 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_26")
-				Me.OnSDIGITALRJ38_26Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_27", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_27() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_27
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_27 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_27Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_27 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_27")
-				Me.OnSDIGITALRJ38_27Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_28", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_28() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_28
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_28 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_28Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_28 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_28")
-				Me.OnSDIGITALRJ38_28Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_29", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_29() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_29
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_29 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_29Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_29 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_29")
-				Me.OnSDIGITALRJ38_29Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_30", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_30() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_30
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_30 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_30Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_30 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_30")
-				Me.OnSDIGITALRJ38_30Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_31", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_31() As String
-		Get
-			Return Me._SDIGITALRJ38_31
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_31, value) = false) Then
-				Me.OnSDIGITALRJ38_31Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_31 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_31")
-				Me.OnSDIGITALRJ38_31Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_32", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_32() As String
-		Get
-			Return Me._SDIGITALRJ38_32
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_32, value) = false) Then
-				Me.OnSDIGITALRJ38_32Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_32 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_32")
-				Me.OnSDIGITALRJ38_32Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_33", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_33() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_33
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_33 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_33Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_33 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_33")
-				Me.OnSDIGITALRJ38_33Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_34", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_34() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_34
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_34 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_34Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_34 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_34")
-				Me.OnSDIGITALRJ38_34Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_35", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_35() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_35
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_35 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_35Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_35 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_35")
-				Me.OnSDIGITALRJ38_35Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_36", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_36() As String
-		Get
-			Return Me._SDIGITALRJ38_36
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_36, value) = false) Then
-				Me.OnSDIGITALRJ38_36Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_36 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_36")
-				Me.OnSDIGITALRJ38_36Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_37", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_37() As String
-		Get
-			Return Me._SDIGITALRJ38_37
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_37, value) = false) Then
-				Me.OnSDIGITALRJ38_37Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_37 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_37")
-				Me.OnSDIGITALRJ38_37Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_38", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_38() As String
-		Get
-			Return Me._SDIGITALRJ38_38
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_38, value) = false) Then
-				Me.OnSDIGITALRJ38_38Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_38 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_38")
-				Me.OnSDIGITALRJ38_38Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_39", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_39() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_39
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_39 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_39Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_39 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_39")
-				Me.OnSDIGITALRJ38_39Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_40", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_40() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_40
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_40 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_40Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_40 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_40")
-				Me.OnSDIGITALRJ38_40Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_41", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_41() As String
-		Get
-			Return Me._SDIGITALRJ38_41
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_41, value) = false) Then
-				Me.OnSDIGITALRJ38_41Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_41 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_41")
-				Me.OnSDIGITALRJ38_41Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_42", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_42() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_42
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_42 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_42Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_42 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_42")
-				Me.OnSDIGITALRJ38_42Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_43", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_43() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_43
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_43 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_43Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_43 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_43")
-				Me.OnSDIGITALRJ38_43Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_44", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_44() As String
-		Get
-			Return Me._SDIGITALRJ38_44
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_44, value) = false) Then
-				Me.OnSDIGITALRJ38_44Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_44 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_44")
-				Me.OnSDIGITALRJ38_44Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_45", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_45() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_45
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_45 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_45Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_45 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_45")
-				Me.OnSDIGITALRJ38_45Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_46", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_46() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_46
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_46 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_46Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_46 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_46")
-				Me.OnSDIGITALRJ38_46Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_47", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_47() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_47
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_47 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_47Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_47 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_47")
-				Me.OnSDIGITALRJ38_47Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_48", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_48() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_48
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_48 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_48Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_48 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_48")
-				Me.OnSDIGITALRJ38_48Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_49", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_49() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_49
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_49 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_49Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_49 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_49")
-				Me.OnSDIGITALRJ38_49Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_50", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_50() As String
-		Get
-			Return Me._SDIGITALRJ38_50
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_50, value) = false) Then
-				Me.OnSDIGITALRJ38_50Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_50 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_50")
-				Me.OnSDIGITALRJ38_50Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_51", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_51() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_51
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_51 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_51Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_51 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_51")
-				Me.OnSDIGITALRJ38_51Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_52", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_52() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_52
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_52 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_52Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_52 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_52")
-				Me.OnSDIGITALRJ38_52Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_53", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_53() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_53
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_53 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_53Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_53 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_53")
-				Me.OnSDIGITALRJ38_53Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_54", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_54() As String
-		Get
-			Return Me._SDIGITALRJ38_54
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_54, value) = false) Then
-				Me.OnSDIGITALRJ38_54Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_54 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_54")
-				Me.OnSDIGITALRJ38_54Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_55", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_55() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_55
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_55 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_55Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_55 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_55")
-				Me.OnSDIGITALRJ38_55Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_56", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_56() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_56
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_56 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_56Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_56 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_56")
-				Me.OnSDIGITALRJ38_56Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_57", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_57() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_57
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_57 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_57Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_57 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_57")
-				Me.OnSDIGITALRJ38_57Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_58", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_58() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_58
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_58 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_58Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_58 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_58")
-				Me.OnSDIGITALRJ38_58Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_59", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_59() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_59
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_59 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_59Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_59 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_59")
-				Me.OnSDIGITALRJ38_59Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_60", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_60() As String
-		Get
-			Return Me._SDIGITALRJ38_60
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_60, value) = false) Then
-				Me.OnSDIGITALRJ38_60Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_60 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_60")
-				Me.OnSDIGITALRJ38_60Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_61", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_61() As String
-		Get
-			Return Me._SDIGITALRJ38_61
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_61, value) = false) Then
-				Me.OnSDIGITALRJ38_61Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_61 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_61")
-				Me.OnSDIGITALRJ38_61Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_62", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_62() As String
-		Get
-			Return Me._SDIGITALRJ38_62
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_62, value) = false) Then
-				Me.OnSDIGITALRJ38_62Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_62 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_62")
-				Me.OnSDIGITALRJ38_62Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_63", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_63() As String
-		Get
-			Return Me._SDIGITALRJ38_63
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_63, value) = false) Then
-				Me.OnSDIGITALRJ38_63Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_63 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_63")
-				Me.OnSDIGITALRJ38_63Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_64", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_64() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_64
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_64 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_64Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_64 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_64")
-				Me.OnSDIGITALRJ38_64Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_65", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_65() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_65
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_65 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_65Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_65 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_65")
-				Me.OnSDIGITALRJ38_65Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_66", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_66() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_66
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_66 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_66Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_66 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_66")
-				Me.OnSDIGITALRJ38_66Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_67", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_67() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_67
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_67 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_67Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_67 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_67")
-				Me.OnSDIGITALRJ38_67Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_68", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_68() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_68
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_68 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_68Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_68 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_68")
-				Me.OnSDIGITALRJ38_68Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_69", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_69() As String
-		Get
-			Return Me._SDIGITALRJ38_69
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_69, value) = false) Then
-				Me.OnSDIGITALRJ38_69Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_69 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_69")
-				Me.OnSDIGITALRJ38_69Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_70", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_70() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_70
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_70 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_70Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_70 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_70")
-				Me.OnSDIGITALRJ38_70Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_71", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_71() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_71
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_71 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_71Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_71 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_71")
-				Me.OnSDIGITALRJ38_71Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_72", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_72() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_72
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_72 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_72Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_72 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_72")
-				Me.OnSDIGITALRJ38_72Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_73", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_73() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_73
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_73 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_73Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_73 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_73")
-				Me.OnSDIGITALRJ38_73Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_74", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_74() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_74
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_74 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_74Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_74 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_74")
-				Me.OnSDIGITALRJ38_74Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_75", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_75() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_75
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_75 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_75Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_75 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_75")
-				Me.OnSDIGITALRJ38_75Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_76", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_76() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_76
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_76 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_76Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_76 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_76")
-				Me.OnSDIGITALRJ38_76Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_77", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_77() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_77
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_77 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_77Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_77 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_77")
-				Me.OnSDIGITALRJ38_77Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_78", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_78() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_78
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_78 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_78Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_78 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_78")
-				Me.OnSDIGITALRJ38_78Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_79", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_79() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_79
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_79 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_79Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_79 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_79")
-				Me.OnSDIGITALRJ38_79Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_80", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_80() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_80
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_80 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_80Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_80 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_80")
-				Me.OnSDIGITALRJ38_80Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_81", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_81() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_81
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_81 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_81Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_81 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_81")
-				Me.OnSDIGITALRJ38_81Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_82", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_82() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_82
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_82 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_82Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_82 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_82")
-				Me.OnSDIGITALRJ38_82Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_83", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_83() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_83
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_83 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_83Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_83 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_83")
-				Me.OnSDIGITALRJ38_83Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_84", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_84() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_84
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_84 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_84Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_84 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_84")
-				Me.OnSDIGITALRJ38_84Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_85", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_85() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_85
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_85 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_85Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_85 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_85")
-				Me.OnSDIGITALRJ38_85Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_86", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_86() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_86
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_86 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_86Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_86 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_86")
-				Me.OnSDIGITALRJ38_86Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_87", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_87() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_87
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_87 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_87Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_87 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_87")
-				Me.OnSDIGITALRJ38_87Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_88", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_88() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_88
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_88 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_88Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_88 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_88")
-				Me.OnSDIGITALRJ38_88Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_89", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_89() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_89
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_89 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_89Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_89 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_89")
-				Me.OnSDIGITALRJ38_89Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_90", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_90() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_90
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_90 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_90Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_90 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_90")
-				Me.OnSDIGITALRJ38_90Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_91", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_91() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_91
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_91 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_91Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_91 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_91")
-				Me.OnSDIGITALRJ38_91Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_92", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_92() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_92
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_92 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_92Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_92 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_92")
-				Me.OnSDIGITALRJ38_92Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_93", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_93() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_93
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_93 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_93Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_93 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_93")
-				Me.OnSDIGITALRJ38_93Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_94", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_94() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_94
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_94 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_94Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_94 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_94")
-				Me.OnSDIGITALRJ38_94Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_95", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_95() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_95
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_95 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_95Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_95 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_95")
-				Me.OnSDIGITALRJ38_95Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_96", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_96() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_96
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_96 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_96Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_96 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_96")
-				Me.OnSDIGITALRJ38_96Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_97", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_97() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_97
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_97 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_97Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_97 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_97")
-				Me.OnSDIGITALRJ38_97Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_98", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_98() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_98
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_98 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_98Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_98 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_98")
-				Me.OnSDIGITALRJ38_98Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_99", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_99() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_99
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_99 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_99Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_99 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_99")
-				Me.OnSDIGITALRJ38_99Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_100", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_100() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_100
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_100 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_100Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_100 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_100")
-				Me.OnSDIGITALRJ38_100Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_101", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_101() As String
-		Get
-			Return Me._SDIGITALRJ38_101
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_101, value) = false) Then
-				Me.OnSDIGITALRJ38_101Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_101 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_101")
-				Me.OnSDIGITALRJ38_101Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_102", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_102() As String
-		Get
-			Return Me._SDIGITALRJ38_102
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_102, value) = false) Then
-				Me.OnSDIGITALRJ38_102Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_102 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_102")
-				Me.OnSDIGITALRJ38_102Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_103", DbType:="SmallDateTime NOT NULL")>  _
-	Public Property SDIGITALRJ38_103() As Date
-		Get
-			Return Me._SDIGITALRJ38_103
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_103 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_103Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_103 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_103")
-				Me.OnSDIGITALRJ38_103Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_104", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_104() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_104
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_104 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_104Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_104 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_104")
-				Me.OnSDIGITALRJ38_104Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_105", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_105() As String
-		Get
-			Return Me._SDIGITALRJ38_105
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_105, value) = false) Then
-				Me.OnSDIGITALRJ38_105Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_105 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_105")
-				Me.OnSDIGITALRJ38_105Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_106", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_106() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_106
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_106 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_106Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_106 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_106")
-				Me.OnSDIGITALRJ38_106Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_107", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_107() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_107
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_107 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_107Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_107 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_107")
-				Me.OnSDIGITALRJ38_107Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_108", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_108() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_108
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_108 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_108Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_108 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_108")
-				Me.OnSDIGITALRJ38_108Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_109", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_109() As String
-		Get
-			Return Me._SDIGITALRJ38_109
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_109, value) = false) Then
-				Me.OnSDIGITALRJ38_109Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_109 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_109")
-				Me.OnSDIGITALRJ38_109Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_110", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_110() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_110
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_110 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_110Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_110 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_110")
-				Me.OnSDIGITALRJ38_110Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_111", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_111() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_111
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_111 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_111Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_111 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_111")
-				Me.OnSDIGITALRJ38_111Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_112", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_112() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_112
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_112 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_112Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_112 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_112")
-				Me.OnSDIGITALRJ38_112Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_113", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_113() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_113
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_113 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_113Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_113 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_113")
-				Me.OnSDIGITALRJ38_113Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_114", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_114() As String
-		Get
-			Return Me._SDIGITALRJ38_114
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_114, value) = false) Then
-				Me.OnSDIGITALRJ38_114Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_114 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_114")
-				Me.OnSDIGITALRJ38_114Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_115", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_115() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_115
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_115 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_115Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_115 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_115")
-				Me.OnSDIGITALRJ38_115Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_116", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_116() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_116
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_116 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_116Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_116 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_116")
-				Me.OnSDIGITALRJ38_116Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_117", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_117() As String
-		Get
-			Return Me._SDIGITALRJ38_117
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_117, value) = false) Then
-				Me.OnSDIGITALRJ38_117Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_117 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_117")
-				Me.OnSDIGITALRJ38_117Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_118", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_118() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_118
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_118 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_118Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_118 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_118")
-				Me.OnSDIGITALRJ38_118Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_119", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_119() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_119
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_119 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_119Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_119 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_119")
-				Me.OnSDIGITALRJ38_119Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_120", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_120() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_120
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_120 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_120Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_120 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_120")
-				Me.OnSDIGITALRJ38_120Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_121", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_121() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_121
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_121 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_121Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_121 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_121")
-				Me.OnSDIGITALRJ38_121Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_122", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_122() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_122
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_122 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_122Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_122 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_122")
-				Me.OnSDIGITALRJ38_122Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_123", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_123() As String
-		Get
-			Return Me._SDIGITALRJ38_123
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_123, value) = false) Then
-				Me.OnSDIGITALRJ38_123Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_123 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_123")
-				Me.OnSDIGITALRJ38_123Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_124", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_124() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_124
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_124 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_124Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_124 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_124")
-				Me.OnSDIGITALRJ38_124Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_125", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_125() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_125
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_125 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_125Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_125 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_125")
-				Me.OnSDIGITALRJ38_125Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_126", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_126() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_126
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_126 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_126Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_126 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_126")
-				Me.OnSDIGITALRJ38_126Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_127", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_127() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_127
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_127 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_127Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_127 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_127")
-				Me.OnSDIGITALRJ38_127Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_128", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_128() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_128
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_128 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_128Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_128 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_128")
-				Me.OnSDIGITALRJ38_128Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_129", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_129() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_129
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_129 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_129Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_129 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_129")
-				Me.OnSDIGITALRJ38_129Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_130", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_130() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_130
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_130 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_130Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_130 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_130")
-				Me.OnSDIGITALRJ38_130Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_131", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_131() As String
-		Get
-			Return Me._SDIGITALRJ38_131
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_131, value) = false) Then
-				Me.OnSDIGITALRJ38_131Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_131 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_131")
-				Me.OnSDIGITALRJ38_131Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_132", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_132() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_132
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_132 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_132Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_132 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_132")
-				Me.OnSDIGITALRJ38_132Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_133", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_133() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_133
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_133 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_133Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_133 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_133")
-				Me.OnSDIGITALRJ38_133Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_134", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_134() As String
-		Get
-			Return Me._SDIGITALRJ38_134
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_134, value) = false) Then
-				Me.OnSDIGITALRJ38_134Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_134 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_134")
-				Me.OnSDIGITALRJ38_134Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_135", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_135() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_135
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_135 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_135Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_135 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_135")
-				Me.OnSDIGITALRJ38_135Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_136", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_136() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_136
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_136 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_136Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_136 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_136")
-				Me.OnSDIGITALRJ38_136Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_137", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_137() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_137
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_137 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_137Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_137 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_137")
-				Me.OnSDIGITALRJ38_137Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_138", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_138() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_138
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_138 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_138Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_138 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_138")
-				Me.OnSDIGITALRJ38_138Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_139", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_139() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_139
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_139 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_139Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_139 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_139")
-				Me.OnSDIGITALRJ38_139Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_140", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_140() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_140
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_140 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_140Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_140 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_140")
-				Me.OnSDIGITALRJ38_140Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_141", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_141() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_141
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_141 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_141Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_141 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_141")
-				Me.OnSDIGITALRJ38_141Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_142", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_142() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_142
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_142 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_142Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_142 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_142")
-				Me.OnSDIGITALRJ38_142Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_143", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_143() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_143
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_143 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_143Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_143 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_143")
-				Me.OnSDIGITALRJ38_143Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_144", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_144() As String
-		Get
-			Return Me._SDIGITALRJ38_144
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_144, value) = false) Then
-				Me.OnSDIGITALRJ38_144Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_144 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_144")
-				Me.OnSDIGITALRJ38_144Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_145", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_145() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_145
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_145 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_145Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_145 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_145")
-				Me.OnSDIGITALRJ38_145Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_146", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_146() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_146
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_146 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_146Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_146 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_146")
-				Me.OnSDIGITALRJ38_146Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_147", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_147() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_147
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_147 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_147Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_147 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_147")
-				Me.OnSDIGITALRJ38_147Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_148", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_148() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_148
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_148 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_148Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_148 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_148")
-				Me.OnSDIGITALRJ38_148Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_149", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_149() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_149
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_149 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_149Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_149 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_149")
-				Me.OnSDIGITALRJ38_149Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_150", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_150() As String
-		Get
-			Return Me._SDIGITALRJ38_150
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_150, value) = false) Then
-				Me.OnSDIGITALRJ38_150Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_150 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_150")
-				Me.OnSDIGITALRJ38_150Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_151", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_151() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_151
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_151 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_151Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_151 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_151")
-				Me.OnSDIGITALRJ38_151Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_152", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_152() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_152
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_152 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_152Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_152 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_152")
-				Me.OnSDIGITALRJ38_152Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_153", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_153() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_153
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_153 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_153Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_153 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_153")
-				Me.OnSDIGITALRJ38_153Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_154", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_154() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_154
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_154 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_154Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_154 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_154")
-				Me.OnSDIGITALRJ38_154Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_155", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_155() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_155
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_155 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_155Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_155 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_155")
-				Me.OnSDIGITALRJ38_155Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_156", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_156() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_156
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_156 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_156Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_156 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_156")
-				Me.OnSDIGITALRJ38_156Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_157", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_157() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_157
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_157 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_157Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_157 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_157")
-				Me.OnSDIGITALRJ38_157Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_158", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_158() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_158
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_158 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_158Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_158 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_158")
-				Me.OnSDIGITALRJ38_158Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_159", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_159() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_159
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_159 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_159Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_159 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_159")
-				Me.OnSDIGITALRJ38_159Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_160", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_160() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_160
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_160 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_160Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_160 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_160")
-				Me.OnSDIGITALRJ38_160Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_161", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_161() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_161
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_161 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_161Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_161 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_161")
-				Me.OnSDIGITALRJ38_161Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_162", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_162() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_162
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_162 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_162Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_162 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_162")
-				Me.OnSDIGITALRJ38_162Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_163", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_163() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_163
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_163 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_163Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_163 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_163")
-				Me.OnSDIGITALRJ38_163Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_164", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_164() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_164
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_164 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_164Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_164 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_164")
-				Me.OnSDIGITALRJ38_164Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_165", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_165() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_165
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_165 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_165Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_165 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_165")
-				Me.OnSDIGITALRJ38_165Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_166", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_166() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_166
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_166 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_166Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_166 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_166")
-				Me.OnSDIGITALRJ38_166Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_167", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_167() As String
-		Get
-			Return Me._SDIGITALRJ38_167
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_167, value) = false) Then
-				Me.OnSDIGITALRJ38_167Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_167 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_167")
-				Me.OnSDIGITALRJ38_167Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_168", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_168() As String
-		Get
-			Return Me._SDIGITALRJ38_168
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_168, value) = false) Then
-				Me.OnSDIGITALRJ38_168Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_168 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_168")
-				Me.OnSDIGITALRJ38_168Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_169", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_169() As String
-		Get
-			Return Me._SDIGITALRJ38_169
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_169, value) = false) Then
-				Me.OnSDIGITALRJ38_169Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_169 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_169")
-				Me.OnSDIGITALRJ38_169Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_170", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_170() As String
-		Get
-			Return Me._SDIGITALRJ38_170
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_170, value) = false) Then
-				Me.OnSDIGITALRJ38_170Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_170 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_170")
-				Me.OnSDIGITALRJ38_170Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_171", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_171() As String
-		Get
-			Return Me._SDIGITALRJ38_171
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_171, value) = false) Then
-				Me.OnSDIGITALRJ38_171Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_171 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_171")
-				Me.OnSDIGITALRJ38_171Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_172", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_172() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_172
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_172 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_172Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_172 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_172")
-				Me.OnSDIGITALRJ38_172Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_173", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_173() As String
-		Get
-			Return Me._SDIGITALRJ38_173
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_173, value) = false) Then
-				Me.OnSDIGITALRJ38_173Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_173 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_173")
-				Me.OnSDIGITALRJ38_173Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_174", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_174() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_174
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_174 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_174Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_174 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_174")
-				Me.OnSDIGITALRJ38_174Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_175", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_175() As String
-		Get
-			Return Me._SDIGITALRJ38_175
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_175, value) = false) Then
-				Me.OnSDIGITALRJ38_175Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_175 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_175")
-				Me.OnSDIGITALRJ38_175Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_176", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_176() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_176
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_176 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_176Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_176 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_176")
-				Me.OnSDIGITALRJ38_176Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_177", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_177() As String
-		Get
-			Return Me._SDIGITALRJ38_177
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_177, value) = false) Then
-				Me.OnSDIGITALRJ38_177Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_177 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_177")
-				Me.OnSDIGITALRJ38_177Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_178", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_178() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_178
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_178 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_178Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_178 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_178")
-				Me.OnSDIGITALRJ38_178Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_179", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_179() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_179
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_179 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_179Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_179 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_179")
-				Me.OnSDIGITALRJ38_179Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_180", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_180() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_180
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_180 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_180Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_180 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_180")
-				Me.OnSDIGITALRJ38_180Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_181", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_181() As String
-		Get
-			Return Me._SDIGITALRJ38_181
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_181, value) = false) Then
-				Me.OnSDIGITALRJ38_181Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_181 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_181")
-				Me.OnSDIGITALRJ38_181Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_182", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_182() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_182
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_182 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_182Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_182 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_182")
-				Me.OnSDIGITALRJ38_182Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_183", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_183() As String
-		Get
-			Return Me._SDIGITALRJ38_183
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_183, value) = false) Then
-				Me.OnSDIGITALRJ38_183Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_183 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_183")
-				Me.OnSDIGITALRJ38_183Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_184", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_184() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_184
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_184 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_184Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_184 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_184")
-				Me.OnSDIGITALRJ38_184Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_185", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_185() As String
-		Get
-			Return Me._SDIGITALRJ38_185
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_185, value) = false) Then
-				Me.OnSDIGITALRJ38_185Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_185 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_185")
-				Me.OnSDIGITALRJ38_185Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_186", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_186() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_186
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_186 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_186Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_186 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_186")
-				Me.OnSDIGITALRJ38_186Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_187", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_187() As String
-		Get
-			Return Me._SDIGITALRJ38_187
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_187, value) = false) Then
-				Me.OnSDIGITALRJ38_187Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_187 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_187")
-				Me.OnSDIGITALRJ38_187Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_188", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_188() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_188
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_188 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_188Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_188 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_188")
-				Me.OnSDIGITALRJ38_188Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_189", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_189() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_189
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_189 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_189Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_189 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_189")
-				Me.OnSDIGITALRJ38_189Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_190", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_190() As String
-		Get
-			Return Me._SDIGITALRJ38_190
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_190, value) = false) Then
-				Me.OnSDIGITALRJ38_190Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_190 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_190")
-				Me.OnSDIGITALRJ38_190Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_191", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_191() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_191
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_191 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_191Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_191 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_191")
-				Me.OnSDIGITALRJ38_191Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_192", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_192() As String
-		Get
-			Return Me._SDIGITALRJ38_192
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_192, value) = false) Then
-				Me.OnSDIGITALRJ38_192Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_192 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_192")
-				Me.OnSDIGITALRJ38_192Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_193", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_193() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_193
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_193 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_193Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_193 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_193")
-				Me.OnSDIGITALRJ38_193Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_194", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_194() As String
-		Get
-			Return Me._SDIGITALRJ38_194
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_194, value) = false) Then
-				Me.OnSDIGITALRJ38_194Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_194 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_194")
-				Me.OnSDIGITALRJ38_194Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_195", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_195() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_195
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_195 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_195Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_195 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_195")
-				Me.OnSDIGITALRJ38_195Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_196", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_196() As String
-		Get
-			Return Me._SDIGITALRJ38_196
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_196, value) = false) Then
-				Me.OnSDIGITALRJ38_196Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_196 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_196")
-				Me.OnSDIGITALRJ38_196Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_197", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_197() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_197
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_197 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_197Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_197 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_197")
-				Me.OnSDIGITALRJ38_197Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_198", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_198() As String
-		Get
-			Return Me._SDIGITALRJ38_198
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_198, value) = false) Then
-				Me.OnSDIGITALRJ38_198Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_198 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_198")
-				Me.OnSDIGITALRJ38_198Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_199", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_199() As String
-		Get
-			Return Me._SDIGITALRJ38_199
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_199, value) = false) Then
-				Me.OnSDIGITALRJ38_199Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_199 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_199")
-				Me.OnSDIGITALRJ38_199Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_200", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_200() As String
-		Get
-			Return Me._SDIGITALRJ38_200
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_200, value) = false) Then
-				Me.OnSDIGITALRJ38_200Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_200 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_200")
-				Me.OnSDIGITALRJ38_200Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_201", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_201() As String
-		Get
-			Return Me._SDIGITALRJ38_201
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_201, value) = false) Then
-				Me.OnSDIGITALRJ38_201Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_201 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_201")
-				Me.OnSDIGITALRJ38_201Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_202", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_202() As String
-		Get
-			Return Me._SDIGITALRJ38_202
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_202, value) = false) Then
-				Me.OnSDIGITALRJ38_202Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_202 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_202")
-				Me.OnSDIGITALRJ38_202Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_203", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_203() As String
-		Get
-			Return Me._SDIGITALRJ38_203
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_203, value) = false) Then
-				Me.OnSDIGITALRJ38_203Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_203 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_203")
-				Me.OnSDIGITALRJ38_203Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_204", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_204() As String
-		Get
-			Return Me._SDIGITALRJ38_204
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_204, value) = false) Then
-				Me.OnSDIGITALRJ38_204Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_204 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_204")
-				Me.OnSDIGITALRJ38_204Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_205", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_205() As String
-		Get
-			Return Me._SDIGITALRJ38_205
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_205, value) = false) Then
-				Me.OnSDIGITALRJ38_205Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_205 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_205")
-				Me.OnSDIGITALRJ38_205Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_206", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_206() As String
-		Get
-			Return Me._SDIGITALRJ38_206
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_206, value) = false) Then
-				Me.OnSDIGITALRJ38_206Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_206 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_206")
-				Me.OnSDIGITALRJ38_206Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_207", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_207() As String
-		Get
-			Return Me._SDIGITALRJ38_207
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_207, value) = false) Then
-				Me.OnSDIGITALRJ38_207Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_207 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_207")
-				Me.OnSDIGITALRJ38_207Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_208", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_208() As String
-		Get
-			Return Me._SDIGITALRJ38_208
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_208, value) = false) Then
-				Me.OnSDIGITALRJ38_208Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_208 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_208")
-				Me.OnSDIGITALRJ38_208Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_209", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_209() As String
-		Get
-			Return Me._SDIGITALRJ38_209
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_209, value) = false) Then
-				Me.OnSDIGITALRJ38_209Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_209 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_209")
-				Me.OnSDIGITALRJ38_209Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_210", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_210() As String
-		Get
-			Return Me._SDIGITALRJ38_210
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_210, value) = false) Then
-				Me.OnSDIGITALRJ38_210Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_210 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_210")
-				Me.OnSDIGITALRJ38_210Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_211", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_211() As String
-		Get
-			Return Me._SDIGITALRJ38_211
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_211, value) = false) Then
-				Me.OnSDIGITALRJ38_211Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_211 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_211")
-				Me.OnSDIGITALRJ38_211Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_212", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_212() As String
-		Get
-			Return Me._SDIGITALRJ38_212
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_212, value) = false) Then
-				Me.OnSDIGITALRJ38_212Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_212 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_212")
-				Me.OnSDIGITALRJ38_212Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_213", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_213() As String
-		Get
-			Return Me._SDIGITALRJ38_213
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_213, value) = false) Then
-				Me.OnSDIGITALRJ38_213Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_213 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_213")
-				Me.OnSDIGITALRJ38_213Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_214", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_214() As String
-		Get
-			Return Me._SDIGITALRJ38_214
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_214, value) = false) Then
-				Me.OnSDIGITALRJ38_214Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_214 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_214")
-				Me.OnSDIGITALRJ38_214Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_215", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_215() As String
-		Get
-			Return Me._SDIGITALRJ38_215
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_215, value) = false) Then
-				Me.OnSDIGITALRJ38_215Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_215 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_215")
-				Me.OnSDIGITALRJ38_215Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_216", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_216() As String
-		Get
-			Return Me._SDIGITALRJ38_216
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_216, value) = false) Then
-				Me.OnSDIGITALRJ38_216Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_216 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_216")
-				Me.OnSDIGITALRJ38_216Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_217", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_217() As String
-		Get
-			Return Me._SDIGITALRJ38_217
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_217, value) = false) Then
-				Me.OnSDIGITALRJ38_217Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_217 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_217")
-				Me.OnSDIGITALRJ38_217Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_218", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_218() As String
-		Get
-			Return Me._SDIGITALRJ38_218
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_218, value) = false) Then
-				Me.OnSDIGITALRJ38_218Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_218 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_218")
-				Me.OnSDIGITALRJ38_218Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_219", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_219() As String
-		Get
-			Return Me._SDIGITALRJ38_219
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_219, value) = false) Then
-				Me.OnSDIGITALRJ38_219Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_219 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_219")
-				Me.OnSDIGITALRJ38_219Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_220", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_220() As String
-		Get
-			Return Me._SDIGITALRJ38_220
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_220, value) = false) Then
-				Me.OnSDIGITALRJ38_220Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_220 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_220")
-				Me.OnSDIGITALRJ38_220Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_221", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_221() As String
-		Get
-			Return Me._SDIGITALRJ38_221
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_221, value) = false) Then
-				Me.OnSDIGITALRJ38_221Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_221 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_221")
-				Me.OnSDIGITALRJ38_221Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_222", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_222() As String
-		Get
-			Return Me._SDIGITALRJ38_222
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_222, value) = false) Then
-				Me.OnSDIGITALRJ38_222Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_222 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_222")
-				Me.OnSDIGITALRJ38_222Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_223", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_223() As String
-		Get
-			Return Me._SDIGITALRJ38_223
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_223, value) = false) Then
-				Me.OnSDIGITALRJ38_223Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_223 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_223")
-				Me.OnSDIGITALRJ38_223Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_224", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_224() As String
-		Get
-			Return Me._SDIGITALRJ38_224
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_224, value) = false) Then
-				Me.OnSDIGITALRJ38_224Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_224 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_224")
-				Me.OnSDIGITALRJ38_224Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_225", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_225() As String
-		Get
-			Return Me._SDIGITALRJ38_225
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_225, value) = false) Then
-				Me.OnSDIGITALRJ38_225Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_225 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_225")
-				Me.OnSDIGITALRJ38_225Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_226", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_226() As String
-		Get
-			Return Me._SDIGITALRJ38_226
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_226, value) = false) Then
-				Me.OnSDIGITALRJ38_226Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_226 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_226")
-				Me.OnSDIGITALRJ38_226Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_227", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_227() As String
-		Get
-			Return Me._SDIGITALRJ38_227
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_227, value) = false) Then
-				Me.OnSDIGITALRJ38_227Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_227 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_227")
-				Me.OnSDIGITALRJ38_227Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_228", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_228() As String
-		Get
-			Return Me._SDIGITALRJ38_228
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_228, value) = false) Then
-				Me.OnSDIGITALRJ38_228Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_228 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_228")
-				Me.OnSDIGITALRJ38_228Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_229", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_229() As String
-		Get
-			Return Me._SDIGITALRJ38_229
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_229, value) = false) Then
-				Me.OnSDIGITALRJ38_229Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_229 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_229")
-				Me.OnSDIGITALRJ38_229Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_230", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_230() As String
-		Get
-			Return Me._SDIGITALRJ38_230
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_230, value) = false) Then
-				Me.OnSDIGITALRJ38_230Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_230 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_230")
-				Me.OnSDIGITALRJ38_230Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_231", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_231() As String
-		Get
-			Return Me._SDIGITALRJ38_231
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_231, value) = false) Then
-				Me.OnSDIGITALRJ38_231Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_231 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_231")
-				Me.OnSDIGITALRJ38_231Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_232", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_232() As String
-		Get
-			Return Me._SDIGITALRJ38_232
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_232, value) = false) Then
-				Me.OnSDIGITALRJ38_232Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_232 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_232")
-				Me.OnSDIGITALRJ38_232Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_233", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_233() As String
-		Get
-			Return Me._SDIGITALRJ38_233
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_233, value) = false) Then
-				Me.OnSDIGITALRJ38_233Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_233 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_233")
-				Me.OnSDIGITALRJ38_233Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_234", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_234() As String
-		Get
-			Return Me._SDIGITALRJ38_234
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_234, value) = false) Then
-				Me.OnSDIGITALRJ38_234Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_234 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_234")
-				Me.OnSDIGITALRJ38_234Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_235", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_235() As String
-		Get
-			Return Me._SDIGITALRJ38_235
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_235, value) = false) Then
-				Me.OnSDIGITALRJ38_235Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_235 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_235")
-				Me.OnSDIGITALRJ38_235Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_236", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_236() As String
-		Get
-			Return Me._SDIGITALRJ38_236
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_236, value) = false) Then
-				Me.OnSDIGITALRJ38_236Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_236 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_236")
-				Me.OnSDIGITALRJ38_236Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_237", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_237() As String
-		Get
-			Return Me._SDIGITALRJ38_237
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_237, value) = false) Then
-				Me.OnSDIGITALRJ38_237Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_237 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_237")
-				Me.OnSDIGITALRJ38_237Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_238", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_238() As String
-		Get
-			Return Me._SDIGITALRJ38_238
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_238, value) = false) Then
-				Me.OnSDIGITALRJ38_238Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_238 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_238")
-				Me.OnSDIGITALRJ38_238Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_239", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_239() As String
-		Get
-			Return Me._SDIGITALRJ38_239
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_239, value) = false) Then
-				Me.OnSDIGITALRJ38_239Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_239 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_239")
-				Me.OnSDIGITALRJ38_239Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_240", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_240() As String
-		Get
-			Return Me._SDIGITALRJ38_240
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_240, value) = false) Then
-				Me.OnSDIGITALRJ38_240Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_240 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_240")
-				Me.OnSDIGITALRJ38_240Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_241", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_241() As String
-		Get
-			Return Me._SDIGITALRJ38_241
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_241, value) = false) Then
-				Me.OnSDIGITALRJ38_241Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_241 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_241")
-				Me.OnSDIGITALRJ38_241Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_242", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_242() As String
-		Get
-			Return Me._SDIGITALRJ38_242
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_242, value) = false) Then
-				Me.OnSDIGITALRJ38_242Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_242 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_242")
-				Me.OnSDIGITALRJ38_242Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_243", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_243() As String
-		Get
-			Return Me._SDIGITALRJ38_243
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_243, value) = false) Then
-				Me.OnSDIGITALRJ38_243Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_243 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_243")
-				Me.OnSDIGITALRJ38_243Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_244", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_244() As String
-		Get
-			Return Me._SDIGITALRJ38_244
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_244, value) = false) Then
-				Me.OnSDIGITALRJ38_244Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_244 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_244")
-				Me.OnSDIGITALRJ38_244Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_245", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_245() As String
-		Get
-			Return Me._SDIGITALRJ38_245
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_245, value) = false) Then
-				Me.OnSDIGITALRJ38_245Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_245 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_245")
-				Me.OnSDIGITALRJ38_245Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_246", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_246() As String
-		Get
-			Return Me._SDIGITALRJ38_246
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_246, value) = false) Then
-				Me.OnSDIGITALRJ38_246Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_246 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_246")
-				Me.OnSDIGITALRJ38_246Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_247", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_247() As String
-		Get
-			Return Me._SDIGITALRJ38_247
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_247, value) = false) Then
-				Me.OnSDIGITALRJ38_247Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_247 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_247")
-				Me.OnSDIGITALRJ38_247Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_248", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_248() As String
-		Get
-			Return Me._SDIGITALRJ38_248
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_248, value) = false) Then
-				Me.OnSDIGITALRJ38_248Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_248 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_248")
-				Me.OnSDIGITALRJ38_248Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_249", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_249() As String
-		Get
-			Return Me._SDIGITALRJ38_249
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_249, value) = false) Then
-				Me.OnSDIGITALRJ38_249Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_249 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_249")
-				Me.OnSDIGITALRJ38_249Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_250", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_250() As String
-		Get
-			Return Me._SDIGITALRJ38_250
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_250, value) = false) Then
-				Me.OnSDIGITALRJ38_250Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_250 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_250")
-				Me.OnSDIGITALRJ38_250Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_251", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_251() As String
-		Get
-			Return Me._SDIGITALRJ38_251
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_251, value) = false) Then
-				Me.OnSDIGITALRJ38_251Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_251 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_251")
-				Me.OnSDIGITALRJ38_251Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_252", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_252() As String
-		Get
-			Return Me._SDIGITALRJ38_252
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_252, value) = false) Then
-				Me.OnSDIGITALRJ38_252Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_252 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_252")
-				Me.OnSDIGITALRJ38_252Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_253", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_253() As String
-		Get
-			Return Me._SDIGITALRJ38_253
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_253, value) = false) Then
-				Me.OnSDIGITALRJ38_253Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_253 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_253")
-				Me.OnSDIGITALRJ38_253Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_254", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_254() As String
-		Get
-			Return Me._SDIGITALRJ38_254
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_254, value) = false) Then
-				Me.OnSDIGITALRJ38_254Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_254 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_254")
-				Me.OnSDIGITALRJ38_254Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_255", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_255() As String
-		Get
-			Return Me._SDIGITALRJ38_255
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_255, value) = false) Then
-				Me.OnSDIGITALRJ38_255Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_255 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_255")
-				Me.OnSDIGITALRJ38_255Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_256", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_256() As String
-		Get
-			Return Me._SDIGITALRJ38_256
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_256, value) = false) Then
-				Me.OnSDIGITALRJ38_256Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_256 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_256")
-				Me.OnSDIGITALRJ38_256Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_257", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_257() As String
-		Get
-			Return Me._SDIGITALRJ38_257
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_257, value) = false) Then
-				Me.OnSDIGITALRJ38_257Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_257 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_257")
-				Me.OnSDIGITALRJ38_257Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_258", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_258() As String
-		Get
-			Return Me._SDIGITALRJ38_258
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_258, value) = false) Then
-				Me.OnSDIGITALRJ38_258Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_258 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_258")
-				Me.OnSDIGITALRJ38_258Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_259", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_259() As String
-		Get
-			Return Me._SDIGITALRJ38_259
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_259, value) = false) Then
-				Me.OnSDIGITALRJ38_259Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_259 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_259")
-				Me.OnSDIGITALRJ38_259Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_260", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_260() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_260
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_260 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_260Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_260 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_260")
-				Me.OnSDIGITALRJ38_260Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_261", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_261() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_261
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_261 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_261Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_261 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_261")
-				Me.OnSDIGITALRJ38_261Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_262", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_262() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_262
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_262 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_262Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_262 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_262")
-				Me.OnSDIGITALRJ38_262Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_263", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_263() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_263
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_263 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_263Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_263 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_263")
-				Me.OnSDIGITALRJ38_263Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_264", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_264() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_264
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_264 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_264Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_264 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_264")
-				Me.OnSDIGITALRJ38_264Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_265", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_265() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_265
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_265 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_265Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_265 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_265")
-				Me.OnSDIGITALRJ38_265Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_266", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_266() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_266
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_266 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_266Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_266 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_266")
-				Me.OnSDIGITALRJ38_266Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_267", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_267() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_267
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_267 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_267Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_267 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_267")
-				Me.OnSDIGITALRJ38_267Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_268", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_268() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_268
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_268 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_268Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_268 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_268")
-				Me.OnSDIGITALRJ38_268Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_269", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_269() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_269
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_269 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_269Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_269 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_269")
-				Me.OnSDIGITALRJ38_269Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_270", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_270() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_270
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_270 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_270Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_270 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_270")
-				Me.OnSDIGITALRJ38_270Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_271", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_271() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_271
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_271 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_271Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_271 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_271")
-				Me.OnSDIGITALRJ38_271Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_272", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_272() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_272
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_272 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_272Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_272 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_272")
-				Me.OnSDIGITALRJ38_272Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_273", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_273() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_273
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_273 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_273Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_273 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_273")
-				Me.OnSDIGITALRJ38_273Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_274", DbType:="Bit NOT NULL")>  _
-	Public Property SDIGITALRJ38_274() As Boolean
-		Get
-			Return Me._SDIGITALRJ38_274
-		End Get
-		Set
-			If ((Me._SDIGITALRJ38_274 = value)  _
-						= false) Then
-				Me.OnSDIGITALRJ38_274Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_274 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_274")
-				Me.OnSDIGITALRJ38_274Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_275", DbType:="NVarChar(250) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_275() As String
-		Get
-			Return Me._SDIGITALRJ38_275
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_275, value) = false) Then
-				Me.OnSDIGITALRJ38_275Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_275 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_275")
-				Me.OnSDIGITALRJ38_275Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_276", DbType:="NVarChar(250) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_276() As String
-		Get
-			Return Me._SDIGITALRJ38_276
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_276, value) = false) Then
-				Me.OnSDIGITALRJ38_276Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_276 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_276")
-				Me.OnSDIGITALRJ38_276Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_277", DbType:="NVarChar(250) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_277() As String
-		Get
-			Return Me._SDIGITALRJ38_277
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_277, value) = false) Then
-				Me.OnSDIGITALRJ38_277Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_277 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_277")
-				Me.OnSDIGITALRJ38_277Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_278", DbType:="NVarChar(250) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_278() As String
-		Get
-			Return Me._SDIGITALRJ38_278
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_278, value) = false) Then
-				Me.OnSDIGITALRJ38_278Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_278 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_278")
-				Me.OnSDIGITALRJ38_278Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_279", DbType:="NVarChar(250) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_279() As String
-		Get
-			Return Me._SDIGITALRJ38_279
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_279, value) = false) Then
-				Me.OnSDIGITALRJ38_279Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_279 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_279")
-				Me.OnSDIGITALRJ38_279Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_280", DbType:="NVarChar(250) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_280() As String
-		Get
-			Return Me._SDIGITALRJ38_280
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_280, value) = false) Then
-				Me.OnSDIGITALRJ38_280Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_280 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_280")
-				Me.OnSDIGITALRJ38_280Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_281", DbType:="NVarChar(250) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_281() As String
-		Get
-			Return Me._SDIGITALRJ38_281
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_281, value) = false) Then
-				Me.OnSDIGITALRJ38_281Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_281 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_281")
-				Me.OnSDIGITALRJ38_281Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_282", DbType:="NVarChar(250) NOT NULL", CanBeNull:=false)>  _
-	Public Property SDIGITALRJ38_282() As String
-		Get
-			Return Me._SDIGITALRJ38_282
-		End Get
-		Set
-			If (String.Equals(Me._SDIGITALRJ38_282, value) = false) Then
-				Me.OnSDIGITALRJ38_282Changing(value)
-				Me.SendPropertyChanging
-				Me._SDIGITALRJ38_282 = value
-				Me.SendPropertyChanged("SDIGITALRJ38_282")
-				Me.OnSDIGITALRJ38_282Changed
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DOKTER_KODE", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
-	Public Property DOKTER_KODE() As String
-		Get
-			Return Me._DOKTER_KODE
-		End Get
-		Set
-			If (String.Equals(Me._DOKTER_KODE, value) = false) Then
-				Me.OnDOKTER_KODEChanging(value)
-				Me.SendPropertyChanging
-				Me._DOKTER_KODE = value
-				Me.SendPropertyChanged("DOKTER_KODE")
-				Me.OnDOKTER_KODEChanged
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DOKTER_NAMEDISPLAY", DbType:="NVarChar(MAX) NOT NULL", CanBeNull:=false)>  _
-	Public Property DOKTER_NAMEDISPLAY() As String
-		Get
-			Return Me._DOKTER_NAMEDISPLAY
-		End Get
-		Set
-			If (String.Equals(Me._DOKTER_NAMEDISPLAY, value) = false) Then
-				Me.OnDOKTER_NAMEDISPLAYChanging(value)
-				Me.SendPropertyChanging
-				Me._DOKTER_NAMEDISPLAY = value
-				Me.SendPropertyChanged("DOKTER_NAMEDISPLAY")
-				Me.OnDOKTER_NAMEDISPLAYChanged
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CETAK", DbType:="Int NOT NULL")>  _
-	Public Property CETAK() As Integer
-		Get
-			Return Me._CETAK
-		End Get
-		Set
-			If ((Me._CETAK = value)  _
-						= false) Then
-				Me.OnCETAKChanging(value)
-				Me.SendPropertyChanging
-				Me._CETAK = value
-				Me.SendPropertyChanged("CETAK")
-				Me.OnCETAKChanged
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDUSER", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
-	Public Property KDUSER() As String
-		Get
-			Return Me._KDUSER
-		End Get
-		Set
-			If (String.Equals(Me._KDUSER, value) = false) Then
-				Me.OnKDUSERChanging(value)
-				Me.SendPropertyChanging
-				Me._KDUSER = value
-				Me.SendPropertyChanged("KDUSER")
-				Me.OnKDUSERChanged
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDUSER_SIGNATURE", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
-	Public Property KDUSER_SIGNATURE() As String
-		Get
-			Return Me._KDUSER_SIGNATURE
-		End Get
-		Set
-			If (String.Equals(Me._KDUSER_SIGNATURE, value) = false) Then
-				Me.OnKDUSER_SIGNATUREChanging(value)
-				Me.SendPropertyChanging
-				Me._KDUSER_SIGNATURE = value
-				Me.SendPropertyChanged("KDUSER_SIGNATURE")
-				Me.OnKDUSER_SIGNATUREChanged
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="S_DIGITAL_RJ_38_S_DIGITAL_RJ_38_DETIL", Storage:="_S_DIGITAL_RJ_38_DETILs", ThisKey:="KDKUNJUNGAN", OtherKey:="KDKUNJUNGAN")>  _
-	Public Property S_DIGITAL_RJ_38_DETILs() As EntitySet(Of S_DIGITAL_RJ_38_DETIL)
-		Get
-			Return Me._S_DIGITAL_RJ_38_DETILs
-		End Get
-		Set
-			Me._S_DIGITAL_RJ_38_DETILs.Assign(value)
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="A_IDENTITASPASIEN_LIST_S_DIGITAL_RJ_38", Storage:="_A_IDENTITASPASIEN_LIST", ThisKey:="KDIDENTITAS", OtherKey:="KDIDENTITAS", IsForeignKey:=true)>  _
-	Public Property A_IDENTITASPASIEN_LIST() As A_IDENTITASPASIEN_LIST
-		Get
-			Return Me._A_IDENTITASPASIEN_LIST.Entity
-		End Get
-		Set
-			Dim previousValue As A_IDENTITASPASIEN_LIST = Me._A_IDENTITASPASIEN_LIST.Entity
-			If ((Object.Equals(previousValue, value) = false)  _
-						OrElse (Me._A_IDENTITASPASIEN_LIST.HasLoadedOrAssignedValue = false)) Then
-				Me.SendPropertyChanging
-				If ((previousValue Is Nothing)  _
-							= false) Then
-					Me._A_IDENTITASPASIEN_LIST.Entity = Nothing
-					previousValue.S_DIGITAL_RJ_38s.Remove(Me)
-				End If
-				Me._A_IDENTITASPASIEN_LIST.Entity = value
-				If ((value Is Nothing)  _
-							= false) Then
-					value.S_DIGITAL_RJ_38s.Add(Me)
-					Me._KDIDENTITAS = value.KDIDENTITAS
-				Else
-					Me._KDIDENTITAS = CType(Nothing, Integer)
-				End If
-				Me.SendPropertyChanged("A_IDENTITASPASIEN_LIST")
-			End If
-		End Set
-	End Property
-	
-	Public Event PropertyChanging As PropertyChangingEventHandler Implements System.ComponentModel.INotifyPropertyChanging.PropertyChanging
-	
-	Public Event PropertyChanged As PropertyChangedEventHandler Implements System.ComponentModel.INotifyPropertyChanged.PropertyChanged
-	
-	Protected Overridable Sub SendPropertyChanging()
-		If ((Me.PropertyChangingEvent Is Nothing)  _
-					= false) Then
-			RaiseEvent PropertyChanging(Me, emptyChangingEventArgs)
-		End If
-	End Sub
-	
-	Protected Overridable Sub SendPropertyChanged(ByVal propertyName As [String])
-		If ((Me.PropertyChangedEvent Is Nothing)  _
-					= false) Then
-			RaiseEvent PropertyChanged(Me, New PropertyChangedEventArgs(propertyName))
-		End If
-	End Sub
-	
-	Private Sub attach_S_DIGITAL_RJ_38_DETILs(ByVal entity As S_DIGITAL_RJ_38_DETIL)
-		Me.SendPropertyChanging
-		entity.S_DIGITAL_RJ_38 = Me
-	End Sub
-	
-	Private Sub detach_S_DIGITAL_RJ_38_DETILs(ByVal entity As S_DIGITAL_RJ_38_DETIL)
-		Me.SendPropertyChanging
-		entity.S_DIGITAL_RJ_38 = Nothing
-	End Sub
-End Class
-
 <Global.System.Data.Linq.Mapping.TableAttribute(Name:="dbo.S_DIGITAL_RJ_38_DETIL")>  _
 Partial Public Class S_DIGITAL_RJ_38_DETIL
 	Implements System.ComponentModel.INotifyPropertyChanging, System.ComponentModel.INotifyPropertyChanged
@@ -165018,8 +158350,6 @@ Partial Public Class S_DIGITAL_RJ_38_DETIL
 	Private _KETERANGANLAIN As String
 	
 	Private _PARAF As String
-	
-	Private _S_DIGITAL_RJ_38 As EntityRef(Of S_DIGITAL_RJ_38)
 	
     #Region "Extensibility Method Definitions"
     Partial Private Sub OnLoaded()
@@ -165108,7 +158438,6 @@ Partial Public Class S_DIGITAL_RJ_38_DETIL
 	
 	Public Sub New()
 		MyBase.New
-		Me._S_DIGITAL_RJ_38 = CType(Nothing, EntityRef(Of S_DIGITAL_RJ_38))
 		OnCreated
 	End Sub
 	
@@ -165119,9 +158448,6 @@ Partial Public Class S_DIGITAL_RJ_38_DETIL
 		End Get
 		Set
 			If (String.Equals(Me._KDKUNJUNGAN, value) = false) Then
-				If Me._S_DIGITAL_RJ_38.HasLoadedOrAssignedValue Then
-					Throw New System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException()
-				End If
 				Me.OnKDKUNJUNGANChanging(value)
 				Me.SendPropertyChanging
 				Me._KDKUNJUNGAN = value
@@ -165419,34 +158745,6 @@ Partial Public Class S_DIGITAL_RJ_38_DETIL
 				Me._PARAF = value
 				Me.SendPropertyChanged("PARAF")
 				Me.OnPARAFChanged
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="S_DIGITAL_RJ_38_S_DIGITAL_RJ_38_DETIL", Storage:="_S_DIGITAL_RJ_38", ThisKey:="KDKUNJUNGAN", OtherKey:="KDKUNJUNGAN", IsForeignKey:=true)>  _
-	Public Property S_DIGITAL_RJ_38() As S_DIGITAL_RJ_38
-		Get
-			Return Me._S_DIGITAL_RJ_38.Entity
-		End Get
-		Set
-			Dim previousValue As S_DIGITAL_RJ_38 = Me._S_DIGITAL_RJ_38.Entity
-			If ((Object.Equals(previousValue, value) = false)  _
-						OrElse (Me._S_DIGITAL_RJ_38.HasLoadedOrAssignedValue = false)) Then
-				Me.SendPropertyChanging
-				If ((previousValue Is Nothing)  _
-							= false) Then
-					Me._S_DIGITAL_RJ_38.Entity = Nothing
-					previousValue.S_DIGITAL_RJ_38_DETILs.Remove(Me)
-				End If
-				Me._S_DIGITAL_RJ_38.Entity = value
-				If ((value Is Nothing)  _
-							= false) Then
-					value.S_DIGITAL_RJ_38_DETILs.Add(Me)
-					Me._KDKUNJUNGAN = value.KDKUNJUNGAN
-				Else
-					Me._KDKUNJUNGAN = CType(Nothing, String)
-				End If
-				Me.SendPropertyChanged("S_DIGITAL_RJ_38")
 			End If
 		End Set
 	End Property
@@ -271716,6 +265014,7103 @@ Partial Public Class A_DOKUMEN
 				If ((value Is Nothing)  _
 							= false) Then
 					value.A_DOKUMENs.Add(Me)
+					Me._KDIDENTITAS = value.KDIDENTITAS
+				Else
+					Me._KDIDENTITAS = CType(Nothing, Integer)
+				End If
+				Me.SendPropertyChanged("A_IDENTITASPASIEN_LIST")
+			End If
+		End Set
+	End Property
+	
+	Public Event PropertyChanging As PropertyChangingEventHandler Implements System.ComponentModel.INotifyPropertyChanging.PropertyChanging
+	
+	Public Event PropertyChanged As PropertyChangedEventHandler Implements System.ComponentModel.INotifyPropertyChanged.PropertyChanged
+	
+	Protected Overridable Sub SendPropertyChanging()
+		If ((Me.PropertyChangingEvent Is Nothing)  _
+					= false) Then
+			RaiseEvent PropertyChanging(Me, emptyChangingEventArgs)
+		End If
+	End Sub
+	
+	Protected Overridable Sub SendPropertyChanged(ByVal propertyName As [String])
+		If ((Me.PropertyChangedEvent Is Nothing)  _
+					= false) Then
+			RaiseEvent PropertyChanged(Me, New PropertyChangedEventArgs(propertyName))
+		End If
+	End Sub
+End Class
+
+<Global.System.Data.Linq.Mapping.TableAttribute(Name:="dbo.S_DIGITAL_PROTOKOLHD_TEMPLATE")>  _
+Partial Public Class S_DIGITAL_PROTOKOLHD_TEMPLATE
+	Implements System.ComponentModel.INotifyPropertyChanging, System.ComponentModel.INotifyPropertyChanged
+	
+	Private Shared emptyChangingEventArgs As PropertyChangingEventArgs = New PropertyChangingEventArgs(String.Empty)
+	
+	Private _KDTEMPLATE As String
+	
+	Private _DATECREATED As Date
+	
+	Private _DATEUPDATED As Date
+	
+	Private _DATE As Date
+	
+	Private _ANAMNESA As String
+	
+	Private _PEMERIKSAANFISIK As String
+	
+	Private _DIAGNOSA As String
+	
+	Private _TATALAKSANA As String
+	
+	Private _KDDOKTERPJ As String
+	
+	Private _NAMADOKTERPJ As String
+	
+	Private _KDDOKTERPELAKSANA As String
+	
+	Private _NAMADOKTERPELAKSANA As String
+	
+	Private _KDDOKTERSUPERVISOR As String
+	
+	Private _NAMADOKTERSUPERVISOR As String
+	
+	Private _CETAK As Integer
+	
+	Private _KDUSER As String
+	
+	Private _KDUSER_SIGNATURE As String
+	
+    #Region "Extensibility Method Definitions"
+    Partial Private Sub OnLoaded()
+    End Sub
+    Partial Private Sub OnValidate(action As System.Data.Linq.ChangeAction)
+    End Sub
+    Partial Private Sub OnCreated()
+    End Sub
+    Partial Private Sub OnKDTEMPLATEChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDTEMPLATEChanged()
+    End Sub
+    Partial Private Sub OnDATECREATEDChanging(value As Date)
+    End Sub
+    Partial Private Sub OnDATECREATEDChanged()
+    End Sub
+    Partial Private Sub OnDATEUPDATEDChanging(value As Date)
+    End Sub
+    Partial Private Sub OnDATEUPDATEDChanged()
+    End Sub
+    Partial Private Sub OnDATEChanging(value As Date)
+    End Sub
+    Partial Private Sub OnDATEChanged()
+    End Sub
+    Partial Private Sub OnANAMNESAChanging(value As String)
+    End Sub
+    Partial Private Sub OnANAMNESAChanged()
+    End Sub
+    Partial Private Sub OnPEMERIKSAANFISIKChanging(value As String)
+    End Sub
+    Partial Private Sub OnPEMERIKSAANFISIKChanged()
+    End Sub
+    Partial Private Sub OnDIAGNOSAChanging(value As String)
+    End Sub
+    Partial Private Sub OnDIAGNOSAChanged()
+    End Sub
+    Partial Private Sub OnTATALAKSANAChanging(value As String)
+    End Sub
+    Partial Private Sub OnTATALAKSANAChanged()
+    End Sub
+    Partial Private Sub OnKDDOKTERPJChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDDOKTERPJChanged()
+    End Sub
+    Partial Private Sub OnNAMADOKTERPJChanging(value As String)
+    End Sub
+    Partial Private Sub OnNAMADOKTERPJChanged()
+    End Sub
+    Partial Private Sub OnKDDOKTERPELAKSANAChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDDOKTERPELAKSANAChanged()
+    End Sub
+    Partial Private Sub OnNAMADOKTERPELAKSANAChanging(value As String)
+    End Sub
+    Partial Private Sub OnNAMADOKTERPELAKSANAChanged()
+    End Sub
+    Partial Private Sub OnKDDOKTERSUPERVISORChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDDOKTERSUPERVISORChanged()
+    End Sub
+    Partial Private Sub OnNAMADOKTERSUPERVISORChanging(value As String)
+    End Sub
+    Partial Private Sub OnNAMADOKTERSUPERVISORChanged()
+    End Sub
+    Partial Private Sub OnCETAKChanging(value As Integer)
+    End Sub
+    Partial Private Sub OnCETAKChanged()
+    End Sub
+    Partial Private Sub OnKDUSERChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDUSERChanged()
+    End Sub
+    Partial Private Sub OnKDUSER_SIGNATUREChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDUSER_SIGNATUREChanged()
+    End Sub
+    #End Region
+	
+	Public Sub New()
+		MyBase.New
+		OnCreated
+	End Sub
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDTEMPLATE", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false, IsPrimaryKey:=true)>  _
+	Public Property KDTEMPLATE() As String
+		Get
+			Return Me._KDTEMPLATE
+		End Get
+		Set
+			If (String.Equals(Me._KDTEMPLATE, value) = false) Then
+				Me.OnKDTEMPLATEChanging(value)
+				Me.SendPropertyChanging
+				Me._KDTEMPLATE = value
+				Me.SendPropertyChanged("KDTEMPLATE")
+				Me.OnKDTEMPLATEChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DATECREATED", DbType:="SmallDateTime NOT NULL")>  _
+	Public Property DATECREATED() As Date
+		Get
+			Return Me._DATECREATED
+		End Get
+		Set
+			If ((Me._DATECREATED = value)  _
+						= false) Then
+				Me.OnDATECREATEDChanging(value)
+				Me.SendPropertyChanging
+				Me._DATECREATED = value
+				Me.SendPropertyChanged("DATECREATED")
+				Me.OnDATECREATEDChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DATEUPDATED", DbType:="SmallDateTime NOT NULL")>  _
+	Public Property DATEUPDATED() As Date
+		Get
+			Return Me._DATEUPDATED
+		End Get
+		Set
+			If ((Me._DATEUPDATED = value)  _
+						= false) Then
+				Me.OnDATEUPDATEDChanging(value)
+				Me.SendPropertyChanging
+				Me._DATEUPDATED = value
+				Me.SendPropertyChanged("DATEUPDATED")
+				Me.OnDATEUPDATEDChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Name:="DATE", Storage:="_DATE", DbType:="SmallDateTime NOT NULL")>  _
+	Public Property [DATE]() As Date
+		Get
+			Return Me._DATE
+		End Get
+		Set
+			If ((Me._DATE = value)  _
+						= false) Then
+				Me.OnDATEChanging(value)
+				Me.SendPropertyChanging
+				Me._DATE = value
+				Me.SendPropertyChanged("[DATE]")
+				Me.OnDATEChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ANAMNESA", DbType:="NVarChar(MAX) NOT NULL", CanBeNull:=false)>  _
+	Public Property ANAMNESA() As String
+		Get
+			Return Me._ANAMNESA
+		End Get
+		Set
+			If (String.Equals(Me._ANAMNESA, value) = false) Then
+				Me.OnANAMNESAChanging(value)
+				Me.SendPropertyChanging
+				Me._ANAMNESA = value
+				Me.SendPropertyChanged("ANAMNESA")
+				Me.OnANAMNESAChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_PEMERIKSAANFISIK", DbType:="NVarChar(MAX) NOT NULL", CanBeNull:=false)>  _
+	Public Property PEMERIKSAANFISIK() As String
+		Get
+			Return Me._PEMERIKSAANFISIK
+		End Get
+		Set
+			If (String.Equals(Me._PEMERIKSAANFISIK, value) = false) Then
+				Me.OnPEMERIKSAANFISIKChanging(value)
+				Me.SendPropertyChanging
+				Me._PEMERIKSAANFISIK = value
+				Me.SendPropertyChanged("PEMERIKSAANFISIK")
+				Me.OnPEMERIKSAANFISIKChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DIAGNOSA", DbType:="NVarChar(MAX) NOT NULL", CanBeNull:=false)>  _
+	Public Property DIAGNOSA() As String
+		Get
+			Return Me._DIAGNOSA
+		End Get
+		Set
+			If (String.Equals(Me._DIAGNOSA, value) = false) Then
+				Me.OnDIAGNOSAChanging(value)
+				Me.SendPropertyChanging
+				Me._DIAGNOSA = value
+				Me.SendPropertyChanged("DIAGNOSA")
+				Me.OnDIAGNOSAChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_TATALAKSANA", DbType:="NVarChar(MAX) NOT NULL", CanBeNull:=false)>  _
+	Public Property TATALAKSANA() As String
+		Get
+			Return Me._TATALAKSANA
+		End Get
+		Set
+			If (String.Equals(Me._TATALAKSANA, value) = false) Then
+				Me.OnTATALAKSANAChanging(value)
+				Me.SendPropertyChanging
+				Me._TATALAKSANA = value
+				Me.SendPropertyChanged("TATALAKSANA")
+				Me.OnTATALAKSANAChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDDOKTERPJ", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property KDDOKTERPJ() As String
+		Get
+			Return Me._KDDOKTERPJ
+		End Get
+		Set
+			If (String.Equals(Me._KDDOKTERPJ, value) = false) Then
+				Me.OnKDDOKTERPJChanging(value)
+				Me.SendPropertyChanging
+				Me._KDDOKTERPJ = value
+				Me.SendPropertyChanged("KDDOKTERPJ")
+				Me.OnKDDOKTERPJChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NAMADOKTERPJ", DbType:="NVarChar(100) NOT NULL", CanBeNull:=false)>  _
+	Public Property NAMADOKTERPJ() As String
+		Get
+			Return Me._NAMADOKTERPJ
+		End Get
+		Set
+			If (String.Equals(Me._NAMADOKTERPJ, value) = false) Then
+				Me.OnNAMADOKTERPJChanging(value)
+				Me.SendPropertyChanging
+				Me._NAMADOKTERPJ = value
+				Me.SendPropertyChanged("NAMADOKTERPJ")
+				Me.OnNAMADOKTERPJChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDDOKTERPELAKSANA", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property KDDOKTERPELAKSANA() As String
+		Get
+			Return Me._KDDOKTERPELAKSANA
+		End Get
+		Set
+			If (String.Equals(Me._KDDOKTERPELAKSANA, value) = false) Then
+				Me.OnKDDOKTERPELAKSANAChanging(value)
+				Me.SendPropertyChanging
+				Me._KDDOKTERPELAKSANA = value
+				Me.SendPropertyChanged("KDDOKTERPELAKSANA")
+				Me.OnKDDOKTERPELAKSANAChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NAMADOKTERPELAKSANA", DbType:="NVarChar(100) NOT NULL", CanBeNull:=false)>  _
+	Public Property NAMADOKTERPELAKSANA() As String
+		Get
+			Return Me._NAMADOKTERPELAKSANA
+		End Get
+		Set
+			If (String.Equals(Me._NAMADOKTERPELAKSANA, value) = false) Then
+				Me.OnNAMADOKTERPELAKSANAChanging(value)
+				Me.SendPropertyChanging
+				Me._NAMADOKTERPELAKSANA = value
+				Me.SendPropertyChanged("NAMADOKTERPELAKSANA")
+				Me.OnNAMADOKTERPELAKSANAChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDDOKTERSUPERVISOR", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property KDDOKTERSUPERVISOR() As String
+		Get
+			Return Me._KDDOKTERSUPERVISOR
+		End Get
+		Set
+			If (String.Equals(Me._KDDOKTERSUPERVISOR, value) = false) Then
+				Me.OnKDDOKTERSUPERVISORChanging(value)
+				Me.SendPropertyChanging
+				Me._KDDOKTERSUPERVISOR = value
+				Me.SendPropertyChanged("KDDOKTERSUPERVISOR")
+				Me.OnKDDOKTERSUPERVISORChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NAMADOKTERSUPERVISOR", DbType:="NVarChar(100) NOT NULL", CanBeNull:=false)>  _
+	Public Property NAMADOKTERSUPERVISOR() As String
+		Get
+			Return Me._NAMADOKTERSUPERVISOR
+		End Get
+		Set
+			If (String.Equals(Me._NAMADOKTERSUPERVISOR, value) = false) Then
+				Me.OnNAMADOKTERSUPERVISORChanging(value)
+				Me.SendPropertyChanging
+				Me._NAMADOKTERSUPERVISOR = value
+				Me.SendPropertyChanged("NAMADOKTERSUPERVISOR")
+				Me.OnNAMADOKTERSUPERVISORChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CETAK", DbType:="Int NOT NULL")>  _
+	Public Property CETAK() As Integer
+		Get
+			Return Me._CETAK
+		End Get
+		Set
+			If ((Me._CETAK = value)  _
+						= false) Then
+				Me.OnCETAKChanging(value)
+				Me.SendPropertyChanging
+				Me._CETAK = value
+				Me.SendPropertyChanged("CETAK")
+				Me.OnCETAKChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDUSER", DbType:="NVarChar(500) NOT NULL", CanBeNull:=false)>  _
+	Public Property KDUSER() As String
+		Get
+			Return Me._KDUSER
+		End Get
+		Set
+			If (String.Equals(Me._KDUSER, value) = false) Then
+				Me.OnKDUSERChanging(value)
+				Me.SendPropertyChanging
+				Me._KDUSER = value
+				Me.SendPropertyChanged("KDUSER")
+				Me.OnKDUSERChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDUSER_SIGNATURE", DbType:="NVarChar(500) NOT NULL", CanBeNull:=false)>  _
+	Public Property KDUSER_SIGNATURE() As String
+		Get
+			Return Me._KDUSER_SIGNATURE
+		End Get
+		Set
+			If (String.Equals(Me._KDUSER_SIGNATURE, value) = false) Then
+				Me.OnKDUSER_SIGNATUREChanging(value)
+				Me.SendPropertyChanging
+				Me._KDUSER_SIGNATURE = value
+				Me.SendPropertyChanged("KDUSER_SIGNATURE")
+				Me.OnKDUSER_SIGNATUREChanged
+			End If
+		End Set
+	End Property
+	
+	Public Event PropertyChanging As PropertyChangingEventHandler Implements System.ComponentModel.INotifyPropertyChanging.PropertyChanging
+	
+	Public Event PropertyChanged As PropertyChangedEventHandler Implements System.ComponentModel.INotifyPropertyChanged.PropertyChanged
+	
+	Protected Overridable Sub SendPropertyChanging()
+		If ((Me.PropertyChangingEvent Is Nothing)  _
+					= false) Then
+			RaiseEvent PropertyChanging(Me, emptyChangingEventArgs)
+		End If
+	End Sub
+	
+	Protected Overridable Sub SendPropertyChanged(ByVal propertyName As [String])
+		If ((Me.PropertyChangedEvent Is Nothing)  _
+					= false) Then
+			RaiseEvent PropertyChanged(Me, New PropertyChangedEventArgs(propertyName))
+		End If
+	End Sub
+End Class
+
+<Global.System.Data.Linq.Mapping.TableAttribute(Name:="dbo.S_DIGITAL_RJ_38")>  _
+Partial Public Class S_DIGITAL_RJ_38
+	Implements System.ComponentModel.INotifyPropertyChanging, System.ComponentModel.INotifyPropertyChanged
+	
+	Private Shared emptyChangingEventArgs As PropertyChangingEventArgs = New PropertyChangingEventArgs(String.Empty)
+	
+	Private _KDKUNJUNGAN As String
+	
+	Private _KDIDENTITAS As Integer
+	
+	Private _DATECREATED As Date
+	
+	Private _DATEUPDATED As Date
+	
+	Private _DATE As Date
+	
+	Private _SDIGITALRJ38_1 As String
+	
+	Private _SDIGITALRJ38_2 As String
+	
+	Private _SDIGITALRJ38_3 As String
+	
+	Private _SDIGITALRJ38_4 As String
+	
+	Private _SDIGITALRJ38_5 As String
+	
+	Private _SDIGITALRJ38_6 As String
+	
+	Private _SDIGITALRJ38_7 As String
+	
+	Private _SDIGITALRJ38_8 As String
+	
+	Private _SDIGITALRJ38_9 As String
+	
+	Private _SDIGITALRJ38_10 As String
+	
+	Private _SDIGITALRJ38_11 As String
+	
+	Private _SDIGITALRJ38_12 As String
+	
+	Private _SDIGITALRJ38_13 As String
+	
+	Private _SDIGITALRJ38_14 As String
+	
+	Private _SDIGITALRJ38_15 As String
+	
+	Private _SDIGITALRJ38_16 As Boolean
+	
+	Private _SDIGITALRJ38_17 As Boolean
+	
+	Private _SDIGITALRJ38_18 As Boolean
+	
+	Private _SDIGITALRJ38_19 As Boolean
+	
+	Private _SDIGITALRJ38_20 As String
+	
+	Private _SDIGITALRJ38_21 As Boolean
+	
+	Private _SDIGITALRJ38_22 As Boolean
+	
+	Private _SDIGITALRJ38_23 As Boolean
+	
+	Private _SDIGITALRJ38_24 As Boolean
+	
+	Private _SDIGITALRJ38_25 As Boolean
+	
+	Private _SDIGITALRJ38_26 As Boolean
+	
+	Private _SDIGITALRJ38_27 As Boolean
+	
+	Private _SDIGITALRJ38_28 As Boolean
+	
+	Private _SDIGITALRJ38_29 As Boolean
+	
+	Private _SDIGITALRJ38_30 As Boolean
+	
+	Private _SDIGITALRJ38_31 As String
+	
+	Private _SDIGITALRJ38_32 As String
+	
+	Private _SDIGITALRJ38_33 As Boolean
+	
+	Private _SDIGITALRJ38_34 As Boolean
+	
+	Private _SDIGITALRJ38_35 As Boolean
+	
+	Private _SDIGITALRJ38_36 As String
+	
+	Private _SDIGITALRJ38_37 As String
+	
+	Private _SDIGITALRJ38_38 As String
+	
+	Private _SDIGITALRJ38_39 As Boolean
+	
+	Private _SDIGITALRJ38_40 As Boolean
+	
+	Private _SDIGITALRJ38_41 As String
+	
+	Private _SDIGITALRJ38_42 As Boolean
+	
+	Private _SDIGITALRJ38_43 As Boolean
+	
+	Private _SDIGITALRJ38_44 As String
+	
+	Private _SDIGITALRJ38_45 As Boolean
+	
+	Private _SDIGITALRJ38_46 As Boolean
+	
+	Private _SDIGITALRJ38_47 As Boolean
+	
+	Private _SDIGITALRJ38_48 As Boolean
+	
+	Private _SDIGITALRJ38_49 As Boolean
+	
+	Private _SDIGITALRJ38_50 As String
+	
+	Private _SDIGITALRJ38_51 As Boolean
+	
+	Private _SDIGITALRJ38_52 As Boolean
+	
+	Private _SDIGITALRJ38_53 As Boolean
+	
+	Private _SDIGITALRJ38_54 As String
+	
+	Private _SDIGITALRJ38_55 As Boolean
+	
+	Private _SDIGITALRJ38_56 As Boolean
+	
+	Private _SDIGITALRJ38_57 As Boolean
+	
+	Private _SDIGITALRJ38_58 As Boolean
+	
+	Private _SDIGITALRJ38_59 As Boolean
+	
+	Private _SDIGITALRJ38_60 As String
+	
+	Private _SDIGITALRJ38_61 As String
+	
+	Private _SDIGITALRJ38_62 As String
+	
+	Private _SDIGITALRJ38_63 As String
+	
+	Private _SDIGITALRJ38_64 As Boolean
+	
+	Private _SDIGITALRJ38_65 As Boolean
+	
+	Private _SDIGITALRJ38_66 As Boolean
+	
+	Private _SDIGITALRJ38_67 As Boolean
+	
+	Private _SDIGITALRJ38_68 As Boolean
+	
+	Private _SDIGITALRJ38_69 As String
+	
+	Private _SDIGITALRJ38_70 As Boolean
+	
+	Private _SDIGITALRJ38_71 As Boolean
+	
+	Private _SDIGITALRJ38_72 As Boolean
+	
+	Private _SDIGITALRJ38_73 As Boolean
+	
+	Private _SDIGITALRJ38_74 As Boolean
+	
+	Private _SDIGITALRJ38_75 As Boolean
+	
+	Private _SDIGITALRJ38_76 As Boolean
+	
+	Private _SDIGITALRJ38_77 As Boolean
+	
+	Private _SDIGITALRJ38_78 As Boolean
+	
+	Private _SDIGITALRJ38_79 As Boolean
+	
+	Private _SDIGITALRJ38_80 As Boolean
+	
+	Private _SDIGITALRJ38_81 As Boolean
+	
+	Private _SDIGITALRJ38_82 As Boolean
+	
+	Private _SDIGITALRJ38_83 As Boolean
+	
+	Private _SDIGITALRJ38_84 As Boolean
+	
+	Private _SDIGITALRJ38_85 As Boolean
+	
+	Private _SDIGITALRJ38_86 As Boolean
+	
+	Private _SDIGITALRJ38_87 As Boolean
+	
+	Private _SDIGITALRJ38_88 As Boolean
+	
+	Private _SDIGITALRJ38_89 As Boolean
+	
+	Private _SDIGITALRJ38_90 As Boolean
+	
+	Private _SDIGITALRJ38_91 As Boolean
+	
+	Private _SDIGITALRJ38_92 As Boolean
+	
+	Private _SDIGITALRJ38_93 As Boolean
+	
+	Private _SDIGITALRJ38_94 As Boolean
+	
+	Private _SDIGITALRJ38_95 As Boolean
+	
+	Private _SDIGITALRJ38_96 As Boolean
+	
+	Private _SDIGITALRJ38_97 As Boolean
+	
+	Private _SDIGITALRJ38_98 As Boolean
+	
+	Private _SDIGITALRJ38_99 As Boolean
+	
+	Private _SDIGITALRJ38_100 As Boolean
+	
+	Private _SDIGITALRJ38_101 As String
+	
+	Private _SDIGITALRJ38_102 As String
+	
+	Private _SDIGITALRJ38_103 As Date
+	
+	Private _SDIGITALRJ38_104 As Boolean
+	
+	Private _SDIGITALRJ38_105 As String
+	
+	Private _SDIGITALRJ38_106 As Boolean
+	
+	Private _SDIGITALRJ38_107 As Boolean
+	
+	Private _SDIGITALRJ38_108 As Boolean
+	
+	Private _SDIGITALRJ38_109 As String
+	
+	Private _SDIGITALRJ38_110 As Boolean
+	
+	Private _SDIGITALRJ38_111 As Boolean
+	
+	Private _SDIGITALRJ38_112 As Boolean
+	
+	Private _SDIGITALRJ38_113 As Boolean
+	
+	Private _SDIGITALRJ38_114 As String
+	
+	Private _SDIGITALRJ38_115 As Boolean
+	
+	Private _SDIGITALRJ38_116 As Boolean
+	
+	Private _SDIGITALRJ38_117 As String
+	
+	Private _SDIGITALRJ38_118 As Boolean
+	
+	Private _SDIGITALRJ38_119 As Boolean
+	
+	Private _SDIGITALRJ38_120 As Boolean
+	
+	Private _SDIGITALRJ38_121 As Boolean
+	
+	Private _SDIGITALRJ38_122 As Boolean
+	
+	Private _SDIGITALRJ38_123 As String
+	
+	Private _SDIGITALRJ38_124 As Boolean
+	
+	Private _SDIGITALRJ38_125 As Boolean
+	
+	Private _SDIGITALRJ38_126 As Boolean
+	
+	Private _SDIGITALRJ38_127 As Boolean
+	
+	Private _SDIGITALRJ38_128 As Boolean
+	
+	Private _SDIGITALRJ38_129 As Boolean
+	
+	Private _SDIGITALRJ38_130 As Boolean
+	
+	Private _SDIGITALRJ38_131 As String
+	
+	Private _SDIGITALRJ38_132 As Boolean
+	
+	Private _SDIGITALRJ38_133 As Boolean
+	
+	Private _SDIGITALRJ38_134 As String
+	
+	Private _SDIGITALRJ38_135 As Boolean
+	
+	Private _SDIGITALRJ38_136 As Boolean
+	
+	Private _SDIGITALRJ38_137 As Boolean
+	
+	Private _SDIGITALRJ38_138 As Boolean
+	
+	Private _SDIGITALRJ38_139 As Boolean
+	
+	Private _SDIGITALRJ38_140 As Boolean
+	
+	Private _SDIGITALRJ38_141 As Boolean
+	
+	Private _SDIGITALRJ38_142 As Boolean
+	
+	Private _SDIGITALRJ38_143 As Boolean
+	
+	Private _SDIGITALRJ38_144 As String
+	
+	Private _SDIGITALRJ38_145 As Boolean
+	
+	Private _SDIGITALRJ38_146 As Boolean
+	
+	Private _SDIGITALRJ38_147 As Boolean
+	
+	Private _SDIGITALRJ38_148 As Boolean
+	
+	Private _SDIGITALRJ38_149 As Boolean
+	
+	Private _SDIGITALRJ38_150 As String
+	
+	Private _SDIGITALRJ38_151 As Boolean
+	
+	Private _SDIGITALRJ38_152 As Boolean
+	
+	Private _SDIGITALRJ38_153 As Boolean
+	
+	Private _SDIGITALRJ38_154 As Boolean
+	
+	Private _SDIGITALRJ38_155 As Boolean
+	
+	Private _SDIGITALRJ38_156 As Boolean
+	
+	Private _SDIGITALRJ38_157 As Boolean
+	
+	Private _SDIGITALRJ38_158 As Boolean
+	
+	Private _SDIGITALRJ38_159 As Boolean
+	
+	Private _SDIGITALRJ38_160 As Boolean
+	
+	Private _SDIGITALRJ38_161 As Boolean
+	
+	Private _SDIGITALRJ38_162 As Boolean
+	
+	Private _SDIGITALRJ38_163 As Boolean
+	
+	Private _SDIGITALRJ38_164 As Boolean
+	
+	Private _SDIGITALRJ38_165 As Boolean
+	
+	Private _SDIGITALRJ38_166 As Boolean
+	
+	Private _SDIGITALRJ38_167 As String
+	
+	Private _SDIGITALRJ38_168 As String
+	
+	Private _SDIGITALRJ38_169 As String
+	
+	Private _SDIGITALRJ38_170 As String
+	
+	Private _SDIGITALRJ38_171 As String
+	
+	Private _SDIGITALRJ38_172 As Boolean
+	
+	Private _SDIGITALRJ38_173 As String
+	
+	Private _SDIGITALRJ38_174 As Boolean
+	
+	Private _SDIGITALRJ38_175 As String
+	
+	Private _SDIGITALRJ38_176 As Boolean
+	
+	Private _SDIGITALRJ38_177 As String
+	
+	Private _SDIGITALRJ38_178 As Boolean
+	
+	Private _SDIGITALRJ38_179 As Boolean
+	
+	Private _SDIGITALRJ38_180 As Boolean
+	
+	Private _SDIGITALRJ38_181 As String
+	
+	Private _SDIGITALRJ38_182 As Boolean
+	
+	Private _SDIGITALRJ38_183 As String
+	
+	Private _SDIGITALRJ38_184 As Boolean
+	
+	Private _SDIGITALRJ38_185 As String
+	
+	Private _SDIGITALRJ38_186 As Boolean
+	
+	Private _SDIGITALRJ38_187 As String
+	
+	Private _SDIGITALRJ38_188 As Boolean
+	
+	Private _SDIGITALRJ38_189 As Boolean
+	
+	Private _SDIGITALRJ38_190 As String
+	
+	Private _SDIGITALRJ38_191 As Boolean
+	
+	Private _SDIGITALRJ38_192 As String
+	
+	Private _SDIGITALRJ38_193 As Boolean
+	
+	Private _SDIGITALRJ38_194 As String
+	
+	Private _SDIGITALRJ38_195 As Boolean
+	
+	Private _SDIGITALRJ38_196 As String
+	
+	Private _SDIGITALRJ38_197 As Boolean
+	
+	Private _SDIGITALRJ38_198 As String
+	
+	Private _SDIGITALRJ38_199 As String
+	
+	Private _SDIGITALRJ38_200 As String
+	
+	Private _SDIGITALRJ38_201 As String
+	
+	Private _SDIGITALRJ38_202 As String
+	
+	Private _SDIGITALRJ38_203 As String
+	
+	Private _SDIGITALRJ38_204 As String
+	
+	Private _SDIGITALRJ38_205 As String
+	
+	Private _SDIGITALRJ38_206 As String
+	
+	Private _SDIGITALRJ38_207 As String
+	
+	Private _SDIGITALRJ38_208 As String
+	
+	Private _SDIGITALRJ38_209 As String
+	
+	Private _SDIGITALRJ38_210 As String
+	
+	Private _SDIGITALRJ38_211 As String
+	
+	Private _SDIGITALRJ38_212 As String
+	
+	Private _SDIGITALRJ38_213 As String
+	
+	Private _SDIGITALRJ38_214 As String
+	
+	Private _SDIGITALRJ38_215 As String
+	
+	Private _SDIGITALRJ38_216 As String
+	
+	Private _SDIGITALRJ38_217 As String
+	
+	Private _SDIGITALRJ38_218 As String
+	
+	Private _SDIGITALRJ38_219 As String
+	
+	Private _SDIGITALRJ38_220 As String
+	
+	Private _SDIGITALRJ38_221 As String
+	
+	Private _SDIGITALRJ38_222 As String
+	
+	Private _SDIGITALRJ38_223 As String
+	
+	Private _SDIGITALRJ38_224 As String
+	
+	Private _SDIGITALRJ38_225 As String
+	
+	Private _SDIGITALRJ38_226 As String
+	
+	Private _SDIGITALRJ38_227 As String
+	
+	Private _SDIGITALRJ38_228 As String
+	
+	Private _SDIGITALRJ38_229 As String
+	
+	Private _SDIGITALRJ38_230 As String
+	
+	Private _SDIGITALRJ38_231 As String
+	
+	Private _SDIGITALRJ38_232 As String
+	
+	Private _SDIGITALRJ38_233 As String
+	
+	Private _SDIGITALRJ38_234 As String
+	
+	Private _SDIGITALRJ38_235 As String
+	
+	Private _SDIGITALRJ38_236 As String
+	
+	Private _SDIGITALRJ38_237 As String
+	
+	Private _SDIGITALRJ38_238 As String
+	
+	Private _SDIGITALRJ38_239 As String
+	
+	Private _SDIGITALRJ38_240 As String
+	
+	Private _SDIGITALRJ38_241 As String
+	
+	Private _SDIGITALRJ38_242 As String
+	
+	Private _SDIGITALRJ38_243 As String
+	
+	Private _SDIGITALRJ38_244 As String
+	
+	Private _SDIGITALRJ38_245 As String
+	
+	Private _SDIGITALRJ38_246 As String
+	
+	Private _SDIGITALRJ38_247 As String
+	
+	Private _SDIGITALRJ38_248 As String
+	
+	Private _SDIGITALRJ38_249 As String
+	
+	Private _SDIGITALRJ38_250 As String
+	
+	Private _SDIGITALRJ38_251 As String
+	
+	Private _SDIGITALRJ38_252 As String
+	
+	Private _SDIGITALRJ38_253 As String
+	
+	Private _SDIGITALRJ38_254 As String
+	
+	Private _SDIGITALRJ38_255 As String
+	
+	Private _SDIGITALRJ38_256 As String
+	
+	Private _SDIGITALRJ38_257 As String
+	
+	Private _SDIGITALRJ38_258 As String
+	
+	Private _SDIGITALRJ38_259 As String
+	
+	Private _SDIGITALRJ38_260 As Boolean
+	
+	Private _SDIGITALRJ38_261 As Boolean
+	
+	Private _SDIGITALRJ38_262 As Boolean
+	
+	Private _SDIGITALRJ38_263 As Boolean
+	
+	Private _SDIGITALRJ38_264 As Boolean
+	
+	Private _SDIGITALRJ38_265 As Boolean
+	
+	Private _SDIGITALRJ38_266 As Boolean
+	
+	Private _SDIGITALRJ38_267 As Boolean
+	
+	Private _SDIGITALRJ38_268 As Boolean
+	
+	Private _SDIGITALRJ38_269 As Boolean
+	
+	Private _SDIGITALRJ38_270 As Boolean
+	
+	Private _SDIGITALRJ38_271 As Boolean
+	
+	Private _SDIGITALRJ38_272 As Boolean
+	
+	Private _SDIGITALRJ38_273 As Boolean
+	
+	Private _SDIGITALRJ38_274 As Boolean
+	
+	Private _SDIGITALRJ38_275 As String
+	
+	Private _SDIGITALRJ38_276 As String
+	
+	Private _SDIGITALRJ38_277 As String
+	
+	Private _SDIGITALRJ38_278 As String
+	
+	Private _SDIGITALRJ38_279 As String
+	
+	Private _SDIGITALRJ38_280 As String
+	
+	Private _SDIGITALRJ38_281 As String
+	
+	Private _SDIGITALRJ38_282 As String
+	
+	Private _DOKTER_KODE As String
+	
+	Private _DOKTER_NAMEDISPLAY As String
+	
+	Private _CETAK As Integer
+	
+	Private _KDUSER As String
+	
+	Private _KDUSER_SIGNATURE As String
+	
+	Private _SEQ As Integer
+	
+	Private _A_IDENTITASPASIEN_LIST As EntityRef(Of A_IDENTITASPASIEN_LIST)
+	
+    #Region "Extensibility Method Definitions"
+    Partial Private Sub OnLoaded()
+    End Sub
+    Partial Private Sub OnValidate(action As System.Data.Linq.ChangeAction)
+    End Sub
+    Partial Private Sub OnCreated()
+    End Sub
+    Partial Private Sub OnKDKUNJUNGANChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDKUNJUNGANChanged()
+    End Sub
+    Partial Private Sub OnKDIDENTITASChanging(value As Integer)
+    End Sub
+    Partial Private Sub OnKDIDENTITASChanged()
+    End Sub
+    Partial Private Sub OnDATECREATEDChanging(value As Date)
+    End Sub
+    Partial Private Sub OnDATECREATEDChanged()
+    End Sub
+    Partial Private Sub OnDATEUPDATEDChanging(value As Date)
+    End Sub
+    Partial Private Sub OnDATEUPDATEDChanged()
+    End Sub
+    Partial Private Sub OnDATEChanging(value As Date)
+    End Sub
+    Partial Private Sub OnDATEChanged()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_1Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_1Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_2Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_2Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_3Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_3Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_4Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_4Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_5Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_5Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_6Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_6Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_7Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_7Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_8Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_8Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_9Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_9Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_10Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_10Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_11Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_11Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_12Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_12Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_13Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_13Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_14Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_14Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_15Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_15Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_16Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_16Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_17Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_17Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_18Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_18Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_19Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_19Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_20Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_20Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_21Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_21Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_22Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_22Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_23Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_23Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_24Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_24Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_25Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_25Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_26Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_26Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_27Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_27Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_28Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_28Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_29Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_29Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_30Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_30Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_31Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_31Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_32Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_32Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_33Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_33Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_34Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_34Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_35Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_35Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_36Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_36Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_37Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_37Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_38Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_38Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_39Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_39Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_40Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_40Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_41Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_41Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_42Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_42Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_43Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_43Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_44Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_44Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_45Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_45Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_46Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_46Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_47Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_47Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_48Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_48Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_49Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_49Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_50Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_50Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_51Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_51Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_52Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_52Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_53Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_53Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_54Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_54Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_55Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_55Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_56Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_56Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_57Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_57Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_58Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_58Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_59Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_59Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_60Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_60Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_61Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_61Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_62Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_62Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_63Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_63Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_64Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_64Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_65Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_65Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_66Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_66Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_67Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_67Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_68Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_68Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_69Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_69Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_70Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_70Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_71Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_71Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_72Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_72Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_73Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_73Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_74Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_74Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_75Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_75Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_76Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_76Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_77Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_77Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_78Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_78Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_79Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_79Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_80Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_80Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_81Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_81Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_82Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_82Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_83Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_83Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_84Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_84Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_85Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_85Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_86Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_86Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_87Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_87Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_88Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_88Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_89Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_89Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_90Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_90Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_91Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_91Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_92Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_92Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_93Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_93Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_94Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_94Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_95Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_95Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_96Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_96Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_97Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_97Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_98Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_98Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_99Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_99Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_100Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_100Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_101Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_101Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_102Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_102Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_103Changing(value As Date)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_103Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_104Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_104Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_105Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_105Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_106Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_106Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_107Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_107Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_108Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_108Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_109Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_109Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_110Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_110Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_111Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_111Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_112Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_112Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_113Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_113Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_114Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_114Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_115Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_115Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_116Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_116Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_117Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_117Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_118Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_118Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_119Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_119Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_120Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_120Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_121Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_121Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_122Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_122Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_123Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_123Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_124Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_124Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_125Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_125Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_126Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_126Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_127Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_127Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_128Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_128Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_129Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_129Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_130Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_130Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_131Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_131Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_132Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_132Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_133Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_133Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_134Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_134Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_135Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_135Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_136Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_136Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_137Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_137Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_138Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_138Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_139Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_139Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_140Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_140Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_141Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_141Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_142Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_142Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_143Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_143Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_144Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_144Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_145Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_145Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_146Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_146Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_147Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_147Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_148Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_148Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_149Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_149Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_150Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_150Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_151Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_151Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_152Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_152Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_153Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_153Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_154Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_154Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_155Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_155Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_156Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_156Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_157Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_157Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_158Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_158Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_159Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_159Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_160Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_160Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_161Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_161Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_162Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_162Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_163Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_163Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_164Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_164Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_165Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_165Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_166Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_166Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_167Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_167Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_168Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_168Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_169Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_169Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_170Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_170Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_171Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_171Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_172Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_172Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_173Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_173Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_174Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_174Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_175Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_175Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_176Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_176Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_177Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_177Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_178Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_178Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_179Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_179Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_180Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_180Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_181Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_181Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_182Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_182Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_183Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_183Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_184Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_184Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_185Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_185Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_186Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_186Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_187Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_187Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_188Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_188Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_189Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_189Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_190Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_190Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_191Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_191Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_192Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_192Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_193Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_193Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_194Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_194Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_195Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_195Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_196Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_196Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_197Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_197Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_198Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_198Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_199Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_199Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_200Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_200Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_201Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_201Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_202Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_202Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_203Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_203Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_204Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_204Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_205Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_205Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_206Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_206Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_207Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_207Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_208Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_208Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_209Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_209Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_210Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_210Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_211Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_211Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_212Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_212Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_213Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_213Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_214Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_214Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_215Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_215Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_216Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_216Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_217Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_217Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_218Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_218Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_219Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_219Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_220Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_220Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_221Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_221Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_222Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_222Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_223Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_223Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_224Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_224Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_225Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_225Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_226Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_226Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_227Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_227Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_228Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_228Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_229Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_229Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_230Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_230Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_231Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_231Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_232Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_232Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_233Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_233Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_234Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_234Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_235Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_235Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_236Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_236Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_237Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_237Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_238Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_238Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_239Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_239Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_240Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_240Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_241Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_241Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_242Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_242Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_243Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_243Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_244Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_244Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_245Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_245Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_246Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_246Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_247Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_247Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_248Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_248Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_249Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_249Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_250Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_250Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_251Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_251Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_252Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_252Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_253Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_253Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_254Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_254Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_255Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_255Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_256Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_256Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_257Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_257Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_258Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_258Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_259Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_259Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_260Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_260Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_261Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_261Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_262Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_262Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_263Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_263Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_264Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_264Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_265Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_265Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_266Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_266Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_267Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_267Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_268Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_268Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_269Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_269Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_270Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_270Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_271Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_271Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_272Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_272Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_273Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_273Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_274Changing(value As Boolean)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_274Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_275Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_275Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_276Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_276Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_277Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_277Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_278Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_278Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_279Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_279Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_280Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_280Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_281Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_281Changed()
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_282Changing(value As String)
+    End Sub
+    Partial Private Sub OnSDIGITALRJ38_282Changed()
+    End Sub
+    Partial Private Sub OnDOKTER_KODEChanging(value As String)
+    End Sub
+    Partial Private Sub OnDOKTER_KODEChanged()
+    End Sub
+    Partial Private Sub OnDOKTER_NAMEDISPLAYChanging(value As String)
+    End Sub
+    Partial Private Sub OnDOKTER_NAMEDISPLAYChanged()
+    End Sub
+    Partial Private Sub OnCETAKChanging(value As Integer)
+    End Sub
+    Partial Private Sub OnCETAKChanged()
+    End Sub
+    Partial Private Sub OnKDUSERChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDUSERChanged()
+    End Sub
+    Partial Private Sub OnKDUSER_SIGNATUREChanging(value As String)
+    End Sub
+    Partial Private Sub OnKDUSER_SIGNATUREChanged()
+    End Sub
+    Partial Private Sub OnSEQChanging(value As Integer)
+    End Sub
+    Partial Private Sub OnSEQChanged()
+    End Sub
+    #End Region
+	
+	Public Sub New()
+		MyBase.New
+		Me._A_IDENTITASPASIEN_LIST = CType(Nothing, EntityRef(Of A_IDENTITASPASIEN_LIST))
+		OnCreated
+	End Sub
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDKUNJUNGAN", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false, IsPrimaryKey:=true)>  _
+	Public Property KDKUNJUNGAN() As String
+		Get
+			Return Me._KDKUNJUNGAN
+		End Get
+		Set
+			If (String.Equals(Me._KDKUNJUNGAN, value) = false) Then
+				Me.OnKDKUNJUNGANChanging(value)
+				Me.SendPropertyChanging
+				Me._KDKUNJUNGAN = value
+				Me.SendPropertyChanged("KDKUNJUNGAN")
+				Me.OnKDKUNJUNGANChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDIDENTITAS", DbType:="Int NOT NULL")>  _
+	Public Property KDIDENTITAS() As Integer
+		Get
+			Return Me._KDIDENTITAS
+		End Get
+		Set
+			If ((Me._KDIDENTITAS = value)  _
+						= false) Then
+				If Me._A_IDENTITASPASIEN_LIST.HasLoadedOrAssignedValue Then
+					Throw New System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException()
+				End If
+				Me.OnKDIDENTITASChanging(value)
+				Me.SendPropertyChanging
+				Me._KDIDENTITAS = value
+				Me.SendPropertyChanged("KDIDENTITAS")
+				Me.OnKDIDENTITASChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DATECREATED", DbType:="SmallDateTime NOT NULL")>  _
+	Public Property DATECREATED() As Date
+		Get
+			Return Me._DATECREATED
+		End Get
+		Set
+			If ((Me._DATECREATED = value)  _
+						= false) Then
+				Me.OnDATECREATEDChanging(value)
+				Me.SendPropertyChanging
+				Me._DATECREATED = value
+				Me.SendPropertyChanged("DATECREATED")
+				Me.OnDATECREATEDChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DATEUPDATED", DbType:="SmallDateTime NOT NULL")>  _
+	Public Property DATEUPDATED() As Date
+		Get
+			Return Me._DATEUPDATED
+		End Get
+		Set
+			If ((Me._DATEUPDATED = value)  _
+						= false) Then
+				Me.OnDATEUPDATEDChanging(value)
+				Me.SendPropertyChanging
+				Me._DATEUPDATED = value
+				Me.SendPropertyChanged("DATEUPDATED")
+				Me.OnDATEUPDATEDChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Name:="DATE", Storage:="_DATE", DbType:="SmallDateTime NOT NULL")>  _
+	Public Property [DATE]() As Date
+		Get
+			Return Me._DATE
+		End Get
+		Set
+			If ((Me._DATE = value)  _
+						= false) Then
+				Me.OnDATEChanging(value)
+				Me.SendPropertyChanging
+				Me._DATE = value
+				Me.SendPropertyChanged("[DATE]")
+				Me.OnDATEChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_1", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_1() As String
+		Get
+			Return Me._SDIGITALRJ38_1
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_1, value) = false) Then
+				Me.OnSDIGITALRJ38_1Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_1 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_1")
+				Me.OnSDIGITALRJ38_1Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_2", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_2() As String
+		Get
+			Return Me._SDIGITALRJ38_2
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_2, value) = false) Then
+				Me.OnSDIGITALRJ38_2Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_2 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_2")
+				Me.OnSDIGITALRJ38_2Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_3", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_3() As String
+		Get
+			Return Me._SDIGITALRJ38_3
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_3, value) = false) Then
+				Me.OnSDIGITALRJ38_3Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_3 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_3")
+				Me.OnSDIGITALRJ38_3Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_4", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_4() As String
+		Get
+			Return Me._SDIGITALRJ38_4
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_4, value) = false) Then
+				Me.OnSDIGITALRJ38_4Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_4 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_4")
+				Me.OnSDIGITALRJ38_4Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_5", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_5() As String
+		Get
+			Return Me._SDIGITALRJ38_5
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_5, value) = false) Then
+				Me.OnSDIGITALRJ38_5Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_5 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_5")
+				Me.OnSDIGITALRJ38_5Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_6", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_6() As String
+		Get
+			Return Me._SDIGITALRJ38_6
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_6, value) = false) Then
+				Me.OnSDIGITALRJ38_6Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_6 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_6")
+				Me.OnSDIGITALRJ38_6Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_7", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_7() As String
+		Get
+			Return Me._SDIGITALRJ38_7
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_7, value) = false) Then
+				Me.OnSDIGITALRJ38_7Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_7 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_7")
+				Me.OnSDIGITALRJ38_7Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_8", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_8() As String
+		Get
+			Return Me._SDIGITALRJ38_8
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_8, value) = false) Then
+				Me.OnSDIGITALRJ38_8Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_8 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_8")
+				Me.OnSDIGITALRJ38_8Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_9", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_9() As String
+		Get
+			Return Me._SDIGITALRJ38_9
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_9, value) = false) Then
+				Me.OnSDIGITALRJ38_9Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_9 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_9")
+				Me.OnSDIGITALRJ38_9Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_10", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_10() As String
+		Get
+			Return Me._SDIGITALRJ38_10
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_10, value) = false) Then
+				Me.OnSDIGITALRJ38_10Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_10 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_10")
+				Me.OnSDIGITALRJ38_10Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_11", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_11() As String
+		Get
+			Return Me._SDIGITALRJ38_11
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_11, value) = false) Then
+				Me.OnSDIGITALRJ38_11Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_11 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_11")
+				Me.OnSDIGITALRJ38_11Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_12", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_12() As String
+		Get
+			Return Me._SDIGITALRJ38_12
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_12, value) = false) Then
+				Me.OnSDIGITALRJ38_12Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_12 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_12")
+				Me.OnSDIGITALRJ38_12Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_13", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_13() As String
+		Get
+			Return Me._SDIGITALRJ38_13
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_13, value) = false) Then
+				Me.OnSDIGITALRJ38_13Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_13 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_13")
+				Me.OnSDIGITALRJ38_13Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_14", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_14() As String
+		Get
+			Return Me._SDIGITALRJ38_14
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_14, value) = false) Then
+				Me.OnSDIGITALRJ38_14Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_14 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_14")
+				Me.OnSDIGITALRJ38_14Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_15", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_15() As String
+		Get
+			Return Me._SDIGITALRJ38_15
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_15, value) = false) Then
+				Me.OnSDIGITALRJ38_15Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_15 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_15")
+				Me.OnSDIGITALRJ38_15Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_16", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_16() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_16
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_16 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_16Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_16 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_16")
+				Me.OnSDIGITALRJ38_16Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_17", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_17() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_17
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_17 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_17Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_17 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_17")
+				Me.OnSDIGITALRJ38_17Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_18", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_18() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_18
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_18 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_18Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_18 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_18")
+				Me.OnSDIGITALRJ38_18Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_19", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_19() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_19
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_19 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_19Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_19 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_19")
+				Me.OnSDIGITALRJ38_19Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_20", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_20() As String
+		Get
+			Return Me._SDIGITALRJ38_20
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_20, value) = false) Then
+				Me.OnSDIGITALRJ38_20Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_20 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_20")
+				Me.OnSDIGITALRJ38_20Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_21", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_21() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_21
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_21 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_21Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_21 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_21")
+				Me.OnSDIGITALRJ38_21Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_22", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_22() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_22
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_22 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_22Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_22 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_22")
+				Me.OnSDIGITALRJ38_22Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_23", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_23() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_23
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_23 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_23Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_23 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_23")
+				Me.OnSDIGITALRJ38_23Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_24", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_24() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_24
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_24 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_24Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_24 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_24")
+				Me.OnSDIGITALRJ38_24Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_25", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_25() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_25
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_25 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_25Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_25 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_25")
+				Me.OnSDIGITALRJ38_25Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_26", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_26() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_26
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_26 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_26Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_26 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_26")
+				Me.OnSDIGITALRJ38_26Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_27", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_27() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_27
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_27 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_27Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_27 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_27")
+				Me.OnSDIGITALRJ38_27Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_28", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_28() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_28
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_28 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_28Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_28 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_28")
+				Me.OnSDIGITALRJ38_28Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_29", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_29() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_29
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_29 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_29Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_29 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_29")
+				Me.OnSDIGITALRJ38_29Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_30", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_30() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_30
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_30 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_30Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_30 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_30")
+				Me.OnSDIGITALRJ38_30Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_31", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_31() As String
+		Get
+			Return Me._SDIGITALRJ38_31
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_31, value) = false) Then
+				Me.OnSDIGITALRJ38_31Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_31 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_31")
+				Me.OnSDIGITALRJ38_31Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_32", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_32() As String
+		Get
+			Return Me._SDIGITALRJ38_32
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_32, value) = false) Then
+				Me.OnSDIGITALRJ38_32Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_32 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_32")
+				Me.OnSDIGITALRJ38_32Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_33", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_33() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_33
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_33 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_33Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_33 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_33")
+				Me.OnSDIGITALRJ38_33Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_34", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_34() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_34
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_34 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_34Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_34 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_34")
+				Me.OnSDIGITALRJ38_34Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_35", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_35() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_35
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_35 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_35Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_35 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_35")
+				Me.OnSDIGITALRJ38_35Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_36", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_36() As String
+		Get
+			Return Me._SDIGITALRJ38_36
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_36, value) = false) Then
+				Me.OnSDIGITALRJ38_36Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_36 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_36")
+				Me.OnSDIGITALRJ38_36Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_37", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_37() As String
+		Get
+			Return Me._SDIGITALRJ38_37
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_37, value) = false) Then
+				Me.OnSDIGITALRJ38_37Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_37 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_37")
+				Me.OnSDIGITALRJ38_37Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_38", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_38() As String
+		Get
+			Return Me._SDIGITALRJ38_38
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_38, value) = false) Then
+				Me.OnSDIGITALRJ38_38Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_38 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_38")
+				Me.OnSDIGITALRJ38_38Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_39", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_39() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_39
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_39 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_39Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_39 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_39")
+				Me.OnSDIGITALRJ38_39Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_40", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_40() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_40
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_40 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_40Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_40 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_40")
+				Me.OnSDIGITALRJ38_40Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_41", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_41() As String
+		Get
+			Return Me._SDIGITALRJ38_41
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_41, value) = false) Then
+				Me.OnSDIGITALRJ38_41Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_41 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_41")
+				Me.OnSDIGITALRJ38_41Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_42", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_42() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_42
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_42 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_42Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_42 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_42")
+				Me.OnSDIGITALRJ38_42Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_43", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_43() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_43
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_43 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_43Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_43 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_43")
+				Me.OnSDIGITALRJ38_43Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_44", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_44() As String
+		Get
+			Return Me._SDIGITALRJ38_44
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_44, value) = false) Then
+				Me.OnSDIGITALRJ38_44Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_44 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_44")
+				Me.OnSDIGITALRJ38_44Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_45", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_45() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_45
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_45 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_45Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_45 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_45")
+				Me.OnSDIGITALRJ38_45Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_46", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_46() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_46
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_46 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_46Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_46 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_46")
+				Me.OnSDIGITALRJ38_46Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_47", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_47() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_47
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_47 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_47Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_47 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_47")
+				Me.OnSDIGITALRJ38_47Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_48", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_48() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_48
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_48 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_48Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_48 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_48")
+				Me.OnSDIGITALRJ38_48Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_49", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_49() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_49
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_49 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_49Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_49 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_49")
+				Me.OnSDIGITALRJ38_49Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_50", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_50() As String
+		Get
+			Return Me._SDIGITALRJ38_50
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_50, value) = false) Then
+				Me.OnSDIGITALRJ38_50Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_50 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_50")
+				Me.OnSDIGITALRJ38_50Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_51", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_51() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_51
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_51 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_51Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_51 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_51")
+				Me.OnSDIGITALRJ38_51Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_52", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_52() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_52
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_52 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_52Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_52 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_52")
+				Me.OnSDIGITALRJ38_52Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_53", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_53() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_53
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_53 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_53Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_53 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_53")
+				Me.OnSDIGITALRJ38_53Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_54", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_54() As String
+		Get
+			Return Me._SDIGITALRJ38_54
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_54, value) = false) Then
+				Me.OnSDIGITALRJ38_54Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_54 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_54")
+				Me.OnSDIGITALRJ38_54Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_55", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_55() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_55
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_55 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_55Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_55 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_55")
+				Me.OnSDIGITALRJ38_55Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_56", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_56() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_56
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_56 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_56Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_56 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_56")
+				Me.OnSDIGITALRJ38_56Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_57", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_57() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_57
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_57 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_57Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_57 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_57")
+				Me.OnSDIGITALRJ38_57Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_58", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_58() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_58
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_58 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_58Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_58 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_58")
+				Me.OnSDIGITALRJ38_58Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_59", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_59() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_59
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_59 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_59Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_59 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_59")
+				Me.OnSDIGITALRJ38_59Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_60", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_60() As String
+		Get
+			Return Me._SDIGITALRJ38_60
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_60, value) = false) Then
+				Me.OnSDIGITALRJ38_60Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_60 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_60")
+				Me.OnSDIGITALRJ38_60Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_61", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_61() As String
+		Get
+			Return Me._SDIGITALRJ38_61
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_61, value) = false) Then
+				Me.OnSDIGITALRJ38_61Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_61 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_61")
+				Me.OnSDIGITALRJ38_61Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_62", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_62() As String
+		Get
+			Return Me._SDIGITALRJ38_62
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_62, value) = false) Then
+				Me.OnSDIGITALRJ38_62Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_62 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_62")
+				Me.OnSDIGITALRJ38_62Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_63", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_63() As String
+		Get
+			Return Me._SDIGITALRJ38_63
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_63, value) = false) Then
+				Me.OnSDIGITALRJ38_63Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_63 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_63")
+				Me.OnSDIGITALRJ38_63Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_64", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_64() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_64
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_64 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_64Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_64 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_64")
+				Me.OnSDIGITALRJ38_64Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_65", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_65() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_65
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_65 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_65Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_65 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_65")
+				Me.OnSDIGITALRJ38_65Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_66", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_66() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_66
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_66 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_66Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_66 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_66")
+				Me.OnSDIGITALRJ38_66Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_67", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_67() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_67
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_67 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_67Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_67 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_67")
+				Me.OnSDIGITALRJ38_67Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_68", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_68() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_68
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_68 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_68Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_68 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_68")
+				Me.OnSDIGITALRJ38_68Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_69", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_69() As String
+		Get
+			Return Me._SDIGITALRJ38_69
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_69, value) = false) Then
+				Me.OnSDIGITALRJ38_69Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_69 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_69")
+				Me.OnSDIGITALRJ38_69Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_70", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_70() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_70
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_70 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_70Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_70 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_70")
+				Me.OnSDIGITALRJ38_70Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_71", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_71() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_71
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_71 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_71Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_71 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_71")
+				Me.OnSDIGITALRJ38_71Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_72", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_72() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_72
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_72 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_72Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_72 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_72")
+				Me.OnSDIGITALRJ38_72Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_73", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_73() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_73
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_73 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_73Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_73 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_73")
+				Me.OnSDIGITALRJ38_73Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_74", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_74() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_74
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_74 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_74Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_74 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_74")
+				Me.OnSDIGITALRJ38_74Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_75", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_75() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_75
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_75 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_75Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_75 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_75")
+				Me.OnSDIGITALRJ38_75Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_76", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_76() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_76
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_76 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_76Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_76 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_76")
+				Me.OnSDIGITALRJ38_76Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_77", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_77() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_77
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_77 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_77Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_77 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_77")
+				Me.OnSDIGITALRJ38_77Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_78", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_78() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_78
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_78 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_78Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_78 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_78")
+				Me.OnSDIGITALRJ38_78Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_79", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_79() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_79
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_79 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_79Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_79 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_79")
+				Me.OnSDIGITALRJ38_79Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_80", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_80() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_80
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_80 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_80Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_80 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_80")
+				Me.OnSDIGITALRJ38_80Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_81", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_81() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_81
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_81 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_81Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_81 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_81")
+				Me.OnSDIGITALRJ38_81Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_82", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_82() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_82
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_82 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_82Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_82 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_82")
+				Me.OnSDIGITALRJ38_82Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_83", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_83() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_83
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_83 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_83Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_83 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_83")
+				Me.OnSDIGITALRJ38_83Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_84", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_84() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_84
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_84 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_84Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_84 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_84")
+				Me.OnSDIGITALRJ38_84Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_85", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_85() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_85
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_85 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_85Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_85 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_85")
+				Me.OnSDIGITALRJ38_85Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_86", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_86() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_86
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_86 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_86Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_86 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_86")
+				Me.OnSDIGITALRJ38_86Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_87", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_87() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_87
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_87 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_87Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_87 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_87")
+				Me.OnSDIGITALRJ38_87Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_88", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_88() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_88
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_88 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_88Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_88 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_88")
+				Me.OnSDIGITALRJ38_88Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_89", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_89() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_89
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_89 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_89Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_89 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_89")
+				Me.OnSDIGITALRJ38_89Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_90", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_90() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_90
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_90 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_90Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_90 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_90")
+				Me.OnSDIGITALRJ38_90Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_91", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_91() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_91
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_91 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_91Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_91 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_91")
+				Me.OnSDIGITALRJ38_91Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_92", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_92() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_92
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_92 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_92Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_92 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_92")
+				Me.OnSDIGITALRJ38_92Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_93", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_93() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_93
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_93 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_93Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_93 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_93")
+				Me.OnSDIGITALRJ38_93Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_94", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_94() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_94
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_94 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_94Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_94 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_94")
+				Me.OnSDIGITALRJ38_94Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_95", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_95() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_95
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_95 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_95Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_95 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_95")
+				Me.OnSDIGITALRJ38_95Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_96", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_96() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_96
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_96 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_96Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_96 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_96")
+				Me.OnSDIGITALRJ38_96Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_97", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_97() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_97
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_97 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_97Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_97 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_97")
+				Me.OnSDIGITALRJ38_97Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_98", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_98() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_98
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_98 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_98Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_98 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_98")
+				Me.OnSDIGITALRJ38_98Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_99", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_99() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_99
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_99 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_99Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_99 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_99")
+				Me.OnSDIGITALRJ38_99Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_100", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_100() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_100
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_100 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_100Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_100 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_100")
+				Me.OnSDIGITALRJ38_100Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_101", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_101() As String
+		Get
+			Return Me._SDIGITALRJ38_101
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_101, value) = false) Then
+				Me.OnSDIGITALRJ38_101Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_101 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_101")
+				Me.OnSDIGITALRJ38_101Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_102", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_102() As String
+		Get
+			Return Me._SDIGITALRJ38_102
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_102, value) = false) Then
+				Me.OnSDIGITALRJ38_102Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_102 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_102")
+				Me.OnSDIGITALRJ38_102Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_103", DbType:="SmallDateTime NOT NULL")>  _
+	Public Property SDIGITALRJ38_103() As Date
+		Get
+			Return Me._SDIGITALRJ38_103
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_103 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_103Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_103 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_103")
+				Me.OnSDIGITALRJ38_103Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_104", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_104() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_104
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_104 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_104Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_104 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_104")
+				Me.OnSDIGITALRJ38_104Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_105", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_105() As String
+		Get
+			Return Me._SDIGITALRJ38_105
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_105, value) = false) Then
+				Me.OnSDIGITALRJ38_105Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_105 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_105")
+				Me.OnSDIGITALRJ38_105Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_106", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_106() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_106
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_106 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_106Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_106 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_106")
+				Me.OnSDIGITALRJ38_106Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_107", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_107() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_107
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_107 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_107Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_107 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_107")
+				Me.OnSDIGITALRJ38_107Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_108", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_108() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_108
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_108 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_108Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_108 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_108")
+				Me.OnSDIGITALRJ38_108Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_109", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_109() As String
+		Get
+			Return Me._SDIGITALRJ38_109
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_109, value) = false) Then
+				Me.OnSDIGITALRJ38_109Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_109 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_109")
+				Me.OnSDIGITALRJ38_109Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_110", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_110() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_110
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_110 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_110Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_110 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_110")
+				Me.OnSDIGITALRJ38_110Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_111", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_111() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_111
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_111 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_111Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_111 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_111")
+				Me.OnSDIGITALRJ38_111Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_112", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_112() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_112
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_112 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_112Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_112 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_112")
+				Me.OnSDIGITALRJ38_112Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_113", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_113() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_113
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_113 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_113Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_113 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_113")
+				Me.OnSDIGITALRJ38_113Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_114", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_114() As String
+		Get
+			Return Me._SDIGITALRJ38_114
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_114, value) = false) Then
+				Me.OnSDIGITALRJ38_114Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_114 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_114")
+				Me.OnSDIGITALRJ38_114Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_115", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_115() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_115
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_115 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_115Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_115 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_115")
+				Me.OnSDIGITALRJ38_115Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_116", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_116() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_116
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_116 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_116Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_116 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_116")
+				Me.OnSDIGITALRJ38_116Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_117", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_117() As String
+		Get
+			Return Me._SDIGITALRJ38_117
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_117, value) = false) Then
+				Me.OnSDIGITALRJ38_117Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_117 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_117")
+				Me.OnSDIGITALRJ38_117Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_118", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_118() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_118
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_118 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_118Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_118 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_118")
+				Me.OnSDIGITALRJ38_118Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_119", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_119() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_119
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_119 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_119Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_119 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_119")
+				Me.OnSDIGITALRJ38_119Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_120", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_120() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_120
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_120 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_120Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_120 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_120")
+				Me.OnSDIGITALRJ38_120Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_121", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_121() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_121
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_121 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_121Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_121 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_121")
+				Me.OnSDIGITALRJ38_121Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_122", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_122() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_122
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_122 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_122Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_122 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_122")
+				Me.OnSDIGITALRJ38_122Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_123", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_123() As String
+		Get
+			Return Me._SDIGITALRJ38_123
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_123, value) = false) Then
+				Me.OnSDIGITALRJ38_123Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_123 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_123")
+				Me.OnSDIGITALRJ38_123Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_124", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_124() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_124
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_124 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_124Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_124 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_124")
+				Me.OnSDIGITALRJ38_124Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_125", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_125() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_125
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_125 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_125Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_125 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_125")
+				Me.OnSDIGITALRJ38_125Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_126", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_126() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_126
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_126 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_126Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_126 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_126")
+				Me.OnSDIGITALRJ38_126Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_127", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_127() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_127
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_127 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_127Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_127 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_127")
+				Me.OnSDIGITALRJ38_127Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_128", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_128() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_128
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_128 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_128Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_128 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_128")
+				Me.OnSDIGITALRJ38_128Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_129", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_129() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_129
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_129 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_129Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_129 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_129")
+				Me.OnSDIGITALRJ38_129Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_130", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_130() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_130
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_130 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_130Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_130 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_130")
+				Me.OnSDIGITALRJ38_130Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_131", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_131() As String
+		Get
+			Return Me._SDIGITALRJ38_131
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_131, value) = false) Then
+				Me.OnSDIGITALRJ38_131Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_131 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_131")
+				Me.OnSDIGITALRJ38_131Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_132", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_132() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_132
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_132 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_132Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_132 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_132")
+				Me.OnSDIGITALRJ38_132Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_133", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_133() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_133
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_133 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_133Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_133 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_133")
+				Me.OnSDIGITALRJ38_133Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_134", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_134() As String
+		Get
+			Return Me._SDIGITALRJ38_134
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_134, value) = false) Then
+				Me.OnSDIGITALRJ38_134Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_134 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_134")
+				Me.OnSDIGITALRJ38_134Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_135", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_135() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_135
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_135 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_135Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_135 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_135")
+				Me.OnSDIGITALRJ38_135Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_136", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_136() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_136
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_136 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_136Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_136 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_136")
+				Me.OnSDIGITALRJ38_136Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_137", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_137() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_137
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_137 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_137Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_137 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_137")
+				Me.OnSDIGITALRJ38_137Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_138", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_138() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_138
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_138 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_138Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_138 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_138")
+				Me.OnSDIGITALRJ38_138Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_139", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_139() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_139
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_139 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_139Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_139 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_139")
+				Me.OnSDIGITALRJ38_139Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_140", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_140() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_140
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_140 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_140Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_140 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_140")
+				Me.OnSDIGITALRJ38_140Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_141", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_141() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_141
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_141 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_141Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_141 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_141")
+				Me.OnSDIGITALRJ38_141Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_142", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_142() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_142
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_142 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_142Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_142 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_142")
+				Me.OnSDIGITALRJ38_142Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_143", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_143() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_143
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_143 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_143Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_143 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_143")
+				Me.OnSDIGITALRJ38_143Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_144", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_144() As String
+		Get
+			Return Me._SDIGITALRJ38_144
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_144, value) = false) Then
+				Me.OnSDIGITALRJ38_144Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_144 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_144")
+				Me.OnSDIGITALRJ38_144Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_145", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_145() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_145
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_145 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_145Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_145 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_145")
+				Me.OnSDIGITALRJ38_145Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_146", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_146() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_146
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_146 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_146Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_146 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_146")
+				Me.OnSDIGITALRJ38_146Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_147", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_147() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_147
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_147 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_147Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_147 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_147")
+				Me.OnSDIGITALRJ38_147Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_148", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_148() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_148
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_148 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_148Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_148 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_148")
+				Me.OnSDIGITALRJ38_148Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_149", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_149() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_149
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_149 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_149Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_149 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_149")
+				Me.OnSDIGITALRJ38_149Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_150", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_150() As String
+		Get
+			Return Me._SDIGITALRJ38_150
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_150, value) = false) Then
+				Me.OnSDIGITALRJ38_150Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_150 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_150")
+				Me.OnSDIGITALRJ38_150Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_151", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_151() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_151
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_151 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_151Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_151 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_151")
+				Me.OnSDIGITALRJ38_151Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_152", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_152() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_152
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_152 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_152Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_152 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_152")
+				Me.OnSDIGITALRJ38_152Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_153", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_153() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_153
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_153 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_153Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_153 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_153")
+				Me.OnSDIGITALRJ38_153Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_154", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_154() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_154
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_154 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_154Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_154 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_154")
+				Me.OnSDIGITALRJ38_154Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_155", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_155() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_155
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_155 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_155Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_155 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_155")
+				Me.OnSDIGITALRJ38_155Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_156", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_156() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_156
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_156 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_156Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_156 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_156")
+				Me.OnSDIGITALRJ38_156Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_157", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_157() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_157
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_157 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_157Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_157 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_157")
+				Me.OnSDIGITALRJ38_157Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_158", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_158() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_158
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_158 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_158Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_158 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_158")
+				Me.OnSDIGITALRJ38_158Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_159", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_159() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_159
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_159 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_159Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_159 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_159")
+				Me.OnSDIGITALRJ38_159Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_160", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_160() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_160
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_160 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_160Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_160 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_160")
+				Me.OnSDIGITALRJ38_160Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_161", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_161() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_161
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_161 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_161Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_161 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_161")
+				Me.OnSDIGITALRJ38_161Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_162", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_162() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_162
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_162 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_162Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_162 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_162")
+				Me.OnSDIGITALRJ38_162Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_163", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_163() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_163
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_163 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_163Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_163 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_163")
+				Me.OnSDIGITALRJ38_163Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_164", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_164() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_164
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_164 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_164Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_164 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_164")
+				Me.OnSDIGITALRJ38_164Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_165", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_165() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_165
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_165 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_165Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_165 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_165")
+				Me.OnSDIGITALRJ38_165Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_166", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_166() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_166
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_166 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_166Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_166 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_166")
+				Me.OnSDIGITALRJ38_166Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_167", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_167() As String
+		Get
+			Return Me._SDIGITALRJ38_167
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_167, value) = false) Then
+				Me.OnSDIGITALRJ38_167Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_167 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_167")
+				Me.OnSDIGITALRJ38_167Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_168", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_168() As String
+		Get
+			Return Me._SDIGITALRJ38_168
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_168, value) = false) Then
+				Me.OnSDIGITALRJ38_168Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_168 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_168")
+				Me.OnSDIGITALRJ38_168Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_169", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_169() As String
+		Get
+			Return Me._SDIGITALRJ38_169
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_169, value) = false) Then
+				Me.OnSDIGITALRJ38_169Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_169 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_169")
+				Me.OnSDIGITALRJ38_169Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_170", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_170() As String
+		Get
+			Return Me._SDIGITALRJ38_170
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_170, value) = false) Then
+				Me.OnSDIGITALRJ38_170Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_170 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_170")
+				Me.OnSDIGITALRJ38_170Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_171", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_171() As String
+		Get
+			Return Me._SDIGITALRJ38_171
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_171, value) = false) Then
+				Me.OnSDIGITALRJ38_171Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_171 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_171")
+				Me.OnSDIGITALRJ38_171Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_172", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_172() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_172
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_172 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_172Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_172 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_172")
+				Me.OnSDIGITALRJ38_172Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_173", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_173() As String
+		Get
+			Return Me._SDIGITALRJ38_173
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_173, value) = false) Then
+				Me.OnSDIGITALRJ38_173Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_173 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_173")
+				Me.OnSDIGITALRJ38_173Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_174", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_174() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_174
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_174 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_174Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_174 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_174")
+				Me.OnSDIGITALRJ38_174Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_175", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_175() As String
+		Get
+			Return Me._SDIGITALRJ38_175
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_175, value) = false) Then
+				Me.OnSDIGITALRJ38_175Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_175 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_175")
+				Me.OnSDIGITALRJ38_175Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_176", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_176() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_176
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_176 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_176Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_176 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_176")
+				Me.OnSDIGITALRJ38_176Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_177", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_177() As String
+		Get
+			Return Me._SDIGITALRJ38_177
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_177, value) = false) Then
+				Me.OnSDIGITALRJ38_177Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_177 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_177")
+				Me.OnSDIGITALRJ38_177Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_178", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_178() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_178
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_178 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_178Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_178 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_178")
+				Me.OnSDIGITALRJ38_178Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_179", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_179() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_179
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_179 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_179Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_179 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_179")
+				Me.OnSDIGITALRJ38_179Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_180", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_180() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_180
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_180 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_180Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_180 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_180")
+				Me.OnSDIGITALRJ38_180Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_181", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_181() As String
+		Get
+			Return Me._SDIGITALRJ38_181
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_181, value) = false) Then
+				Me.OnSDIGITALRJ38_181Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_181 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_181")
+				Me.OnSDIGITALRJ38_181Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_182", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_182() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_182
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_182 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_182Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_182 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_182")
+				Me.OnSDIGITALRJ38_182Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_183", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_183() As String
+		Get
+			Return Me._SDIGITALRJ38_183
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_183, value) = false) Then
+				Me.OnSDIGITALRJ38_183Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_183 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_183")
+				Me.OnSDIGITALRJ38_183Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_184", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_184() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_184
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_184 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_184Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_184 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_184")
+				Me.OnSDIGITALRJ38_184Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_185", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_185() As String
+		Get
+			Return Me._SDIGITALRJ38_185
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_185, value) = false) Then
+				Me.OnSDIGITALRJ38_185Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_185 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_185")
+				Me.OnSDIGITALRJ38_185Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_186", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_186() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_186
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_186 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_186Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_186 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_186")
+				Me.OnSDIGITALRJ38_186Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_187", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_187() As String
+		Get
+			Return Me._SDIGITALRJ38_187
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_187, value) = false) Then
+				Me.OnSDIGITALRJ38_187Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_187 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_187")
+				Me.OnSDIGITALRJ38_187Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_188", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_188() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_188
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_188 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_188Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_188 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_188")
+				Me.OnSDIGITALRJ38_188Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_189", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_189() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_189
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_189 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_189Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_189 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_189")
+				Me.OnSDIGITALRJ38_189Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_190", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_190() As String
+		Get
+			Return Me._SDIGITALRJ38_190
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_190, value) = false) Then
+				Me.OnSDIGITALRJ38_190Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_190 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_190")
+				Me.OnSDIGITALRJ38_190Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_191", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_191() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_191
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_191 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_191Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_191 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_191")
+				Me.OnSDIGITALRJ38_191Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_192", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_192() As String
+		Get
+			Return Me._SDIGITALRJ38_192
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_192, value) = false) Then
+				Me.OnSDIGITALRJ38_192Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_192 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_192")
+				Me.OnSDIGITALRJ38_192Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_193", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_193() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_193
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_193 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_193Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_193 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_193")
+				Me.OnSDIGITALRJ38_193Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_194", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_194() As String
+		Get
+			Return Me._SDIGITALRJ38_194
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_194, value) = false) Then
+				Me.OnSDIGITALRJ38_194Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_194 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_194")
+				Me.OnSDIGITALRJ38_194Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_195", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_195() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_195
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_195 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_195Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_195 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_195")
+				Me.OnSDIGITALRJ38_195Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_196", DbType:="NVarChar(255) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_196() As String
+		Get
+			Return Me._SDIGITALRJ38_196
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_196, value) = false) Then
+				Me.OnSDIGITALRJ38_196Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_196 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_196")
+				Me.OnSDIGITALRJ38_196Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_197", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_197() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_197
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_197 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_197Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_197 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_197")
+				Me.OnSDIGITALRJ38_197Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_198", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_198() As String
+		Get
+			Return Me._SDIGITALRJ38_198
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_198, value) = false) Then
+				Me.OnSDIGITALRJ38_198Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_198 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_198")
+				Me.OnSDIGITALRJ38_198Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_199", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_199() As String
+		Get
+			Return Me._SDIGITALRJ38_199
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_199, value) = false) Then
+				Me.OnSDIGITALRJ38_199Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_199 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_199")
+				Me.OnSDIGITALRJ38_199Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_200", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_200() As String
+		Get
+			Return Me._SDIGITALRJ38_200
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_200, value) = false) Then
+				Me.OnSDIGITALRJ38_200Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_200 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_200")
+				Me.OnSDIGITALRJ38_200Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_201", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_201() As String
+		Get
+			Return Me._SDIGITALRJ38_201
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_201, value) = false) Then
+				Me.OnSDIGITALRJ38_201Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_201 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_201")
+				Me.OnSDIGITALRJ38_201Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_202", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_202() As String
+		Get
+			Return Me._SDIGITALRJ38_202
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_202, value) = false) Then
+				Me.OnSDIGITALRJ38_202Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_202 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_202")
+				Me.OnSDIGITALRJ38_202Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_203", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_203() As String
+		Get
+			Return Me._SDIGITALRJ38_203
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_203, value) = false) Then
+				Me.OnSDIGITALRJ38_203Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_203 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_203")
+				Me.OnSDIGITALRJ38_203Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_204", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_204() As String
+		Get
+			Return Me._SDIGITALRJ38_204
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_204, value) = false) Then
+				Me.OnSDIGITALRJ38_204Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_204 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_204")
+				Me.OnSDIGITALRJ38_204Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_205", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_205() As String
+		Get
+			Return Me._SDIGITALRJ38_205
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_205, value) = false) Then
+				Me.OnSDIGITALRJ38_205Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_205 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_205")
+				Me.OnSDIGITALRJ38_205Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_206", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_206() As String
+		Get
+			Return Me._SDIGITALRJ38_206
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_206, value) = false) Then
+				Me.OnSDIGITALRJ38_206Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_206 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_206")
+				Me.OnSDIGITALRJ38_206Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_207", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_207() As String
+		Get
+			Return Me._SDIGITALRJ38_207
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_207, value) = false) Then
+				Me.OnSDIGITALRJ38_207Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_207 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_207")
+				Me.OnSDIGITALRJ38_207Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_208", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_208() As String
+		Get
+			Return Me._SDIGITALRJ38_208
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_208, value) = false) Then
+				Me.OnSDIGITALRJ38_208Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_208 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_208")
+				Me.OnSDIGITALRJ38_208Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_209", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_209() As String
+		Get
+			Return Me._SDIGITALRJ38_209
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_209, value) = false) Then
+				Me.OnSDIGITALRJ38_209Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_209 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_209")
+				Me.OnSDIGITALRJ38_209Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_210", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_210() As String
+		Get
+			Return Me._SDIGITALRJ38_210
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_210, value) = false) Then
+				Me.OnSDIGITALRJ38_210Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_210 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_210")
+				Me.OnSDIGITALRJ38_210Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_211", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_211() As String
+		Get
+			Return Me._SDIGITALRJ38_211
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_211, value) = false) Then
+				Me.OnSDIGITALRJ38_211Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_211 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_211")
+				Me.OnSDIGITALRJ38_211Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_212", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_212() As String
+		Get
+			Return Me._SDIGITALRJ38_212
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_212, value) = false) Then
+				Me.OnSDIGITALRJ38_212Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_212 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_212")
+				Me.OnSDIGITALRJ38_212Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_213", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_213() As String
+		Get
+			Return Me._SDIGITALRJ38_213
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_213, value) = false) Then
+				Me.OnSDIGITALRJ38_213Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_213 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_213")
+				Me.OnSDIGITALRJ38_213Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_214", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_214() As String
+		Get
+			Return Me._SDIGITALRJ38_214
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_214, value) = false) Then
+				Me.OnSDIGITALRJ38_214Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_214 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_214")
+				Me.OnSDIGITALRJ38_214Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_215", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_215() As String
+		Get
+			Return Me._SDIGITALRJ38_215
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_215, value) = false) Then
+				Me.OnSDIGITALRJ38_215Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_215 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_215")
+				Me.OnSDIGITALRJ38_215Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_216", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_216() As String
+		Get
+			Return Me._SDIGITALRJ38_216
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_216, value) = false) Then
+				Me.OnSDIGITALRJ38_216Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_216 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_216")
+				Me.OnSDIGITALRJ38_216Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_217", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_217() As String
+		Get
+			Return Me._SDIGITALRJ38_217
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_217, value) = false) Then
+				Me.OnSDIGITALRJ38_217Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_217 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_217")
+				Me.OnSDIGITALRJ38_217Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_218", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_218() As String
+		Get
+			Return Me._SDIGITALRJ38_218
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_218, value) = false) Then
+				Me.OnSDIGITALRJ38_218Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_218 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_218")
+				Me.OnSDIGITALRJ38_218Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_219", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_219() As String
+		Get
+			Return Me._SDIGITALRJ38_219
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_219, value) = false) Then
+				Me.OnSDIGITALRJ38_219Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_219 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_219")
+				Me.OnSDIGITALRJ38_219Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_220", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_220() As String
+		Get
+			Return Me._SDIGITALRJ38_220
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_220, value) = false) Then
+				Me.OnSDIGITALRJ38_220Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_220 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_220")
+				Me.OnSDIGITALRJ38_220Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_221", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_221() As String
+		Get
+			Return Me._SDIGITALRJ38_221
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_221, value) = false) Then
+				Me.OnSDIGITALRJ38_221Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_221 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_221")
+				Me.OnSDIGITALRJ38_221Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_222", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_222() As String
+		Get
+			Return Me._SDIGITALRJ38_222
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_222, value) = false) Then
+				Me.OnSDIGITALRJ38_222Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_222 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_222")
+				Me.OnSDIGITALRJ38_222Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_223", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_223() As String
+		Get
+			Return Me._SDIGITALRJ38_223
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_223, value) = false) Then
+				Me.OnSDIGITALRJ38_223Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_223 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_223")
+				Me.OnSDIGITALRJ38_223Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_224", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_224() As String
+		Get
+			Return Me._SDIGITALRJ38_224
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_224, value) = false) Then
+				Me.OnSDIGITALRJ38_224Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_224 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_224")
+				Me.OnSDIGITALRJ38_224Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_225", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_225() As String
+		Get
+			Return Me._SDIGITALRJ38_225
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_225, value) = false) Then
+				Me.OnSDIGITALRJ38_225Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_225 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_225")
+				Me.OnSDIGITALRJ38_225Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_226", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_226() As String
+		Get
+			Return Me._SDIGITALRJ38_226
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_226, value) = false) Then
+				Me.OnSDIGITALRJ38_226Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_226 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_226")
+				Me.OnSDIGITALRJ38_226Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_227", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_227() As String
+		Get
+			Return Me._SDIGITALRJ38_227
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_227, value) = false) Then
+				Me.OnSDIGITALRJ38_227Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_227 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_227")
+				Me.OnSDIGITALRJ38_227Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_228", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_228() As String
+		Get
+			Return Me._SDIGITALRJ38_228
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_228, value) = false) Then
+				Me.OnSDIGITALRJ38_228Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_228 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_228")
+				Me.OnSDIGITALRJ38_228Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_229", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_229() As String
+		Get
+			Return Me._SDIGITALRJ38_229
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_229, value) = false) Then
+				Me.OnSDIGITALRJ38_229Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_229 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_229")
+				Me.OnSDIGITALRJ38_229Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_230", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_230() As String
+		Get
+			Return Me._SDIGITALRJ38_230
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_230, value) = false) Then
+				Me.OnSDIGITALRJ38_230Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_230 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_230")
+				Me.OnSDIGITALRJ38_230Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_231", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_231() As String
+		Get
+			Return Me._SDIGITALRJ38_231
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_231, value) = false) Then
+				Me.OnSDIGITALRJ38_231Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_231 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_231")
+				Me.OnSDIGITALRJ38_231Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_232", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_232() As String
+		Get
+			Return Me._SDIGITALRJ38_232
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_232, value) = false) Then
+				Me.OnSDIGITALRJ38_232Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_232 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_232")
+				Me.OnSDIGITALRJ38_232Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_233", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_233() As String
+		Get
+			Return Me._SDIGITALRJ38_233
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_233, value) = false) Then
+				Me.OnSDIGITALRJ38_233Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_233 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_233")
+				Me.OnSDIGITALRJ38_233Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_234", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_234() As String
+		Get
+			Return Me._SDIGITALRJ38_234
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_234, value) = false) Then
+				Me.OnSDIGITALRJ38_234Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_234 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_234")
+				Me.OnSDIGITALRJ38_234Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_235", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_235() As String
+		Get
+			Return Me._SDIGITALRJ38_235
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_235, value) = false) Then
+				Me.OnSDIGITALRJ38_235Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_235 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_235")
+				Me.OnSDIGITALRJ38_235Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_236", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_236() As String
+		Get
+			Return Me._SDIGITALRJ38_236
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_236, value) = false) Then
+				Me.OnSDIGITALRJ38_236Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_236 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_236")
+				Me.OnSDIGITALRJ38_236Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_237", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_237() As String
+		Get
+			Return Me._SDIGITALRJ38_237
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_237, value) = false) Then
+				Me.OnSDIGITALRJ38_237Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_237 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_237")
+				Me.OnSDIGITALRJ38_237Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_238", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_238() As String
+		Get
+			Return Me._SDIGITALRJ38_238
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_238, value) = false) Then
+				Me.OnSDIGITALRJ38_238Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_238 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_238")
+				Me.OnSDIGITALRJ38_238Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_239", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_239() As String
+		Get
+			Return Me._SDIGITALRJ38_239
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_239, value) = false) Then
+				Me.OnSDIGITALRJ38_239Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_239 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_239")
+				Me.OnSDIGITALRJ38_239Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_240", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_240() As String
+		Get
+			Return Me._SDIGITALRJ38_240
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_240, value) = false) Then
+				Me.OnSDIGITALRJ38_240Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_240 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_240")
+				Me.OnSDIGITALRJ38_240Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_241", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_241() As String
+		Get
+			Return Me._SDIGITALRJ38_241
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_241, value) = false) Then
+				Me.OnSDIGITALRJ38_241Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_241 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_241")
+				Me.OnSDIGITALRJ38_241Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_242", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_242() As String
+		Get
+			Return Me._SDIGITALRJ38_242
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_242, value) = false) Then
+				Me.OnSDIGITALRJ38_242Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_242 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_242")
+				Me.OnSDIGITALRJ38_242Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_243", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_243() As String
+		Get
+			Return Me._SDIGITALRJ38_243
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_243, value) = false) Then
+				Me.OnSDIGITALRJ38_243Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_243 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_243")
+				Me.OnSDIGITALRJ38_243Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_244", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_244() As String
+		Get
+			Return Me._SDIGITALRJ38_244
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_244, value) = false) Then
+				Me.OnSDIGITALRJ38_244Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_244 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_244")
+				Me.OnSDIGITALRJ38_244Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_245", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_245() As String
+		Get
+			Return Me._SDIGITALRJ38_245
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_245, value) = false) Then
+				Me.OnSDIGITALRJ38_245Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_245 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_245")
+				Me.OnSDIGITALRJ38_245Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_246", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_246() As String
+		Get
+			Return Me._SDIGITALRJ38_246
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_246, value) = false) Then
+				Me.OnSDIGITALRJ38_246Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_246 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_246")
+				Me.OnSDIGITALRJ38_246Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_247", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_247() As String
+		Get
+			Return Me._SDIGITALRJ38_247
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_247, value) = false) Then
+				Me.OnSDIGITALRJ38_247Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_247 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_247")
+				Me.OnSDIGITALRJ38_247Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_248", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_248() As String
+		Get
+			Return Me._SDIGITALRJ38_248
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_248, value) = false) Then
+				Me.OnSDIGITALRJ38_248Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_248 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_248")
+				Me.OnSDIGITALRJ38_248Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_249", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_249() As String
+		Get
+			Return Me._SDIGITALRJ38_249
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_249, value) = false) Then
+				Me.OnSDIGITALRJ38_249Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_249 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_249")
+				Me.OnSDIGITALRJ38_249Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_250", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_250() As String
+		Get
+			Return Me._SDIGITALRJ38_250
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_250, value) = false) Then
+				Me.OnSDIGITALRJ38_250Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_250 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_250")
+				Me.OnSDIGITALRJ38_250Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_251", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_251() As String
+		Get
+			Return Me._SDIGITALRJ38_251
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_251, value) = false) Then
+				Me.OnSDIGITALRJ38_251Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_251 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_251")
+				Me.OnSDIGITALRJ38_251Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_252", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_252() As String
+		Get
+			Return Me._SDIGITALRJ38_252
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_252, value) = false) Then
+				Me.OnSDIGITALRJ38_252Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_252 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_252")
+				Me.OnSDIGITALRJ38_252Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_253", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_253() As String
+		Get
+			Return Me._SDIGITALRJ38_253
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_253, value) = false) Then
+				Me.OnSDIGITALRJ38_253Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_253 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_253")
+				Me.OnSDIGITALRJ38_253Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_254", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_254() As String
+		Get
+			Return Me._SDIGITALRJ38_254
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_254, value) = false) Then
+				Me.OnSDIGITALRJ38_254Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_254 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_254")
+				Me.OnSDIGITALRJ38_254Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_255", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_255() As String
+		Get
+			Return Me._SDIGITALRJ38_255
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_255, value) = false) Then
+				Me.OnSDIGITALRJ38_255Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_255 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_255")
+				Me.OnSDIGITALRJ38_255Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_256", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_256() As String
+		Get
+			Return Me._SDIGITALRJ38_256
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_256, value) = false) Then
+				Me.OnSDIGITALRJ38_256Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_256 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_256")
+				Me.OnSDIGITALRJ38_256Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_257", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_257() As String
+		Get
+			Return Me._SDIGITALRJ38_257
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_257, value) = false) Then
+				Me.OnSDIGITALRJ38_257Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_257 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_257")
+				Me.OnSDIGITALRJ38_257Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_258", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_258() As String
+		Get
+			Return Me._SDIGITALRJ38_258
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_258, value) = false) Then
+				Me.OnSDIGITALRJ38_258Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_258 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_258")
+				Me.OnSDIGITALRJ38_258Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_259", DbType:="NVarChar(150) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_259() As String
+		Get
+			Return Me._SDIGITALRJ38_259
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_259, value) = false) Then
+				Me.OnSDIGITALRJ38_259Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_259 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_259")
+				Me.OnSDIGITALRJ38_259Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_260", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_260() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_260
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_260 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_260Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_260 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_260")
+				Me.OnSDIGITALRJ38_260Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_261", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_261() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_261
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_261 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_261Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_261 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_261")
+				Me.OnSDIGITALRJ38_261Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_262", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_262() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_262
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_262 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_262Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_262 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_262")
+				Me.OnSDIGITALRJ38_262Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_263", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_263() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_263
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_263 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_263Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_263 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_263")
+				Me.OnSDIGITALRJ38_263Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_264", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_264() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_264
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_264 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_264Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_264 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_264")
+				Me.OnSDIGITALRJ38_264Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_265", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_265() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_265
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_265 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_265Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_265 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_265")
+				Me.OnSDIGITALRJ38_265Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_266", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_266() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_266
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_266 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_266Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_266 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_266")
+				Me.OnSDIGITALRJ38_266Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_267", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_267() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_267
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_267 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_267Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_267 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_267")
+				Me.OnSDIGITALRJ38_267Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_268", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_268() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_268
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_268 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_268Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_268 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_268")
+				Me.OnSDIGITALRJ38_268Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_269", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_269() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_269
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_269 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_269Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_269 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_269")
+				Me.OnSDIGITALRJ38_269Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_270", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_270() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_270
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_270 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_270Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_270 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_270")
+				Me.OnSDIGITALRJ38_270Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_271", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_271() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_271
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_271 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_271Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_271 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_271")
+				Me.OnSDIGITALRJ38_271Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_272", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_272() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_272
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_272 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_272Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_272 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_272")
+				Me.OnSDIGITALRJ38_272Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_273", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_273() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_273
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_273 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_273Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_273 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_273")
+				Me.OnSDIGITALRJ38_273Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_274", DbType:="Bit NOT NULL")>  _
+	Public Property SDIGITALRJ38_274() As Boolean
+		Get
+			Return Me._SDIGITALRJ38_274
+		End Get
+		Set
+			If ((Me._SDIGITALRJ38_274 = value)  _
+						= false) Then
+				Me.OnSDIGITALRJ38_274Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_274 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_274")
+				Me.OnSDIGITALRJ38_274Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_275", DbType:="NVarChar(250) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_275() As String
+		Get
+			Return Me._SDIGITALRJ38_275
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_275, value) = false) Then
+				Me.OnSDIGITALRJ38_275Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_275 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_275")
+				Me.OnSDIGITALRJ38_275Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_276", DbType:="NVarChar(250) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_276() As String
+		Get
+			Return Me._SDIGITALRJ38_276
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_276, value) = false) Then
+				Me.OnSDIGITALRJ38_276Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_276 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_276")
+				Me.OnSDIGITALRJ38_276Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_277", DbType:="NVarChar(250) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_277() As String
+		Get
+			Return Me._SDIGITALRJ38_277
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_277, value) = false) Then
+				Me.OnSDIGITALRJ38_277Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_277 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_277")
+				Me.OnSDIGITALRJ38_277Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_278", DbType:="NVarChar(250) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_278() As String
+		Get
+			Return Me._SDIGITALRJ38_278
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_278, value) = false) Then
+				Me.OnSDIGITALRJ38_278Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_278 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_278")
+				Me.OnSDIGITALRJ38_278Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_279", DbType:="NVarChar(250) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_279() As String
+		Get
+			Return Me._SDIGITALRJ38_279
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_279, value) = false) Then
+				Me.OnSDIGITALRJ38_279Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_279 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_279")
+				Me.OnSDIGITALRJ38_279Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_280", DbType:="NVarChar(250) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_280() As String
+		Get
+			Return Me._SDIGITALRJ38_280
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_280, value) = false) Then
+				Me.OnSDIGITALRJ38_280Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_280 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_280")
+				Me.OnSDIGITALRJ38_280Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_281", DbType:="NVarChar(250) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_281() As String
+		Get
+			Return Me._SDIGITALRJ38_281
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_281, value) = false) Then
+				Me.OnSDIGITALRJ38_281Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_281 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_281")
+				Me.OnSDIGITALRJ38_281Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SDIGITALRJ38_282", DbType:="NVarChar(250) NOT NULL", CanBeNull:=false)>  _
+	Public Property SDIGITALRJ38_282() As String
+		Get
+			Return Me._SDIGITALRJ38_282
+		End Get
+		Set
+			If (String.Equals(Me._SDIGITALRJ38_282, value) = false) Then
+				Me.OnSDIGITALRJ38_282Changing(value)
+				Me.SendPropertyChanging
+				Me._SDIGITALRJ38_282 = value
+				Me.SendPropertyChanged("SDIGITALRJ38_282")
+				Me.OnSDIGITALRJ38_282Changed
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DOKTER_KODE", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property DOKTER_KODE() As String
+		Get
+			Return Me._DOKTER_KODE
+		End Get
+		Set
+			If (String.Equals(Me._DOKTER_KODE, value) = false) Then
+				Me.OnDOKTER_KODEChanging(value)
+				Me.SendPropertyChanging
+				Me._DOKTER_KODE = value
+				Me.SendPropertyChanged("DOKTER_KODE")
+				Me.OnDOKTER_KODEChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DOKTER_NAMEDISPLAY", DbType:="NVarChar(MAX) NOT NULL", CanBeNull:=false)>  _
+	Public Property DOKTER_NAMEDISPLAY() As String
+		Get
+			Return Me._DOKTER_NAMEDISPLAY
+		End Get
+		Set
+			If (String.Equals(Me._DOKTER_NAMEDISPLAY, value) = false) Then
+				Me.OnDOKTER_NAMEDISPLAYChanging(value)
+				Me.SendPropertyChanging
+				Me._DOKTER_NAMEDISPLAY = value
+				Me.SendPropertyChanged("DOKTER_NAMEDISPLAY")
+				Me.OnDOKTER_NAMEDISPLAYChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CETAK", DbType:="Int NOT NULL")>  _
+	Public Property CETAK() As Integer
+		Get
+			Return Me._CETAK
+		End Get
+		Set
+			If ((Me._CETAK = value)  _
+						= false) Then
+				Me.OnCETAKChanging(value)
+				Me.SendPropertyChanging
+				Me._CETAK = value
+				Me.SendPropertyChanged("CETAK")
+				Me.OnCETAKChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDUSER", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property KDUSER() As String
+		Get
+			Return Me._KDUSER
+		End Get
+		Set
+			If (String.Equals(Me._KDUSER, value) = false) Then
+				Me.OnKDUSERChanging(value)
+				Me.SendPropertyChanging
+				Me._KDUSER = value
+				Me.SendPropertyChanged("KDUSER")
+				Me.OnKDUSERChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_KDUSER_SIGNATURE", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property KDUSER_SIGNATURE() As String
+		Get
+			Return Me._KDUSER_SIGNATURE
+		End Get
+		Set
+			If (String.Equals(Me._KDUSER_SIGNATURE, value) = false) Then
+				Me.OnKDUSER_SIGNATUREChanging(value)
+				Me.SendPropertyChanging
+				Me._KDUSER_SIGNATURE = value
+				Me.SendPropertyChanged("KDUSER_SIGNATURE")
+				Me.OnKDUSER_SIGNATUREChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SEQ", DbType:="Int NOT NULL", IsPrimaryKey:=true)>  _
+	Public Property SEQ() As Integer
+		Get
+			Return Me._SEQ
+		End Get
+		Set
+			If ((Me._SEQ = value)  _
+						= false) Then
+				Me.OnSEQChanging(value)
+				Me.SendPropertyChanging
+				Me._SEQ = value
+				Me.SendPropertyChanged("SEQ")
+				Me.OnSEQChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.AssociationAttribute(Name:="A_IDENTITASPASIEN_LIST_S_DIGITAL_RJ_38", Storage:="_A_IDENTITASPASIEN_LIST", ThisKey:="KDIDENTITAS", OtherKey:="KDIDENTITAS", IsForeignKey:=true)>  _
+	Public Property A_IDENTITASPASIEN_LIST() As A_IDENTITASPASIEN_LIST
+		Get
+			Return Me._A_IDENTITASPASIEN_LIST.Entity
+		End Get
+		Set
+			Dim previousValue As A_IDENTITASPASIEN_LIST = Me._A_IDENTITASPASIEN_LIST.Entity
+			If ((Object.Equals(previousValue, value) = false)  _
+						OrElse (Me._A_IDENTITASPASIEN_LIST.HasLoadedOrAssignedValue = false)) Then
+				Me.SendPropertyChanging
+				If ((previousValue Is Nothing)  _
+							= false) Then
+					Me._A_IDENTITASPASIEN_LIST.Entity = Nothing
+					previousValue.S_DIGITAL_RJ_38s.Remove(Me)
+				End If
+				Me._A_IDENTITASPASIEN_LIST.Entity = value
+				If ((value Is Nothing)  _
+							= false) Then
+					value.S_DIGITAL_RJ_38s.Add(Me)
 					Me._KDIDENTITAS = value.KDIDENTITAS
 				Else
 					Me._KDIDENTITAS = CType(Nothing, Integer)

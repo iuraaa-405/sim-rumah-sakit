@@ -47,8 +47,12 @@ Public Class frmKecamatanList
                 picRefresh.Enabled = ds.ISVIEW
 
                 If ds.ISVIEW = True Then
+                    fn_LoadKDPROPINSI()
                     fn_LoadData()
-                    fn_LoadLanguage()
+
+                    If grdKDKABUPATEN.Text <> "" Then
+                        fn_LoadLanguage()
+                    End If
                 End If
             Catch oErr As Exception
                 MsgBox(Statement.SecurityNotInstalled, MsgBoxStyle.Exclamation, Me.Text)
@@ -80,8 +84,11 @@ Public Class frmKecamatanList
     End Sub
     Private Sub fn_LoadData()
         Try
-            Dim ds = From x In oKECAMATAN.GetData
-                     Select x.KDKECAMATAN, PROPINSI = x.M_KABUPATEN.M_PROPINSI.MEMO, KABUPATEN = x.M_KABUPATEN.MEMO, x.MEMO, x.ISACTIVE, x.ISDEFAULT
+            If grdKDKABUPATEN.Text = "" Then Exit Sub
+            If grdKDKABUPATEN.Text = "[EditValue is null]" Then Exit Sub
+
+            Dim ds = From x In oKECAMATAN.GetDataByKodeKabupaten(grdKDKABUPATEN.EditValue)
+                     Select x.KDKECAMATAN, KodeSatuSehat = x.KDSATUSEHAT, KodeBPJS = x.VCLAIM_KODE, PROPINSI = x.M_KABUPATEN.M_PROPINSI.MEMO, KABUPATEN = x.M_KABUPATEN.MEMO, x.MEMO, x.ISACTIVE, x.ISDEFAULT
 
             grd.DataSource = ds.ToList
 
@@ -120,6 +127,46 @@ Public Class frmKecamatanList
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
         End Try
     End Function
+    Private Sub grdKDPROPINSI_EditValueChanged(sender As Object, e As EventArgs) Handles grdKDPROPINSI.EditValueChanged
+        'If isLoad = False Then Exit Sub
+        If grdKDPROPINSI.Text <> "" Then
+            fn_LoadKDKABUPATEN(grdKDPROPINSI.EditValue)
+        End If
+    End Sub
+    Private Sub grdKDKABUPATEN_EditValueChanged(sender As Object, e As EventArgs) Handles grdKDKABUPATEN.EditValueChanged
+        'If isLoad = False Then Exit Sub
+        If grdKDKABUPATEN.Text <> "" Then
+            fn_LoadData()
+        End If
+    End Sub
+    Private Sub fn_LoadKDPROPINSI()
+        Dim oPRONISI As New Reference.clsPropinsi
+        Try
+            grdKDPROPINSI.Properties.DataSource = oPRONISI.GetData.Where(Function(x) x.ISACTIVE = True).ToList()
+            grdKDPROPINSI.Properties.ValueMember = "KDPROPINSI"
+            grdKDPROPINSI.Properties.DisplayMember = "MEMO"
+
+            grdKDPROPINSI.Text = oPRONISI.Default_Propinsi()
+        Catch oErr As Exception
+            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+        End Try
+    End Sub
+    Private Sub fn_LoadKDKABUPATEN(ByVal KodePropinsi As String)
+        Dim oKABUPATEN As New Reference.clsKabupaten
+        Try
+            Dim dsKABUPATEN = From x In oKABUPATEN.GetDataByKodePropinsi(KodePropinsi)
+                              Where x.ISACTIVE = True
+                              Select x.KDKABUPATEN, PROPINSI = x.M_PROPINSI.MEMO, x.MEMO
+
+            grdKDKABUPATEN.Properties.DataSource = dsKABUPATEN.ToList()
+            grdKDKABUPATEN.Properties.ValueMember = "KDKABUPATEN"
+            grdKDKABUPATEN.Properties.DisplayMember = "MEMO"
+
+            grdKDKABUPATEN.Text = oKABUPATEN.Default_Kabupaten()
+        Catch oErr As Exception
+            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+        End Try
+    End Sub
 #End Region
 #Region "Command Button"
     Private Sub frmMember_KeyDown(ByVal sender As System.Object, ByVal e As System.Windows.Forms.KeyEventArgs) Handles MyBase.KeyDown

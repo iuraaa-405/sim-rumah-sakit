@@ -63,6 +63,7 @@ Public Class frmPropinsi
         chkISACTIVE.Properties.ReadOnly = Status
         chkISDEFAULT.Properties.ReadOnly = Status
         txtVCLAIM_KODE.Properties.ReadOnly = True
+        txtKDSATUSEHAT.Properties.ReadOnly = True
 
         If oFormMode = FORM_MODE.FORM_MODE_ADD Then
             txtKDPROPINSI.Properties.ReadOnly = False
@@ -75,7 +76,7 @@ Public Class frmPropinsi
 
         chkISACTIVE.Checked = True
         chkISDEFAULT.Checked = False
-
+        txtKDSATUSEHAT.ResetText()
         txtMEMO.ResetText()
         txtVCLAIM_KODE.ResetText()
     End Sub
@@ -88,7 +89,7 @@ Public Class frmPropinsi
                 chkISACTIVE.Checked = .ISACTIVE
                 chkISDEFAULT.Checked = .ISDEFAULT
                 txtVCLAIM_KODE.Text = .VCLAIM_KODE
-
+                txtKDSATUSEHAT.Text = .KDSATUSEHAT
             End With
         Catch oErr As Exception
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
@@ -134,6 +135,30 @@ Public Class frmPropinsi
             '        End If
             '    End If
             'End If
+            If txtKDSATUSEHAT.Text <> "" Then
+                Dim dsCek = oPROPINSI.GetDataByKodeSatuSehatProvinsi(txtKDSATUSEHAT.Text)
+                If dsCek IsNot Nothing Then
+                    MsgBox("Sudah ada kode satu sehat provinsi " & dsCek.MEMO, MsgBoxStyle.Exclamation, Me.Text)
+                    txtKDSATUSEHAT.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
+                    txtKDSATUSEHAT.ErrorText = Statement.ErrorRequired
+
+                    txtKDSATUSEHAT.Focus()
+                    fn_Validate = False
+                    Exit Function
+                End If
+            End If
+            If txtVCLAIM_KODE.Text <> "" Then
+                Dim dsCek = oPROPINSI.GetDataByKodeBPJSProvinsi(txtVCLAIM_KODE.Text)
+                If dsCek IsNot Nothing Then
+                    MsgBox("Sudah ada kode BPJS provinsi " & dsCek.MEMO, MsgBoxStyle.Exclamation, Me.Text)
+                    txtVCLAIM_KODE.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
+                    txtVCLAIM_KODE.ErrorText = Statement.ErrorRequired
+
+                    txtVCLAIM_KODE.Focus()
+                    fn_Validate = False
+                    Exit Function
+                End If
+            End If
         Catch oErr As Exception
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
         End Try
@@ -154,7 +179,8 @@ Public Class frmPropinsi
                 .MEMO = txtMEMO.Text
                 .ISACTIVE = chkISACTIVE.Checked
                 .ISDEFAULT = chkISDEFAULT.Checked
-                .VCLAIM_KODE = txtVCLAIM_KODE.Text.ToString.Trim.ToUpper
+                .VCLAIM_KODE = txtVCLAIM_KODE.Text.ToString.Trim
+                .KDSATUSEHAT = txtKDSATUSEHAT.Text.ToString.Trim
             End With
 
             If oFormMode = FORM_MODE.FORM_MODE_ADD Then
@@ -175,6 +201,7 @@ Public Class frmPropinsi
             fn_Save = False
         End Try
     End Function
+
 #End Region
 #Region "Command Button"
     Private Sub frmItem_KeyDown(ByVal sender As System.Object, ByVal e As System.Windows.Forms.KeyEventArgs) Handles MyBase.KeyDown
@@ -264,6 +291,65 @@ Public Class frmPropinsi
     Private Sub grdPROPINSI_KeyPress(sender As Object, e As KeyPressEventArgs) Handles grdPROPINSI.KeyPress
         If Asc(e.KeyChar) = 13 Then
             txtVCLAIM_KODE.Text = grdPROPINSI.EditValue
+        End If
+    End Sub
+    Private Sub SimpleButton1_Click(sender As Object, e As EventArgs) Handles SimpleButton1.Click
+        'SatusehatAuth.GetProvincesV2(SatuSehat_Production, SatuSehat_token, 1)
+        'SatusehatAuth.GetProvincesV2(SatuSehat_Production, SatuSehat_token, 1, 11)
+
+        Try
+            Dim SatuSehat_token As String = frmReportKirimRMEBPJS.GetTokenAccessUpdate()
+
+            Dim table As New DataTable("M_TABEL")
+            table.Columns.Add("CODE", GetType(String))
+            table.Columns.Add("PARENT_CODE", GetType(String))
+            table.Columns.Add("BPS_CODE", GetType(String))
+            table.Columns.Add("NAME", GetType(String))
+
+            ' 1. Ambil respons mentah dari GetProvincesV2 (format "status: json")
+            Dim res As String = SatusehatAuth.GetProvincesV2(SatuSehat_Production, SatuSehat_token, CInt(txtcurrentPage.Text))
+
+            ' 2. Pisahkan status dan body JSON
+            Dim separatorIndex As Integer = res.IndexOf(":")
+            If separatorIndex < 0 Then
+                Throw New Exception("Respons tidak valid: " & res)
+            End If
+
+            Dim statusCode As String = res.Substring(0, separatorIndex).Trim()
+            Dim jsonBody As String = res.Substring(separatorIndex + 1).Trim()
+
+            ' 3. Parse JSON sekali saja
+            Dim ds As JObject = JObject.Parse(jsonBody)
+
+            ' 4. Cek error
+            If ds("error").Value(Of Boolean)() Then
+                Throw New Exception(ds("message").Value(Of String)())
+            End If
+
+            ' 5. Isi DataTable (perhatikan nama field huruf kecil)
+            For Each item In ds("data")
+                table.Rows.Add(New String() {
+            item("code").Value(Of String)(),
+            item("parent_code").Value(Of String)(),
+            item("bps_code").Value(Of String)(),
+            item("name").Value(Of String)()
+        })
+            Next
+
+            ' 6. Bind ke LookUpEdit
+            grdKDSATUSEHAT.Properties.DataSource = table
+            grdKDSATUSEHAT.Properties.ValueMember = "CODE"
+            grdKDSATUSEHAT.Properties.DisplayMember = "NAME"
+
+            grdKDSATUSEHAT.ShowPopup()
+
+        Catch ex As Exception
+            MessageBox.Show("Gagal memuat data: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Sub
+    Private Sub grdKDSATUSEHAT_EditValueChanged(sender As Object, e As EventArgs) Handles grdKDSATUSEHAT.EditValueChanged
+        If isLoad = True Then
+            txtKDSATUSEHAT.Text = grdKDSATUSEHAT.EditValue
         End If
     End Sub
 #End Region

@@ -168,6 +168,7 @@ Public Class frmCustomer
         txtTEMPATLAHIR.Properties.ReadOnly = Status
         deTANGGLLAHIR.Properties.ReadOnly = Status
         rbWNI.Properties.ReadOnly = Status
+        txtKTP_IBU.Properties.ReadOnly = Status
 
         txtPROPINSI.Properties.ReadOnly = True
         txtKABUPATEN.Properties.ReadOnly = True
@@ -182,6 +183,7 @@ Public Class frmCustomer
         If listCustomer IsNot Nothing Then
             txtKDCUSTOMER.Text = sKDCUSTOMERX
             txtKTP.Text = listCustomer.KTP
+            txtKTP_IBU.Text = listCustomer.KTP_IBU
             txtNAME_DISPLAY.Text = listCustomer.NAME_DISPLAY
 
             chkISACTIVE.Checked = True
@@ -229,6 +231,7 @@ Public Class frmCustomer
         Else
             txtKDCUSTOMER.Text = "<--- AUTO --->"
             txtKTP.ResetText()
+            txtKTP_IBU.ResetText()
             txtNAME_DISPLAY.ResetText()
 
             chkISACTIVE.Checked = True
@@ -284,6 +287,7 @@ Public Class frmCustomer
                 txtKDCUSTOMER.Text = .KDCUSTOMER
                 txtKDCUSTOMERLAMA.Text = .KDCUSTOMER_LAMA
                 txtKTP.Text = .KTP
+                txtKTP_IBU.Text = .KTP_IBU
                 txtNAME_DISPLAY.Text = .NAME_DISPLAY
                 chkISACTIVE.Checked = .ISACTIVE
 
@@ -504,7 +508,7 @@ Public Class frmCustomer
                 fn_Validate = False
                 Exit Function
             End If
-            If chkValidasiNIKdanBPJS.Checked = false
+            If chkValidasiNIKdanBPJS.Checked = False Then
                 If txtKTP.Text = String.Empty Then
                     txtKTP.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
                     txtKTP.ErrorText = Statement.ErrorRequired
@@ -512,9 +516,31 @@ Public Class frmCustomer
                     txtKTP.Focus()
                     fn_Validate = False
                     Exit Function
+                Else
+                    If txtKTP.Text.Count <> 16 Then
+                        MsgBox("Belum 16 Digit!", MsgBoxStyle.Exclamation, Me.Text)
+                        txtKTP.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
+                        txtKTP.ErrorText = Statement.ErrorRequired
+
+                        txtKTP.Focus()
+                        fn_Validate = False
+                        Exit Function
+                    End If
                 End If
             End If
-           
+
+            If txtKTP_IBU.Text <> "" Then
+                If txtKTP_IBU.Text.Count <> 16 Then
+                    MsgBox("Belum 16 Digit!", MsgBoxStyle.Exclamation, Me.Text)
+                    txtKTP_IBU.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
+                    txtKTP_IBU.ErrorText = Statement.ErrorRequired
+
+                    txtKTP_IBU.Focus()
+                    fn_Validate = False
+                    Exit Function
+                End If
+            End If
+
             If grdKDKESATUAN.Text = String.Empty Then
                 grdKDKESATUAN.ErrorIconAlignment = ErrorIconAlignment.MiddleRight
                 grdKDKESATUAN.ErrorText = Statement.ErrorRequired
@@ -788,6 +814,7 @@ Public Class frmCustomer
                 '.BILL_CITY = txtBILL_CITY.Text.Trim.ToUpper
                 '.BILL_STATE = txtBILL_STATE.Text.Trim.ToUpper
                 .KTP = txtKTP.Text.ToString.Trim
+                .KTP_IBU = txtKTP_IBU.Text.ToString.Trim
                 .KDKELURAHAN = txtKDKELURAHAN.Text
                 .KODEPOS = txtBILL_ZIP.Text.Trim.ToUpper
                 .NEGARA = txtBILL_COUNTRY.Text.Trim.ToUpper
@@ -839,149 +866,14 @@ Public Class frmCustomer
                 End Try
             End If
 
-            'If fn_Save = True Then
-            '    Dim dsCustomerSatusehat = oCustomerSatusehat.GetData(txtKDCUSTOMER.Text)
-            '    If dsCustomerSatusehat Is Nothing Then
-            '        If SatuSehat_Organisasi <> "" Then
-            '            Dim respon As String = SatusehatAuth.PatientByNIK(SatuSehat_Production, SatuSehat_token, txtKTP.Text)
-
-            '            If Not String.IsNullOrEmpty(respon) Then
-            '                'MsgBox("✓ Respon satu sehat berhasil didapatkan!" & vbCrLf & respon, MsgBoxStyle.Information, Me.Text)
-
-            '                If respon.Contains("Exception") Then
-            '                    Dim frmPesanSatuSehat As New frmPesanSatuSehat
-            '                    frmPesanSatuSehat.fn_LoadJson("✗ Exception!" & vbCrLf & respon, "Exception")
-            '                    frmPesanSatuSehat.ShowDialog(Me)
-            '                Else
-            '                    If respon.Contains("200") Then
-            '                        Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
-
-            '                        lblIDSATUSEHAT.Text = ID
-
-            '                        If ID = "" Then
-            '                            Dim frmPesanSatuSehat As New frmPesanSatuSehat
-            '                            frmPesanSatuSehat.fn_LoadJson(Regex.Replace(respon, "^.{4}", ""), respon.Substring(0, 3))
-            '                            frmPesanSatuSehat.ShowDialog(Me)
-            '                        Else
-            '                            If fn_SaveSatuSehat(True, txtKDCUSTOMER.Text, ID, "", Regex.Replace(respon, "^.{4}", "")) = True Then
-            '                                Dim frmPesanSatuSehat As New frmPesanSatuSehat
-            '                                frmPesanSatuSehat.fn_LoadJson(Regex.Replace(respon, "^.{4}", ""), respon.Substring(0, 3))
-            '                                frmPesanSatuSehat.ShowDialog(Me)
-            '                            Else
-            '                                MsgBox("✗ Gagal simpan database!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-            '                            End If
-            '                        End If
-            '                    Else
-            '                        Dim cektoken As String = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "code")
-            '                        If cektoken = "invalid-access-token" Then
-            '                            Dim token As String = SatusehatAuth.GetAccessToken(SatuSehat_Production, SatuSehat_client_id, SatuSehat_client_secret)
-
-            '                            SatuSehat_token = SatusehatAuth.GetToken(token, "access_token")
-
-            '                            Dim oToken As New Setting.clsSatuSehatKoneksiToken
-
-            '                            Dim dsToken = oToken.GetDataSEQ(IIf(SatuSehat_Production = False, "SANDBOX", "PRODUCTION"))
-
-            '                            If dsToken IsNot Nothing Then
-            '                                If oToken.UpdateToken(dsToken.KDKONEKSI, dsToken.SEQ, Regex.Replace(respon, "^.{4}", ""), SatuSehat_token) = False Then
-            '                                    SatuSehat_Organisasi = ""
-            '                                    SatuSehat_client_id = ""
-            '                                    SatuSehat_client_secret = ""
-
-            '                                    MsgBox("✗ Gagal Simpan Token!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-            '                                Else
-            '                                    Dim responulang As String = SatusehatAuth.PatientByNIK(SatuSehat_Production, SatuSehat_token, txtKTP.Text)
-
-            '                                    Dim ID As String = SatusehatAuth.GetToken(Regex.Replace(responulang, "^.{4}", ""), "id")
-
-            '                                    lblIDSATUSEHAT.Text = ID
-
-            '                                    If ID = "" Then
-            '                                        Dim frmPesanSatuSehat As New frmPesanSatuSehat
-            '                                        frmPesanSatuSehat.fn_LoadJson(Regex.Replace(responulang, "^.{4}", ""), responulang.Substring(0, 3))
-            '                                        frmPesanSatuSehat.ShowDialog(Me)
-            '                                    Else
-            '                                        If fn_SaveSatuSehat(True, txtKDCUSTOMER.Text, ID, "", Regex.Replace(responulang, "^.{4}", "")) = True Then
-            '                                            Dim frmPesanSatuSehat As New frmPesanSatuSehat
-            '                                            frmPesanSatuSehat.fn_LoadJson(Regex.Replace(responulang, "^.{4}", ""), responulang.Substring(0, 3))
-            '                                            frmPesanSatuSehat.ShowDialog(Me)
-            '                                        Else
-            '                                            MsgBox("✗ Gagal simpan database!" & vbCrLf & responulang, MsgBoxStyle.Exclamation, Me.Text)
-            '                                        End If
-            '                                    End If
-            '                                End If
-            '                            Else
-            '                                SatuSehat_Organisasi = ""
-            '                                SatuSehat_client_id = ""
-            '                                SatuSehat_client_secret = ""
-
-            '                                MsgBox("✗ Token Database Kosong, Silahkan Add Terlebih Dahulu di menu Setting!" & vbCrLf & respon, MsgBoxStyle.Exclamation, Me.Text)
-
-            '                            End If
-            '                        Else
-            '                            Dim frmPesanSatuSehat As New frmPesanSatuSehat
-            '                            frmPesanSatuSehat.fn_LoadJson(Regex.Replace(respon, "^.{4}", ""), respon.Substring(0, 3))
-            '                            frmPesanSatuSehat.ShowDialog(Me)
-            '                        End If
-            '                    End If
-            '                End If
-
-            '            Else
-            '                MsgBox("✗ Gagal mendapatkan respon. respon kosong", MsgBoxStyle.Information, Me.Text)
-            '            End If
-            '        Else
-            '            MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
-            '        End If
-            '    End If
-            'End If
-
-            ''If fn_Save = True Then
-            ''    If fn_SaveBrigging(ds.KDCUSTOMER) = False Then
-            ''        MsgBox("Gagal Brigging", MsgBoxStyle.Exclamation, Me.Text)
-            ''    End If
-            ''End If
+            If fn_Save = True Then
+                If ds.KTP.Count = 16 Then
+                    MsgBox(frmReportKirimRMEBPJS.Fn_CekNIKPasienEror(ds.KDCUSTOMER, ds.KTP), MsgBoxStyle.Information, Me.Text)
+                End If
+            End If
         Catch oErr As Exception
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
             fn_Save = False
-        End Try
-    End Function
-    Private Function fn_SaveSatuSehat(ByVal isadd As Boolean, ByVal KDCUSTOMER As String, ByVal IDSATUSEHAT As String, ByVal REQUEST As String, ByVal RESPON As String) As Boolean
-        Try
-            ' ***** HEADER *****
-
-            Dim ds = oCustomerSatusehat.GetStructureHeader
-            With ds
-                Try
-                    .DATECREATED = oCustomerSatusehat.GetData(KDCUSTOMER).DATECREATED
-                Catch oErr As Exception
-                    .DATECREATED = Now
-                End Try
-                .DATEUPDATED = Now
-                .KDCUSTOMER = KDCUSTOMER
-                .IDSATUSEHAT = IDSATUSEHAT
-                .REQUEST = REQUEST
-                .RESPON = RESPON
-                .ISDEFAULT = False
-                .ISACTIVE = True
-            End With
-
-            If isadd = True Then
-                Try
-                    fn_SaveSatuSehat = oCustomerSatusehat.InsertData(ds)
-                Catch oErr As Exception
-                    MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-                End Try
-            Else
-                Try
-                    fn_SaveSatuSehat = oCustomerSatusehat.UpdateData(ds)
-                Catch oErr As Exception
-                    MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-                End Try
-            End If
-
-        Catch oErr As Exception
-            MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
-            fn_SaveSatuSehat = False
         End Try
     End Function
     'Private Sub fn_SatuSehat(ByVal tes As Boolean)
@@ -1169,6 +1061,45 @@ Public Class frmCustomer
     '        MsgBox("Error Simpan NIK Ke Satu Sehat" & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
     '    End Try
     'End Sub
+    'Private Function fn_SaveSatuSehat(ByVal isadd As Boolean, ByVal KDCUSTOMER As String, ByVal IDSATUSEHAT As String, ByVal REQUEST As String, ByVal RESPON As String) As Boolean
+    '    Try
+    '        ' ***** HEADER *****
+
+    '        Dim ds = oCustomerSatusehat.GetStructureHeader
+    '        With ds
+    '            Try
+    '                .DATECREATED = oCustomerSatusehat.GetData(KDCUSTOMER).DATECREATED
+    '            Catch oErr As Exception
+    '                .DATECREATED = Now
+    '            End Try
+    '            .DATEUPDATED = Now
+    '            .KDCUSTOMER = KDCUSTOMER
+    '            .IDSATUSEHAT = IDSATUSEHAT
+    '            .REQUEST = REQUEST
+    '            .RESPON = RESPON
+    '            .ISDEFAULT = False
+    '            .ISACTIVE = True
+    '        End With
+
+    '        If isadd = True Then
+    '            Try
+    '                fn_SaveSatuSehat = oCustomerSatusehat.InsertData(ds)
+    '            Catch oErr As Exception
+    '                MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+    '            End Try
+    '        Else
+    '            Try
+    '                fn_SaveSatuSehat = oCustomerSatusehat.UpdateData(ds)
+    '            Catch oErr As Exception
+    '                MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+    '            End Try
+    '        End If
+
+    '    Catch oErr As Exception
+    '        MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+    '        fn_SaveSatuSehat = False
+    '    End Try
+    'End Function
 #End Region
 #Region "Grid Method"
 
@@ -1699,6 +1630,8 @@ Public Class frmCustomer
             End If
 
             If SatuSehat_Organisasi <> "" Then
+                Dim SatuSehat_token As String = frmReportKirimRMEBPJS.GetTokenAccessUpdate()
+
                 Dim respon As String = SatusehatAuth.PatientByID(SatuSehat_Production, SatuSehat_token, lblIDSATUSEHAT.Text)
 
                 If Not String.IsNullOrEmpty(respon) Then
@@ -1730,24 +1663,34 @@ Public Class frmCustomer
             End If
 
             If SatuSehat_Organisasi <> "" Then
-                Dim respon As String = SatusehatAuth.PatientByNIK(SatuSehat_Production, SatuSehat_token, txtKTP.Text)
-
-                If Not String.IsNullOrEmpty(respon) Then
-                    'MsgBox("✓ Respon satu sehat berhasil didapatkan!" & vbCrLf & respon, MsgBoxStyle.Information, Me.Text)
-
-                    If respon.Contains("Exception") Then
-                        Dim frmPesanSatuSehat As New frmPesanSatuSehat
-                        frmPesanSatuSehat.fn_LoadJson("✗ Exception!" & vbCrLf & respon, "Exception")
-                        frmPesanSatuSehat.ShowDialog(Me)
+                If oFormMode <> FORM_MODE.FORM_MODE_ADD Then
+                    If txtKTP.Text.Count = 16 Then
+                        MsgBox("IHS : " & frmReportKirimRMEBPJS.Fn_CekNIKPasienEror(txtKDCUSTOMER.Text, txtKTP.Text), MsgBoxStyle.Information, Me.Text)
                     Else
-                        Dim frmPesanSatuSehat As New frmPesanSatuSehat
-                        frmPesanSatuSehat.fn_LoadJson(Regex.Replace(respon, "^.{4}", ""), respon.Substring(0, 3))
-                        frmPesanSatuSehat.ShowDialog(Me)
+                        MsgBox("Tidak 16 Digit", MsgBoxStyle.Information, Me.Text)
                     End If
-
                 Else
-                    MsgBox("✗ Gagal mendapatkan respon. respon kosong", MsgBoxStyle.Information, Me.Text)
+                    MsgBox("Simpan dulu Rekam Medis nya", MsgBoxStyle.Information, Me.Text)
                 End If
+
+                'Dim respon As String = SatusehatAuth.PatientByNIK(SatuSehat_Production, SatuSehat_token, txtKTP.Text)
+
+                'If Not String.IsNullOrEmpty(respon) Then
+                '    'MsgBox("✓ Respon satu sehat berhasil didapatkan!" & vbCrLf & respon, MsgBoxStyle.Information, Me.Text)
+
+                '    If respon.Contains("Exception") Then
+                '        Dim frmPesanSatuSehat As New frmPesanSatuSehat
+                '        frmPesanSatuSehat.fn_LoadJson("✗ Exception!" & vbCrLf & respon, "Exception")
+                '        frmPesanSatuSehat.ShowDialog(Me)
+                '    Else
+                '        Dim frmPesanSatuSehat As New frmPesanSatuSehat
+                '        frmPesanSatuSehat.fn_LoadJson(Regex.Replace(respon, "^.{4}", ""), respon.Substring(0, 3))
+                '        frmPesanSatuSehat.ShowDialog(Me)
+                '    End If
+
+                'Else
+                '    MsgBox("✗ Gagal mendapatkan respon. respon kosong", MsgBoxStyle.Information, Me.Text)
+                'End If
             Else
                 MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Information, Me.Text)
             End If
@@ -1762,6 +1705,8 @@ Public Class frmCustomer
             End If
 
             If SatuSehat_Organisasi <> "" Then
+                Dim SatuSehat_token As String = frmReportKirimRMEBPJS.GetTokenAccessUpdate()
+
                 Dim respon As String = SatusehatAuth.PatientSearchNameirthdateGender(SatuSehat_Production, SatuSehat_token, txtNAME_DISPLAY.Text, deTANGGLLAHIR.DateTime.ToString("yyyy-MM-dd"), IIf(cboJENISKELAMIN.Text = "Perempuan", "female", "male"))
 
                 If Not String.IsNullOrEmpty(respon) Then
