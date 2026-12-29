@@ -11,6 +11,7 @@ Public Class frmPendaftaran
     Private sNoId As String
     Private isLoad As Boolean = False
     Private oPendaftaranA As New Admission.clsPendaftaran
+    Private oPendaftaranEncounter As New SatuSehat.clsECounterRawatJalanTaksId3
     Private sLoadAwal As Boolean = False
     Private oSetKoneksi As New Brigging.clsSetKoneksi
     Private sKODEBOOKINGEMPTY As String = String.Empty
@@ -475,6 +476,10 @@ Public Class frmPendaftaran
                 grdPEMETAAN.Text = .KDUPDATE_APLICARE
             End With
 
+            Dim dsSatuSehat = oPendaftaranEncounter.GetData(sNoId)
+            If dsSatuSehat IsNot Nothing Then
+                txtEncounter.Text = dsSatuSehat.IDSATUSEHAT
+            End If
         Catch oErr As Exception
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
         End Try

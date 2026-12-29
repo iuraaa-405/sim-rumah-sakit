@@ -214,7 +214,9 @@ Public Class frmPendaftaranList
 
             SQL = "SELECT "
             'SQL &= "No = ROW_NUMBER() OVER (ORDER BY A.KDPENDAFTARAN) "
-            SQL &= "A.KDPENDAFTARAN "
+            SQL &= "STATUSDAFTAR = (SELECT CASE A.STATUSDAFTAR WHEN 0 THEN 'DAFTAR' WHEN 1 THEN 'BATAL' ELSE '' END) "
+            SQL &= ",A.KDPENDAFTARAN "
+            SQL &= ",Encounter = ISNULL((SELECT IDSATUSEHAT FROM S_PENDAFTARAN_SATUSEHAT WHERE A.KDPENDAFTARAN = KDPENDAFTARAN), '') "
             SQL &= ",TANGGAL = A.DATE "
             SQL &= ",DAFTAR_L1 = E.MEMO "
             SQL &= ",DAFTAR_L2 = F.MEMO "
@@ -231,10 +233,9 @@ Public Class frmPendaftaranList
             SQL &= ",JenisKelamin = CASE D.KDJENISKELAMIN WHEN 0 THEN 'P' ELSE 'L' END "
             SQL &= ",KodeBooking = A.KODEBOOKING "
             SQL &= ",NoSKD = A.NOMORSKDP "
-            SQL &= ",A.KDDIAGNOSA "
+            SQL &= ",DiagnosaAwalICDX = A.KDDIAGNOSA "
             SQL &= ",TujuanKunjungan = A.TUJUANKUNJUNGAN "
             SQL &= ",A.KDUSER "
-            SQL &= ",STATUSDAFTAR = (SELECT CASE A.STATUSDAFTAR WHEN 0 THEN 'DAFTAR' WHEN 1 THEN 'BATAL' ELSE '' END) "
             SQL &= ",JENISPASIEN = (SELECT CASE D.KDCUSTOMER_LAMA WHEN '' THEN (SELECT CASE WHEN CONVERT(VARCHAR(8), A.DATE, 112) = CONVERT(VARCHAR(8), D.DATECREATED, 112) THEN 'PASIEN BARU' ELSE 'PASIEN LAMA' END) ELSE 'PASIEN LAMA' END) "
             SQL &= ",NaikRanap = (SELECT CASE A.CATEGORY WHEN 0 THEN (SELECT CASE A.KDPENDAFTARAN_AWAL WHEN '' THEN CONVERT(BIT, 0) ELSE CONVERT(BIT, 1) END) ELSE CONVERT(BIT, 0) END) "
             SQL &= "FROM "
@@ -439,10 +440,14 @@ Public Class frmPendaftaranList
             MsgBox(Statement.ErrorStatement & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
         End Try
     End Function
-    Private Sub grv_RowStyle(sender As System.Object, e As DevExpress.XtraGrid.Views.Grid.RowStyleEventArgs)
+    Private Sub grv_RowStyle(sender As System.Object, e As DevExpress.XtraGrid.Views.Grid.RowStyleEventArgs) Handles grv.RowStyle
         If grv.IsFilterRow(e.RowHandle) Then Exit Sub
         If grv.GetRowCellValue(e.RowHandle, "STATUSDAFTAR") = "BATAL" Then
-            e.Appearance.BackColor = Color.LightYellow
+            e.Appearance.BackColor = Color.Red
+        Else
+            If grv.GetRowCellValue(e.RowHandle, "Encounter") <> "" Then
+                e.Appearance.BackColor = Color.GreenYellow
+            End If
         End If
     End Sub
     'Private Sub picPending_Click(sender As Object, e As EventArgs)

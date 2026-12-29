@@ -18658,6 +18658,10 @@ Partial Public Class M_DEPARTMENT
 	
 	Private _KAPASITAS_ONLINE As Integer
 	
+	Private _CODESNOWMED As String
+	
+	Private _NAMESNOWMED As String
+	
 	Private _ANTRIANs As EntitySet(Of ANTRIAN)
 	
 	Private _I_JADWALDOKTER_Hs As EntitySet(Of I_JADWALDOKTER_H)
@@ -18836,6 +18840,14 @@ Partial Public Class M_DEPARTMENT
     Partial Private Sub OnKAPASITAS_ONLINEChanging(value As Integer)
     End Sub
     Partial Private Sub OnKAPASITAS_ONLINEChanged()
+    End Sub
+    Partial Private Sub OnCODESNOWMEDChanging(value As String)
+    End Sub
+    Partial Private Sub OnCODESNOWMEDChanged()
+    End Sub
+    Partial Private Sub OnNAMESNOWMEDChanging(value As String)
+    End Sub
+    Partial Private Sub OnNAMESNOWMEDChanged()
     End Sub
     #End Region
 	
@@ -19393,6 +19405,38 @@ Partial Public Class M_DEPARTMENT
 				Me._KAPASITAS_ONLINE = value
 				Me.SendPropertyChanged("KAPASITAS_ONLINE")
 				Me.OnKAPASITAS_ONLINEChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CODESNOWMED", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property CODESNOWMED() As String
+		Get
+			Return Me._CODESNOWMED
+		End Get
+		Set
+			If (String.Equals(Me._CODESNOWMED, value) = false) Then
+				Me.OnCODESNOWMEDChanging(value)
+				Me.SendPropertyChanging
+				Me._CODESNOWMED = value
+				Me.SendPropertyChanged("CODESNOWMED")
+				Me.OnCODESNOWMEDChanged
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NAMESNOWMED", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
+	Public Property NAMESNOWMED() As String
+		Get
+			Return Me._NAMESNOWMED
+		End Get
+		Set
+			If (String.Equals(Me._NAMESNOWMED, value) = false) Then
+				Me.OnNAMESNOWMEDChanging(value)
+				Me.SendPropertyChanging
+				Me._NAMESNOWMED = value
+				Me.SendPropertyChanged("NAMESNOWMED")
+				Me.OnNAMESNOWMEDChanged
 			End If
 		End Set
 	End Property

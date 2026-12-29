@@ -806,6 +806,8 @@
       <Column Name="NAME_ONLINE" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
       <Column Name="NOMOR" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="KAPASITAS_ONLINE" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CODESNOWMED" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="NAMESNOWMED" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Association Name="M_DEPARTMENT_ANTRIAN" Member="ANTRIANs" ThisKey="KDDEPARTMENT" OtherKey="KDDEPARTMENT" Type="ANTRIAN" />
       <Association Name="M_DEPARTMENT_I_JADWALDOKTER_H" Member="I_JADWALDOKTER_Hs" ThisKey="KDDEPARTMENT" OtherKey="KDDEPARTMENT" Type="I_JADWALDOKTER_H" />
       <Association Name="M_DEPARTMENT_I_JASA_D" Member="I_JASA_Ds" ThisKey="KDDEPARTMENT" OtherKey="KDDEPARTMENT" Type="I_JASA_D" />

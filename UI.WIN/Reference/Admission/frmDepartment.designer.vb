@@ -145,6 +145,10 @@ Partial Class frmDepartment
         Me.LayoutControlItem21 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.LayoutControlItem22 = New DevExpress.XtraLayout.LayoutControlItem()
         Me.txtlatitude = New DevExpress.XtraLayout.LayoutControlItem()
+        Me.txtCODESNOWMED = New DevExpress.XtraEditors.TextEdit()
+        Me.LayoutControlItem26 = New DevExpress.XtraLayout.LayoutControlItem()
+        Me.txtNAMESNOWMED = New DevExpress.XtraEditors.TextEdit()
+        Me.LayoutControlItem27 = New DevExpress.XtraLayout.LayoutControlItem()
         CType(Me.layoutControl, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.layoutControl.SuspendLayout()
         CType(Me.txtOrganization_Name.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -251,10 +255,16 @@ Partial Class frmDepartment
         CType(Me.LayoutControlItem21, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.LayoutControlItem22, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtlatitude, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtCODESNOWMED.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.LayoutControlItem26, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtNAMESNOWMED.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.LayoutControlItem27, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'layoutControl
         '
+        Me.layoutControl.Controls.Add(Me.txtNAMESNOWMED)
+        Me.layoutControl.Controls.Add(Me.txtCODESNOWMED)
         Me.layoutControl.Controls.Add(Me.txtOrganization_Name)
         Me.layoutControl.Controls.Add(Me.btnSimpanOrganization)
         Me.layoutControl.Controls.Add(Me.txtOrganization)
@@ -290,7 +300,7 @@ Partial Class frmDepartment
         Me.txtOrganization_Name.MenuManager = Me.barManager
         Me.txtOrganization_Name.Name = "txtOrganization_Name"
         Me.txtOrganization_Name.Properties.ReadOnly = True
-        Me.txtOrganization_Name.Size = New System.Drawing.Size(366, 20)
+        Me.txtOrganization_Name.Size = New System.Drawing.Size(297, 20)
         Me.txtOrganization_Name.StyleController = Me.layoutControl
         Me.txtOrganization_Name.TabIndex = 48
         '
@@ -433,7 +443,7 @@ Partial Class frmDepartment
         '
         'btnSimpanOrganization
         '
-        Me.btnSimpanOrganization.Location = New System.Drawing.Point(394, 36)
+        Me.btnSimpanOrganization.Location = New System.Drawing.Point(325, 36)
         Me.btnSimpanOrganization.Name = "btnSimpanOrganization"
         Me.btnSimpanOrganization.Size = New System.Drawing.Size(109, 22)
         Me.btnSimpanOrganization.StyleController = Me.layoutControl
@@ -446,7 +456,7 @@ Partial Class frmDepartment
         Me.txtOrganization.MenuManager = Me.barManager
         Me.txtOrganization.Name = "txtOrganization"
         Me.txtOrganization.Properties.ReadOnly = True
-        Me.txtOrganization.Size = New System.Drawing.Size(366, 20)
+        Me.txtOrganization.Size = New System.Drawing.Size(297, 20)
         Me.txtOrganization.StyleController = Me.layoutControl
         Me.txtOrganization.TabIndex = 47
         '
@@ -460,7 +470,7 @@ Partial Class frmDepartment
         Me.grdOrganization.Properties.NullText = ""
         Me.grdOrganization.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdOrganization.Properties.View = Me.GridView1
-        Me.grdOrganization.Size = New System.Drawing.Size(253, 20)
+        Me.grdOrganization.Size = New System.Drawing.Size(184, 20)
         Me.grdOrganization.StyleController = Me.layoutControl
         Me.grdOrganization.TabIndex = 44
         '
@@ -494,7 +504,7 @@ Partial Class frmDepartment
         Me.txtIDLOCATIONSATUSEHAT.Location = New System.Drawing.Point(137, 110)
         Me.txtIDLOCATIONSATUSEHAT.MenuManager = Me.barManager
         Me.txtIDLOCATIONSATUSEHAT.Name = "txtIDLOCATIONSATUSEHAT"
-        Me.txtIDLOCATIONSATUSEHAT.Size = New System.Drawing.Size(366, 20)
+        Me.txtIDLOCATIONSATUSEHAT.Size = New System.Drawing.Size(297, 20)
         Me.txtIDLOCATIONSATUSEHAT.StyleController = Me.layoutControl
         Me.txtIDLOCATIONSATUSEHAT.TabIndex = 46
         '
@@ -503,7 +513,7 @@ Partial Class frmDepartment
         Me.txtKDDEPARTMENT.Location = New System.Drawing.Point(137, 12)
         Me.txtKDDEPARTMENT.MenuManager = Me.barManager
         Me.txtKDDEPARTMENT.Name = "txtKDDEPARTMENT"
-        Me.txtKDDEPARTMENT.Size = New System.Drawing.Size(366, 20)
+        Me.txtKDDEPARTMENT.Size = New System.Drawing.Size(297, 20)
         Me.txtKDDEPARTMENT.StyleController = Me.layoutControl
         Me.txtKDDEPARTMENT.TabIndex = 46
         '
@@ -524,7 +534,7 @@ Partial Class frmDepartment
         Me.txtKAPASITAS_ONLINE.Name = "txtKAPASITAS_ONLINE"
         Me.txtKAPASITAS_ONLINE.Properties.Mask.EditMask = "n0"
         Me.txtKAPASITAS_ONLINE.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Numeric
-        Me.txtKAPASITAS_ONLINE.Size = New System.Drawing.Size(366, 20)
+        Me.txtKAPASITAS_ONLINE.Size = New System.Drawing.Size(297, 20)
         Me.txtKAPASITAS_ONLINE.StyleController = Me.layoutControl
         Me.txtKAPASITAS_ONLINE.TabIndex = 12
         '
@@ -536,7 +546,7 @@ Partial Class frmDepartment
         Me.txtKAPASITAS.Name = "txtKAPASITAS"
         Me.txtKAPASITAS.Properties.Mask.EditMask = "n0"
         Me.txtKAPASITAS.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Numeric
-        Me.txtKAPASITAS.Size = New System.Drawing.Size(366, 20)
+        Me.txtKAPASITAS.Size = New System.Drawing.Size(297, 20)
         Me.txtKAPASITAS.StyleController = Me.layoutControl
         Me.txtKAPASITAS.TabIndex = 11
         '
@@ -548,7 +558,7 @@ Partial Class frmDepartment
         Me.txtNOMOR.Name = "txtNOMOR"
         Me.txtNOMOR.Properties.Mask.EditMask = "n0"
         Me.txtNOMOR.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Numeric
-        Me.txtNOMOR.Size = New System.Drawing.Size(366, 20)
+        Me.txtNOMOR.Size = New System.Drawing.Size(297, 20)
         Me.txtNOMOR.StyleController = Me.layoutControl
         Me.txtNOMOR.TabIndex = 10
         '
@@ -558,7 +568,7 @@ Partial Class frmDepartment
         Me.txtNAME_ONLINE.EnterMoveNextControl = True
         Me.txtNAME_ONLINE.Location = New System.Drawing.Point(137, 302)
         Me.txtNAME_ONLINE.Name = "txtNAME_ONLINE"
-        Me.txtNAME_ONLINE.Size = New System.Drawing.Size(366, 20)
+        Me.txtNAME_ONLINE.Size = New System.Drawing.Size(297, 20)
         Me.txtNAME_ONLINE.StyleController = Me.layoutControl
         Me.txtNAME_ONLINE.TabIndex = 28
         '
@@ -568,7 +578,7 @@ Partial Class frmDepartment
         Me.txtANTRIAN.EnterMoveNextControl = True
         Me.txtANTRIAN.Location = New System.Drawing.Point(137, 278)
         Me.txtANTRIAN.Name = "txtANTRIAN"
-        Me.txtANTRIAN.Size = New System.Drawing.Size(366, 20)
+        Me.txtANTRIAN.Size = New System.Drawing.Size(297, 20)
         Me.txtANTRIAN.StyleController = Me.layoutControl
         Me.txtANTRIAN.TabIndex = 10
         '
@@ -582,7 +592,7 @@ Partial Class frmDepartment
         Me.grdKDKELASRAWAT.Properties.NullText = ""
         Me.grdKDKELASRAWAT.Properties.PopupFormMinSize = New System.Drawing.Size(600, 300)
         Me.grdKDKELASRAWAT.Properties.View = Me.GridView2
-        Me.grdKDKELASRAWAT.Size = New System.Drawing.Size(366, 20)
+        Me.grdKDKELASRAWAT.Size = New System.Drawing.Size(297, 20)
         Me.grdKDKELASRAWAT.StyleController = Me.layoutControl
         Me.grdKDKELASRAWAT.TabIndex = 43
         '
@@ -605,19 +615,19 @@ Partial Class frmDepartment
         '
         'chkISKATARAK
         '
-        Me.chkISKATARAK.Location = New System.Drawing.Point(642, 12)
+        Me.chkISKATARAK.Location = New System.Drawing.Point(603, 12)
         Me.chkISKATARAK.MenuManager = Me.barManager
         Me.chkISKATARAK.Name = "chkISKATARAK"
         Me.chkISKATARAK.Properties.Caption = "Katarak"
         Me.chkISKATARAK.Properties.NullStyle = DevExpress.XtraEditors.Controls.StyleIndeterminate.Unchecked
-        Me.chkISKATARAK.Size = New System.Drawing.Size(59, 19)
+        Me.chkISKATARAK.Size = New System.Drawing.Size(98, 19)
         Me.chkISKATARAK.StyleController = Me.layoutControl
         Me.chkISKATARAK.TabIndex = 15
         Me.chkISKATARAK.TabStop = False
         '
         'chkISEKSEKUTIF
         '
-        Me.chkISEKSEKUTIF.Location = New System.Drawing.Point(568, 12)
+        Me.chkISEKSEKUTIF.Location = New System.Drawing.Point(529, 12)
         Me.chkISEKSEKUTIF.MenuManager = Me.barManager
         Me.chkISEKSEKUTIF.Name = "chkISEKSEKUTIF"
         Me.chkISEKSEKUTIF.Properties.Caption = "Eksekutif?"
@@ -629,11 +639,11 @@ Partial Class frmDepartment
         '
         'chkRUANGRAWAT
         '
-        Me.chkRUANGRAWAT.Location = New System.Drawing.Point(368, 230)
+        Me.chkRUANGRAWAT.Location = New System.Drawing.Point(342, 230)
         Me.chkRUANGRAWAT.MenuManager = Me.barManager
         Me.chkRUANGRAWAT.Name = "chkRUANGRAWAT"
         Me.chkRUANGRAWAT.Properties.Caption = "Ruang Rawat?"
-        Me.chkRUANGRAWAT.Size = New System.Drawing.Size(135, 19)
+        Me.chkRUANGRAWAT.Size = New System.Drawing.Size(92, 19)
         Me.chkRUANGRAWAT.StyleController = Me.layoutControl
         Me.chkRUANGRAWAT.TabIndex = 15
         '
@@ -643,18 +653,18 @@ Partial Class frmDepartment
         Me.txtVCLAIM_KODEPOLI.EnterMoveNextControl = True
         Me.txtVCLAIM_KODEPOLI.Location = New System.Drawing.Point(137, 230)
         Me.txtVCLAIM_KODEPOLI.Name = "txtVCLAIM_KODEPOLI"
-        Me.txtVCLAIM_KODEPOLI.Size = New System.Drawing.Size(227, 20)
+        Me.txtVCLAIM_KODEPOLI.Size = New System.Drawing.Size(201, 20)
         Me.txtVCLAIM_KODEPOLI.StyleController = Me.layoutControl
         Me.txtVCLAIM_KODEPOLI.TabIndex = 13
         '
         'chkISACTIVE
         '
-        Me.chkISACTIVE.Location = New System.Drawing.Point(507, 12)
+        Me.chkISACTIVE.Location = New System.Drawing.Point(438, 12)
         Me.chkISACTIVE.MenuManager = Me.barManager
         Me.chkISACTIVE.Name = "chkISACTIVE"
         Me.chkISACTIVE.Properties.Caption = "Active?"
         Me.chkISACTIVE.Properties.NullStyle = DevExpress.XtraEditors.Controls.StyleIndeterminate.Unchecked
-        Me.chkISACTIVE.Size = New System.Drawing.Size(57, 19)
+        Me.chkISACTIVE.Size = New System.Drawing.Size(87, 19)
         Me.chkISACTIVE.StyleController = Me.layoutControl
         Me.chkISACTIVE.TabIndex = 14
         Me.chkISACTIVE.TabStop = False
@@ -1317,7 +1327,7 @@ Partial Class frmDepartment
         Me.txtNAME_DISPLAY.EnterMoveNextControl = True
         Me.txtNAME_DISPLAY.Location = New System.Drawing.Point(137, 206)
         Me.txtNAME_DISPLAY.Name = "txtNAME_DISPLAY"
-        Me.txtNAME_DISPLAY.Size = New System.Drawing.Size(366, 20)
+        Me.txtNAME_DISPLAY.Size = New System.Drawing.Size(297, 20)
         Me.txtNAME_DISPLAY.StyleController = Me.layoutControl
         Me.txtNAME_DISPLAY.TabIndex = 9
         '
@@ -1326,7 +1336,7 @@ Partial Class frmDepartment
         Me.LayoutControlGroup1.CustomizationFormText = "LayoutControlGroup1"
         Me.LayoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.[True]
         Me.LayoutControlGroup1.GroupBordersVisible = False
-        Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.lNAME_DISPLAY, Me.LayoutControlItem9, Me.LayoutControlItem1, Me.lVCLAIM_KODEPOLI, Me.LayoutControlItem2, Me.LayoutControlItem3, Me.LayoutControlItem4, Me.lKDKELASRAWAT, Me.LayoutControlItem5, Me.LayoutControlItem6, Me.LayoutControlItem8, Me.LayoutControlItem10, Me.LayoutControlItem11, Me.LayoutControlItem7, Me.LayoutControlItem13, Me.LayoutControlItem19, Me.LayoutControlItem20, Me.LayoutControlItem12, Me.LayoutControlItem21, Me.LayoutControlItem22})
+        Me.LayoutControlGroup1.Items.AddRange(New DevExpress.XtraLayout.BaseLayoutItem() {Me.lNAME_DISPLAY, Me.LayoutControlItem9, Me.LayoutControlItem1, Me.lVCLAIM_KODEPOLI, Me.LayoutControlItem2, Me.LayoutControlItem3, Me.LayoutControlItem4, Me.lKDKELASRAWAT, Me.LayoutControlItem5, Me.LayoutControlItem6, Me.LayoutControlItem8, Me.LayoutControlItem10, Me.LayoutControlItem11, Me.LayoutControlItem7, Me.LayoutControlItem13, Me.LayoutControlItem19, Me.LayoutControlItem20, Me.LayoutControlItem12, Me.LayoutControlItem21, Me.LayoutControlItem22, Me.LayoutControlItem26, Me.LayoutControlItem27})
         Me.LayoutControlGroup1.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlGroup1.Name = "LayoutControlGroup1"
         Me.LayoutControlGroup1.Size = New System.Drawing.Size(713, 512)
@@ -1340,7 +1350,7 @@ Partial Class frmDepartment
         Me.lNAME_DISPLAY.CustomizationFormText = "Display Name * :"
         Me.lNAME_DISPLAY.Location = New System.Drawing.Point(0, 194)
         Me.lNAME_DISPLAY.Name = "lNAME_DISPLAY"
-        Me.lNAME_DISPLAY.Size = New System.Drawing.Size(495, 24)
+        Me.lNAME_DISPLAY.Size = New System.Drawing.Size(426, 24)
         Me.lNAME_DISPLAY.Text = "Display Name * :"
         Me.lNAME_DISPLAY.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lNAME_DISPLAY.TextSize = New System.Drawing.Size(120, 20)
@@ -1360,9 +1370,9 @@ Partial Class frmDepartment
         '
         Me.LayoutControlItem1.Control = Me.chkISACTIVE
         Me.LayoutControlItem1.CustomizationFormText = "LayoutControlItem1"
-        Me.LayoutControlItem1.Location = New System.Drawing.Point(495, 0)
+        Me.LayoutControlItem1.Location = New System.Drawing.Point(426, 0)
         Me.LayoutControlItem1.Name = "LayoutControlItem1"
-        Me.LayoutControlItem1.Size = New System.Drawing.Size(61, 314)
+        Me.LayoutControlItem1.Size = New System.Drawing.Size(91, 23)
         Me.LayoutControlItem1.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem1.TextVisible = False
         '
@@ -1373,7 +1383,7 @@ Partial Class frmDepartment
         Me.lVCLAIM_KODEPOLI.Control = Me.txtVCLAIM_KODEPOLI
         Me.lVCLAIM_KODEPOLI.Location = New System.Drawing.Point(0, 218)
         Me.lVCLAIM_KODEPOLI.Name = "lVCLAIM_KODEPOLI"
-        Me.lVCLAIM_KODEPOLI.Size = New System.Drawing.Size(356, 24)
+        Me.lVCLAIM_KODEPOLI.Size = New System.Drawing.Size(330, 24)
         Me.lVCLAIM_KODEPOLI.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lVCLAIM_KODEPOLI.TextSize = New System.Drawing.Size(120, 20)
         Me.lVCLAIM_KODEPOLI.TextToControlDistance = 5
@@ -1381,27 +1391,27 @@ Partial Class frmDepartment
         'LayoutControlItem2
         '
         Me.LayoutControlItem2.Control = Me.chkRUANGRAWAT
-        Me.LayoutControlItem2.Location = New System.Drawing.Point(356, 218)
+        Me.LayoutControlItem2.Location = New System.Drawing.Point(330, 218)
         Me.LayoutControlItem2.Name = "LayoutControlItem2"
-        Me.LayoutControlItem2.Size = New System.Drawing.Size(139, 24)
+        Me.LayoutControlItem2.Size = New System.Drawing.Size(96, 24)
         Me.LayoutControlItem2.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem2.TextVisible = False
         '
         'LayoutControlItem3
         '
         Me.LayoutControlItem3.Control = Me.chkISEKSEKUTIF
-        Me.LayoutControlItem3.Location = New System.Drawing.Point(556, 0)
+        Me.LayoutControlItem3.Location = New System.Drawing.Point(517, 0)
         Me.LayoutControlItem3.Name = "LayoutControlItem3"
-        Me.LayoutControlItem3.Size = New System.Drawing.Size(74, 314)
+        Me.LayoutControlItem3.Size = New System.Drawing.Size(74, 23)
         Me.LayoutControlItem3.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem3.TextVisible = False
         '
         'LayoutControlItem4
         '
         Me.LayoutControlItem4.Control = Me.chkISKATARAK
-        Me.LayoutControlItem4.Location = New System.Drawing.Point(630, 0)
+        Me.LayoutControlItem4.Location = New System.Drawing.Point(591, 0)
         Me.LayoutControlItem4.Name = "LayoutControlItem4"
-        Me.LayoutControlItem4.Size = New System.Drawing.Size(63, 314)
+        Me.LayoutControlItem4.Size = New System.Drawing.Size(102, 23)
         Me.LayoutControlItem4.TextSize = New System.Drawing.Size(0, 0)
         Me.LayoutControlItem4.TextVisible = False
         '
@@ -1412,7 +1422,7 @@ Partial Class frmDepartment
         Me.lKDKELASRAWAT.Control = Me.grdKDKELASRAWAT
         Me.lKDKELASRAWAT.Location = New System.Drawing.Point(0, 242)
         Me.lKDKELASRAWAT.Name = "lKDKELASRAWAT"
-        Me.lKDKELASRAWAT.Size = New System.Drawing.Size(495, 24)
+        Me.lKDKELASRAWAT.Size = New System.Drawing.Size(426, 24)
         Me.lKDKELASRAWAT.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.lKDKELASRAWAT.TextSize = New System.Drawing.Size(120, 20)
         Me.lKDKELASRAWAT.TextToControlDistance = 5
@@ -1424,7 +1434,7 @@ Partial Class frmDepartment
         Me.LayoutControlItem5.Control = Me.txtANTRIAN
         Me.LayoutControlItem5.Location = New System.Drawing.Point(0, 266)
         Me.LayoutControlItem5.Name = "LayoutControlItem5"
-        Me.LayoutControlItem5.Size = New System.Drawing.Size(495, 24)
+        Me.LayoutControlItem5.Size = New System.Drawing.Size(426, 24)
         Me.LayoutControlItem5.Text = "Kode Antrian :"
         Me.LayoutControlItem5.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem5.TextSize = New System.Drawing.Size(120, 20)
@@ -1437,7 +1447,7 @@ Partial Class frmDepartment
         Me.LayoutControlItem6.Control = Me.txtNAME_ONLINE
         Me.LayoutControlItem6.Location = New System.Drawing.Point(0, 290)
         Me.LayoutControlItem6.Name = "LayoutControlItem6"
-        Me.LayoutControlItem6.Size = New System.Drawing.Size(495, 24)
+        Me.LayoutControlItem6.Size = New System.Drawing.Size(426, 24)
         Me.LayoutControlItem6.Text = "-"
         Me.LayoutControlItem6.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem6.TextSize = New System.Drawing.Size(120, 20)
@@ -1451,7 +1461,7 @@ Partial Class frmDepartment
         Me.LayoutControlItem8.Control = Me.txtNOMOR
         Me.LayoutControlItem8.Location = New System.Drawing.Point(0, 122)
         Me.LayoutControlItem8.Name = "LayoutControlItem8"
-        Me.LayoutControlItem8.Size = New System.Drawing.Size(495, 24)
+        Me.LayoutControlItem8.Size = New System.Drawing.Size(426, 24)
         Me.LayoutControlItem8.Text = "Nomor :"
         Me.LayoutControlItem8.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem8.TextSize = New System.Drawing.Size(120, 20)
@@ -1464,7 +1474,7 @@ Partial Class frmDepartment
         Me.LayoutControlItem10.Control = Me.txtKAPASITAS
         Me.LayoutControlItem10.Location = New System.Drawing.Point(0, 146)
         Me.LayoutControlItem10.Name = "LayoutControlItem10"
-        Me.LayoutControlItem10.Size = New System.Drawing.Size(495, 24)
+        Me.LayoutControlItem10.Size = New System.Drawing.Size(426, 24)
         Me.LayoutControlItem10.Text = "Kapasitas Klinik :"
         Me.LayoutControlItem10.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem10.TextSize = New System.Drawing.Size(120, 20)
@@ -1477,7 +1487,7 @@ Partial Class frmDepartment
         Me.LayoutControlItem11.Control = Me.txtKAPASITAS_ONLINE
         Me.LayoutControlItem11.Location = New System.Drawing.Point(0, 170)
         Me.LayoutControlItem11.Name = "LayoutControlItem11"
-        Me.LayoutControlItem11.Size = New System.Drawing.Size(495, 24)
+        Me.LayoutControlItem11.Size = New System.Drawing.Size(426, 24)
         Me.LayoutControlItem11.Text = "Kapasitas Online :"
         Me.LayoutControlItem11.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem11.TextSize = New System.Drawing.Size(120, 20)
@@ -1504,7 +1514,7 @@ Partial Class frmDepartment
         Me.LayoutControlItem13.Control = Me.txtKDDEPARTMENT
         Me.LayoutControlItem13.Location = New System.Drawing.Point(0, 0)
         Me.LayoutControlItem13.Name = "LayoutControlItem13"
-        Me.LayoutControlItem13.Size = New System.Drawing.Size(495, 24)
+        Me.LayoutControlItem13.Size = New System.Drawing.Size(426, 24)
         Me.LayoutControlItem13.Text = "No Id * :"
         Me.LayoutControlItem13.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem13.TextSize = New System.Drawing.Size(120, 20)
@@ -1517,7 +1527,7 @@ Partial Class frmDepartment
         Me.LayoutControlItem19.Control = Me.txtIDLOCATIONSATUSEHAT
         Me.LayoutControlItem19.Location = New System.Drawing.Point(0, 98)
         Me.LayoutControlItem19.Name = "LayoutControlItem19"
-        Me.LayoutControlItem19.Size = New System.Drawing.Size(495, 24)
+        Me.LayoutControlItem19.Size = New System.Drawing.Size(426, 24)
         Me.LayoutControlItem19.Text = "ID Location SS :"
         Me.LayoutControlItem19.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem19.TextSize = New System.Drawing.Size(120, 20)
@@ -1530,7 +1540,7 @@ Partial Class frmDepartment
         Me.LayoutControlItem20.Control = Me.grdOrganization
         Me.LayoutControlItem20.Location = New System.Drawing.Point(0, 24)
         Me.LayoutControlItem20.Name = "LayoutControlItem20"
-        Me.LayoutControlItem20.Size = New System.Drawing.Size(382, 26)
+        Me.LayoutControlItem20.Size = New System.Drawing.Size(313, 26)
         Me.LayoutControlItem20.Text = "Cari ID Organization SS :"
         Me.LayoutControlItem20.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem20.TextSize = New System.Drawing.Size(120, 20)
@@ -1543,7 +1553,7 @@ Partial Class frmDepartment
         Me.LayoutControlItem12.Control = Me.txtOrganization
         Me.LayoutControlItem12.Location = New System.Drawing.Point(0, 50)
         Me.LayoutControlItem12.Name = "LayoutControlItem12"
-        Me.LayoutControlItem12.Size = New System.Drawing.Size(495, 24)
+        Me.LayoutControlItem12.Size = New System.Drawing.Size(426, 24)
         Me.LayoutControlItem12.Text = "ID Organization SS :"
         Me.LayoutControlItem12.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem12.TextSize = New System.Drawing.Size(120, 20)
@@ -1552,7 +1562,7 @@ Partial Class frmDepartment
         'LayoutControlItem21
         '
         Me.LayoutControlItem21.Control = Me.btnSimpanOrganization
-        Me.LayoutControlItem21.Location = New System.Drawing.Point(382, 24)
+        Me.LayoutControlItem21.Location = New System.Drawing.Point(313, 24)
         Me.LayoutControlItem21.Name = "LayoutControlItem21"
         Me.LayoutControlItem21.Size = New System.Drawing.Size(113, 26)
         Me.LayoutControlItem21.TextSize = New System.Drawing.Size(0, 0)
@@ -1565,7 +1575,7 @@ Partial Class frmDepartment
         Me.LayoutControlItem22.Control = Me.txtOrganization_Name
         Me.LayoutControlItem22.Location = New System.Drawing.Point(0, 74)
         Me.LayoutControlItem22.Name = "LayoutControlItem22"
-        Me.LayoutControlItem22.Size = New System.Drawing.Size(495, 24)
+        Me.LayoutControlItem22.Size = New System.Drawing.Size(426, 24)
         Me.LayoutControlItem22.Text = "Nama Organization :"
         Me.LayoutControlItem22.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.LayoutControlItem22.TextSize = New System.Drawing.Size(120, 20)
@@ -1583,6 +1593,50 @@ Partial Class frmDepartment
         Me.txtlatitude.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
         Me.txtlatitude.TextSize = New System.Drawing.Size(120, 20)
         Me.txtlatitude.TextToControlDistance = 5
+        '
+        'txtCODESNOWMED
+        '
+        Me.txtCODESNOWMED.Location = New System.Drawing.Point(563, 35)
+        Me.txtCODESNOWMED.MenuManager = Me.barManager
+        Me.txtCODESNOWMED.Name = "txtCODESNOWMED"
+        Me.txtCODESNOWMED.Size = New System.Drawing.Size(138, 20)
+        Me.txtCODESNOWMED.StyleController = Me.layoutControl
+        Me.txtCODESNOWMED.TabIndex = 47
+        '
+        'LayoutControlItem26
+        '
+        Me.LayoutControlItem26.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem26.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
+        Me.LayoutControlItem26.Control = Me.txtCODESNOWMED
+        Me.LayoutControlItem26.Location = New System.Drawing.Point(426, 23)
+        Me.LayoutControlItem26.Name = "LayoutControlItem26"
+        Me.LayoutControlItem26.Size = New System.Drawing.Size(267, 24)
+        Me.LayoutControlItem26.Text = "Kode Snomed :"
+        Me.LayoutControlItem26.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
+        Me.LayoutControlItem26.TextSize = New System.Drawing.Size(120, 20)
+        Me.LayoutControlItem26.TextToControlDistance = 5
+        '
+        'txtNAMESNOWMED
+        '
+        Me.txtNAMESNOWMED.Location = New System.Drawing.Point(563, 59)
+        Me.txtNAMESNOWMED.MenuManager = Me.barManager
+        Me.txtNAMESNOWMED.Name = "txtNAMESNOWMED"
+        Me.txtNAMESNOWMED.Size = New System.Drawing.Size(138, 20)
+        Me.txtNAMESNOWMED.StyleController = Me.layoutControl
+        Me.txtNAMESNOWMED.TabIndex = 47
+        '
+        'LayoutControlItem27
+        '
+        Me.LayoutControlItem27.AppearanceItemCaption.Options.UseTextOptions = True
+        Me.LayoutControlItem27.AppearanceItemCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
+        Me.LayoutControlItem27.Control = Me.txtNAMESNOWMED
+        Me.LayoutControlItem27.Location = New System.Drawing.Point(426, 47)
+        Me.LayoutControlItem27.Name = "LayoutControlItem27"
+        Me.LayoutControlItem27.Size = New System.Drawing.Size(267, 267)
+        Me.LayoutControlItem27.Text = "Nama Snomed :"
+        Me.LayoutControlItem27.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize
+        Me.LayoutControlItem27.TextSize = New System.Drawing.Size(120, 20)
+        Me.LayoutControlItem27.TextToControlDistance = 5
         '
         'frmDepartment
         '
@@ -1707,6 +1761,10 @@ Partial Class frmDepartment
         CType(Me.LayoutControlItem21, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.LayoutControlItem22, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.txtlatitude, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtCODESNOWMED.Properties, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.LayoutControlItem26, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtNAMESNOWMED.Properties, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.LayoutControlItem27, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -1836,4 +1894,8 @@ Partial Class frmDepartment
     Friend WithEvents LayoutControlItem23 As DevExpress.XtraLayout.LayoutControlItem
     Friend WithEvents LayoutControlItem24 As DevExpress.XtraLayout.LayoutControlItem
     Friend WithEvents LayoutControlItem25 As DevExpress.XtraLayout.LayoutControlItem
+    Friend WithEvents txtNAMESNOWMED As DevExpress.XtraEditors.TextEdit
+    Friend WithEvents txtCODESNOWMED As DevExpress.XtraEditors.TextEdit
+    Friend WithEvents LayoutControlItem26 As DevExpress.XtraLayout.LayoutControlItem
+    Friend WithEvents LayoutControlItem27 As DevExpress.XtraLayout.LayoutControlItem
 End Class

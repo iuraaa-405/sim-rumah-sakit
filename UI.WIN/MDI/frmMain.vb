@@ -2970,5 +2970,9 @@ Public Class frmMain
         frmRujukanKhususList.MdiParent = Me
         frmRujukanKhususList.Show()
     End Sub
+
+    Private Sub BarButtonItem61_ItemClick(sender As Object, e As DevExpress.XtraBars.ItemClickEventArgs) Handles BarButtonItem61.ItemClick
+        SatusehatAuth.HealthcareService(frmReportKirimRMEBPJS.GetTokenAccessUpdate())
+    End Sub
 #End Region
 End Class

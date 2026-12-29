@@ -140,6 +140,8 @@ Public Class frmDepartment
         txtKAPASITAS_ONLINE.Properties.ReadOnly = Status
 
         txtKDDEPARTMENT.Properties.ReadOnly = True
+        txtCODESNOWMED.Properties.ReadOnly = Status
+        txtNAMESNOWMED.Properties.ReadOnly = Status
     End Sub
     Private Sub fn_EmptyMe()
         txtVCLAIM_KODEPOLI.ResetText()
@@ -174,6 +176,8 @@ Public Class frmDepartment
         End Try
         txtANTRIAN.ResetText()
         txtNAME_ONLINE.ResetText()
+        txtCODESNOWMED.ResetText()
+        txtNAMESNOWMED.ResetText()
     End Sub
     Private Sub fn_LoadData()
         Try
@@ -211,6 +215,9 @@ Public Class frmDepartment
 
                 txtANTRIAN.Text = .ANTRIAN
                 txtNAME_ONLINE.Text = .NAME_ONLINE
+
+                txtCODESNOWMED.Text = .CODESNOWMED
+                txtNAMESNOWMED.Text = .NAMESNOWMED
 
                 tabControl.SelectedTabPage = tab4
                 tabControl.SelectedTabPage = tab3
@@ -365,6 +372,8 @@ Public Class frmDepartment
                 .ANTRIAN = txtANTRIAN.Text.ToString.Trim
                 .NAME_ONLINE = txtNAME_ONLINE.Text
                 .KAPASITAS_ONLINE = CInt(txtKAPASITAS_ONLINE.Text)
+                .CODESNOWMED = txtCODESNOWMED.Text
+                .NAMESNOWMED = txtNAMESNOWMED.Text
             End With
 
             If oFormMode = FORM_MODE.FORM_MODE_ADD Then

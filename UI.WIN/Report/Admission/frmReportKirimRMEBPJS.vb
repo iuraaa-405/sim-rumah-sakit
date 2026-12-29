@@ -27,6 +27,7 @@ Public Class frmReportKirimRMEBPJS
     Private oDoctorSatuSehat As New Reference.clsDoctorSatuSehat
     'Private oDepartmentSatuSehat As New Reference.clsDepartmentSatuSehat
     Private oDepartmentSatuSehatLokasi As New Reference.clsDepartmentLocationSatuSehat
+    Private oDepartment As New Reference.clsDepartment
     Private oSet_Antrian As New SettingAntrian.clsSetAntrian
     Private oGrouperDataCppt As New Grouper.clsR_CPPT
     Private oData As New Grouper.clsR_Identitas_Grouper_Data
@@ -1317,7 +1318,11 @@ Public Class frmReportKirimRMEBPJS
             Dim rt As String = ""
             Dim rw As String = ""
 
-            AmbilRtRw(dsCustomer.ALAMAT, rt, rw)
+            AmbilRtRw1(dsCustomer.ALAMAT, rt, rw)
+
+            If rt = "" Then
+                AmbilRtRw2(dsCustomer.ALAMAT, rt, rw)
+            End If
 
             json &= "{""url"":""rw"",""valueCode"":"" " & rw & " ""},"
             json &= "{""url"":""rt"",""valueCode"":""  " & rt & " ""}"
@@ -1436,7 +1441,22 @@ Public Class frmReportKirimRMEBPJS
             Fn_CreatePatientByNIK = "201 " & oErr.Message
         End Try
     End Function
-    Sub AmbilRtRw(ByVal alamat As String, ByRef rt As String, ByRef rw As String)
+    Sub AmbilRtRw1(ByVal alamat As String, ByRef rt As String, ByRef rw As String)
+        rt = ""
+        rw = ""
+
+        alamat = alamat.Replace("/", "\")
+
+
+        Dim pattern As String = "(\d{1,3})\s*/\s*(\d{1,3})"
+        Dim m As Match = Regex.Match(alamat, pattern, RegexOptions.IgnoreCase)
+
+        If m.Success Then
+            rt = m.Groups(1).Value.PadLeft(2, "0"c)
+            rw = m.Groups(2).Value.PadLeft(2, "0"c)
+        End If
+    End Sub
+    Sub AmbilRtRw2(ByVal alamat As String, ByRef rt As String, ByRef rw As String)
         rt = ""
         rw = ""
 
@@ -1449,7 +1469,321 @@ Public Class frmReportKirimRMEBPJS
             rt = m.Groups(1).Value.PadLeft(2, "0"c)
             rw = m.Groups(2).Value.PadLeft(2, "0"c)
         End If
+
     End Sub
+    Public Function Fn_CreateEncounterRawatJalan(ByVal kdpendaftaran As String) As String
+        Try
+            Fn_CreateEncounterRawatJalan = "201 Get Token Access Update"
+
+            Dim SatuSehat_token As String = GetTokenAccessUpdate()
+
+            Dim dsPendaftaran = oPendaftaran.GetData(kdpendaftaran)
+
+            If dsPendaftaran Is Nothing Then
+                Fn_CreateEncounterRawatJalan = "201 Pendaftaran tidak ada didatabase"
+                Exit Function
+            End If
+
+            Dim dsEncounter = oPendaftaran_TaskId3.GetData(dsPendaftaran.KDPENDAFTARAN)
+
+            If dsEncounter IsNot Nothing Then
+                If dsEncounter.IDSATUSEHAT <> "" Then
+                    Fn_CreateEncounterRawatJalan = "201 Sudah ada encounter"
+                    Exit Function
+                End If
+            End If
+
+            If dsPendaftaran.M_DEPARTMENT.VCLAIM_KODEPOLI = "IGD" Then
+                Fn_CreateEncounterRawatJalan = "201 Kirim Data Rawat Jalan bukan IGD"
+                Exit Function
+            End If
+
+            If dsPendaftaran.CATEGORY = 1 Then
+                Fn_CreateEncounterRawatJalan = "201 Kirim Data Rawat Jalan bukan Rawat Inap"
+                Exit Function
+            End If
+
+            Dim dsCustomerSatuSehat = oCustomerSatuSehat.GetData(dsPendaftaran.KDCUSTOMER)
+
+            If dsCustomerSatuSehat Is Nothing Then
+                Fn_CreateEncounterRawatJalan = "201 Pasien tidak ada didatabase"
+                Exit Function
+            Else
+                If dsCustomerSatuSehat.IDSATUSEHAT = "" Then
+                    Fn_CreateEncounterRawatJalan = "201 ID Pasien kosong"
+                    Exit Function
+                End If
+            End If
+
+            Dim dsDoctorSatuSehat = oDoctorSatuSehat.GetData(dsPendaftaran.KDDOCTOR)
+
+            If dsDoctorSatuSehat Is Nothing Then
+                Fn_CreateEncounterRawatJalan = "201 Dokter tidak ada didatabase"
+                Exit Function
+            Else
+                If dsDoctorSatuSehat.IDSATUSEHAT = "" Then
+                    Fn_CreateEncounterRawatJalan = "201 ID Dokter kosong"
+                    Exit Function
+                End If
+            End If
+
+            Dim dsDepartmentLocation = oDepartmentSatuSehatLokasi.GetData(dsPendaftaran.KDDEPARTMENT)
+
+            If dsDepartmentLocation Is Nothing Then
+                Fn_CreateEncounterRawatJalan = "201 Location Department tidak ada didatabase"
+                Exit Function
+            Else
+                If dsDepartmentLocation.IDSATUSEHAT = "" Then
+                    Fn_CreateEncounterRawatJalan = "201 ID Location Department kosong"
+                    Exit Function
+                End If
+            End If
+
+            Dim dsDepartment = oDepartment.GetData(dsPendaftaran.KDDEPARTMENT)
+
+            If dsDepartment IsNot Nothing Then
+                If dsDepartment.CODESNOWMED = "" Then
+                    Fn_CreateEncounterRawatJalan = "201 Kode snomed kosong"
+                    Exit Function
+                End If
+                If dsDepartment.NAMESNOWMED = "" Then
+                    Fn_CreateEncounterRawatJalan = "201 Nama snomed kosong"
+                    Exit Function
+                End If
+            Else
+                Fn_CreateEncounterRawatJalan = "201 Department tidak ada didatabase"
+                Exit Function
+            End If
+
+            Dim SQL As String = ""
+
+            SQL = ""
+            SQL &= "{"
+            SQL &= "  ""resourceType"": ""Encounter"","
+            SQL &= "  ""status"": ""arrived"","
+            SQL &= "  ""class"": {"
+            SQL &= "    ""system"": ""http://terminology.hl7.org/CodeSystem/v3-ActCode"","
+            SQL &= "    ""code"": ""AMB"","
+            SQL &= "    ""display"": ""ambulatory"""
+            SQL &= "  },"
+            SQL &= "  ""subject"": {"
+            SQL &= "    ""reference"": ""Patient/" & dsCustomerSatuSehat.IDSATUSEHAT & ""","
+            SQL &= "    ""display"": """ & dsCustomerSatuSehat.M_CUSTOMER.NAME_DISPLAY.Replace("'", "") & """"
+            SQL &= "  },"
+            SQL &= "  ""participant"": ["
+            SQL &= "    {"
+            SQL &= "      ""type"": ["
+            SQL &= "        {"
+            SQL &= "          ""coding"": ["
+            SQL &= "            {"
+            SQL &= "              ""system"": ""http://terminology.hl7.org/CodeSystem/v3-ParticipationType"","
+            SQL &= "              ""code"": ""ATND"","
+            SQL &= "              ""display"": ""attender"""
+            SQL &= "            }"
+            SQL &= "          ]"
+            SQL &= "        }"
+            SQL &= "      ],"
+            SQL &= "      ""individual"": {"
+            SQL &= "        ""reference"": ""Practitioner/" & dsDoctorSatuSehat.IDSATUSEHAT & ""","
+            SQL &= "        ""display"": """ & dsDoctorSatuSehat.M_DOCTOR.NAME_DISPLAY.Replace("'", "") & """"
+            SQL &= "      }"
+            SQL &= "    }"
+            SQL &= "  ],"
+            SQL &= "  ""period"": {"
+            SQL &= "    ""start"": """ & dsPendaftaran.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture) & """"
+            SQL &= "  },"
+            SQL &= "  ""location"": ["
+            SQL &= "    {"
+            SQL &= "      ""location"": {"
+            SQL &= "        ""reference"": ""Location/" & dsDepartmentLocation.IDSATUSEHAT & ""","
+            SQL &= "        ""display"": """ & dsDepartmentLocation.M_DEPARTMENT.NAME_DISPLAY & """"
+            SQL &= "      }"
+            SQL &= "    }"
+            SQL &= "  ],"
+            SQL &= "  ""statusHistory"": ["
+            SQL &= "    {"
+            SQL &= "      ""status"": ""arrived"","
+            SQL &= "      ""period"": {"
+            SQL &= "        ""start"": """ & dsPendaftaran.DATE.AddHours(-7).ToString("yyyy-MM-ddTHH:mm:ss+00:00", CultureInfo.InvariantCulture) & """"
+            SQL &= "      }"
+            SQL &= "    }"
+            SQL &= "  ],"
+            SQL &= "  ""serviceProvider"": {"
+            SQL &= "    ""reference"": ""Organization/" & SatuSehat_Organisasi & """"
+            SQL &= "  },"
+            SQL &= "  ""identifier"": ["
+            SQL &= "    {"
+            SQL &= "      ""system"": ""http://sys-ids.kemkes.go.id/encounter/" & SatuSehat_Organisasi & ""","
+            SQL &= "      ""value"": """ & dsPendaftaran.KDPENDAFTARAN & """"
+            SQL &= "    }"
+            SQL &= "  ]"
+            SQL &= "}"
+
+            'SQL = ""
+            'SQL &= "{"
+            'SQL &= "  ""resourceType"": ""Encounter"","
+            'SQL &= "  ""identifier"": ["
+            'SQL &= "    {"
+            'SQL &= "      ""system"": ""http://sys-ids.kemkes.go.id/encounter/" & SatuSehat_Organisasi & ""","
+            'SQL &= "      ""value"": "" " & dsPendaftaran.KDPENDAFTARAN & """"
+            'SQL &= "    }"
+            'SQL &= "  ],"
+            'SQL &= "  ""status"": ""arrived"","
+            'SQL &= "  ""class"": {"
+            'SQL &= "    ""system"": ""http://terminology.hl7.org/CodeSystem/v3-ActCode"","
+            'SQL &= "    ""code"": ""AMB"","
+            'SQL &= "    ""display"": ""ambulatory"""
+            'SQL &= "  },"
+            'SQL &= "  ""serviceType"": {"
+            'SQL &= "    ""coding"": ["
+            'SQL &= "      {"
+            'SQL &= "        ""system"": ""http://snomed.info/sct"","
+            'SQL &= "        ""code"": "" " & dsDepartment.CODESNOWMED & ""","
+            'SQL &= "        ""display"": "" " & dsDepartment.NAMESNOWMED & """"
+            'SQL &= "      }"
+            'SQL &= "    ]"
+            'SQL &= "  },"
+            'SQL &= "  ""subject"": {"
+            'SQL &= "    ""reference"": ""Patient/" & dsCustomerSatuSehat.IDSATUSEHAT & ""","
+            'SQL &= "    ""display"": """ & dsCustomerSatuSehat.M_CUSTOMER.NAME_DISPLAY.Replace("'", "") & """"
+            'SQL &= "  },"
+            'SQL &= "  ""participant"": ["
+            'SQL &= "    {"
+            'SQL &= "      ""type"": ["
+            'SQL &= "        {"
+            'SQL &= "          ""coding"": ["
+            'SQL &= "            {"
+            'SQL &= "              ""system"": ""http://terminology.hl7.org/CodeSystem/v3-ParticipationType"","
+            'SQL &= "              ""code"": ""ATND"","
+            'SQL &= "              ""display"": ""attender"""
+            'SQL &= "            }"
+            'SQL &= "          ]"
+            'SQL &= "        }"
+            'SQL &= "      ],"
+            'SQL &= "      ""individual"": {"
+            'SQL &= "        ""reference"": ""Practitioner/" & dsDoctorSatuSehat.IDSATUSEHAT & ""","
+            'SQL &= "        ""display"": """ & dsDoctorSatuSehat.M_DOCTOR.NAME_DISPLAY.Replace("'", "") & """"
+            'SQL &= "      }"
+            'SQL &= "    }"
+            'SQL &= "  ],"
+            'SQL &= "  ""period"": {"
+            'SQL &= "    ""start"": """ & dsPendaftaran.DATE.ToString("yyyy-MM-ddTHH:mm:ss") & "+00:00" & """"
+            'SQL &= "  },"
+            'SQL &= "  ""location"": ["
+            'SQL &= "    {"
+            'SQL &= "      ""location"": {"
+            'SQL &= "        ""reference"": ""Location/" & dsDepartmentLocation.IDSATUSEHAT & ""","
+            'SQL &= "        ""display"": """ & dsDepartmentLocation.M_DEPARTMENT.NAME_DISPLAY & """"
+            'SQL &= "      },"
+            'SQL &= "      ""period"": {"
+            'SQL &= "        ""start"": """ & dsPendaftaran.DATE.ToString("yyyy-MM-ddTHH:mm:ss") & "+00:00" & """"
+            'SQL &= "      },"
+            'SQL &= "      ""extension"": ["
+            'SQL &= "        {"
+            'SQL &= "          ""url"": ""https://fhir.kemkes.go.id/r4/StructureDefinition/ServiceClass"","
+            'SQL &= "          ""extension"": ["
+            'SQL &= "            {"
+            'SQL &= "              ""url"": ""value"","
+            'SQL &= "              ""valueCodeableConcept"": {"
+            'SQL &= "                ""coding"": ["
+            'SQL &= "                  {"
+            'SQL &= "                    ""system"": ""http://terminology.kemkes.go.id/CodeSystem/locationServiceClass-Outpatient"","
+            'SQL &= "                    ""code"": ""reguler"","
+            'SQL &= "                    ""display"": ""Kelas Reguler"""
+            'SQL &= "                  }"
+            'SQL &= "                ]"
+            'SQL &= "              }"
+            'SQL &= "            },"
+            'SQL &= "            {"
+            'SQL &= "              ""url"": ""upgradeClassIndicator"","
+            'SQL &= "              ""valueCodeableConcept"": {"
+            'SQL &= "                ""coding"": ["
+            'SQL &= "                  {"
+
+            ''kelas-tetap	Kelas Tetap Perawatan	Kelas perawatan tetap, tanpa perubahan
+            ''naik-kelas	Kenaikan Kelas Perawatan	Naik kelas
+            ''turun-kelas	Penurunan Kelas Perawatan	Turun kelas
+            ''titip-rawat	Titip Kelas Perawatan	Titip rawat
+
+
+            'SQL &= "                    ""system"": ""http://terminology.kemkes.go.id/CodeSystem/locationUpgradeClass"","
+            'SQL &= "                    ""code"": ""kelas-tetap"","
+            'SQL &= "                    ""display"": ""Kelas Tetap Perawatan"""
+            'SQL &= "                  }"
+            'SQL &= "                ]"
+            'SQL &= "              }"
+            'SQL &= "            }"
+            'SQL &= "          ]"
+            'SQL &= "        }"
+            'SQL &= "      ]"
+            'SQL &= "    }"
+            'SQL &= "  ],"
+            'SQL &= "  ""statusHistory"": ["
+            'SQL &= "    {"
+            'SQL &= "      ""status"": ""arrived"","
+            'SQL &= "      ""period"": {"
+            'SQL &= "        ""start"": """ & dsPendaftaran.DATE.ToString("yyyy-MM-ddTHH:mm:ss") & "+00:00" & "0"""
+            'SQL &= "      }"
+            'SQL &= "    }"
+            'SQL &= "  ],"
+            'SQL &= "  ""serviceProvider"": {"
+            'SQL &= "    ""reference"": ""Organization/" & SatuSehat_Organisasi & """"
+            'SQL &= "  },"
+            'SQL &= "  ""extension"": ["
+            'SQL &= "    {"
+            'SQL &= "      ""url"": ""https://fhir.kemkes.go.id/r4/StructureDefinition/EncounterToFacility"","
+            'SQL &= "      ""valueCode"": ""returning"""
+            'SQL &= "    },"
+            'SQL &= "    {"
+            'SQL &= "      ""url"": ""https://fhir.kemkes.go.id/r4/StructureDefinition/EncounterToSpecialty"","
+            'SQL &= "      ""valueCode"": ""new"""
+            'SQL &= "    },"
+            'SQL &= "    {"
+            'SQL &= "      ""url"": ""https://fhir.kemkes.go.id/r4/StructureDefinition/EncounterToEpisode"","
+            'SQL &= "      ""valueCode"": ""new"""
+            'SQL &= "    },"
+            'SQL &= "    {"
+            'SQL &= "      ""url"": ""https://fhir.kemkes.go.id/r4/StructureDefinition/HealthcareService"","
+            'SQL &= "      ""valueReference"": {"
+            'SQL &= "        ""reference"": ""HealthcareService/{{HealthcareService_id}}"""
+            'SQL &= "      }"
+            'SQL &= "    }"
+            'SQL &= "  ]"
+            'SQL &= "}"
+
+            Dim respon As String = SatusehatAuth.EncounterKunjunganBaru(SatuSehat_Production, SatuSehat_token, SQL)
+
+            If respon.Contains("200") Then
+                Dim IHS_SatuSehat = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
+
+                If IHS_SatuSehat <> "" Then
+                    If fn_SaveSatuSehatAdmisi(dsPendaftaran.KDPENDAFTARAN, IHS_SatuSehat, SQL, Regex.Replace(respon, "^.{4}", "")) = False Then
+                        Fn_CreateEncounterRawatJalan = "201 Gagal Simpan ke database"
+                    Else
+                        Fn_CreateEncounterRawatJalan = "200 Sudah Masuk dengan IHS " & IHS_SatuSehat
+                    End If
+                Else
+                    Fn_CreateEncounterRawatJalan = "201 Id Kosong " & vbCrLf & Regex.Replace(respon, "^.{4}", "")
+                End If
+            ElseIf respon.Contains("201")
+                Dim IHS_SatuSehat = SatusehatAuth.GetToken(Regex.Replace(respon, "^.{4}", ""), "id")
+
+                If IHS_SatuSehat <> "" Then
+                    If fn_SaveSatuSehatAdmisi(dsPendaftaran.KDPENDAFTARAN, IHS_SatuSehat, SQL, Regex.Replace(respon, "^.{4}", "")) = False Then
+                        Fn_CreateEncounterRawatJalan = "201 Gagal Simpan ke database"
+                    Else
+                        Fn_CreateEncounterRawatJalan = "200 Sudah Masuk dengan IHS " & IHS_SatuSehat
+                    End If
+                Else
+                    Fn_CreateEncounterRawatJalan = "201 Id Kosong " & vbCrLf & Regex.Replace(respon, "^.{4}", "")
+                End If
+            Else
+                Fn_CreateEncounterRawatJalan = "201 " & Regex.Replace(respon, "^.{4}", "")
+            End If
+        Catch oErr As Exception
+            Fn_CreateEncounterRawatJalan = "201 " & oErr.Message
+        End Try
+    End Function
 #Region "Get Json"
     Private Function JsonSS(ByVal Category As String, ByVal idPasien As String, ByVal nmPasien As String, ByVal idDokter As String, ByVal nmDokter As String, ByVal sDate As DateTime, ByVal idLocation As String, ByVal nmLocation As String, ByVal Organization As String, ByVal Register As String, ByVal idIcd10 As String, ByVal nmIcd10 As String, ByVal keterangan As String, ByVal Encounter As String, ByVal kodekesadaran As String, ByVal nmkesadaran As String, ByVal idItemSS As String, ByVal nmItemSS As String) As String
         Try
@@ -2042,7 +2376,95 @@ Public Class frmReportKirimRMEBPJS
 #End Region
 #Region "Klik"
     'Kirim Looping
-    Private Sub PasienToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles PasienToolStripMenuItem.Click
+    Private Sub LoopingKirimToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles LoopingKirimToolStripMenuItem.Click
+        Try
+            If SatuSehat_Organisasi = "" Then
+                MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
+                Exit Sub
+            End If
+
+            SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
+
+            Dim counter As Integer = 0
+            Dim counterAll As Integer = 0
+            Dim counterGagal As Integer = 0
+            Dim listNIK As New List(Of String)
+            Dim oSalesOrderTransaksi As New Sales.clsSalesOrderTransaksi
+            Dim arrDetailCekData = oSalesOrderTransaksi.GetStructureDetailListCek
+            Dim idCek As Integer = 0
+
+            For i As Integer = 0 To grv.RowCount - 1
+                If grv.GetRowCellValue(i, "KTP").ToString.Count = 16 Then
+                    Dim dsDetailCekData = oSalesOrderTransaksi.GetStructureDetailCekdata
+                    Dim cek As Boolean = False
+
+                    With dsDetailCekData
+                        If arrDetailCekData.Count <= 0 Then
+                            .ID = idCek
+                            .KDCUSTOMER = grv.GetRowCellValue(i, "KDCUSTOMER")
+                            .KTP = grv.GetRowCellValue(i, "KTP")
+                            .MEMO = grv.GetRowCellValue(i, "KDPENDAFTARAN")
+                            idCek += 1
+                            cek = True
+                        Else
+                            Dim RMCARI As String = grv.GetRowCellValue(i, "KDCUSTOMER")
+                            Dim dsCekDouble = arrDetailCekData.Where(Function(x) x.KDCUSTOMER = RMCARI)
+                            If dsCekDouble.Count <= 0 Then
+                                .ID = idCek
+                                .KDCUSTOMER = grv.GetRowCellValue(i, "KDCUSTOMER")
+                                .KTP = grv.GetRowCellValue(i, "KTP")
+                                .MEMO = grv.GetRowCellValue(i, "KDPENDAFTARAN")
+                                idCek += 1
+                                cek = True
+                            End If
+                        End If
+
+                    End With
+
+                    If cek = True Then
+                        arrDetailCekData.Add(dsDetailCekData)
+                    End If
+                End If
+            Next
+
+            For Each xloop In arrDetailCekData
+                counterAll += 1
+            Next
+
+            If counterAll <= 0 Then
+                SplashScreenManager.CloseForm(False)
+                MsgBox("Tidak Ada data yg dikirim", MsgBoxStyle.Exclamation, Me.Text)
+                Exit Sub
+            End If
+
+            If MsgBox("Apakah Akan Kirim Data Ke Satu Sehat Sebanyak " & counterAll & "?", MsgBoxStyle.Exclamation + MsgBoxStyle.YesNo, Me.Text) = MsgBoxResult.No Then
+                SplashScreenManager.CloseForm(False)
+                Exit Sub
+            End If
+
+            For Each xloop In arrDetailCekData
+                If Fn_CekNIKPasienEror(xloop.KDCUSTOMER, xloop.KTP).Contains("201") Then
+                    counterGagal += 1
+                Else
+                    If Fn_CreateEncounterRawatJalan(xloop.MEMO).Contains("201") Then
+                        counterGagal += 1
+                    Else
+                        counter += 1
+                    End If
+                End If
+            Next
+
+            SplashScreenManager.CloseForm(False)
+
+            MsgBox("Kirim Data : " & counterAll & vbCrLf & "*Gagal : " & counterGagal & vbCrLf & "*Berhasil : " & counter, MsgBoxStyle.Information, Me.Text)
+
+            fn_LoadSecurity()
+        Catch oErr As Exception
+            SplashScreenManager.CloseForm(False)
+            MsgBox("Looping" & vbCrLf & oErr.Message, MsgBoxStyle.Exclamation, Me.Text)
+        End Try
+    End Sub
+    Private Sub PasienToolStripMenuItem_Click(sender As Object, e As EventArgs)
         Try
             If SatuSehat_Organisasi = "" Then
                 MsgBox("Organisasi ID masih kosong", MsgBoxStyle.Exclamation, Me.Text)
@@ -2169,14 +2591,10 @@ Public Class frmReportKirimRMEBPJS
             Exit Sub
         End If
 
-        If grv.GetFocusedRowCellValue("KTP") <> "" Then
-            If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
-                MsgBox(Fn_CekNIKPasienEror(grv.GetFocusedRowCellValue("KDCUSTOMER"), grv.GetFocusedRowCellValue("KTP")), MsgBoxStyle.Exclamation, Me.Text)
-            Else
-                MsgBox("Id Sudah Ada", MsgBoxStyle.Exclamation, Me.Text)
-            End If
+        If grv.GetFocusedRowCellValue("IDPASIEN") = "" Then
+            MsgBox(Fn_CekNIKPasienEror(grv.GetFocusedRowCellValue("KDCUSTOMER"), grv.GetFocusedRowCellValue("KTP")), MsgBoxStyle.Exclamation, Me.Text)
         Else
-            MsgBox("KTP Kosong", MsgBoxStyle.Exclamation, Me.Text)
+            MsgBox("Id Sudah Ada", MsgBoxStyle.Exclamation, Me.Text)
         End If
     End Sub
     Private Sub EncounterToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles EncounterToolStripMenuItem1.Click
@@ -2206,11 +2624,13 @@ Public Class frmReportKirimRMEBPJS
             Exit Sub
         End If
 
-        If Encounter(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")), grv.GetFocusedRowCellValue("IDLOCATION_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetFocusedRowCellValue("KDPENDAFTARAN")) <> "" Then
-            MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
-        Else
-            MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
-        End If
+        MsgBox(Fn_CreateEncounterRawatJalan(grv.GetFocusedRowCellValue("KDPENDAFTARAN")), MsgBoxStyle.Exclamation, Me.Text)
+
+        'If Encounter(True, grv.GetFocusedRowCellValue("IDPASIEN"), grv.GetFocusedRowCellValue("NAMAPASIEN"), grv.GetFocusedRowCellValue("IDDOCTOR_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMADOKTER"), CDate(grv.GetFocusedRowCellValue("TANGGALMASUK")), grv.GetFocusedRowCellValue("IDLOCATION_SATUSEHAT"), grv.GetFocusedRowCellValue("NAMALOCATION_SATUSEHAT"), SatuSehat_Organisasi, grv.GetFocusedRowCellValue("KDPENDAFTARAN")) <> "" Then
+        '    MsgBox("Berhasil Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        'Else
+        '    MsgBox("Gagal Kirim", MsgBoxStyle.Exclamation, Me.Text)
+        'End If
     End Sub
     Private Sub ConditionDiagnosisToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ConditionDiagnosisToolStripMenuItem.Click
         If SatuSehat_Organisasi = "" Then
@@ -2718,7 +3138,7 @@ Public Class frmReportKirimRMEBPJS
         '    MsgBox("CPPT belum di simpan", MsgBoxStyle.Exclamation, Me.Text)
         'End If
     End Sub
-    Private Sub SendToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SendToolStripMenuItem.Click
+    Private Sub SendToolStripMenuItem_Click(sender As Object, e As EventArgs)
         Try
             SplashScreenManager.ShowForm(Me, GetType(frmLoadingPanel), True, True, False)
 
@@ -6406,6 +6826,7 @@ Public Class frmReportKirimRMEBPJS
 
         Return requestObj.ToString(Newtonsoft.Json.Formatting.Indented)
     End Function
+
     '    Public Function CreateFhirBundleJson() As String
     '        ' Membuat objek Bundle utama
     '        Dim requestObj As New JObject()

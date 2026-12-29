@@ -925,6 +925,74 @@ Public Class SatusehatAuth
 #End Region
 #Region "01. Pelayanan - Rawat Jalan"
 #Region "O-Auth2"
+    Public Shared Function HealthcareService(accessToken As String) As String
+        Dim http As New WinHttp.WinHttpRequest()
+
+        Try
+            ' Endpoint untuk create patient
+            Dim url As String = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/HealthcareService?speciality=S001.09"
+            ' Setup request
+            http.Open("GET", url, False)
+            http.SetRequestHeader("Authorization", $"Bearer {accessToken}")
+            http.SetRequestHeader("Content-Type", "application/json")
+
+            ' Kirim data JSON
+            http.Send()
+
+            ' Cek response
+            'If http.Status = 200 Or http.Status = 201 Then
+            '    Return http.ResponseText
+            'Else
+            '    'Return http.ResponseText
+            '    Return $"Error {http.Status}: {http.ResponseText}"
+            'End If
+
+            Return $"{http.Status}: {http.ResponseText}"
+
+        Catch ex As Exception
+            Return $"Exception: {ex.Message}"
+        Finally
+            If http IsNot Nothing Then Marshal.ReleaseComObject(http)
+        End Try
+    End Function
+    Public Shared Function HealthcareService(accessToken As String, ByVal namalocation As String) As String
+        Dim http As New WinHttp.WinHttpRequest()
+        Dim stream As Object = Nothing
+
+        Try
+            Dim url As String = "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/HealthcareService"
+
+            ' 1. Siapkan payload JSON
+            Dim payload As String = "{""resourceType"":""HealthcareService"",""active"":true,""name"":""" & namalocation & """}"
+
+            ' 2. Konversi string ke byte array UTF-8
+            stream = CreateObject("ADODB.Stream")
+            stream.Type = 2          ' adTypeText
+            stream.Charset = "utf-8"
+            stream.Open
+            stream.WriteText(payload)
+            stream.Position = 0
+            stream.Type = 1          ' adTypeBinary
+            Dim bodyBytes() As Byte
+            bodyBytes = stream.Read
+
+            ' 3. Setup request
+            http.Open("POST", url, False)
+            http.SetRequestHeader("Authorization", "Bearer " & accessToken)
+            http.SetRequestHeader("Content-Type", "application/json")
+
+            ' 4. Kirim byte array
+            http.Send(bodyBytes)
+
+            Return http.Status & ": " & http.ResponseText
+
+        Catch ex As Exception
+            Return "Exception: " & ex.Message
+        Finally
+            If stream IsNot Nothing Then stream.Close()
+            If http IsNot Nothing Then Marshal.ReleaseComObject(http)
+        End Try
+    End Function
     Public Shared Function GetAccessToken(production As Boolean, clientId As String, clientSecret As String) As String
         ' URL Endpoint (Ganti dengan Production jika diperlukan)
         ' Production: https://api-satusehat.kemkes.go.id/oauth2/v1/accesstoken

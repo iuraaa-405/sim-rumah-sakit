@@ -75,8 +75,7 @@ Partial Class frmReportKirimRMEBPJS
         Me.ContextMenuStrip1 = New System.Windows.Forms.ContextMenuStrip(Me.components)
         Me.BundleToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.ContextMenuStrip2 = New System.Windows.Forms.ContextMenuStrip(Me.components)
-        Me.PasienToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.SendToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.LoopingKirimToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         CType(Me.grv1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.grd, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.grv, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -282,13 +281,13 @@ Partial Class frmReportKirimRMEBPJS
         Me.ContextMenuStrip3.ImageScalingSize = New System.Drawing.Size(24, 24)
         Me.ContextMenuStrip3.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.SatuSehatToolStripMenuItem})
         Me.ContextMenuStrip3.Name = "ContextMenuStrip1"
-        Me.ContextMenuStrip3.Size = New System.Drawing.Size(153, 48)
+        Me.ContextMenuStrip3.Size = New System.Drawing.Size(130, 26)
         '
         'SatuSehatToolStripMenuItem
         '
         Me.SatuSehatToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CekPasienToolStripMenuItem, Me.EncounterToolStripMenuItem1, Me.ConditionDiagnosisToolStripMenuItem, Me.ConditionMeninggalkanFaskesToolStripMenuItem, Me.ConditionKeluhanUtamaToolStripMenuItem, Me.ObservationSistolikToolStripMenuItem, Me.ObservationDiastolikToolStripMenuItem, Me.ObservationSuhuTubuhToolStripMenuItem, Me.ObservationDenyutJantungToolStripMenuItem, Me.ObservationPernapasanToolStripMenuItem, Me.ObservationTingkatKesadaranToolStripMenuItem, Me.ObservationTinggiBadanToolStripMenuItem, Me.ObservationBeratBadanToolStripMenuItem, Me.ProcedureToolStripMenuItem})
         Me.SatuSehatToolStripMenuItem.Name = "SatuSehatToolStripMenuItem"
-        Me.SatuSehatToolStripMenuItem.Size = New System.Drawing.Size(152, 22)
+        Me.SatuSehatToolStripMenuItem.Size = New System.Drawing.Size(129, 22)
         Me.SatuSehatToolStripMenuItem.Text = "Satu Sehat"
         '
         'CekPasienToolStripMenuItem
@@ -737,21 +736,15 @@ Partial Class frmReportKirimRMEBPJS
         'ContextMenuStrip2
         '
         Me.ContextMenuStrip2.ImageScalingSize = New System.Drawing.Size(24, 24)
-        Me.ContextMenuStrip2.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.PasienToolStripMenuItem, Me.SendToolStripMenuItem})
+        Me.ContextMenuStrip2.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.LoopingKirimToolStripMenuItem})
         Me.ContextMenuStrip2.Name = "ContextMenuStrip1"
-        Me.ContextMenuStrip2.Size = New System.Drawing.Size(109, 48)
+        Me.ContextMenuStrip2.Size = New System.Drawing.Size(153, 48)
         '
-        'PasienToolStripMenuItem
+        'LoopingKirimToolStripMenuItem
         '
-        Me.PasienToolStripMenuItem.Name = "PasienToolStripMenuItem"
-        Me.PasienToolStripMenuItem.Size = New System.Drawing.Size(108, 22)
-        Me.PasienToolStripMenuItem.Text = "Pasien"
-        '
-        'SendToolStripMenuItem
-        '
-        Me.SendToolStripMenuItem.Name = "SendToolStripMenuItem"
-        Me.SendToolStripMenuItem.Size = New System.Drawing.Size(108, 22)
-        Me.SendToolStripMenuItem.Text = "Send"
+        Me.LoopingKirimToolStripMenuItem.Name = "LoopingKirimToolStripMenuItem"
+        Me.LoopingKirimToolStripMenuItem.Size = New System.Drawing.Size(152, 22)
+        Me.LoopingKirimToolStripMenuItem.Text = "Looping Kirim"
         '
         'frmReportKirimRMEBPJS
         '
@@ -848,7 +841,6 @@ Partial Class frmReportKirimRMEBPJS
     Friend WithEvents ContextMenuStrip1 As ContextMenuStrip
     Friend WithEvents BundleToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents ContextMenuStrip2 As ContextMenuStrip
-    Friend WithEvents PasienToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents ContextMenuStrip3 As ContextMenuStrip
     Friend WithEvents SatuSehatToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents CekPasienToolStripMenuItem As ToolStripMenuItem
@@ -864,6 +856,6 @@ Partial Class frmReportKirimRMEBPJS
     Friend WithEvents ObservationTingkatKesadaranToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents ObservationTinggiBadanToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents ObservationBeratBadanToolStripMenuItem As ToolStripMenuItem
-    Friend WithEvents SendToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents ProcedureToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents LoopingKirimToolStripMenuItem As ToolStripMenuItem
 End Class

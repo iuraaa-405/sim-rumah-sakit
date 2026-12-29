@@ -96,7 +96,7 @@ Public Class frmDepartmentList
     Private Sub fn_LoadData()
         Try
             Dim ds = From x In oDepartment.GetData
-                     Select x.ISRUANGRAWAT, KodePoliVclaim = x.VCLAIM_KODEPOLI, x.ANTRIAN, x.NOMOR, x.KAPASITAS, x.KDDEPARTMENT, x.NAME_DISPLAY, x.NAME_ONLINE, x.KDCOA, x.EMAIL, x.PHONE, x.MOBILE, x.FAX, x.OTHER, x.WEBSITE, x.BILL_STREET, x.BILL_CITY, x.BILL_STATE, x.BILL_ZIP, x.BILL_COUNTRY, x.MEMO, x.ISACTIVE
+                     Select x.ISRUANGRAWAT, KodeSnomed = x.CODESNOWMED, NamaSnomed = x.NAMESNOWMED, KodePoliVclaim = x.VCLAIM_KODEPOLI, x.ANTRIAN, x.NOMOR, x.KAPASITAS, x.KDDEPARTMENT, x.NAME_DISPLAY, x.NAME_ONLINE, x.KDCOA, x.EMAIL, x.PHONE, x.MOBILE, x.FAX, x.OTHER, x.WEBSITE, x.BILL_STREET, x.BILL_CITY, x.BILL_STATE, x.BILL_ZIP, x.BILL_COUNTRY, x.MEMO, x.ISACTIVE
 
             grd.DataSource = ds.OrderBy(Function(x) x.ISRUANGRAWAT).ToList()
 
